@@ -1,7 +1,12 @@
 "use client"
 
 import React, { type ComponentPropsWithoutRef } from "react"
-import { motion, type Transition, type Variants } from "motion/react"
+import {
+  motion,
+  useReducedMotion,
+  type Transition,
+  type Variants,
+} from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -53,6 +58,7 @@ export function SpinningText({
     children = children.join("")
   }
 
+  const prefersReducedMotion = useReducedMotion()
   const letters = children.split("")
   letters.push(" ")
 
@@ -81,7 +87,7 @@ export function SpinningText({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      transition={finalTransition}
+      transition={prefersReducedMotion ? { duration: 0 } : finalTransition}
     >
       {letters.map((letter, index) => (
         <motion.span
