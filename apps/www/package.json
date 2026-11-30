@@ -42,7 +42,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "cobe": "^0.6.4",
+    "cobe": "^2.0.1",
     "countries-list": "^3.2.2",
     "fumadocs-core": "^16.19.5",
     "fumadocs-mdx": "^15.6.4",
