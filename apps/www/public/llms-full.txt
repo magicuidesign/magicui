@@ -20170,7 +20170,7 @@ import {
   type CSSProperties,
   type ReactElement,
 } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -20185,17 +20185,27 @@ interface Sparkle {
 }
 
 const Sparkle: React.FC<Sparkle> = ({ id, x, y, color, delay, scale }) => {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <motion.svg
       key={id}
       className="pointer-events-none absolute z-20"
       initial={{ opacity: 0, left: x, top: y }}
-      animate={{
-        opacity: [0, 1, 0],
-        scale: [0, scale, 0],
-        rotate: [75, 120, 150],
-      }}
-      transition={{ duration: 0.8, repeat: Infinity, delay }}
+      animate={
+        prefersReducedMotion
+          ? { opacity: 1, scale, rotate: 120 }
+          : {
+              opacity: [0, 1, 0],
+              scale: [0, scale, 0],
+              rotate: [75, 120, 150],
+            }
+      }
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.8, repeat: Infinity, delay }
+      }
       width="21"
       height="21"
       viewBox="0 0 21 21"
@@ -20261,6 +20271,7 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
   ...props
 }) => {
   const [sparkles, setSparkles] = useState<Sparkle[]>([])
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const generateStar = (): Sparkle => {
@@ -20292,10 +20303,12 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
     }
 
     initializeStars()
+    if (prefersReducedMotion) return
+
     const interval = setInterval(updateStars, 100)
 
     return () => clearInterval(interval)
-  }, [colors.first, colors.second, sparklesCount])
+  }, [colors.first, colors.second, sparklesCount, prefersReducedMotion])
 
   return (
     <div
@@ -20339,7 +20352,12 @@ Description: The Spinning Text component animates text in a circular motion with
 "use client"
 
 import React, { type ComponentPropsWithoutRef } from "react"
-import { motion, type Transition, type Variants } from "motion/react"
+import {
+  motion,
+  MotionConfig,
+  type Transition,
+  type Variants,
+} from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -20411,41 +20429,43 @@ export function SpinningText({
   }
 
   return (
-    <motion.div
-      className={cn("relative", className)}
-      style={{
-        ...style,
-      }}
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-      transition={finalTransition}
-    >
-      {letters.map((letter, index) => (
-        <motion.span
-          aria-hidden="true"
-          key={`${index}-${letter}`}
-          variants={itemVariants}
-          className="absolute top-1/2 left-1/2 inline-block"
-          style={
-            {
-              "--index": index,
-              "--total": letters.length,
-              "--radius": radius,
-              transform: `
-                  translate(-50%, -50%)
-                  rotate(calc(360deg / var(--total) * var(--index)))
-                  translateY(calc(var(--radius, 5) * -1ch))
-                `,
-              transformOrigin: "center",
-            } as React.CSSProperties
-          }
-        >
-          {letter}
-        </motion.span>
-      ))}
-      <span className="sr-only">{children}</span>
-    </motion.div>
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        className={cn("relative", className)}
+        style={{
+          ...style,
+        }}
+        initial="hidden"
+        animate="visible"
+        variants={containerVariants}
+        transition={finalTransition}
+      >
+        {letters.map((letter, index) => (
+          <motion.span
+            aria-hidden="true"
+            key={`${index}-${letter}`}
+            variants={itemVariants}
+            className="absolute top-1/2 left-1/2 inline-block"
+            style={
+              {
+                "--index": index,
+                "--total": letters.length,
+                "--radius": radius,
+                transform: `
+                    translate(-50%, -50%)
+                    rotate(calc(360deg / var(--total) * var(--index)))
+                    translateY(calc(var(--radius, 5) * -1ch))
+                  `,
+                transformOrigin: "center",
+              } as React.CSSProperties
+            }
+          >
+            {letter}
+          </motion.span>
+        ))}
+        <span className="sr-only">{children}</span>
+      </motion.div>
+    </MotionConfig>
   )
 }
 
@@ -23197,7 +23217,12 @@ Description: A vertical rotation of words
 "use client"
 
 import { useEffect, useState } from "react"
-import { AnimatePresence, motion, type MotionProps } from "motion/react"
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  type MotionProps,
+} from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -23232,15 +23257,17 @@ export function WordRotate({
 
   return (
     <div className="overflow-hidden py-2">
-      <AnimatePresence mode="wait">
-        <motion.h1
-          key={words[index]}
-          className={cn(className)}
-          {...motionProps}
-        >
-          {words[index]}
-        </motion.h1>
-      </AnimatePresence>
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence mode="wait">
+          <motion.h1
+            key={words[index]}
+            className={cn(className)}
+            {...motionProps}
+          >
+            {words[index]}
+          </motion.h1>
+        </AnimatePresence>
+      </MotionConfig>
     </div>
   )
 }

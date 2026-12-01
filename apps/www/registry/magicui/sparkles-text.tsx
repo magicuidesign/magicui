@@ -6,7 +6,7 @@ import {
   type CSSProperties,
   type ReactElement,
 } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -21,17 +21,27 @@ interface Sparkle {
 }
 
 const Sparkle: React.FC<Sparkle> = ({ id, x, y, color, delay, scale }) => {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <motion.svg
       key={id}
       className="pointer-events-none absolute z-20"
       initial={{ opacity: 0, left: x, top: y }}
-      animate={{
-        opacity: [0, 1, 0],
-        scale: [0, scale, 0],
-        rotate: [75, 120, 150],
-      }}
-      transition={{ duration: 0.8, repeat: Infinity, delay }}
+      animate={
+        prefersReducedMotion
+          ? { opacity: 1, scale, rotate: 120 }
+          : {
+              opacity: [0, 1, 0],
+              scale: [0, scale, 0],
+              rotate: [75, 120, 150],
+            }
+      }
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.8, repeat: Infinity, delay }
+      }
       width="21"
       height="21"
       viewBox="0 0 21 21"
@@ -97,6 +107,7 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
   ...props
 }) => {
   const [sparkles, setSparkles] = useState<Sparkle[]>([])
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const generateStar = (): Sparkle => {
@@ -128,10 +139,12 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
     }
 
     initializeStars()
+    if (prefersReducedMotion) return
+
     const interval = setInterval(updateStars, 100)
 
     return () => clearInterval(interval)
-  }, [colors.first, colors.second, sparklesCount])
+  }, [colors.first, colors.second, sparklesCount, prefersReducedMotion])
 
   return (
     <div
