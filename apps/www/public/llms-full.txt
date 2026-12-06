@@ -14998,12 +14998,15 @@ export function Marquee({
         .map((_, i) => (
           <div
             key={i}
-            className={cn("flex shrink-0 justify-around gap-(--gap)", {
-              "animate-marquee flex-row": !vertical,
-              "animate-marquee-vertical flex-col": vertical,
-              "group-hover:[animation-play-state:paused]": pauseOnHover,
-              "[animation-direction:reverse]": reverse,
-            })}
+            className={cn(
+              "flex shrink-0 justify-around gap-(--gap) motion-reduce:animate-none",
+              {
+                "animate-marquee flex-row": !vertical,
+                "animate-marquee-vertical flex-col": vertical,
+                "group-hover:[animation-play-state:paused]": pauseOnHover,
+                "[animation-direction:reverse]": reverse,
+              }
+            )}
           >
             {children}
           </div>
@@ -15548,7 +15551,7 @@ export const Meteors = ({
           key={idx}
           style={{ ...style }}
           className={cn(
-            "animate-meteor pointer-events-none absolute size-0.5 rotate-(--angle) rounded-full bg-zinc-500 shadow-[0_0_0_1px_#ffffff10]",
+            "animate-meteor pointer-events-none absolute size-0.5 rotate-(--angle) rounded-full bg-zinc-500 shadow-[0_0_0_1px_#ffffff10] motion-reduce:hidden",
             className
           )}
         >
@@ -16334,7 +16337,7 @@ export function OrbitingCircles({
               } as React.CSSProperties
             }
             className={cn(
-              `animate-orbit absolute flex size-(--icon-size) transform-gpu items-center justify-center rounded-full`,
+              `animate-orbit absolute flex size-(--icon-size) transform-gpu items-center justify-center rounded-full motion-reduce:[transform:rotate(calc(var(--angle)_*_1deg))_translateY(calc(var(--radius)_*_1px))_rotate(calc(var(--angle)_*_-1deg))] motion-reduce:animate-none`,
               { "[animation-direction:reverse]": reverse },
               className
             )}
@@ -18593,7 +18596,7 @@ export const Ripple = React.memo(function Ripple({
         return (
           <div
             key={i}
-            className={`animate-ripple bg-foreground/25 absolute rounded-full border shadow-xl`}
+            className={`animate-ripple bg-foreground/25 absolute rounded-full border shadow-xl motion-reduce:animate-none`}
             style={
               {
                 "--i": i,
@@ -19538,7 +19541,7 @@ export const ShimmerButton = React.forwardRef<
         {/* spark container */}
         <div
           className={cn(
-            "-z-30 blur-[2px]",
+            "-z-30 blur-[2px] motion-reduce:hidden",
             "@container-[size] absolute inset-0 overflow-visible"
           )}
         >

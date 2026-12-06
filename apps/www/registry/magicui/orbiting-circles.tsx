@@ -56,7 +56,7 @@ export function OrbitingCircles({
               } as React.CSSProperties
             }
             className={cn(
-              `animate-orbit absolute flex size-(--icon-size) transform-gpu items-center justify-center rounded-full`,
+              `animate-orbit absolute flex size-(--icon-size) transform-gpu items-center justify-center rounded-full motion-reduce:[transform:rotate(calc(var(--angle)_*_1deg))_translateY(calc(var(--radius)_*_1px))_rotate(calc(var(--angle)_*_-1deg))] motion-reduce:animate-none`,
               { "[animation-direction:reverse]": reverse },
               className
             )}
