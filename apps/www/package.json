@@ -60,7 +60,7 @@
     "react-dom": "19.3.1",
     "react-tweet": "^3.2.2",
     "rough-notation": "^0.5.1",
-    "schema-dts": "^1.1.5",
+    "schema-dts": "^2.1.0",
     "sonner": "^1.7.4",
     "svg-dotted-map": "^2.0.1",
     "tailwind-merge": "^3.7.3",
