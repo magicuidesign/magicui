@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
 
 const REPO_OWNER = "magicuidesign"
@@ -5,9 +6,28 @@ const REPO_NAME = "magicui"
 const BRANCH = "main"
 const WORKFLOW_FILE = "publish-article.yml"
 
+function isSameSecret(received: string, expected: string) {
+  const receivedBytes = Buffer.from(received)
+  const expectedBytes = Buffer.from(expected)
+  return (
+    receivedBytes.length === expectedBytes.length &&
+    timingSafeEqual(receivedBytes, expectedBytes)
+  )
+}
+
 export async function POST(request: NextRequest) {
+  // Fail closed: without a configured token the expected header would be the
+  // literal string "Bearer undefined", which any caller could send.
+  const token = process.env.BLOG_WEBHOOK_ACCESS_TOKEN
+  if (!token) {
+    return NextResponse.json(
+      { error: "Webhook not configured" },
+      { status: 500 }
+    )
+  }
+
   const auth = request.headers.get("authorization")
-  if (!auth || auth !== `Bearer ${process.env.BLOG_WEBHOOK_ACCESS_TOKEN}`) {
+  if (!auth || !isSameSecret(auth, `Bearer ${token}`)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
