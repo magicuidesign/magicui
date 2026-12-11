@@ -52,7 +52,7 @@ export const ShimmerButton = React.forwardRef<
         {/* spark container */}
         <div
           className={cn(
-            "-z-30 blur-[2px]",
+            "-z-30 blur-[2px] motion-reduce:hidden",
             "@container-[size] absolute inset-0 overflow-visible"
           )}
         >
