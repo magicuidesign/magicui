@@ -13,6 +13,13 @@ interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
   decimalPlaces?: number
 }
 
+function formatNumber(value: number, decimalPlaces: number) {
+  return Intl.NumberFormat("en-US", {
+    minimumFractionDigits: decimalPlaces,
+    maximumFractionDigits: decimalPlaces,
+  }).format(Number(value.toFixed(decimalPlaces)))
+}
+
 export function NumberTicker({
   value,
   startValue = 0,
@@ -23,7 +30,8 @@ export function NumberTicker({
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const motionValue = useMotionValue(direction === "down" ? value : startValue)
+  const initialValue = direction === "down" ? value : startValue
+  const motionValue = useMotionValue(initialValue)
   const springValue = useSpring(motionValue, {
     damping: 60,
     stiffness: 100,
@@ -50,10 +58,7 @@ export function NumberTicker({
     () =>
       springValue.on("change", (latest) => {
         if (ref.current) {
-          ref.current.textContent = Intl.NumberFormat("en-US", {
-            minimumFractionDigits: decimalPlaces,
-            maximumFractionDigits: decimalPlaces,
-          }).format(Number(latest.toFixed(decimalPlaces)))
+          ref.current.textContent = formatNumber(latest, decimalPlaces)
         }
       }),
     [springValue, decimalPlaces]
@@ -68,7 +73,7 @@ export function NumberTicker({
       )}
       {...props}
     >
-      {startValue}
+      {formatNumber(initialValue, decimalPlaces)}
     </span>
   )
 }
