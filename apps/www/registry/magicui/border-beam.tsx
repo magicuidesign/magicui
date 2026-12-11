@@ -75,7 +75,7 @@ export const BorderBeam = ({
     >
       <motion.div
         className={cn(
-          "absolute aspect-square",
+          "absolute aspect-square motion-reduce:hidden",
           "bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent",
           className
         )}
