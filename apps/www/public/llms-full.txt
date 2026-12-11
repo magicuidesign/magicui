@@ -4529,7 +4529,7 @@ export const BorderBeam = ({
     >
       <motion.div
         className={cn(
-          "absolute aspect-square",
+          "absolute aspect-square motion-reduce:hidden",
           "bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent",
           className
         )}
@@ -9100,7 +9100,7 @@ Description: A background dot pattern made with SVGs, fully customizable using T
 "use client"
 
 import React, { useEffect, useId, useRef, useState } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -9135,18 +9135,21 @@ function Dot({
   cy,
   r,
   glow,
+  reduceMotion,
   gradientId,
 }: {
   cx: number
   cy: number
   r: number
   glow: boolean
+  reduceMotion: boolean
   gradientId: string
 }) {
   const [timing] = useState(() => ({
     delay: Math.random() * 5,
     duration: Math.random() * 3 + 2,
   }))
+  const animated = glow && !reduceMotion
 
   return (
     <motion.circle
@@ -9156,7 +9159,7 @@ function Dot({
       fill={glow ? `url(#${gradientId})` : "currentColor"}
       initial={glow ? { opacity: 0.4, scale: 1 } : {}}
       animate={
-        glow
+        animated
           ? {
               opacity: [0.4, 1, 0.4],
               scale: [1, 1.5, 1],
@@ -9164,7 +9167,7 @@ function Dot({
           : {}
       }
       transition={
-        glow
+        animated
           ? {
               duration: timing.duration,
               repeat: Infinity,
@@ -9221,6 +9224,7 @@ export function DotPattern({
   ...props
 }: DotPatternProps) {
   const id = useId()
+  const reduceMotion = useReducedMotion() ?? false
   const containerRef = useRef<SVGSVGElement>(null)
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
 
@@ -9276,6 +9280,7 @@ export function DotPattern({
           cy={dot.y}
           r={cr}
           glow={glow}
+          reduceMotion={reduceMotion}
           gradientId={`${id}-gradient`}
         />
       ))}
@@ -14351,7 +14356,7 @@ const Ray = ({
 }: LightRay) => {
   return (
     <motion.div
-      className="pointer-events-none absolute -top-[12%] left-[var(--ray-left)] h-[var(--light-rays-length)] w-[var(--ray-width)] origin-top -translate-x-1/2 rounded-full bg-linear-to-b from-[color-mix(in_srgb,var(--light-rays-color)_70%,transparent)] to-transparent opacity-0 mix-blend-screen blur-[var(--light-rays-blur)]"
+      className="pointer-events-none absolute -top-[12%] left-[var(--ray-left)] h-[var(--light-rays-length)] w-[var(--ray-width)] origin-top -translate-x-1/2 rounded-full bg-linear-to-b from-[color-mix(in_srgb,var(--light-rays-color)_70%,transparent)] to-transparent opacity-0 mix-blend-screen blur-[var(--light-rays-blur)] motion-reduce:hidden"
       style={
         {
           "--ray-left": `${left}%`,
@@ -19782,7 +19787,7 @@ Description: A shiny button component with dynamic styles in the dark mode or li
 "use client"
 
 import React from "react"
-import { motion, type MotionProps } from "motion/react"
+import { motion, useReducedMotion, type MotionProps } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -19807,6 +19812,14 @@ const animationProps: MotionProps = {
   },
 }
 
+// Same start values as above, so the markup matches on the server. The shine
+// stays parked where the text is fully visible and the button settles at once.
+const reducedAnimationProps: MotionProps = {
+  ...animationProps,
+  animate: { "--x": "100%", scale: 1 },
+  transition: { duration: 0 },
+}
+
 interface ShinyButtonProps
   extends
     Omit<React.HTMLAttributes<HTMLElement>, keyof MotionProps>,
@@ -19819,6 +19832,8 @@ export const ShinyButton = React.forwardRef<
   HTMLButtonElement,
   ShinyButtonProps
 >(({ children, className, ...props }, ref) => {
+  const reduceMotion = useReducedMotion()
+
   return (
     <motion.button
       ref={ref}
@@ -19826,7 +19841,7 @@ export const ShinyButton = React.forwardRef<
         "relative cursor-pointer rounded-lg border px-6 py-2 font-medium backdrop-blur-xl transition-shadow duration-300 ease-in-out hover:shadow dark:bg-[radial-gradient(circle_at_50%_0%,var(--primary)/10%_0%,transparent_60%)] dark:hover:shadow-[0_0_20px_var(--primary)/10%]",
         className
       )}
-      {...animationProps}
+      {...(reduceMotion ? reducedAnimationProps : animationProps)}
       {...props}
     >
       <span
@@ -23046,7 +23061,7 @@ const Beam = ({
           "--background": `linear-gradient(hsl(${hue} 80% 60%), transparent)`,
         } as React.CSSProperties
       }
-      className={`absolute top-0 left-(--x) aspect-[1/var(--aspect-ratio)] w-(--width) [background:var(--background)]`}
+      className={`absolute top-0 left-(--x) aspect-[1/var(--aspect-ratio)] w-(--width) [background:var(--background)] motion-reduce:hidden`}
       initial={{ y: "100cqmax", x: "-50%" }}
       animate={{ y: "-100%", x: "-50%" }}
       transition={{
