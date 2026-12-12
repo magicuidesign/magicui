@@ -65,7 +65,7 @@
     "svg-dotted-map": "^2.0.1",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
-    "ts-morph": "^27.0.2",
+    "ts-morph": "^28.0.0",
     "tw-animate-css": "^1.3.8",
     "zod": "^4.1.11"
   },
