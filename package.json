@@ -24,7 +24,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "js-yaml": "^4.1.0",
     "lefthook": "^1.13.4",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "ultracite": "5.4.4"
   },
   "engines": {
