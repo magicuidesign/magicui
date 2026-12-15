@@ -83,15 +83,7 @@ export function HeroVideoDialog({
     if (!isVideoOpen) return
     const playButton = playButtonRef.current
     closeButtonRef.current?.focus()
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsVideoOpen(false)
-    }
-    document.addEventListener("keydown", onKeyDown)
-    return () => {
-      document.removeEventListener("keydown", onKeyDown)
-      playButton?.focus()
-    }
+    return () => playButton?.focus()
   }, [isVideoOpen])
 
   return (
@@ -132,8 +124,10 @@ export function HeroVideoDialog({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             role="dialog"
-            aria-modal="true"
             aria-label="Video"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setIsVideoOpen(false)
+            }}
             onClick={() => setIsVideoOpen(false)}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-md"
