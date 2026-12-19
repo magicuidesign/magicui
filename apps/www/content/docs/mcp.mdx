@@ -169,12 +169,13 @@ args = ["-y", "@magicuidesign/mcp@latest"]
 
 ## Available Tools
 
-The `@magicuidesign/mcp` server reads directly from the live Magic UI registry and exposes two read-only tools:
+The `@magicuidesign/mcp` server reads directly from the live Magic UI registry and exposes three read-only tools:
 
-| Tool                | Description                                                                                                                                   | Optional Parameters                                                                                     |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `listRegistryItems` | Lists the name and description of Magic UI registry items (all components by default).                                                        | `kind` (`component`, `example`, `style`, or raw registry type such as `registry:ui`), `limit`, `offset` |
-| `getRegistryItem`   | Returns install instructions and details for a single registry item by `name` (e.g., `marquee`, `@magicui/marquee`, or an item registry URL). | `includeSource`, `includeExamples`, `includeRelated`                                                    |
+| Tool                  | Description                                                                                                                                   | Optional Parameters                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `listRegistryItems`   | Lists Magic UI registry items across all kinds with pagination (default `limit`: 25, max: 150).                                               | `kind` (`component`, `example`, `style`, or raw registry type such as `registry:ui`), `query`, `limit`, `offset` |
+| `searchRegistryItems` | Searches Magic UI registry names, titles, descriptions, and registry types with ranked paginated results (requires `query`).                  | `kind`, `limit`, `offset`                                                                                        |
+| `getRegistryItem`     | Returns install instructions and details for a single registry item by `name` (e.g., `marquee`, `@magicui/marquee`, or an item registry URL). | `includeSource`, `includeExamples`, `includeRelated`                                                             |
 
 ## Use the shadcn MCP server
 
