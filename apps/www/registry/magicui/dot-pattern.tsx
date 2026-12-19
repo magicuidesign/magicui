@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useId, useRef, useState } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -29,6 +29,57 @@ interface DotPatternProps extends React.SVGProps<SVGSVGElement> {
   className?: string
   glow?: boolean
   [key: string]: unknown
+}
+
+function Dot({
+  cx,
+  cy,
+  r,
+  glow,
+  reduceMotion,
+  gradientId,
+}: {
+  cx: number
+  cy: number
+  r: number
+  glow: boolean
+  reduceMotion: boolean
+  gradientId: string
+}) {
+  const [timing] = useState(() => ({
+    delay: Math.random() * 5,
+    duration: Math.random() * 3 + 2,
+  }))
+  const animated = glow && !reduceMotion
+
+  return (
+    <motion.circle
+      cx={cx}
+      cy={cy}
+      r={r}
+      fill={glow ? `url(#${gradientId})` : "currentColor"}
+      initial={glow ? { opacity: 0.4, scale: 1 } : {}}
+      animate={
+        animated
+          ? {
+              opacity: [0.4, 1, 0.4],
+              scale: [1, 1.5, 1],
+            }
+          : {}
+      }
+      transition={
+        animated
+          ? {
+              duration: timing.duration,
+              repeat: Infinity,
+              repeatType: "reverse",
+              delay: timing.delay,
+              ease: "easeInOut",
+            }
+          : {}
+      }
+    />
+  )
 }
 
 /**
@@ -74,6 +125,7 @@ export function DotPattern({
   ...props
 }: DotPatternProps) {
   const id = useId()
+  const reduceMotion = useReducedMotion() ?? false
   const containerRef = useRef<SVGSVGElement>(null)
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
 
@@ -102,8 +154,6 @@ export function DotPattern({
       return {
         x: col * width + cx + x,
         y: row * height + cy + y,
-        delay: Math.random() * 5,
-        duration: Math.random() * 3 + 2,
       }
     }
   )
@@ -125,32 +175,14 @@ export function DotPattern({
         </radialGradient>
       </defs>
       {dots.map((dot) => (
-        <motion.circle
+        <Dot
           key={`${dot.x}-${dot.y}`}
           cx={dot.x}
           cy={dot.y}
           r={cr}
-          fill={glow ? `url(#${id}-gradient)` : "currentColor"}
-          initial={glow ? { opacity: 0.4, scale: 1 } : {}}
-          animate={
-            glow
-              ? {
-                  opacity: [0.4, 1, 0.4],
-                  scale: [1, 1.5, 1],
-                }
-              : {}
-          }
-          transition={
-            glow
-              ? {
-                  duration: dot.duration,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                  delay: dot.delay,
-                  ease: "easeInOut",
-                }
-              : {}
-          }
+          glow={glow}
+          reduceMotion={reduceMotion}
+          gradientId={`${id}-gradient`}
         />
       ))}
     </svg>

@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         id: pnpm-install
         with:
@@ -63,7 +63,7 @@ jobs:
         with:
           node-version: 22
 
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         id: pnpm-install
         with:
@@ -106,7 +106,7 @@ jobs:
         with:
           node-version: 22
 
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         id: pnpm-install
         with:
@@ -142,7 +142,7 @@ jobs:
         with:
           node-version: 22
 
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         id: pnpm-install
         with:
@@ -177,7 +177,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # pnpm must be installed before setup-node so its built-in pnpm cache works
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
           version: 9.15.0
@@ -218,7 +218,7 @@ jobs:
         with:
           node-version: 22
 
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         id: pnpm-install
         with:

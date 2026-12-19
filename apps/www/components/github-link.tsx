@@ -55,7 +55,12 @@ export function GitHubLink({ className }: { className?: string }) {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button asChild size="lg" variant="ghost" className="h-8 shadow-none">
+          <Button
+            asChild
+            size="lg"
+            variant="ghost"
+            className="h-8 shadow-none max-sm:gap-1.5 max-sm:has-[>svg]:px-2.5"
+          >
             <Link
               href={siteConfig.links.github}
               target="_blank"

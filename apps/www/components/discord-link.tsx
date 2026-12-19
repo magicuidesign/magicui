@@ -67,7 +67,7 @@ export function DiscordLink({ className }: { className?: string }) {
         >
           <Icons.discord />
           <React.Suspense fallback={<Skeleton className="h-4 w-8" />}>
-            <ActiveMembersCount className="text-muted-foreground" />
+            <ActiveMembersCount className="text-muted-foreground max-sm:ml-0" />
           </React.Suspense>
         </Link>
       </TooltipTrigger>

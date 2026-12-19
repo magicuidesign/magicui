@@ -69,6 +69,7 @@ export const AnimatedSpan = ({
   delay = 0,
   className,
   startOnView = false,
+  onAnimationComplete,
   ...props
 }: AnimatedSpanProps) => {
   const elementRef = useRef<HTMLDivElement | null>(null)
@@ -98,7 +99,8 @@ export const AnimatedSpan = ({
       animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: -5 }}
       transition={{ duration: 0.3, delay: sequence ? 0 : delay / 1000 }}
       className={cn("grid text-sm font-normal tracking-tight", className)}
-      onAnimationComplete={() => {
+      onAnimationComplete={(definition) => {
+        onAnimationComplete?.(definition)
         if (!sequence) return
         if (itemIndex === null) return
         sequence.completeItem(itemIndex)

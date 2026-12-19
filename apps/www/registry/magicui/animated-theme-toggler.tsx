@@ -157,6 +157,7 @@ export const AnimatedThemeToggler = ({
   fromCenter = false,
   theme,
   onThemeChange,
+  onClick,
   ...props
 }: AnimatedThemeTogglerProps) => {
   const shape = variant ?? "circle"
@@ -175,6 +176,8 @@ export const AnimatedThemeToggler = ({
   useEffect(() => {
     return () => {
       cancelAnim()
+      if (!isTransitioningRef.current) return
+      isTransitioningRef.current = false
       const root = document.documentElement
       if (root.dataset.magicuiThemeVt !== "active") return
       delete root.dataset.magicuiThemeVt
@@ -210,10 +213,45 @@ export const AnimatedThemeToggler = ({
     )
       return
 
+    let applied = false
+    const applyTheme = () => {
+      if (applied) return
+      applied = true
+      const newTheme = !isDark
+      // Always sync the class synchronously so the View Transitions API
+      // snapshots the new theme inside the startViewTransition callback.
+      document.documentElement.classList.toggle("dark", newTheme)
+      if (isControlled) {
+        onThemeChange?.(newTheme ? "dark" : "light")
+      } else {
+        setInternalIsDark(newTheme)
+        try {
+          localStorage.setItem("theme", newTheme ? "dark" : "light")
+        } catch {
+          // Ignore storage access errors (e.g. private browsing or restricted iframes).
+        }
+      }
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
     // innerWidth/innerHeight (not visualViewport): percentages must resolve
     // against the snapshot reference box, which includes classic scrollbars.
     const viewportWidth = window.innerWidth
     const viewportHeight = window.innerHeight
+
+    if (
+      prefersReducedMotion ||
+      typeof document.startViewTransition !== "function" ||
+      viewportWidth <= 0 ||
+      viewportHeight <= 0
+    ) {
+      applyTheme()
+      return
+    }
 
     let x: number
     let y: number
@@ -230,24 +268,6 @@ export const AnimatedThemeToggler = ({
       Math.max(x, viewportWidth - x),
       Math.max(y, viewportHeight - y)
     )
-
-    const applyTheme = () => {
-      const newTheme = !isDark
-      // Always toggle the class synchronously so the View Transitions API
-      // snapshots the new theme inside the startViewTransition callback.
-      document.documentElement.classList.toggle("dark")
-      if (isControlled) {
-        onThemeChange?.(newTheme ? "dark" : "light")
-      } else {
-        setInternalIsDark(newTheme)
-        localStorage.setItem("theme", newTheme ? "dark" : "light")
-      }
-    }
-
-    if (typeof document.startViewTransition !== "function") {
-      applyTheme()
-      return
-    }
 
     const clipPath = getThemeTransitionClipPaths(
       shape,
@@ -276,9 +296,16 @@ export const AnimatedThemeToggler = ({
     }
 
     isTransitioningRef.current = true
-    const transition = document.startViewTransition(() => {
-      flushSync(applyTheme)
-    })
+    let transition: ReturnType<Document["startViewTransition"]>
+    try {
+      transition = document.startViewTransition(() => {
+        flushSync(applyTheme)
+      })
+    } catch {
+      cleanup()
+      applyTheme()
+      return
+    }
     if (typeof transition?.finished?.finally === "function") {
       transition.finished.finally(cleanup).catch(() => {})
     } else {
@@ -289,6 +316,7 @@ export const AnimatedThemeToggler = ({
     if (ready && typeof ready.then === "function") {
       ready
         .then(() => {
+          if (!isTransitioningRef.current) return
           const anim = document.documentElement.animate(
             {
               clipPath,
@@ -315,16 +343,26 @@ export const AnimatedThemeToggler = ({
     cancelAnim,
   ])
 
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      onClick?.(event)
+      if (event.defaultPrevented) return
+      toggleTheme()
+    },
+    [onClick, toggleTheme]
+  )
+
   return (
     <button
       type="button"
-      ref={buttonRef}
-      onClick={toggleTheme}
-      className={cn(className)}
+      aria-pressed={isDark}
       {...props}
+      ref={buttonRef}
+      onClick={handleClick}
+      className={cn(className)}
     >
-      {isDark ? <Sun /> : <Moon />}
-      <span className="sr-only">Toggle theme</span>
+      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      <span className="sr-only">Toggle dark mode</span>
     </button>
   )
 }

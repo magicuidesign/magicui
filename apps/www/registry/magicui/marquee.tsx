@@ -42,6 +42,8 @@ export function Marquee({
   repeat = 4,
   ...props
 }: MarqueeProps) {
+  const repeatCount = Math.max(0, Math.floor(repeat))
+
   return (
     <div
       {...props}
@@ -54,21 +56,24 @@ export function Marquee({
         className
       )}
     >
-      {Array(repeat)
-        .fill(0)
-        .map((_, i) => (
-          <div
-            key={i}
-            className={cn("flex shrink-0 justify-around gap-(--gap)", {
+      {Array.from({ length: repeatCount }, (_, i) => (
+        <div
+          key={i}
+          aria-hidden={i > 0 || undefined}
+          className={cn(
+            "flex shrink-0 justify-around gap-(--gap) motion-reduce:animate-none",
+            {
               "animate-marquee flex-row": !vertical,
               "animate-marquee-vertical flex-col": vertical,
-              "group-hover:[animation-play-state:paused]": pauseOnHover,
+              "group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused]":
+                pauseOnHover,
               "[animation-direction:reverse]": reverse,
-            })}
-          >
-            {children}
-          </div>
-        ))}
+            }
+          )}
+        >
+          {children}
+        </div>
+      ))}
     </div>
   )
 }

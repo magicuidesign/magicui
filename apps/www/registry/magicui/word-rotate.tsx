@@ -1,7 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { AnimatePresence, motion, type MotionProps } from "motion/react"
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  type MotionProps,
+} from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -36,15 +41,17 @@ export function WordRotate({
 
   return (
     <div className="overflow-hidden py-2">
-      <AnimatePresence mode="wait">
-        <motion.h1
-          key={words[index]}
-          className={cn(className)}
-          {...motionProps}
-        >
-          {words[index]}
-        </motion.h1>
-      </AnimatePresence>
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence mode="wait">
+          <motion.h1
+            key={words[index]}
+            className={cn(className)}
+            {...motionProps}
+          >
+            {words[index]}
+          </motion.h1>
+        </AnimatePresence>
+      </MotionConfig>
     </div>
   )
 }

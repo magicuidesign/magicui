@@ -1,0 +1,3081 @@
+[
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-11-09T16:57:04.000Z",
+    "display_text_range": [14, 36],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1722659583464968612",
+    "text": "@dillionverma bruh this is so good 🤤",
+    "user": {
+      "id_str": "334173439",
+      "name": "Steven Tey",
+      "screen_name": "steventey",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1923813473240203264/owJG92AC_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1722659583464968612"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 3,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1722584973402878033"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-12-12T16:47:11.000Z",
+    "display_text_range": [14, 30],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1604634474058158080",
+          "indices": [0, 9],
+          "name": "davidcox",
+          "screen_name": "davidcox"
+        },
+        {
+          "id_str": "1711764162290847745",
+          "indices": [10, 13],
+          "name": "v0",
+          "screen_name": "v0"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1867249854613008822",
+    "text": "@davidcox @v0 beautiful site 🫡",
+    "user": {
+      "id_str": "15540222",
+      "name": "Guillermo Rauch",
+      "screen_name": "rauchg",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1783856060249595904/8TfcCN0r_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1867249854613008822"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 8,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "davidcox",
+    "in_reply_to_status_id_str": "1867249661788250423"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-09-03T22:35:48.000Z",
+    "display_text_range": [0, 205],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [206, 229],
+          "url": "https://t.co/KjLozf0yYQ",
+          "expanded_url": "https://x.com/mckaywrigley/status/1831098800351719924/video/1",
+          "display_url": "pic.x.com/KjLozf0yYQ"
+        }
+      ]
+    },
+    "id_str": "1831098800351719924",
+    "text": "Need a beautiful landing page?\n\nUse Cursor + Magic UI.\n\nInstall components with 1-line of code and tag them with Cursor Composer to have AI do 100% of the work for you.\n\nWatch my workflow - it’s this easy. https://t.co/KjLozf0yYQ",
+    "user": {
+      "id_str": "2786431437",
+      "name": "Mckay Wrigley",
+      "screen_name": "mckaywrigley",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1552979440547704832/WX5crG9I_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1831098800351719924"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 4121,
+    "conversation_count": 77,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "video": {
+      "aspectRatio": [863, 540],
+      "contentType": "media_entity",
+      "durationMs": 717450,
+      "mediaAvailability": {
+        "status": "available"
+      },
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/1831097977156616192/img/0k-oml5MxjZ-_mOO.jpg",
+      "variants": [
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/1150x720/R5Qf1mwWGTNamWLU.mp4?tag=16"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/1726x1080/uSWp6-z4xU9J73RE.mp4?tag=16"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/574x360/sqmO7DXR70S70SOb.mp4?tag=16"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/430x270/fYIRNxdonR0_A160.mp4?tag=16"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/amplify_video/1831097977156616192/pl/vjSUYt0F-wbPz445.m3u8?tag=16&v=f6a"
+        }
+      ],
+      "videoId": {
+        "type": "tweet",
+        "id": "1831098800351719924"
+      },
+      "viewCount": 375635
+    },
+    "mediaDetails": [
+      {
+        "type": "video",
+        "display_url": "pic.x.com/KjLozf0yYQ",
+        "expanded_url": "https://x.com/mckaywrigley/status/1831098800351719924/video/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [206, 229],
+        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1831097977156616192/img/0k-oml5MxjZ-_mOO.jpg",
+        "original_info": {
+          "height": 1080,
+          "width": 1726,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1726,
+            "h": 1080,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1726,
+            "h": 1080,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1726,
+            "h": 1080,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/KjLozf0yYQ",
+        "video_info": {
+          "aspect_ratio": [863, 540],
+          "variants": [
+            {
+              "bitrate": 0,
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/amplify_video/1831097977156616192/pl/vjSUYt0F-wbPz445.m3u8?tag=16&v=f6a"
+            },
+            {
+              "bitrate": 288000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/430x270/fYIRNxdonR0_A160.mp4?tag=16"
+            },
+            {
+              "bitrate": 832000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/574x360/sqmO7DXR70S70SOb.mp4?tag=16"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/1150x720/R5Qf1mwWGTNamWLU.mp4?tag=16"
+            },
+            {
+              "bitrate": 10368000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1831097977156616192/vid/avc1/1726x1080/uSWp6-z4xU9J73RE.mp4?tag=16"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-02-06T08:18:41.000Z",
+    "display_text_range": [0, 149],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [46, 60],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1754781648262967323",
+    "text": "I think our designer just convinced me to buy @magicuidesign \n\nI can't be bothered to figure out the comets and border beam, it's cheaper to just buy",
+    "user": {
+      "id_str": "1138798227111776257",
+      "name": "chronark",
+      "screen_name": "chronark",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1905286990926376960/zmm4bvqU_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1754781648262967323"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 28,
+    "conversation_count": 5,
+    "news_action_type": "conversation"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-05-22T22:07:20.000Z",
+    "display_text_range": [44, 104],
+    "entities": {
+      "hashtags": [],
+      "urls": [
+        {
+          "indices": [51, 74],
+          "url": "https://t.co/x1QjS954H2",
+          "expanded_url": "http://magicui.design",
+          "display_url": "magicui.design"
+        },
+        {
+          "indices": [79, 102],
+          "url": "https://t.co/D6qd5zM1yg",
+          "expanded_url": "http://million.dev",
+          "display_url": "million.dev"
+        }
+      ],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [36, 43],
+          "name": "framer",
+          "screen_name": "framer"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1793403298843869672",
+    "text": "@dillionverma @reactjs @tailwindcss @framer we use https://t.co/x1QjS954H2 for https://t.co/D6qd5zM1yg 🫶",
+    "user": {
+      "id_str": "1216901847673229313",
+      "name": "Aiden Bai",
+      "screen_name": "aidenybai",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1652572951282343936/BXVLE8nu_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1793403298843869672"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 23,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1793401212114801097",
+    "possibly_sensitive": false
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-05-23T00:45:54.000Z",
+    "display_text_range": [44, 106],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [36, 43],
+          "name": "framer",
+          "screen_name": "framer"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1793443202592288914",
+    "text": "@dillionverma @reactjs @tailwindcss @framer Oh man, these are so good, thanks for making it open-source ❤️",
+    "user": {
+      "id_str": "1163045996755951619",
+      "name": "Minh-Phuc Tran",
+      "screen_name": "phuctm97",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1677202794686857216/ma43Qovd_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1793443202592288914"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 3,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1793401212114801097"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-08-07T15:35:46.000Z",
+    "display_text_range": [0, 221],
+    "entities": {
+      "hashtags": [],
+      "urls": [
+        {
+          "indices": [198, 221],
+          "url": "https://t.co/l6qCw5JsHX",
+          "expanded_url": "https://github.com/dillionverma/portfolio",
+          "display_url": "github.com/dillionverma/p…"
+        }
+      ],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [111, 124],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1668738037507846148",
+          "indices": [130, 144],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        },
+        {
+          "id_str": "1544809295623073792",
+          "indices": [158, 166],
+          "name": "hqasmei",
+          "screen_name": "hqasmei"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1821208623638573211",
+    "text": "I'm loving this Portfolio Site and I'm going to use it as the starting point for my Notion blog.\n\nTemplate by: @dillionverma \nUI: @magicuidesign\n\nShoutout to @hqasmei for the heads up on Magic UI.\n\nhttps://t.co/l6qCw5JsHX",
+    "user": {
+      "id_str": "1691669297637277696",
+      "name": "Ray Fernando",
+      "screen_name": "RayFernando1337",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1764104074772000768/XcLXXaib_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1821208623638573211"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 6,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T06:30:42.000Z",
+    "display_text_range": [78, 101],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668506160620769280",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Bro these are cleeeaann",
+    "user": {
+      "id_str": "1328913688892346370",
+      "name": "Sully",
+      "screen_name": "SullyOmarr",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1965604603900428291/fp8poJR__200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668506160620769280"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2025-01-13T13:45:36.000Z",
+    "display_text_range": [0, 98],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [8, 22],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [99, 122],
+          "url": "https://t.co/rBTcdv6Vfh",
+          "expanded_url": "https://x.com/vahaah/status/1878800566144708650/video/1",
+          "display_url": "pic.x.com/rBTcdv6Vfh"
+        }
+      ]
+    },
+    "id_str": "1878800566144708650",
+    "text": "Thanks, @magicuidesign. This is my new favourite UI library, and their Pro templates look magical. https://t.co/rBTcdv6Vfh",
+    "user": {
+      "id_str": "1771528056504455168",
+      "name": "Alex",
+      "screen_name": "vahaah",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1771528956103016448/WcMTWAZp_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1878800566144708650"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 9,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "video": {
+      "aspectRatio": [121, 53],
+      "contentType": "media_entity",
+      "durationMs": 20700,
+      "mediaAvailability": {
+        "status": "available"
+      },
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/1878800494199713792/img/IwnNvqc_RytOtvty.jpg",
+      "variants": [
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1878800494199713792/vid/avc1/820x360/1EhNOXM3pdmkRfco.mp4?tag=14"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1878800494199713792/vid/avc1/1642x720/Gi09kwg2_AOmmM8e.mp4?tag=14"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/amplify_video/1878800494199713792/vid/avc1/616x270/G9b30d-e8kv3vbdL.mp4?tag=14"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/amplify_video/1878800494199713792/pl/2be9I6IFKmeltOGI.m3u8?tag=14"
+        }
+      ],
+      "videoId": {
+        "type": "tweet",
+        "id": "1878800566144708650"
+      },
+      "viewCount": 1303
+    },
+    "mediaDetails": [
+      {
+        "type": "video",
+        "display_url": "pic.x.com/rBTcdv6Vfh",
+        "expanded_url": "https://x.com/vahaah/status/1878800566144708650/video/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [99, 122],
+        "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1878800494199713792/img/IwnNvqc_RytOtvty.jpg",
+        "original_info": {
+          "height": 848,
+          "width": 1936,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1936,
+            "h": 848,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1936,
+            "h": 848,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1936,
+            "h": 848,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/rBTcdv6Vfh",
+        "video_info": {
+          "aspect_ratio": [121, 53],
+          "variants": [
+            {
+              "bitrate": 0,
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/amplify_video/1878800494199713792/pl/2be9I6IFKmeltOGI.m3u8?tag=14"
+            },
+            {
+              "bitrate": 288000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1878800494199713792/vid/avc1/616x270/G9b30d-e8kv3vbdL.mp4?tag=14"
+            },
+            {
+              "bitrate": 832000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1878800494199713792/vid/avc1/820x360/1EhNOXM3pdmkRfco.mp4?tag=14"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/amplify_video/1878800494199713792/vid/avc1/1642x720/Gi09kwg2_AOmmM8e.mp4?tag=14"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-05-23T13:58:57.000Z",
+    "display_text_range": [44, 92],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [36, 43],
+          "name": "framer",
+          "screen_name": "framer"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1793642777873633543",
+    "text": "@dillionverma @reactjs @tailwindcss @framer I can't believe it is free. So good!\n\nThank you!",
+    "user": {
+      "id_str": "843061266",
+      "name": "Dmytro Krasun",
+      "screen_name": "DmytroKrasun",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2120817776373719040/T9e6sroa_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1793642777873633543"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1793401212114801097"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-05-22T23:22:14.000Z",
+    "display_text_range": [44, 156],
+    "entities": {
+      "hashtags": [],
+      "urls": [
+        {
+          "indices": [44, 67],
+          "url": "https://t.co/VYumfmiUx2",
+          "expanded_url": "http://magicui.design",
+          "display_url": "magicui.design"
+        },
+        {
+          "indices": [108, 131],
+          "url": "https://t.co/YkzVKQBr5x",
+          "expanded_url": "http://langfuse.com",
+          "display_url": "langfuse.com"
+        },
+        {
+          "indices": [133, 156],
+          "url": "https://t.co/oGtJjAuaE4",
+          "expanded_url": "https://x.com/marcklingen/status/1770504360503509223?s=46&t=qvxG1uusTRg3lZZbp20rLQ",
+          "display_url": "x.com/marcklingen/st…"
+        }
+      ],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [36, 43],
+          "name": "framer",
+          "screen_name": "framer"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1793422145399455746",
+    "text": "@dillionverma @reactjs @tailwindcss @framer https://t.co/VYumfmiUx2 was a godsend when building the current https://t.co/YkzVKQBr5x\n\nhttps://t.co/oGtJjAuaE4",
+    "user": {
+      "id_str": "3267371316",
+      "name": "Marc Klingen",
+      "screen_name": "marcklingen",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2114859770679037953/wTApuCkr_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1793422145399455746"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 3,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1793401212114801097",
+    "possibly_sensitive": false
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-05-25T08:40:55.000Z",
+    "display_text_range": [44, 85],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [36, 43],
+          "name": "framer",
+          "screen_name": "framer"
+        },
+        {
+          "id_str": "3519187576",
+          "indices": [70, 83],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1794287517430415390",
+    "text": "@dillionverma @reactjs @tailwindcss @framer This is awesome, congrats @dillionverma !",
+    "user": {
+      "id_str": "803151125322924032",
+      "name": "Jordan Hughes",
+      "screen_name": "jordanphughes",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1220575967892008960/3xU3Lp8w_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1794287517430415390"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1793401212114801097"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-07-18T19:43:44.000Z",
+    "display_text_range": [36, 53],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1681389309037772820",
+    "text": "@dillionverma @reactjs @tailwindcss This is awesome 👏",
+    "user": {
+      "id_str": "2340086665",
+      "name": "jordi",
+      "screen_name": "jordienr",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2053541405121769475/TUDez6zL_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1681389309037772820"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1681309118118895617"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-09-04T04:21:40.000Z",
+    "display_text_range": [40, 118],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1668738037507846148",
+          "indices": [25, 39],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1831185841051590857",
+    "text": "@dillionverma @cursor_ai @magicuidesign You’re a legend for open sourcing.\n\nAnd I’m a very happy Magic UI Pro user! :)",
+    "user": {
+      "id_str": "2786431437",
+      "name": "Mckay Wrigley",
+      "screen_name": "mckaywrigley",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1552979440547704832/WX5crG9I_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1831185841051590857"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 10,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1831171419901665629"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2025-02-12T19:28:41.000Z",
+    "display_text_range": [0, 32],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [18, 32],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1889758543840002457",
+    "text": "I am in love with @magicuidesign",
+    "user": {
+      "id_str": "1865345436594388992",
+      "name": "Karm Patel",
+      "screen_name": "karmpat72748262",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1957775320431697921/C4vOLdDE_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1889758543840002457"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 0,
+    "news_action_type": "conversation"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-11-09T18:58:08.000Z",
+    "display_text_range": [14, 51],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1722690049374830639",
+    "text": "@dillionverma you heard right. that looks amazing 🤩",
+    "user": {
+      "id_str": "1352373563295207426",
+      "name": "Whop",
+      "screen_name": "whop",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2065540748087578624/sUDxQ8Ke_200x200.jpg",
+      "profile_image_shape": "Square",
+      "verified": false,
+      "is_blue_verified": true,
+      "verified_type": "Business"
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1722690049374830639"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1722584973402878033"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-11-04T21:39:55.000Z",
+    "display_text_range": [0, 90],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [14, 28],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1853552782076477578",
+    "text": "Started using @magicuidesign yesterday\n\nIt's like shadcn supercharged - will never go back",
+    "user": {
+      "id_str": "1106741825333796864",
+      "name": "Bobby",
+      "screen_name": "hailsxr",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2056843520191741952/fA3nAjFI_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1853552782076477578"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 3,
+    "conversation_count": 1,
+    "news_action_type": "conversation"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T06:48:17.000Z",
+    "display_text_range": [78, 127],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668510585926066176",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Congrats Dillion!\nJust bought one!\nThis is fire 🔥",
+    "user": {
+      "id_str": "779614887936790528",
+      "name": "Taishi 🇯🇵🇨🇦",
+      "screen_name": "taishik_",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1958336664037683200/lbpIcVPx_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668510585926066176"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T07:46:08.000Z",
+    "display_text_range": [78, 141],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668525144409624578",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace this guy don't miss, what a shipping machine! \n\nlove to see it.",
+    "user": {
+      "id_str": "38198428",
+      "name": "nim",
+      "screen_name": "sup_nim",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1824013444640841728/RMqlPqkG_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668525144409624578"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-06-14T02:42:36.000Z",
+    "display_text_range": [0, 552],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [19, 33],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        },
+        {
+          "id_str": "1635392864212463616",
+          "indices": [84, 100],
+          "name": "_nightsweekends",
+          "screen_name": "_nightsweekends"
+        },
+        {
+          "id_str": "31206819",
+          "indices": [394, 401],
+          "name": "shadcn",
+          "screen_name": "shadcn"
+        },
+        {
+          "id_str": "3519187576",
+          "indices": [539, 552],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1801445101786304799",
+    "text": "Is this the age of @magicuidesign? ✨\n\nI have a feeling that most devs building over @_nightsweekends will be using this for their landing pages by the end of it\n\nThis is the best library of components I’ve ever used for a few reasons:\n- It’s beautiful: components look stunning\n- Easy implementation: add only the components you need \n- Works directly with my other favourite component library @shadcn too 👀\n\nFree and open source, with a pro option available (I bought the pro without a second thought, an easy decision)\n\nThanks and kudos @dillionverma",
+    "user": {
+      "id_str": "1499414969254830082",
+      "name": "Gerry Saporito",
+      "screen_name": "gerrysaporito",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2088461140477329408/b4cpmXdQ_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1801445101786304799"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 28,
+    "conversation_count": 2,
+    "news_action_type": "conversation"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T02:17:12.000Z",
+    "display_text_range": [78, 98],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668442365625790465",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Okay this is amazing",
+    "user": {
+      "id_str": "1586738842198999040",
+      "name": "Jake Dube",
+      "screen_name": "jakedube_",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1615415654013669387/NoBl-jGW_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668442365625790465"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T09:55:01.000Z",
+    "display_text_range": [78, 103],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [104, 127],
+          "url": "https://t.co/ZtHQXuwVQU",
+          "expanded_url": "https://x.com/0xRaduan/status/1668557577985179648/photo/1",
+          "display_url": "pic.x.com/ZtHQXuwVQU"
+        }
+      ]
+    },
+    "id_str": "1668557577985179648",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace just bought one, love it. https://t.co/ZtHQXuwVQU",
+    "user": {
+      "id_str": "758048901194772481",
+      "name": "Raduan Al-Shedivat",
+      "screen_name": "0xRaduan",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1948291546840788992/Bf6IF-8G_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668557577985179648"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661",
+    "possibly_sensitive": false,
+    "photos": [
+      {
+        "backgroundColor": {
+          "red": 204,
+          "green": 214,
+          "blue": 221
+        },
+        "cropCandidates": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 750,
+            "h": 1624
+          }
+        ],
+        "expandedUrl": "https://x.com/0xRaduan/status/1668557577985179648/photo/1",
+        "url": "https://pbs.twimg.com/media/FyfoQqcacAEoXXR.jpg?name=orig",
+        "width": 750,
+        "height": 1624
+      }
+    ],
+    "mediaDetails": [
+      {
+        "type": "photo",
+        "display_url": "pic.x.com/ZtHQXuwVQU",
+        "expanded_url": "https://x.com/0xRaduan/status/1668557577985179648/photo/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [104, 127],
+        "media_url_https": "https://pbs.twimg.com/media/FyfoQqcacAEoXXR.jpg?name=orig",
+        "original_info": {
+          "height": 1624,
+          "width": 750,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 750,
+            "h": 1624,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 750,
+            "h": 1624,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 750,
+            "h": 1624,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/ZtHQXuwVQU"
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T13:54:19.000Z",
+    "display_text_range": [78, 128],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        },
+        {
+          "id_str": "3519187576",
+          "indices": [114, 127],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668617800934641672",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Ordered, can't wait to try this out @dillionverma!",
+    "user": {
+      "id_str": "528529989",
+      "name": "yazin",
+      "screen_name": "yazinsai",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2018312049223217153/bY_IElp2_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668617800934641672"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T13:31:42.000Z",
+    "display_text_range": [78, 98],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668612106696941570",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Beautiful. Well done",
+    "user": {
+      "id_str": "1479473882893537282",
+      "name": "Weston Walker",
+      "screen_name": "wes_walke",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1974103151235006464/CpwAR8FZ_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668612106696941570"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-07-19T01:32:47.000Z",
+    "display_text_range": [36, 99],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1681477151042797568",
+    "text": "@dillionverma @reactjs @tailwindcss Sick dude. Can’t wait to build with these once they’re all done",
+    "user": {
+      "id_str": "1119398651066028032",
+      "name": "Ben Everman",
+      "screen_name": "beneverman",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1698075851076546560/pIufVEAF_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1681477151042797568"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1681309118118895617"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T13:55:11.000Z",
+    "display_text_range": [78, 141],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668618017528479745",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Just bought it, keep delivering! looking forward to test it out",
+    "user": {
+      "id_str": "85564383",
+      "name": "Gonçalo Margalho",
+      "screen_name": "DevAlien",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1668547806095605761/TvKAzN7A_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668618017528479745"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-07-27T21:26:32.000Z",
+    "display_text_range": [36, 115],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1684676668445622272",
+    "text": "@dillionverma @reactjs @tailwindcss I was looking for something like that yesterday. Well done and tks for sharing!",
+    "user": {
+      "id_str": "42659228",
+      "name": "Fred Maia",
+      "screen_name": "fredmaiaarantes",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2125658862388641792/v5qyiv7o_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1684676668445622272"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1684558554353782784"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T10:01:55.000Z",
+    "display_text_range": [78, 120],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668559314272022528",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Pre-ordered, Excited to see what you ship!",
+    "user": {
+      "id_str": "1525106292540702720",
+      "name": "Sumu スム",
+      "screen_name": "summuning",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2110368900311666688/fcVJ-nP9_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668559314272022528"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T15:26:01.000Z",
+    "display_text_range": [78, 88],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668640878225764354",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Insta buy!",
+    "user": {
+      "id_str": "3917595395",
+      "name": "Ben Ford",
+      "screen_name": "commandodev",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1799005070719438848/uPjn_A_9_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668640878225764354"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T10:46:57.000Z",
+    "display_text_range": [78, 99],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668570645741948930",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace this is beautiful man",
+    "user": {
+      "id_str": "1287362820615671809",
+      "name": "Masoud",
+      "screen_name": "masoudonx",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1695152425500356608/p2UTrhBC_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668570645741948930"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T14:59:14.000Z",
+    "display_text_range": [78, 110],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668634137547399168",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace Copped one! Designs look sleek 🔥",
+    "user": {
+      "id_str": "936555805385490433",
+      "name": "Sand",
+      "screen_name": "sxndrao",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1930027349690724354/2RQYqjO0_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668634137547399168"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-11-28T10:40:12.000Z",
+    "display_text_range": [0, 123],
+    "entities": {
+      "hashtags": [],
+      "urls": [
+        {
+          "indices": [28, 51],
+          "url": "https://t.co/UV76SR6sx5",
+          "expanded_url": "http://sameerposwal.vercel.app",
+          "display_url": "sameerposwal.vercel.app"
+        }
+      ],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [63, 76],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1668738037507846148",
+          "indices": [81, 95],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [124, 147],
+          "url": "https://t.co/Q9kvxXskZL",
+          "expanded_url": "https://x.com/sameerposwal03/status/1862084069833797788/photo/1",
+          "display_url": "pic.x.com/Q9kvxXskZL"
+        }
+      ]
+    },
+    "id_str": "1862084069833797788",
+    "text": "Just updated my portfolio - https://t.co/UV76SR6sx5\n\nThanks to @dillionverma and @magicuidesign for the template. Loved it! https://t.co/Q9kvxXskZL",
+    "user": {
+      "id_str": "1692835733109985280",
+      "name": "Sameer Poswal",
+      "screen_name": "samposwal",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2129904477625020416/Kv6gSdLR_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1862084069833797788"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 5,
+    "conversation_count": 2,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "photos": [
+      {
+        "backgroundColor": {
+          "red": 204,
+          "green": 214,
+          "blue": 221
+        },
+        "cropCandidates": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 1542,
+            "h": 881
+          }
+        ],
+        "expandedUrl": "https://x.com/sameerposwal03/status/1862084069833797788/photo/1",
+        "url": "https://pbs.twimg.com/media/GddzXx5WEAEpQ_S.jpg?name=orig",
+        "width": 1542,
+        "height": 881
+      }
+    ],
+    "mediaDetails": [
+      {
+        "type": "photo",
+        "display_url": "pic.x.com/Q9kvxXskZL",
+        "expanded_url": "https://x.com/sameerposwal03/status/1862084069833797788/photo/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [124, 147],
+        "media_url_https": "https://pbs.twimg.com/media/GddzXx5WEAEpQ_S.jpg?name=orig",
+        "original_info": {
+          "height": 881,
+          "width": 1542,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1542,
+            "h": 881,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1542,
+            "h": 881,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1542,
+            "h": 881,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/Q9kvxXskZL"
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-11-07T22:50:58.000Z",
+    "display_text_range": [0, 75],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [61, 75],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [76, 99],
+          "url": "https://t.co/fqGSoTNuZb",
+          "expanded_url": "https://x.com/eersnington/status/1854657826011967597/video/1",
+          "display_url": "pic.x.com/fqGSoTNuZb"
+        }
+      ]
+    },
+    "id_str": "1854657826011967597",
+    "text": "Just found my next favourite animated UI component library.\n\n@magicuidesign https://t.co/fqGSoTNuZb",
+    "user": {
+      "id_str": "1454780845328199687",
+      "name": "Sree",
+      "screen_name": "eersnington",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2044854726576254976/BRIIRcW6_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1854657826011967597"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 6,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "video": {
+      "aspectRatio": [962, 603],
+      "contentType": "media_entity",
+      "durationMs": 8933,
+      "mediaAvailability": {
+        "status": "available"
+      },
+      "poster": "https://pbs.twimg.com/ext_tw_video_thumb/1854657508075343886/pu/img/9Lo9M5Wyc7R0yyxP.jpg",
+      "variants": [
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/vid/avc1/574x360/SF3T0ooQe3am7xRt.mp4?tag=12"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/vid/avc1/1148x720/78Wr6mylJSayXkgt.mp4?tag=12"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/vid/avc1/430x270/2SYfQd_zyimTMygc.mp4?tag=12"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/pl/O8tb0Vtf-3LoqoI7.m3u8?tag=12"
+        }
+      ],
+      "videoId": {
+        "type": "tweet",
+        "id": "1854657826011967597"
+      },
+      "viewCount": 566
+    },
+    "mediaDetails": [
+      {
+        "type": "video",
+        "display_url": "pic.x.com/fqGSoTNuZb",
+        "expanded_url": "https://x.com/eersnington/status/1854657826011967597/video/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [76, 99],
+        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1854657508075343886/pu/img/9Lo9M5Wyc7R0yyxP.jpg",
+        "original_info": {
+          "height": 1206,
+          "width": 1924,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1924,
+            "h": 1206,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1924,
+            "h": 1206,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1924,
+            "h": 1206,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/fqGSoTNuZb",
+        "video_info": {
+          "aspect_ratio": [962, 603],
+          "variants": [
+            {
+              "bitrate": 0,
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/pl/O8tb0Vtf-3LoqoI7.m3u8?tag=12"
+            },
+            {
+              "bitrate": 256000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/vid/avc1/430x270/2SYfQd_zyimTMygc.mp4?tag=12"
+            },
+            {
+              "bitrate": 832000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/vid/avc1/574x360/SF3T0ooQe3am7xRt.mp4?tag=12"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1854657508075343886/pu/vid/avc1/1148x720/78Wr6mylJSayXkgt.mp4?tag=12"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-11-16T13:47:10.000Z",
+    "display_text_range": [0, 25],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [0, 14],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1857782464673923476",
+    "text": "@magicuidesign is awesome",
+    "user": {
+      "id_str": "1596464580753911810",
+      "name": "fardeen",
+      "screen_name": "fardeentwt",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2089750528800825344/blAuynYK_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1857782464673923476"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "magicuidesign"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-11-17T18:51:20.000Z",
+    "display_text_range": [0, 151],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1668738037507846148",
+          "indices": [6, 20],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        },
+        {
+          "id_str": "3519187576",
+          "indices": [66, 79],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [152, 175],
+          "url": "https://t.co/2UcanEpZ3z",
+          "expanded_url": "https://x.com/Md_Sadiq_Md/status/1858221399959359566/photo/1",
+          "display_url": "pic.x.com/2UcanEpZ3z"
+        }
+      ]
+    },
+    "id_str": "1858221399959359566",
+    "text": "Tried @magicuidesign today, Excellent collection of components by @dillionverma \nMy bad would have saved many hours of work if I had discovered earlier https://t.co/2UcanEpZ3z",
+    "user": {
+      "id_str": "1464598222375206914",
+      "name": "Sadiq",
+      "screen_name": "Md_Sadiq_Md",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1977760632473894912/KRWYL01s_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1858221399959359566"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 9,
+    "conversation_count": 0,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "photos": [
+      {
+        "backgroundColor": {
+          "red": 204,
+          "green": 214,
+          "blue": 221
+        },
+        "cropCandidates": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 593
+          }
+        ],
+        "expandedUrl": "https://x.com/Md_Sadiq_Md/status/1858221399959359566/photo/1",
+        "url": "https://pbs.twimg.com/media/Gcm6g_taoAEmYIY.jpg?name=orig",
+        "width": 1280,
+        "height": 593
+      }
+    ],
+    "mediaDetails": [
+      {
+        "type": "photo",
+        "display_url": "pic.x.com/2UcanEpZ3z",
+        "expanded_url": "https://x.com/Md_Sadiq_Md/status/1858221399959359566/photo/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [152, 175],
+        "media_url_https": "https://pbs.twimg.com/media/Gcm6g_taoAEmYIY.jpg?name=orig",
+        "original_info": {
+          "height": 593,
+          "width": 1280,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1280,
+            "h": 593,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1280,
+            "h": 593,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1280,
+            "h": 593,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/2UcanEpZ3z"
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T01:38:13.000Z",
+    "display_text_range": [78, 124],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1083130198042656768",
+          "indices": [14, 21],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [22, 29],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [30, 43],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [44, 52],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [53, 65],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [66, 77],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1668432554842619906",
+    "text": "@dillionverma @linear @wopehq @reflectnotes @reactjs @tailwindcss @buildspace This looks crazyy good! Congrats on the launch",
+    "user": {
+      "id_str": "1420904430531186701",
+      "name": "Amrit Chera",
+      "screen_name": "achera23",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2079463698322919424/H2cTH2cM_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668432554842619906"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1668408059125702661"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-04-24T23:08:15.000Z",
+    "display_text_range": [0, 185],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [15, 28],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1782867876652937216",
+          "indices": [71, 86],
+          "name": "getbetternotes",
+          "screen_name": "getbetternotes"
+        },
+        {
+          "id_str": "1668738037507846148",
+          "indices": [153, 167],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1783271768138146086",
+    "text": "wanna shoutout @dillionverma :)\ngetting lots of love for the design of @getbetternotes \n\nthe landing page shines thanks to his beautiful components from @magicuidesign \ngo check it out!",
+    "user": {
+      "id_str": "915550321111437313",
+      "name": "Abel",
+      "screen_name": "avansteenweghen",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1688982438737756161/SzbUXFKy_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1783271768138146086"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 15,
+    "conversation_count": 2,
+    "news_action_type": "conversation"
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-09-16T23:44:05.000Z",
+    "display_text_range": [0, 141],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1566463268",
+          "indices": [35, 43],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "809233214",
+          "indices": [45, 56],
+          "name": "typescript",
+          "screen_name": "typescript"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [58, 70],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [73, 80],
+          "name": "framer",
+          "screen_name": "framer"
+        },
+        {
+          "id_str": "31206819",
+          "indices": [89, 96],
+          "name": "shadcn",
+          "screen_name": "shadcn"
+        },
+        {
+          "id_str": "1668738037507846148",
+          "indices": [105, 119],
+          "name": "magicuidesign",
+          "screen_name": "magicuidesign"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [142, 165],
+          "url": "https://t.co/WZf5ODh21C",
+          "expanded_url": "https://x.com/lizhagearty/status/1835827024981541193/video/1",
+          "display_url": "pic.x.com/WZf5ODh21C"
+        }
+      ]
+    },
+    "id_str": "1835827024981541193",
+    "text": "new website! \n\nBuilt with next.js, @reactjs, @typescript, @tailwindcss , @framer Motion, @shadcn UI, and @magicuidesign  deployed on Vercel ✨ https://t.co/WZf5ODh21C",
+    "user": {
+      "id_str": "37547070",
+      "name": "Liz Hagearty",
+      "screen_name": "lizhagearty",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2059737742846685184/ahA-aady_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1835827024981541193"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 16,
+    "conversation_count": 2,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "video": {
+      "aspectRatio": [9, 16],
+      "contentType": "media_entity",
+      "durationMs": 21407,
+      "mediaAvailability": {
+        "status": "available"
+      },
+      "poster": "https://pbs.twimg.com/ext_tw_video_thumb/1835826653424955392/pu/img/e_16XG-xgXQ6ioCu.jpg",
+      "variants": [
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/vid/avc1/480x852/nm9J9Us3HBsmslM1.mp4?tag=12"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/vid/avc1/720x1280/VrNKiolSb7sY1qa6.mp4?tag=12"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/vid/avc1/320x568/kWJCrstEPwnUoNov.mp4?tag=12"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/pl/4fyXbtdTtS-Zd8u9.m3u8?tag=12"
+        }
+      ],
+      "videoId": {
+        "type": "tweet",
+        "id": "1835827024981541193"
+      },
+      "viewCount": 2035
+    },
+    "mediaDetails": [
+      {
+        "type": "video",
+        "display_url": "pic.x.com/WZf5ODh21C",
+        "expanded_url": "https://x.com/lizhagearty/status/1835827024981541193/video/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [142, 165],
+        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1835826653424955392/pu/img/e_16XG-xgXQ6ioCu.jpg",
+        "original_info": {
+          "height": 1920,
+          "width": 1080,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1080,
+            "h": 1920,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1080,
+            "h": 1920,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1080,
+            "h": 1920,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/WZf5ODh21C",
+        "video_info": {
+          "aspect_ratio": [9, 16],
+          "variants": [
+            {
+              "bitrate": 0,
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/pl/4fyXbtdTtS-Zd8u9.m3u8?tag=12"
+            },
+            {
+              "bitrate": 632000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/vid/avc1/320x568/kWJCrstEPwnUoNov.mp4?tag=12"
+            },
+            {
+              "bitrate": 950000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/vid/avc1/480x852/nm9J9Us3HBsmslM1.mp4?tag=12"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1835826653424955392/pu/vid/avc1/720x1280/VrNKiolSb7sY1qa6.mp4?tag=12"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2024-05-22T22:43:38.000Z",
+    "display_text_range": [44, 63],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "1056838028",
+          "indices": [36, 43],
+          "name": "framer",
+          "screen_name": "framer"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1793412434121949344",
+    "text": "@dillionverma @reactjs @tailwindcss @framer you made it free?🤩🥳",
+    "user": {
+      "id_str": "1060211667215118341",
+      "name": "Namya Khan",
+      "screen_name": "namyakhann",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/2033244725667631104/IGqNO8aS_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1793412434121949344"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 1,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1793401212114801097"
+  }
+]

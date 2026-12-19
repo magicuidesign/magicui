@@ -40,8 +40,8 @@ export default function MarqueeLogos() {
   return (
     <div className="bg-background relative flex size-full flex-col items-center justify-center gap-4 overflow-hidden rounded-lg border py-20 md:shadow-xl">
       <Marquee className="[--gap:3rem]">
-        {logos.map((logo, idx) => (
-          <Logo key={idx} {...logo} />
+        {logos.map((logo) => (
+          <Logo key={logo.name} {...logo} />
         ))}
       </Marquee>
       <div className="dark:from-background pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white"></div>
