@@ -26,19 +26,27 @@ Apply this skill when users ask to:
 
 2. Confirm project prerequisites.
   - Project should be React/Next.js with Tailwind CSS.
+  - Prefer the project's local `shadcn` binary (for example `pnpm exec shadcn` or `npx --no-install shadcn`) when installed; otherwise pin an explicit version instead of `@latest`.
   - shadcn must be initialized before adding registry components:
 ```bash
-npx shadcn@latest init
+npx shadcn@4.24.1 init
 ```
 
-3. Install the selected component(s).
+3. Inspect and install the selected component(s).
+  - Preview registry files or changes before writing to the project:
 ```bash
-npx shadcn@latest add @magicui/<component-slug>
+npx shadcn@4.24.1 view @magicui/<component-slug>
+npx shadcn@4.24.1 add @magicui/<component-slug> --dry-run
+```
+  - Install with the local `shadcn` binary or the pinned CLI version:
+```bash
+npx shadcn@4.24.1 add @magicui/<component-slug>
 ```
 Example:
 ```bash
-npx shadcn@latest add @magicui/magic-card
+npx shadcn@4.24.1 add @magicui/magic-card
 ```
+  - Review fetched component files and diffs (for example via `git status` and `git diff`) to verify generated code, dependency changes, and CSS updates before integrating.
 
 4. Integrate into the target section.
   - Import from the generated path (typically `@/components/ui/<component-slug>`).
@@ -71,7 +79,7 @@ Start with 1 core component + 1 supporting effect, then expand only if needed.
 ## Troubleshooting
 
 - `components.json` or registry init error:
-  - Run `npx shadcn@latest init` in the project root.
+  - Run `npx shadcn@4.24.1 init` (or the project's local `shadcn` binary) in the project root.
 - Import path mismatch (`@/` alias not configured):
   - Use the project's alias style or relative imports.
 - Visual mismatch after install:
