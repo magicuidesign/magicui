@@ -14034,7 +14034,7 @@ export function ImageComparisonSlider({
       className={cn(
         "group/slider absolute z-20 flex items-center justify-center bg-white/90 shadow-[0_0_0_1px_rgba(0,0,0,0.12),0_0_12px_rgba(0,0,0,0.22)]",
         children
-          ? "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          ? "focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
           : "outline-none",
         isVertical
           ? "inset-x-0 h-0.5 -translate-y-1/2 cursor-ns-resize"
@@ -14050,8 +14050,8 @@ export function ImageComparisonSlider({
       {children ?? (
         <div
           className={cn(
-            "border-border/80 bg-background/95 text-foreground flex size-9 shrink-0 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-transform duration-150 group-hover/slider:scale-105 group-focus-visible/slider:ring-2 group-focus-visible/slider:ring-ring group-focus-visible/slider:ring-offset-2 group-focus-visible/slider:ring-offset-background motion-reduce:transition-none motion-reduce:transform-none",
-            isDragging && "scale-110 ring-2 ring-ring/40",
+            "border-border/80 bg-background/95 text-foreground group-focus-visible/slider:ring-ring group-focus-visible/slider:ring-offset-background flex size-9 shrink-0 items-center justify-center rounded-full border shadow-md backdrop-blur-sm transition-transform duration-150 group-hover/slider:scale-105 group-focus-visible/slider:ring-2 group-focus-visible/slider:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none",
+            isDragging && "ring-ring/40 scale-110 ring-2",
             handleClassName
           )}
         >
