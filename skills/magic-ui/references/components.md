@@ -11,6 +11,15 @@ Use this document to choose the right Magic UI component and avoid integration m
 ```bash
 npx shadcn@4.24.1 init
 ```
+- Configure the `@magicui` registry in `components.json` if not already present:
+```json
+{
+  "registries": {
+    "@magicui": "https://magicui.design/r/{name}.json"
+  }
+}
+```
+- For the full live catalog of all Magic UI components beyond the curated families below, consult `https://magicui.design/llms.txt`.
 - Preview registry files or changes before writing:
 ```bash
 npx shadcn@4.24.1 view @magicui/<component-slug>

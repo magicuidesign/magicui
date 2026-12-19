@@ -15,6 +15,12 @@
 
 Visit https://magicui.design/docs to view the documentation.
 
+## AI & MCP
+
+- [MCP Server](https://magicui.design/docs/mcp) — Connect Cursor, Claude Code, Codex, Gemini CLI, VS Code, Windsurf, and more to the Magic UI registry.
+- [Agent Skill (`skills/magic-ui`)](https://github.com/magicuidesign/magicui/tree/main/skills/magic-ui) — Installable skill with component selection heuristics and integration checks for AI coding agents.
+- [`llms.txt`](https://magicui.design/llms.txt) — LLM-friendly index of Magic UI docs, components, and examples.
+
 ## Contributing
 
 Visit our [contributing guide](https://github.com/magicuidesign/magicui/blob/main/CONTRIBUTING.md) to learn how to contribute. It only takes ~5 minutes to add your own!
