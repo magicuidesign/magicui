@@ -31,6 +31,14 @@ Apply this skill when users ask to:
 ```bash
 npx shadcn@4.24.1 init
 ```
+  - Ensure the `@magicui` registry is configured in `components.json`:
+```json
+{
+  "registries": {
+    "@magicui": "https://magicui.design/r/{name}.json"
+  }
+}
+```
 
 3. Inspect and install the selected component(s).
   - Preview registry files or changes before writing to the project:
@@ -65,6 +73,8 @@ npx shadcn@4.24.1 add @magicui/magic-card
   - Read `references/components.md`
 - For section-level implementation patterns:
   - Read `references/recipes.md`
+- For the full live catalog of every Magic UI component and example:
+  - Fetch `https://magicui.design/llms.txt`
 
 ## Quick Component Selection Heuristics
 
@@ -92,4 +102,5 @@ Start with 1 core component + 1 supporting effect, then expand only if needed.
 - Magic UI docs: `https://magicui.design/docs`
 - Component docs: `https://magicui.design/docs/components`
 - Installation: `https://magicui.design/docs/installation`
+- Full live component catalog (`llms.txt`): `https://magicui.design/llms.txt`
 - MCP setup (optional, for AI IDE workflows): `https://magicui.design/docs/mcp`

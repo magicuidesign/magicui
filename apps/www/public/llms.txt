@@ -4,6 +4,13 @@
 
 This file provides LLM-friendly entry points to documentation and examples.
 
+## AI & Setup
+
+- [Installation](https://magicui.design/docs/installation): Project setup and shadcn registry installation guide
+- [MCP Server](https://magicui.design/docs/mcp): Setup instructions and tools for `@magicuidesign/mcp` and the shadcn MCP server
+- [MCP Config JSON](https://magicui.design/mcp.json): Canonical MCP server configuration snippet
+- [Agent Skill (skills/magic-ui)](https://github.com/magicuidesign/magicui/tree/main/skills/magic-ui): Curated component selection and integration workflow for AI coding agents
+
 ## Components
 
 - [Android](https://magicui.design/docs/components/android): A mockup of an Android device.

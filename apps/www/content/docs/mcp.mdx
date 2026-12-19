@@ -6,9 +6,9 @@ date: 2025-04-16
 
 Magic UI now has an official MCP server 🎉.
 
-[MCP](https://modelcontextprotocol.com/) is an open protocol that standardizes how applications provide context to LLMs.
+[MCP](https://modelcontextprotocol.io/) is an open protocol that standardizes how applications provide context to LLMs.
 
-This is useful for Magic UI because you can now give your AI-assisted IDE direct access to all Magic UI components so that it can generate code with minimal errors.
+This is useful for Magic UI because you can now give your AI-assisted IDE or coding agent direct access to all Magic UI components so that it can generate code with minimal errors.
 
 <Tabs defaultValue="cli">
 
@@ -24,10 +24,14 @@ This is useful for Magic UI because you can now give your AI-assisted IDE direct
 <Step>Installation</Step>
 
 <Tabs defaultValue="cursor">
-  <TabsList>
+  <TabsList className="h-auto w-full flex-wrap gap-y-2">
     <TabsTrigger value="cursor">Cursor</TabsTrigger>
+    <TabsTrigger value="claude-code">Claude Code</TabsTrigger>
+    <TabsTrigger value="codex">Codex</TabsTrigger>
+    <TabsTrigger value="gemini-cli">Gemini CLI</TabsTrigger>
+    <TabsTrigger value="vscode">VS Code</TabsTrigger>
     <TabsTrigger value="windsurf">Windsurf</TabsTrigger>
-    <TabsTrigger value="claude">Claude</TabsTrigger>
+    <TabsTrigger value="claude">Claude Desktop</TabsTrigger>
     <TabsTrigger value="cline">Cline</TabsTrigger>
     <TabsTrigger value="roo-cline">Roo-Cline</TabsTrigger>
     <TabsTrigger value="antigravity">Antigravity</TabsTrigger>
@@ -39,8 +43,42 @@ This is useful for Magic UI because you can now give your AI-assisted IDE direct
     ```
 
   </TabsContent>
+  <TabsContent value="claude-code">
+
+    ```bash
+    claude mcp add magicuidesign-mcp -- npx -y @magicuidesign/mcp@latest
+    ```
+
+  </TabsContent>
+  <TabsContent value="codex">
+
+    ```bash
+    npx @magicuidesign/cli@latest install codex
+    ```
+
+    Or add it directly with the Codex CLI:
+
+    ```bash
+    codex mcp add magicuidesign -- npx -y @magicuidesign/mcp@latest
+    ```
+
+  </TabsContent>
+  <TabsContent value="gemini-cli">
+
+    ```bash
+    gemini mcp add magicuidesign-mcp npx -y @magicuidesign/mcp@latest
+    ```
+
+  </TabsContent>
+  <TabsContent value="vscode">
+
+    ```bash
+    npx @magicuidesign/cli@latest install vscode
+    ```
+
+  </TabsContent>
   <TabsContent value="windsurf">
-  
+
     ```bash
     npx @magicuidesign/cli@latest install windsurf
     ```
@@ -61,7 +99,7 @@ This is useful for Magic UI because you can now give your AI-assisted IDE direct
 
   </TabsContent>
   <TabsContent value="roo-cline">
-  
+
     ```bash
     npx @magicuidesign/cli@latest install roo-cline
     ```
@@ -76,7 +114,7 @@ This is useful for Magic UI because you can now give your AI-assisted IDE direct
   </TabsContent>
 </Tabs>
 
-<Step>Restart your IDE</Step>
+<Step>Restart your IDE or agent session</Step>
 
 </Steps>
 
@@ -86,6 +124,8 @@ This is useful for Magic UI because you can now give your AI-assisted IDE direct
 <Steps>
 
 <Step>Add the following to your MCP config file:</Step>
+
+You can also fetch this canonical snippet directly from [`https://magicui.design/mcp.json`](https://magicui.design/mcp.json).
 
 ```json
 {
@@ -98,13 +138,44 @@ This is useful for Magic UI because you can now give your AI-assisted IDE direct
 }
 ```
 
-<Step>Restart your IDE</Step>
+For VS Code (`.vscode/mcp.json` or user `mcp.json`), use `"servers"` as the top-level key:
+
+```json
+{
+  "servers": {
+    "magicuidesign": {
+      "command": "npx",
+      "args": ["-y", "@magicuidesign/mcp@latest"]
+    }
+  }
+}
+```
+
+For Codex (`~/.codex/config.toml`), add a `[mcp_servers.magicuidesign]` table:
+
+```toml
+[mcp_servers.magicuidesign]
+command = "npx"
+args = ["-y", "@magicuidesign/mcp@latest"]
+```
+
+<Step>Restart your IDE or agent session</Step>
 
 </Steps>
 
 </TabsContent>
 
 </Tabs>
+
+## Available Tools
+
+The `@magicuidesign/mcp` server reads directly from the live Magic UI registry and exposes three read-only tools:
+
+| Tool                  | Description                                                                                                                                   | Optional Parameters                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `listRegistryItems`   | Lists Magic UI registry items across all kinds with pagination (default `limit`: 25, max: 150).                                               | `kind` (`component`, `example`, `style`, or raw registry type such as `registry:ui`), `query`, `limit`, `offset` |
+| `searchRegistryItems` | Searches Magic UI registry names, titles, descriptions, and registry types with ranked paginated results (requires `query`).                  | `kind`, `limit`, `offset`                                                                                        |
+| `getRegistryItem`     | Returns install instructions and details for a single registry item by `name` (e.g., `marquee`, `@magicui/marquee`, or an item registry URL). | `includeSource`, `includeExamples`, `includeRelated`                                                             |
 
 ## Use the shadcn MCP server
 
@@ -143,8 +214,14 @@ For other clients, see the [shadcn MCP configuration](https://ui.shadcn.com/docs
 
 ## Usage
 
-You can now ask your IDE to use any Magic UI component. Here are some examples:
+You can now ask your IDE or coding agent to use any Magic UI component. Here are some examples:
 
 - "Add a blur fade text animation"
 - "Add a grid background"
 - "Add a vertical marquee of logos"
+
+## Related AI Resources
+
+- **Agent Skill:** Use [`skills/magic-ui`](https://github.com/magicuidesign/magicui/tree/main/skills/magic-ui) for curated component selection heuristics, shadcn CLI install workflows, and accessibility/performance checks.
+- **LLMs Index:** Browse [`https://magicui.design/llms.txt`](https://magicui.design/llms.txt) for an LLM-friendly index of all Magic UI components and examples.
+- **MCP Config JSON:** Copy the canonical server configuration from [`https://magicui.design/mcp.json`](https://magicui.design/mcp.json).
