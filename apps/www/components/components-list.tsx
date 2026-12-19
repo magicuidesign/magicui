@@ -1,6 +1,6 @@
-import Link from "next/link"
-
+import { hasComponentPreview } from "@/config/component-previews"
 import { source } from "@/lib/source"
+import { ComponentPreviewCard } from "@/components/component-preview-card"
 
 export function ComponentsList() {
   const components = source.pageTree.children.find(
@@ -8,7 +8,7 @@ export function ComponentsList() {
   )
 
   if (components?.type !== "folder") {
-    return
+    return null
   }
 
   const list = components.children.filter(
@@ -16,16 +16,27 @@ export function ComponentsList() {
   )
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-x-6 lg:gap-y-6">
-      {list.map((component) => (
-        <Link
-          key={component.$id}
-          href={component.url}
-          className="text-base font-medium underline-offset-4 hover:underline"
-        >
-          {component.name}
-        </Link>
-      ))}
+    <div className="not-prose mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map((component) => {
+        const slug = component.url.replace(/^\/docs\/components\//, "")
+        const page = source.getPage(["components", slug])
+        const name =
+          typeof component.name === "string"
+            ? component.name
+            : (page?.data.title ?? slug)
+        const description = page?.data.description
+
+        return (
+          <ComponentPreviewCard
+            key={component.$id ?? slug}
+            name={name}
+            href={component.url}
+            slug={slug}
+            description={description}
+            hasPreview={hasComponentPreview(slug)}
+          />
+        )
+      })}
     </div>
   )
 }
