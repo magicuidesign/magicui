@@ -1358,6 +1358,23 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "image-comparison": {
+    name: "image-comparison",
+    description: "An interactive before-and-after comparison slider for images and UI panels with pointer drag, optional hover scrub, keyboard accessibility, and reduced-motion support.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/magicui/image-comparison.tsx",
+      type: "registry:ui",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/magicui/image-comparison.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "magic-card-demo": {
     name: "magic-card-demo",
     description: "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
@@ -4366,6 +4383,23 @@ export const Index: Record<string, any> = {
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/example/dither-shader-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "image-comparison-demo": {
+    name: "image-comparison-demo",
+    description: "Interactive before-and-after comparison slider revealing light and dark theme previews.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/image-comparison"],
+    files: [{
+      path: "registry/example/image-comparison-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/image-comparison-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),

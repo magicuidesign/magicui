@@ -2375,4 +2375,18 @@ export const examples: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "image-comparison-demo",
+    type: "registry:example",
+    title: "Image Comparison Demo",
+    description:
+      "Interactive before-and-after comparison slider revealing light and dark theme previews.",
+    registryDependencies: ["@magicui/image-comparison"],
+    files: [
+      {
+        path: "example/image-comparison-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

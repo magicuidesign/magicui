@@ -273,6 +273,12 @@ export const docsConfig: DocsConfig = {
           items: [],
           label: "New",
         },
+        {
+          title: "Image Comparison",
+          href: `/docs/components/image-comparison`,
+          items: [],
+          label: "New",
+        },
       ],
     },
     {

@@ -1339,4 +1339,18 @@ export const ui: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "image-comparison",
+    type: "registry:ui",
+    title: "Image Comparison",
+    description:
+      "An interactive before-and-after comparison slider for images and UI panels with pointer drag, optional hover scrub, keyboard accessibility, and reduced-motion support.",
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "magicui/image-comparison.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
 ]
