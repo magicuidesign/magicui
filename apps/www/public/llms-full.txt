@@ -3252,6 +3252,7 @@ export const AnimatedThemeToggler = ({
   fromCenter = false,
   theme,
   onThemeChange,
+  onClick,
   ...props
 }: AnimatedThemeTogglerProps) => {
   const shape = variant ?? "circle"
@@ -3270,6 +3271,8 @@ export const AnimatedThemeToggler = ({
   useEffect(() => {
     return () => {
       cancelAnim()
+      if (!isTransitioningRef.current) return
+      isTransitioningRef.current = false
       const root = document.documentElement
       if (root.dataset.magicuiThemeVt !== "active") return
       delete root.dataset.magicuiThemeVt
@@ -3305,10 +3308,45 @@ export const AnimatedThemeToggler = ({
     )
       return
 
+    let applied = false
+    const applyTheme = () => {
+      if (applied) return
+      applied = true
+      const newTheme = !isDark
+      // Always sync the class synchronously so the View Transitions API
+      // snapshots the new theme inside the startViewTransition callback.
+      document.documentElement.classList.toggle("dark", newTheme)
+      if (isControlled) {
+        onThemeChange?.(newTheme ? "dark" : "light")
+      } else {
+        setInternalIsDark(newTheme)
+        try {
+          localStorage.setItem("theme", newTheme ? "dark" : "light")
+        } catch {
+          // Ignore storage access errors (e.g. private browsing or restricted iframes).
+        }
+      }
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
     // innerWidth/innerHeight (not visualViewport): percentages must resolve
     // against the snapshot reference box, which includes classic scrollbars.
     const viewportWidth = window.innerWidth
     const viewportHeight = window.innerHeight
+
+    if (
+      prefersReducedMotion ||
+      typeof document.startViewTransition !== "function" ||
+      viewportWidth <= 0 ||
+      viewportHeight <= 0
+    ) {
+      applyTheme()
+      return
+    }
 
     let x: number
     let y: number
@@ -3325,24 +3363,6 @@ export const AnimatedThemeToggler = ({
       Math.max(x, viewportWidth - x),
       Math.max(y, viewportHeight - y)
     )
-
-    const applyTheme = () => {
-      const newTheme = !isDark
-      // Always toggle the class synchronously so the View Transitions API
-      // snapshots the new theme inside the startViewTransition callback.
-      document.documentElement.classList.toggle("dark")
-      if (isControlled) {
-        onThemeChange?.(newTheme ? "dark" : "light")
-      } else {
-        setInternalIsDark(newTheme)
-        localStorage.setItem("theme", newTheme ? "dark" : "light")
-      }
-    }
-
-    if (typeof document.startViewTransition !== "function") {
-      applyTheme()
-      return
-    }
 
     const clipPath = getThemeTransitionClipPaths(
       shape,
@@ -3371,9 +3391,16 @@ export const AnimatedThemeToggler = ({
     }
 
     isTransitioningRef.current = true
-    const transition = document.startViewTransition(() => {
-      flushSync(applyTheme)
-    })
+    let transition: ReturnType<Document["startViewTransition"]>
+    try {
+      transition = document.startViewTransition(() => {
+        flushSync(applyTheme)
+      })
+    } catch {
+      cleanup()
+      applyTheme()
+      return
+    }
     if (typeof transition?.finished?.finally === "function") {
       transition.finished.finally(cleanup).catch(() => {})
     } else {
@@ -3384,6 +3411,7 @@ export const AnimatedThemeToggler = ({
     if (ready && typeof ready.then === "function") {
       ready
         .then(() => {
+          if (!isTransitioningRef.current) return
           const anim = document.documentElement.animate(
             {
               clipPath,
@@ -3410,16 +3438,26 @@ export const AnimatedThemeToggler = ({
     cancelAnim,
   ])
 
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      onClick?.(event)
+      if (event.defaultPrevented) return
+      toggleTheme()
+    },
+    [onClick, toggleTheme]
+  )
+
   return (
     <button
       type="button"
-      ref={buttonRef}
-      onClick={toggleTheme}
-      className={cn(className)}
+      aria-pressed={isDark}
       {...props}
+      ref={buttonRef}
+      onClick={handleClick}
+      className={cn(className)}
     >
-      {isDark ? <Sun /> : <Moon />}
-      <span className="sr-only">Toggle theme</span>
+      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      <span className="sr-only">Toggle dark mode</span>
     </button>
   )
 }
@@ -3724,6 +3762,7 @@ export default function MagicCardDemo() {
                 {
                   imageUrl: "https://avatars.githubusercontent.com/u/81306489",
                   profileUrl: "https://github.com/Yeom-JinHo",
+                  alt: "Yeom JinHo",
                 },
               ]}
             />
@@ -3752,7 +3791,11 @@ export default function MagicCardDemo() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2"
             >
-              <svg viewBox="0 0 438.549 438.549" className="size-4">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 438.549 438.549"
+                className="size-4"
+              >
                 <path
                   fill="currentColor"
                   d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"
@@ -14607,12 +14650,15 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useSpring,
+  type HTMLMotionProps,
+  type MotionStyle,
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
-interface MagicCardBaseProps {
+interface MagicCardBaseProps extends Omit<HTMLMotionProps<"div">, "children"> {
   children?: React.ReactNode
   className?: string
   gradientSize?: number
@@ -14665,14 +14711,27 @@ export function MagicCard(props: MagicCardProps) {
     gradientFrom = "#9E7AFF",
     gradientTo = "#FE8BBB",
     mode = "gradient",
+    glowFrom: rawGlowFrom,
+    glowTo: rawGlowTo,
+    glowAngle: rawGlowAngle,
+    glowSize: rawGlowSize,
+    glowBlur: rawGlowBlur,
+    glowOpacity: rawGlowOpacity,
+    style,
+    onPointerMove,
+    onPointerEnter,
+    onPointerLeave,
+    ...rest
   } = props
 
-  const glowFrom = isOrbMode(props) ? (props.glowFrom ?? "#ee4f27") : "#ee4f27"
-  const glowTo = isOrbMode(props) ? (props.glowTo ?? "#6b21ef") : "#6b21ef"
-  const glowAngle = isOrbMode(props) ? (props.glowAngle ?? 90) : 90
-  const glowSize = isOrbMode(props) ? (props.glowSize ?? 420) : 420
-  const glowBlur = isOrbMode(props) ? (props.glowBlur ?? 60) : 60
-  const glowOpacity = isOrbMode(props) ? (props.glowOpacity ?? 0.9) : 0.9
+  const glowFrom = isOrbMode(props) ? (rawGlowFrom ?? "#ee4f27") : "#ee4f27"
+  const glowTo = isOrbMode(props) ? (rawGlowTo ?? "#6b21ef") : "#6b21ef"
+  const glowAngle = isOrbMode(props) ? (rawGlowAngle ?? 90) : 90
+  const glowSize = isOrbMode(props) ? (rawGlowSize ?? 420) : 420
+  const glowBlur = isOrbMode(props) ? (rawGlowBlur ?? 60) : 60
+  const glowOpacity = isOrbMode(props) ? (rawGlowOpacity ?? 0.9) : 0.9
+
+  const prefersReducedMotion = useReducedMotion()
 
   const mouseX = useMotionValue(-gradientSize)
   const mouseY = useMotionValue(-gradientSize)
@@ -14681,9 +14740,27 @@ export function MagicCard(props: MagicCardProps) {
   const orbY = useSpring(mouseY, { stiffness: 250, damping: 30, mass: 0.6 })
   const orbVisible = useSpring(0, { stiffness: 300, damping: 35 })
 
+  const borderBackground = useMotionTemplate`
+    linear-gradient(var(--color-background) 0 0) padding-box,
+    radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px,
+      ${gradientFrom},
+      ${gradientTo},
+      var(--color-border) 100%
+    ) border-box
+  `
+
+  const gradientBackground = useMotionTemplate`
+    radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px,
+      ${gradientColor},
+      transparent 100%
+    )
+  `
+
   const modeRef = useRef(mode)
   const glowOpacityRef = useRef(glowOpacity)
   const gradientSizeRef = useRef(gradientSize)
+  const prefersReducedMotionRef = useRef(prefersReducedMotion)
+  const detachGlobalListenersRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     modeRef.current = mode
@@ -14697,13 +14774,29 @@ export function MagicCard(props: MagicCardProps) {
     gradientSizeRef.current = gradientSize
   }, [gradientSize])
 
+  useEffect(() => {
+    prefersReducedMotionRef.current = prefersReducedMotion
+  }, [prefersReducedMotion])
+
+  const detachGlobalListeners = useCallback(() => {
+    detachGlobalListenersRef.current?.()
+    detachGlobalListenersRef.current = null
+  }, [])
+
   const reset = useCallback(
     (reason: ResetReason = "leave") => {
+      if (reason !== "enter") {
+        detachGlobalListeners()
+      }
+
       const currentMode = modeRef.current
 
       if (currentMode === "orb") {
-        if (reason === "enter") orbVisible.set(glowOpacityRef.current)
-        else orbVisible.set(0)
+        if (reason === "enter" && !prefersReducedMotionRef.current) {
+          orbVisible.set(glowOpacityRef.current)
+        } else {
+          orbVisible.set(0)
+        }
         return
       }
 
@@ -14711,23 +14804,12 @@ export function MagicCard(props: MagicCardProps) {
       mouseX.set(off)
       mouseY.set(off)
     },
-    [mouseX, mouseY, orbVisible]
+    [detachGlobalListeners, mouseX, mouseY, orbVisible]
   )
 
-  const handlePointerMove = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      const rect = e.currentTarget.getBoundingClientRect()
-      mouseX.set(e.clientX - rect.left)
-      mouseY.set(e.clientY - rect.top)
-    },
-    [mouseX, mouseY]
-  )
+  const attachGlobalListeners = useCallback(() => {
+    if (detachGlobalListenersRef.current) return
 
-  useEffect(() => {
-    reset("init")
-  }, [reset])
-
-  useEffect(() => {
     const handleGlobalPointerOut = (e: PointerEvent) => {
       if (!e.relatedTarget) reset("global")
     }
@@ -14740,48 +14822,91 @@ export function MagicCard(props: MagicCardProps) {
     window.addEventListener("blur", handleBlur)
     document.addEventListener("visibilitychange", handleVisibility)
 
-    return () => {
+    detachGlobalListenersRef.current = () => {
       window.removeEventListener("pointerout", handleGlobalPointerOut)
       window.removeEventListener("blur", handleBlur)
       document.removeEventListener("visibilitychange", handleVisibility)
     }
   }, [reset])
 
+  const updatePointerPosition = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const rect = e.currentTarget.getBoundingClientRect()
+      mouseX.set(e.clientX - rect.left)
+      mouseY.set(e.clientY - rect.top)
+    },
+    [mouseX, mouseY]
+  )
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      onPointerMove?.(e)
+      if (prefersReducedMotionRef.current) return
+      updatePointerPosition(e)
+    },
+    [onPointerMove, updatePointerPosition]
+  )
+
+  const handlePointerEnter = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      onPointerEnter?.(e)
+      if (prefersReducedMotionRef.current) return
+      updatePointerPosition(e)
+      attachGlobalListeners()
+      if (modeRef.current === "orb") {
+        orbVisible.set(glowOpacityRef.current)
+      }
+    },
+    [attachGlobalListeners, onPointerEnter, orbVisible, updatePointerPosition]
+  )
+
+  const handlePointerLeave = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      onPointerLeave?.(e)
+      reset("leave")
+    },
+    [onPointerLeave, reset]
+  )
+
+  useEffect(() => {
+    reset("init")
+    if (prefersReducedMotion) {
+      orbVisible.jump(0)
+    }
+    return detachGlobalListeners
+  }, [detachGlobalListeners, orbVisible, prefersReducedMotion, reset])
+
+  const gradientStyle: MotionStyle & { "--gradient-opacity"?: number } = {
+    background: gradientBackground,
+    "--gradient-opacity": gradientOpacity,
+  }
+
   return (
     <motion.div
+      {...rest}
       className={cn(
-        "group relative isolate overflow-hidden rounded-[inherit] border border-transparent",
+        "group focus-visible:ring-ring relative isolate overflow-hidden rounded-[inherit] border border-transparent focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
         className
       )}
       onPointerMove={handlePointerMove}
-      onPointerLeave={() => reset("leave")}
-      onPointerEnter={() => reset("enter")}
+      onPointerLeave={handlePointerLeave}
+      onPointerEnter={handlePointerEnter}
       style={{
-        background: useMotionTemplate`
-          linear-gradient(var(--color-background) 0 0) padding-box,
-          radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px,
-            ${gradientFrom},
-            ${gradientTo},
-            var(--color-border) 100%
-          ) border-box
-        `,
+        ...style,
+        background: borderBackground,
       }}
     >
-      <div className="bg-background absolute inset-px z-20 rounded-[inherit]" />
+      <div
+        aria-hidden="true"
+        className="bg-background absolute inset-px z-20 rounded-[inherit]"
+      />
 
       {mode === "gradient" && (
         <motion.div
+          aria-hidden="true"
           suppressHydrationWarning
-          className="pointer-events-none absolute inset-px z-30 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: useMotionTemplate`
-              radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px,
-                ${gradientColor},
-                transparent 100%
-              )
-            `,
-            opacity: gradientOpacity,
-          }}
+          className="pointer-events-none absolute inset-px z-30 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-(--gradient-opacity) motion-reduce:transition-none"
+          style={gradientStyle}
         />
       )}
 
@@ -14817,6 +14942,7 @@ Title: Magic Card Demo
 --- file: example/magic-card-demo.tsx ---
 "use client"
 
+import { useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -14832,12 +14958,22 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { MagicCard } from "@/registry/magicui/magic-card"
 
+const emptySubscribe = () => () => {}
+
 export default function MagicCardDemo() {
-  const { theme } = useTheme()
+  const { resolvedTheme } = useTheme()
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+
   return (
     <Card className="w-full max-w-sm border-none p-0 shadow-none">
       <MagicCard
-        gradientColor={theme === "dark" ? "#262626" : "#D9D9D955"}
+        gradientColor={
+          mounted && resolvedTheme === "dark" ? "#262626" : "#D9D9D955"
+        }
         className="p-0"
       >
         <CardHeader className="border-border border-b p-4 [.border-b]:pb-4">
@@ -14861,7 +14997,9 @@ export default function MagicCardDemo() {
           </form>
         </CardContent>
         <CardFooter className="border-border border-t p-4 [.border-t]:pt-4">
-          <Button className="w-full">Sign In</Button>
+          <Button type="button" className="w-full">
+            Sign In
+          </Button>
         </CardFooter>
       </MagicCard>
     </Card>
@@ -14918,6 +15056,7 @@ export default function MagicCardDemo() {
                 {
                   imageUrl: "https://avatars.githubusercontent.com/u/81306489",
                   profileUrl: "https://github.com/Yeom-JinHo",
+                  alt: "Yeom JinHo",
                 },
               ]}
             />
@@ -14946,7 +15085,11 @@ export default function MagicCardDemo() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2"
             >
-              <svg viewBox="0 0 438.549 438.549" className="size-4">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 438.549 438.549"
+                className="size-4"
+              >
                 <path
                   fill="currentColor"
                   d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z"
@@ -15012,6 +15155,8 @@ export function Marquee({
   repeat = 4,
   ...props
 }: MarqueeProps) {
+  const repeatCount = Math.max(0, Math.floor(repeat))
+
   return (
     <div
       {...props}
@@ -15024,24 +15169,24 @@ export function Marquee({
         className
       )}
     >
-      {Array(repeat)
-        .fill(0)
-        .map((_, i) => (
-          <div
-            key={i}
-            className={cn(
-              "flex shrink-0 justify-around gap-(--gap) motion-reduce:animate-none",
-              {
-                "animate-marquee flex-row": !vertical,
-                "animate-marquee-vertical flex-col": vertical,
-                "group-hover:[animation-play-state:paused]": pauseOnHover,
-                "[animation-direction:reverse]": reverse,
-              }
-            )}
-          >
-            {children}
-          </div>
-        ))}
+      {Array.from({ length: repeatCount }, (_, i) => (
+        <div
+          key={i}
+          aria-hidden={i > 0 || undefined}
+          className={cn(
+            "flex shrink-0 justify-around gap-(--gap) motion-reduce:animate-none",
+            {
+              "animate-marquee flex-row": !vertical,
+              "animate-marquee-vertical flex-col": vertical,
+              "group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused]":
+                pauseOnHover,
+              "[animation-direction:reverse]": reverse,
+            }
+          )}
+        >
+          {children}
+        </div>
+      ))}
     </div>
   )
 }
@@ -15196,7 +15341,7 @@ const ReviewCard = ({
   return (
     <figure
       className={cn(
-        "relative h-full w-fit cursor-pointer overflow-hidden rounded-xl border p-4 sm:w-36",
+        "relative h-full w-36 cursor-pointer overflow-hidden rounded-xl border p-4",
         // light styles
         "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]",
         // dark styles
@@ -15283,8 +15428,8 @@ export default function MarqueeLogos() {
   return (
     <div className="bg-background relative flex size-full flex-col items-center justify-center gap-4 overflow-hidden rounded-lg border py-20 md:shadow-xl">
       <Marquee className="[--gap:3rem]">
-        {logos.map((logo, idx) => (
-          <Logo key={idx} {...logo} />
+        {logos.map((logo) => (
+          <Logo key={logo.name} {...logo} />
         ))}
       </Marquee>
       <div className="dark:from-background pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white"></div>
@@ -15341,7 +15486,7 @@ const ReviewCard = ({
   return (
     <figure
       className={cn(
-        "relative h-full w-fit cursor-pointer overflow-hidden rounded-xl border p-4 sm:w-36",
+        "relative h-full w-36 cursor-pointer overflow-hidden rounded-xl border p-4",
         // light styles
         "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]",
         // dark styles
