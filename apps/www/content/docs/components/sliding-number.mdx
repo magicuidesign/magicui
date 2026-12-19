@@ -1,0 +1,79 @@
+---
+title: Sliding Number
+date: 2026-12-19
+description: A reactive rolling-digit odometer that smoothly animates numeric changes up and down with spring physics, formatting controls, and reduced-motion support.
+author: magicui
+published: true
+---
+
+<ComponentPreview name="sliding-number-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/sliding-number
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the required dependencies.</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="sliding-number" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { SlidingNumber } from "@/components/ui/sliding-number"
+```
+
+```tsx showLineNumbers
+<SlidingNumber value={1249} prefix="$" thousandSeparator="," />
+```
+
+## Examples
+
+### Pricing Toggle
+
+<ComponentPreview name="sliding-number-pricing-demo" />
+
+## Props
+
+`SlidingNumber` accepts all standard HTML `<span>` attributes (except `children`) in addition to the props below.
+
+| Prop                | Type                | Default                                      | Description                                                                                              |
+| ------------------- | ------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `value`\*           | `number`            | `-`                                          | The numeric value to display and animate toward                                                          |
+| `padStart`          | `boolean \| number` | `false`                                      | Pads integer digits with leading zeros (`true` pads to at least 2 digits, or pass a minimum digit count) |
+| `decimalPlaces`     | `number`            | `-`                                          | Fixed number of decimal places to display; preserves natural decimals when omitted                       |
+| `decimalSeparator`  | `string`            | `"."`                                        | Character rendered between the integer and decimal parts                                                 |
+| `thousandSeparator` | `boolean \| string` | `false`                                      | Thousands grouping separator (`true` uses `","`, or pass a custom string)                                |
+| `prefix`            | `string`            | `""`                                         | Text rendered before the number and included in the accessible label                                     |
+| `suffix`            | `string`            | `""`                                         | Text rendered after the number and included in the accessible label                                      |
+| `transition`        | `SpringOptions`     | `{ stiffness: 260, damping: 24, mass: 0.4 }` | Spring physics configuration passed to Motion's `useSpring`                                              |
+| `className`         | `string`            | `-`                                          | Additional CSS classes applied to the root `<span>` element                                              |

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sliding-number-demo",
+  "title": "Sliding Number Demo",
+  "description": "An interactive counter showing reactive rolling digits with currency formatting and thousands separators.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "@magicui/sliding-number"
+  ],
+  "files": [
+    {
+      "path": "registry/example/sliding-number-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Minus, Plus } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { SlidingNumber } from \"@/registry/magicui/sliding-number\"\n\nexport default function SlidingNumberDemo() {\n  const [value, setValue] = useState(1249)\n\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-6 py-6\">\n      <SlidingNumber\n        value={value}\n        prefix=\"$\"\n        thousandSeparator=\",\"\n        className=\"text-foreground text-6xl font-semibold tracking-tight sm:text-7xl\"\n      />\n      <div className=\"flex items-center gap-2\">\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"sm\"\n          onClick={() => setValue((current) => current - 100)}\n        >\n          -100\n        </Button>\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"icon\"\n          aria-label=\"Decrease value by 1\"\n          onClick={() => setValue((current) => current - 1)}\n        >\n          <Minus aria-hidden=\"true\" className=\"size-4\" />\n        </Button>\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"icon\"\n          aria-label=\"Increase value by 1\"\n          onClick={() => setValue((current) => current + 1)}\n        >\n          <Plus aria-hidden=\"true\" className=\"size-4\" />\n        </Button>\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"sm\"\n          onClick={() => setValue((current) => current + 100)}\n        >\n          +100\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

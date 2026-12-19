@@ -2375,4 +2375,34 @@ export const examples: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "sliding-number-demo",
+    type: "registry:example",
+    title: "Sliding Number Demo",
+    description:
+      "An interactive counter showing reactive rolling digits with currency formatting and thousands separators.",
+    registryDependencies: ["button", "@magicui/sliding-number"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/sliding-number-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "sliding-number-pricing-demo",
+    type: "registry:example",
+    title: "Sliding Number Pricing Demo",
+    description:
+      "A monthly and annual pricing card with a live seat stepper powered by Sliding Number.",
+    registryDependencies: ["button", "@magicui/sliding-number"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/sliding-number-pricing-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

@@ -1339,4 +1339,18 @@ export const ui: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "sliding-number",
+    type: "registry:ui",
+    title: "Sliding Number",
+    description:
+      "A reactive rolling-digit odometer that smoothly animates numeric changes up and down with spring physics, formatting controls, and reduced-motion support.",
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "magicui/sliding-number.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
 ]
