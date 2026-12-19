@@ -72,6 +72,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Shimmer Button](https://magicui.design/docs/components/shimmer-button): A button with a shimmering light which travels around the perimeter.
 - [Shine Border](https://magicui.design/docs/components/shine-border): Shine border is an animated background border effect.
 - [Shiny Button](https://magicui.design/docs/components/shiny-button): A shiny button component with dynamic styles in the dark mode or light mode.
+- [Sliding Number](https://magicui.design/docs/components/sliding-number): A reactive rolling-digit odometer that smoothly animates numeric changes up and down with spring physics, formatting controls, and reduced-motion support.
 - [smooth-cursor](https://magicui.design/docs/components/smooth-cursor): A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
 - [Sparkles Text](https://magicui.design/docs/components/sparkles-text): A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
 - [Spinning Text](https://magicui.design/docs/components/spinning-text): The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
@@ -265,6 +266,8 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Dither Pointer Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dither-pointer-demo.tsx): Example usage
 - [Dither Patterns Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dither-patterns-demo.tsx): Example usage
 - [Dither Shader Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dither-shader-demo.tsx): Example usage
+- [Sliding Number Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/sliding-number-demo.tsx): Example usage
+- [Sliding Number Pricing Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/sliding-number-pricing-demo.tsx): Example usage
 
 ## Optional
 

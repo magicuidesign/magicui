@@ -1358,6 +1358,23 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "sliding-number": {
+    name: "sliding-number",
+    description: "A reactive rolling-digit odometer that smoothly animates numeric changes up and down with spring physics, formatting controls, and reduced-motion support.",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/magicui/sliding-number.tsx",
+      type: "registry:ui",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/magicui/sliding-number.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "magic-card-demo": {
     name: "magic-card-demo",
     description: "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
@@ -4366,6 +4383,40 @@ export const Index: Record<string, any> = {
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/example/dither-shader-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "sliding-number-demo": {
+    name: "sliding-number-demo",
+    description: "An interactive counter showing reactive rolling digits with currency formatting and thousands separators.",
+    type: "registry:example",
+    registryDependencies: ["button","@magicui/sliding-number"],
+    files: [{
+      path: "registry/example/sliding-number-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/sliding-number-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "sliding-number-pricing-demo": {
+    name: "sliding-number-pricing-demo",
+    description: "A monthly and annual pricing card with a live seat stepper powered by Sliding Number.",
+    type: "registry:example",
+    registryDependencies: ["button","@magicui/sliding-number"],
+    files: [{
+      path: "registry/example/sliding-number-pricing-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/sliding-number-pricing-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),

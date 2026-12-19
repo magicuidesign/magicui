@@ -380,6 +380,12 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
+          title: "Sliding Number",
+          href: `/docs/components/sliding-number`,
+          items: [],
+          label: "New",
+        },
+        {
           title: "Animated Shiny Text",
           href: `/docs/components/animated-shiny-text`,
           items: [],

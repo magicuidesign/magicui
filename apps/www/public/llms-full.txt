@@ -19916,6 +19916,554 @@ export default function ShinyButtonDemo() {
 
 
 
+===== COMPONENT: sliding-number =====
+Title: Sliding Number
+Description: A reactive rolling-digit odometer that smoothly animates numeric changes up and down with spring physics, formatting controls, and reduced-motion support.
+
+--- file: magicui/sliding-number.tsx ---
+"use client"
+
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  type ComponentPropsWithoutRef,
+} from "react"
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+  type SpringOptions,
+} from "motion/react"
+
+import { cn } from "@/lib/utils"
+
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const
+
+const DEFAULT_SPRING: SpringOptions = {
+  stiffness: 260,
+  damping: 24,
+  mass: 0.4,
+}
+
+const PRESENCE_TRANSITION = {
+  duration: 0.2,
+  ease: "easeOut",
+} as const
+
+const PLAIN_NUMBER_FORMATTER = new Intl.NumberFormat("en-US", {
+  useGrouping: false,
+  maximumFractionDigits: 20,
+})
+
+type Token =
+  | {
+      type: "digit"
+      key: string
+      digit: number
+    }
+  | {
+      type: "separator"
+      key: string
+      char: string
+    }
+
+export interface SlidingNumberProps extends Omit<
+  ComponentPropsWithoutRef<"span">,
+  "children"
+> {
+  value: number
+  padStart?: boolean | number
+  decimalPlaces?: number
+  decimalSeparator?: string
+  thousandSeparator?: boolean | string
+  prefix?: string
+  suffix?: string
+  transition?: SpringOptions
+}
+
+interface ParsedNumber {
+  isNegative: boolean
+  absValue: number
+  tokens: Token[]
+  accessibleText: string
+}
+
+function parseNumber({
+  value,
+  padStart,
+  decimalPlaces,
+  decimalSeparator,
+  thousandSeparator,
+  prefix,
+  suffix,
+}: {
+  value: number
+  padStart: boolean | number
+  decimalPlaces?: number
+  decimalSeparator: string
+  thousandSeparator: boolean | string
+  prefix: string
+  suffix: string
+}): ParsedNumber {
+  const safeValue = Number.isFinite(value) ? value : 0
+  const rawAbs = Math.abs(safeValue)
+
+  let formattedAbs: string
+  let normalizedAbs: number
+
+  if (decimalPlaces !== undefined && Number.isFinite(decimalPlaces)) {
+    const places = Math.max(0, Math.min(20, Math.floor(decimalPlaces)))
+    formattedAbs = rawAbs.toFixed(places)
+    normalizedAbs = Number(formattedAbs)
+  } else {
+    formattedAbs = PLAIN_NUMBER_FORMATTER.format(rawAbs)
+    normalizedAbs = rawAbs
+  }
+
+  const isNegative = safeValue < 0 && normalizedAbs > 0
+  const [rawInteger = "0", rawDecimal = ""] = formattedAbs.split(".")
+
+  let minIntegerDigits = 0
+  if (padStart === true) {
+    minIntegerDigits = 2
+  } else if (typeof padStart === "number" && Number.isFinite(padStart)) {
+    minIntegerDigits = Math.max(0, Math.floor(padStart))
+  }
+
+  const paddedInteger =
+    minIntegerDigits > 0
+      ? rawInteger.padStart(minIntegerDigits, "0")
+      : rawInteger
+
+  let resolvedThousandSeparator = ""
+  if (thousandSeparator === true) {
+    resolvedThousandSeparator = ","
+  } else if (typeof thousandSeparator === "string") {
+    resolvedThousandSeparator = thousandSeparator
+  }
+
+  const tokens: Token[] = []
+  let groupedInteger = ""
+  const intLength = paddedInteger.length
+
+  for (let i = 0; i < intLength; i += 1) {
+    const char = paddedInteger.charAt(i)
+    const placeFromRight = intLength - 1 - i
+
+    tokens.push({
+      type: "digit",
+      key: `int-${placeFromRight}`,
+      digit: Number.parseInt(char, 10),
+    })
+    groupedInteger += char
+
+    if (
+      resolvedThousandSeparator &&
+      placeFromRight > 0 &&
+      placeFromRight % 3 === 0
+    ) {
+      tokens.push({
+        type: "separator",
+        key: `sep-${placeFromRight}`,
+        char: resolvedThousandSeparator,
+      })
+      groupedInteger += resolvedThousandSeparator
+    }
+  }
+
+  if (rawDecimal.length > 0) {
+    tokens.push({
+      type: "separator",
+      key: "decimal-point",
+      char: decimalSeparator,
+    })
+
+    for (let i = 0; i < rawDecimal.length; i += 1) {
+      tokens.push({
+        type: "digit",
+        key: `dec-${i}`,
+        digit: Number.parseInt(rawDecimal.charAt(i), 10),
+      })
+    }
+  }
+
+  const sign = isNegative ? "-" : ""
+  const decimalPart =
+    rawDecimal.length > 0 ? `${decimalSeparator}${rawDecimal}` : ""
+  const accessibleText = `${sign}${prefix}${groupedInteger}${decimalPart}${suffix}`
+
+  return {
+    isNegative,
+    absValue: normalizedAbs,
+    tokens,
+    accessibleText,
+  }
+}
+
+interface DigitFaceProps {
+  number: number
+  spring: MotionValue<number>
+}
+
+function DigitFace({ number, spring }: DigitFaceProps) {
+  const y = useTransform(spring, (latest) => {
+    const placeValue = ((latest % 10) + 10) % 10
+    let offset = (10 + number - placeValue) % 10
+    if (offset > 5) {
+      offset -= 10
+    }
+    return `${offset * 110}%`
+  })
+
+  return (
+    <motion.span
+      style={{ y }}
+      className="absolute inset-0 flex items-center justify-center"
+    >
+      {number}
+    </motion.span>
+  )
+}
+
+interface DigitColumnProps {
+  digit: number
+  absValue: number
+  transition: SpringOptions
+}
+
+function DigitColumn({ digit, absValue, transition }: DigitColumnProps) {
+  const prevStateRef = useRef({ digit, absValue })
+  const targetRef = useRef(digit)
+  const spring = useSpring(digit, transition)
+
+  useEffect(() => {
+    const prev = prevStateRef.current
+    if (prev.digit === digit && prev.absValue === absValue) {
+      return
+    }
+
+    let delta = 0
+    if (digit !== prev.digit) {
+      if (absValue > prev.absValue) {
+        delta = (digit - prev.digit + 10) % 10
+      } else if (absValue < prev.absValue) {
+        delta = -((prev.digit - digit + 10) % 10)
+      } else {
+        const diff = digit - prev.digit
+        if (diff > 5) {
+          delta = diff - 10
+        } else if (diff < -5) {
+          delta = diff + 10
+        } else {
+          delta = diff
+        }
+      }
+    }
+
+    targetRef.current += delta
+    prevStateRef.current = { digit, absValue }
+    spring.set(targetRef.current)
+  }, [digit, absValue, spring])
+
+  return (
+    <span className="relative inline-flex items-center justify-center overflow-y-clip">
+      <span className="invisible select-none">0</span>
+      {DIGITS.map((number) => (
+        <DigitFace key={number} number={number} spring={spring} />
+      ))}
+    </span>
+  )
+}
+
+export function SlidingNumber({
+  value,
+  padStart = false,
+  decimalPlaces,
+  decimalSeparator = ".",
+  thousandSeparator = false,
+  prefix = "",
+  suffix = "",
+  transition = DEFAULT_SPRING,
+  className,
+  ...props
+}: SlidingNumberProps) {
+  const prefersReducedMotion = useReducedMotion()
+
+  const { isNegative, absValue, tokens, accessibleText } = useMemo(
+    () =>
+      parseNumber({
+        value,
+        padStart,
+        decimalPlaces,
+        decimalSeparator,
+        thousandSeparator,
+        prefix,
+        suffix,
+      }),
+    [
+      value,
+      padStart,
+      decimalPlaces,
+      decimalSeparator,
+      thousandSeparator,
+      prefix,
+      suffix,
+    ]
+  )
+
+  if (prefersReducedMotion) {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center leading-[1.1] tabular-nums",
+          className
+        )}
+        {...props}
+      >
+        {accessibleText}
+      </span>
+    )
+  }
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center leading-[1.1] tabular-nums",
+        className
+      )}
+      {...props}
+    >
+      <span className="sr-only">{accessibleText}</span>
+      <span aria-hidden="true" className="inline-flex items-center">
+        <AnimatePresence initial={false}>
+          {isNegative && (
+            <motion.span
+              key="minus-sign"
+              initial={{ opacity: 0, width: 0 }}
+              animate={{ opacity: 1, width: "auto" }}
+              exit={{ opacity: 0, width: 0 }}
+              transition={PRESENCE_TRANSITION}
+              className="inline-flex items-center overflow-hidden"
+            >
+              -
+            </motion.span>
+          )}
+        </AnimatePresence>
+        {prefix && <span className="inline-flex items-center">{prefix}</span>}
+        <AnimatePresence initial={false}>
+          {tokens.map((token) => (
+            <motion.span
+              key={token.key}
+              initial={{ opacity: 0, width: 0 }}
+              animate={{ opacity: 1, width: "auto" }}
+              exit={{ opacity: 0, width: 0 }}
+              transition={PRESENCE_TRANSITION}
+              className="inline-flex items-center overflow-hidden"
+            >
+              {token.type === "digit" ? (
+                <DigitColumn
+                  digit={token.digit}
+                  absValue={absValue}
+                  transition={transition}
+                />
+              ) : (
+                token.char
+              )}
+            </motion.span>
+          ))}
+        </AnimatePresence>
+        {suffix && <span className="inline-flex items-center">{suffix}</span>}
+      </span>
+    </span>
+  )
+}
+
+
+===== EXAMPLE: sliding-number-demo =====
+Title: Sliding Number Demo
+
+--- file: example/sliding-number-demo.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Minus, Plus } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { SlidingNumber } from "@/registry/magicui/sliding-number"
+
+export default function SlidingNumberDemo() {
+  const [value, setValue] = useState(1249)
+
+  return (
+    <div className="flex flex-col items-center justify-center gap-6 py-6">
+      <SlidingNumber
+        value={value}
+        prefix="$"
+        thousandSeparator=","
+        className="text-foreground text-6xl font-semibold tracking-tight sm:text-7xl"
+      />
+      <div className="flex items-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setValue((current) => current - 100)}
+        >
+          -100
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label="Decrease value by 1"
+          onClick={() => setValue((current) => current - 1)}
+        >
+          <Minus aria-hidden="true" className="size-4" />
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label="Increase value by 1"
+          onClick={() => setValue((current) => current + 1)}
+        >
+          <Plus aria-hidden="true" className="size-4" />
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setValue((current) => current + 100)}
+        >
+          +100
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: sliding-number-pricing-demo =====
+Title: Sliding Number Pricing Demo
+
+--- file: example/sliding-number-pricing-demo.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Minus, Plus } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { SlidingNumber } from "@/registry/magicui/sliding-number"
+
+type BillingCycle = "monthly" | "annual"
+
+const RATE_PER_SEAT: Record<BillingCycle, number> = {
+  monthly: 29,
+  annual: 23,
+}
+
+export default function SlidingNumberPricingDemo() {
+  const [billing, setBilling] = useState<BillingCycle>("monthly")
+  const [seats, setSeats] = useState(5)
+
+  const monthlyTotal = RATE_PER_SEAT[billing] * seats
+
+  return (
+    <div className="bg-background flex w-full max-w-sm flex-col gap-6 rounded-xl border p-6">
+      <div className="flex items-center justify-between">
+        <span className="text-foreground text-sm font-medium">Pro Team</span>
+        <div
+          role="group"
+          aria-label="Billing cycle"
+          className="bg-muted inline-flex items-center rounded-full p-0.5 text-xs"
+        >
+          <button
+            type="button"
+            aria-pressed={billing === "monthly"}
+            onClick={() => setBilling("monthly")}
+            className={cn(
+              "rounded-full px-3 py-1 font-medium transition-colors",
+              billing === "monthly"
+                ? "bg-background text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            aria-pressed={billing === "annual"}
+            onClick={() => setBilling("annual")}
+            className={cn(
+              "rounded-full px-3 py-1 font-medium transition-colors",
+              billing === "annual"
+                ? "bg-background text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            Annual
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-baseline gap-1.5">
+        <SlidingNumber
+          value={monthlyTotal}
+          prefix="$"
+          thousandSeparator=","
+          className="text-foreground text-5xl font-semibold tracking-tight"
+        />
+        <span className="text-muted-foreground text-sm">/ month</span>
+      </div>
+
+      <div className="flex items-center justify-between border-t pt-4">
+        <div className="flex flex-col">
+          <span className="text-foreground text-sm font-medium">Seats</span>
+          <span className="text-muted-foreground text-xs">
+            ${RATE_PER_SEAT[billing]} per seat
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-8"
+            aria-label="Remove seat"
+            disabled={seats <= 1}
+            onClick={() => setSeats((current) => Math.max(1, current - 1))}
+          >
+            <Minus aria-hidden="true" className="size-3.5" />
+          </Button>
+          <SlidingNumber
+            value={seats}
+            padStart
+            className="text-foreground w-7 justify-center text-sm font-medium"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-8"
+            aria-label="Add seat"
+            disabled={seats >= 50}
+            onClick={() => setSeats((current) => Math.min(50, current + 1))}
+          >
+            <Plus aria-hidden="true" className="size-3.5" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+
 ===== COMPONENT: smooth-cursor =====
 Title: smooth-cursor
 Description: A customizable, physics-based smooth cursor animation component with spring animations and rotation effects

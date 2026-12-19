@@ -1389,6 +1389,21 @@
       "type": "registry:ui"
     },
     {
+      "name": "sliding-number",
+      "title": "Sliding Number",
+      "description": "A reactive rolling-digit odometer that smoothly animates numeric changes up and down with spring physics, formatting controls, and reduced-motion support.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/magicui/sliding-number.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "magic-card-demo",
       "title": "Magic Card Demo",
       "description": "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
@@ -4121,6 +4136,44 @@
       "files": [
         {
           "path": "registry/example/dither-shader-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "sliding-number-demo",
+      "title": "Sliding Number Demo",
+      "description": "An interactive counter showing reactive rolling digits with currency formatting and thousands separators.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "@magicui/sliding-number"
+      ],
+      "files": [
+        {
+          "path": "registry/example/sliding-number-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "sliding-number-pricing-demo",
+      "title": "Sliding Number Pricing Demo",
+      "description": "A monthly and annual pricing card with a live seat stepper powered by Sliding Number.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "@magicui/sliding-number"
+      ],
+      "files": [
+        {
+          "path": "registry/example/sliding-number-pricing-demo.tsx",
           "type": "registry:example"
         }
       ],
