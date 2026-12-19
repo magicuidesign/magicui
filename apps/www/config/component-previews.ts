@@ -107,10 +107,19 @@ export function isStaticComponentPreview(slug: string): boolean {
   return STATIC_COMPONENT_PREVIEWS.has(slug as ComponentPreviewSlug)
 }
 
+const V4_COMPONENT_PREVIEWS = new Set<string>([
+  "animated-beam",
+  "backlight",
+  "border-beam",
+  "dither",
+  "hero-video-dialog",
+])
+
 export function getComponentPreviewPrefix(slug: string) {
-  return slug === "blur-fade" || slug === "animated-beam"
-    ? "components/v3"
-    : "components/v2"
+  if (V4_COMPONENT_PREVIEWS.has(slug)) {
+    return "components/v4"
+  }
+  return slug === "blur-fade" ? "components/v3" : "components/v2"
 }
 
 export function getComponentPreviewUrls(slug: string) {

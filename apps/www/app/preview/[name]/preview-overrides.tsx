@@ -35,6 +35,7 @@ import { BorderBeam } from "@/registry/magicui/border-beam"
 import { CodeComparison } from "@/registry/magicui/code-comparison"
 import { CoolMode } from "@/registry/magicui/cool-mode"
 import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal"
+import { Dither } from "@/registry/magicui/dither"
 import { DotPattern } from "@/registry/magicui/dot-pattern"
 import { FlickeringGrid } from "@/registry/magicui/flickering-grid"
 import { Floating3DParticles } from "@/registry/magicui/floating-3d-particles"
@@ -109,16 +110,9 @@ export function PreviewContent({
 const OCEAN_VIDEO_URL = "https://cdn.magicui.design/ocean-small.webm"
 
 const HERO_IFRAME_HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09090b;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;color:#fff}
-.bg{position:absolute;inset:-40%;background:conic-gradient(from 0deg,#4f46e5,#ec4899,#06b6d4,#8b5cf6,#4f46e5);filter:blur(70px);opacity:.85;animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.card{position:relative;z-index:2;text-align:center;padding:28px 40px;border-radius:20px;background:rgba(9,9,11,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px)}
-.badge{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a5b4fc;margin-bottom:10px}
-.title{font-size:34px;font-weight:700;margin:0 0 18px}
-.bar{width:280px;height:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;margin:0 auto}
-.fill{height:100%;width:30%;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);animation:prog 2.4s ease-in-out infinite}
-@keyframes prog{0%{width:15%}100%{width:95%}}
-</style></head><body><div class="bg"></div><div class="card"><div class="badge">Playing Preview</div><div class="title">Magic UI</div><div class="bar"><div class="fill"></div></div></div></body></html>`
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09090b}
+video{width:100%;height:100%;object-fit:cover;display:block}
+</style></head><body><video src="${OCEAN_VIDEO_URL}" autoplay loop muted playsinline></video></body></html>`
 
 const HERO_VIDEO_DATA_URI = `data:text/html;charset=utf-8,${encodeURIComponent(HERO_IFRAME_HTML)}`
 
@@ -149,7 +143,7 @@ function AnimatedBeamPreview() {
   const beam = {
     containerRef,
     duration: 4,
-    pathWidth: 12,
+    pathWidth: 4,
     pathOpacity: 0.32,
     gradientStartColor: "#2563eb",
     gradientStopColor: "#0ea5e9",
@@ -289,28 +283,53 @@ function AnimatedThemeTogglerPreview({
 }
 
 function BacklightPreview() {
+  const coverPhoto = BLUR_FADE_PHOTOS[0]
+
   return (
-    <Backlight blur={38} className="w-full max-w-[540px]">
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/20 bg-neutral-950 shadow-2xl">
-        <motion.div
-          className="absolute -inset-1/2"
-          animate={{ rotate: [0, 360] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
-          style={{
-            background:
-              "conic-gradient(from 0deg, #ff3d71, #ffb800, #00e5ff, #7c3aed, #ff3d71)",
-          }}
-        />
-        <div className="relative z-10 flex size-full flex-col items-center justify-center bg-black/25 px-6 text-center backdrop-blur-[2px]">
-          <span className="text-xs font-semibold tracking-[0.3em] text-white/85 uppercase">
-            Dynamic Ambient Glow
-          </span>
-          <span className="mt-2 text-4xl font-bold tracking-tight text-white drop-shadow">
-            Backlight
-          </span>
+    <div className="relative w-full max-w-[540px]">
+      <Backlight blur={38} className="w-full">
+        <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-neutral-950">
+          <motion.div
+            className="absolute -inset-1/2"
+            animate={{ rotate: [0, 360] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+            style={{
+              background:
+                "conic-gradient(from 0deg, #ff3d71, #ffb800, #00e5ff, #7c3aed, #ff3d71)",
+            }}
+          />
         </div>
+      </Backlight>
+      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-2xl border border-white/20 shadow-2xl">
+        <Image
+          src={coverPhoto.src}
+          alt={coverPhoto.alt}
+          fill
+          unoptimized
+          loading="eager"
+          className="object-cover"
+        />
       </div>
-    </Backlight>
+    </div>
+  )
+}
+
+function DitherPreview() {
+  return (
+    <div className="bg-background relative isolate h-[500px] w-full max-w-[820px] overflow-hidden rounded-2xl border">
+      <Dither
+        pattern="horizon"
+        dotSize={5}
+        intensity={1.15}
+        speed={1.4}
+        colors={[
+          "var(--dither-low)",
+          "var(--dither-mid)",
+          "var(--dither-high)",
+        ]}
+        className="scale-110 [--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
+      />
+    </div>
   )
 }
 
@@ -347,7 +366,7 @@ function BlurFadePreview() {
 
 function BorderBeamPreview() {
   return (
-    <Card className="relative w-[420px] overflow-hidden border-2">
+    <Card className="relative w-[420px] overflow-hidden border">
       <CardHeader className="pb-3">
         <CardTitle className="text-2xl">Login</CardTitle>
         <CardDescription className="text-sm">
@@ -384,8 +403,8 @@ function BorderBeamPreview() {
       </CardFooter>
       <BorderBeam
         duration={3.4}
-        size={190}
-        borderWidth={4}
+        size={135}
+        borderWidth={2}
         colorFrom="#ff7b00"
         colorTo="#9c40ff"
       />
@@ -446,6 +465,14 @@ function CoolModePreview() {
 function HeroVideoDialogPreview() {
   return (
     <div className="relative w-full max-w-[680px]">
+      <video
+        src={OCEAN_VIDEO_URL}
+        preload="auto"
+        muted
+        playsInline
+        aria-hidden="true"
+        className="pointer-events-none fixed size-px opacity-0"
+      />
       <HeroVideoDialog
         className="block dark:hidden"
         animationStyle="from-center"
@@ -1321,6 +1348,9 @@ export const PREVIEW_OVERRIDES: Record<string, PreviewOverrideConfig> = {
   },
   "border-beam-demo": {
     render: () => <BorderBeamPreview />,
+  },
+  "dither-demo": {
+    render: () => <DitherPreview />,
   },
   "code-comparison-demo": {
     render: () => <CodeComparisonPreview />,
