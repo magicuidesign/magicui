@@ -1389,6 +1389,22 @@
       "type": "registry:ui"
     },
     {
+      "name": "image-comparison",
+      "title": "Image Comparison",
+      "description": "An interactive before-and-after comparison slider for images and UI panels with pointer drag, optional hover scrub, keyboard accessibility, and reduced-motion support.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/magicui/image-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "magic-card-demo",
       "title": "Magic Card Demo",
       "description": "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
@@ -4121,6 +4137,21 @@
       "files": [
         {
           "path": "registry/example/dither-shader-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "image-comparison-demo",
+      "title": "Image Comparison Demo",
+      "description": "Interactive before-and-after comparison slider revealing light and dark theme previews.",
+      "registryDependencies": [
+        "@magicui/image-comparison"
+      ],
+      "files": [
+        {
+          "path": "registry/example/image-comparison-demo.tsx",
           "type": "registry:example"
         }
       ],

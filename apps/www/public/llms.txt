@@ -42,6 +42,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Highlighter](https://magicui.design/docs/components/highlighter): A text highlighter that mimics the effect of a human-drawn marker stroke.
 - [Hyper Text](https://magicui.design/docs/components/hyper-text): A text animation that scrambles letters before revealing the final text.
 - [Icon Cloud](https://magicui.design/docs/components/icon-cloud): An interactive 3D tag cloud component
+- [Image Comparison](https://magicui.design/docs/components/image-comparison): An interactive before-and-after comparison slider for images and UI panels with pointer drag, optional hover scrub, keyboard accessibility, and reduced-motion support.
 - [Interactive Grid Pattern](https://magicui.design/docs/components/interactive-grid-pattern): A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 - [interactive-hover-button](https://magicui.design/docs/components/interactive-hover-button): The interactive-hover-button component.
 - [iPhone](https://magicui.design/docs/components/iphone): A mockup of the iPhone
@@ -265,6 +266,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Dither Pointer Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dither-pointer-demo.tsx): Example usage
 - [Dither Patterns Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dither-patterns-demo.tsx): Example usage
 - [Dither Shader Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dither-shader-demo.tsx): Example usage
+- [Image Comparison Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/image-comparison-demo.tsx): Example usage
 
 ## Optional
 

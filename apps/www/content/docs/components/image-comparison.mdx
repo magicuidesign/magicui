@@ -1,0 +1,178 @@
+---
+title: Image Comparison
+date: 2026-12-18
+description: An interactive before-and-after comparison slider for images and UI panels with pointer drag, optional hover scrub, keyboard accessibility, and reduced-motion support.
+author: magicui
+published: true
+---
+
+<ComponentPreview name="image-comparison-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/image-comparison
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the required dependencies.</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="image-comparison" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  ImageComparison,
+  ImageComparisonImage,
+  ImageComparisonLabel,
+  ImageComparisonSlider,
+} from "@/components/ui/image-comparison"
+```
+
+```tsx showLineNumbers
+<ImageComparison className="aspect-video w-full rounded-xl border">
+  <ImageComparisonImage src="/before.png" alt="Before" position="before" />
+  <ImageComparisonImage src="/after.png" alt="After" position="after" />
+  <ImageComparisonLabel position="before">Before</ImageComparisonLabel>
+  <ImageComparisonLabel position="after">After</ImageComparisonLabel>
+  <ImageComparisonSlider />
+</ImageComparison>
+```
+
+### Hover scrubbing
+
+Enable `enableHover` to follow the mouse cursor smoothly without requiring a click or drag. Touch dragging and keyboard controls remain active.
+
+```tsx showLineNumbers
+<ImageComparison enableHover className="aspect-video w-full rounded-xl border">
+  <ImageComparisonImage src="/before.png" alt="Before" position="before" />
+  <ImageComparisonImage src="/after.png" alt="After" position="after" />
+  <ImageComparisonSlider />
+</ImageComparison>
+```
+
+### Vertical orientation
+
+Set `orientation="vertical"` to compare content from top (`before`) to bottom (`after`).
+
+```tsx showLineNumbers
+<ImageComparison
+  orientation="vertical"
+  className="aspect-video w-full rounded-xl border"
+>
+  <ImageComparisonImage src="/before.png" alt="Before" position="before" />
+  <ImageComparisonImage src="/after.png" alt="After" position="after" />
+  <ImageComparisonLabel position="before">Before</ImageComparisonLabel>
+  <ImageComparisonLabel position="after">After</ImageComparisonLabel>
+  <ImageComparisonSlider />
+</ImageComparison>
+```
+
+### Comparing arbitrary UI content
+
+Use `ImageComparisonContent` instead of `ImageComparisonImage` to compare any React elements, such as Next.js `<Image />`, videos, or themed UI cards.
+
+```tsx showLineNumbers
+import {
+  ImageComparison,
+  ImageComparisonContent,
+  ImageComparisonSlider,
+} from "@/components/ui/image-comparison"
+
+export function CardComparison() {
+  return (
+    <ImageComparison className="aspect-video w-full rounded-xl border">
+      <ImageComparisonContent position="before">
+        {/* Before UI or <Image /> */}
+      </ImageComparisonContent>
+      <ImageComparisonContent position="after">
+        {/* After UI or <Image /> */}
+      </ImageComparisonContent>
+      <ImageComparisonSlider />
+    </ImageComparison>
+  )
+}
+```
+
+## Accessibility
+
+- `ImageComparisonSlider` implements the WAI-ARIA `slider` pattern (`role="slider"`, `aria-orientation`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext`).
+- Keyboard controls: `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown` adjust by `step` (default `5%`), `Shift + Arrow` and `PageUp` / `PageDown` adjust by `step * 2`, and `Home` / `End` jump to `0%` / `100%`.
+- Respects `prefers-reduced-motion`: disables spring interpolation and CSS handle transitions when reduced motion is enabled.
+
+## Props
+
+### ImageComparison
+
+| Prop               | Type                         | Default                                      | Description                                                        |
+| ------------------ | ---------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| `children`\*       | `ReactNode`                  | `-`                                          | Comparison layers, optional labels, and slider handle.             |
+| `className`        | `string`                     | `-`                                          | Additional classes applied to the root container.                  |
+| `defaultPosition`  | `number`                     | `50`                                         | Initial split percentage (`0`–`100`) in uncontrolled mode.         |
+| `position`         | `number`                     | `-`                                          | Controlled split percentage (`0`–`100`).                           |
+| `onPositionChange` | `(position: number) => void` | `-`                                          | Callback fired when the split percentage changes.                  |
+| `enableHover`      | `boolean`                    | `false`                                      | Allows scrubbing the divider on mouse hover without dragging.      |
+| `orientation`      | `"horizontal" \| "vertical"` | `"horizontal"`                               | Split direction for the comparison layers and slider.              |
+| `step`             | `number`                     | `5`                                          | Percentage step used for keyboard arrow navigation.                |
+| `springOptions`    | `SpringOptions`              | `{ stiffness: 320, damping: 32, mass: 0.4 }` | Motion spring configuration for click, keyboard, and hover motion. |
+| `ariaLabel`        | `string`                     | `"Image comparison slider"`                  | Accessible label applied to the slider handle.                     |
+
+### ImageComparisonImage
+
+| Prop         | Type                  | Default | Description                                        |
+| ------------ | --------------------- | ------- | -------------------------------------------------- |
+| `position`\* | `"before" \| "after"` | `-`     | Which side of the split the image occupies.        |
+| `alt`\*      | `string`              | `-`     | Descriptive alternative text for screen readers.   |
+| `className`  | `string`              | `-`     | Additional classes applied to the `<img>` element. |
+
+Accepts all standard `motion.img` attributes (`src`, `srcSet`, `loading`, etc.).
+
+### ImageComparisonContent
+
+| Prop         | Type                  | Default | Description                                        |
+| ------------ | --------------------- | ------- | -------------------------------------------------- |
+| `position`\* | `"before" \| "after"` | `-`     | Which side of the split the content occupies.      |
+| `className`  | `string`              | `-`     | Additional classes applied to the clipped wrapper. |
+
+### ImageComparisonSlider
+
+| Prop              | Type        | Default | Description                                                 |
+| ----------------- | ----------- | ------- | ----------------------------------------------------------- |
+| `children`        | `ReactNode` | `-`     | Custom handle element to replace the default circular knob. |
+| `className`       | `string`    | `-`     | Additional classes applied to the divider line.             |
+| `handleClassName` | `string`    | `-`     | Additional classes applied to the default handle knob.      |
+
+### ImageComparisonLabel
+
+| Prop         | Type                  | Default | Description                                                      |
+| ------------ | --------------------- | ------- | ---------------------------------------------------------------- |
+| `position`\* | `"before" \| "after"` | `-`     | Corner placement (`before` or `after`) with automatic edge fade. |
+| `className`  | `string`              | `-`     | Additional classes applied to the badge pill.                    |

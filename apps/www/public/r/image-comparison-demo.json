@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-comparison-demo",
+  "title": "Image Comparison Demo",
+  "description": "Interactive before-and-after comparison slider revealing light and dark theme previews.",
+  "registryDependencies": [
+    "@magicui/image-comparison"
+  ],
+  "files": [
+    {
+      "path": "registry/example/image-comparison-demo.tsx",
+      "content": "import {\n  ImageComparison,\n  ImageComparisonImage,\n  ImageComparisonLabel,\n  ImageComparisonSlider,\n} from \"@/registry/magicui/image-comparison\"\n\nexport default function ImageComparisonDemo() {\n  return (\n    <div className=\"w-full max-w-3xl\">\n      <ImageComparison\n        className=\"border-border aspect-video w-full rounded-xl border shadow-sm\"\n        ariaLabel=\"Compare light and dark theme previews\"\n      >\n        <ImageComparisonImage\n          src=\"https://startup-template-sage.vercel.app/hero-light.png\"\n          alt=\"Magic UI Startup Template in light mode\"\n          position=\"before\"\n        />\n        <ImageComparisonImage\n          src=\"https://startup-template-sage.vercel.app/hero-dark.png\"\n          alt=\"Magic UI Startup Template in dark mode\"\n          position=\"after\"\n        />\n        <ImageComparisonLabel position=\"before\">Light</ImageComparisonLabel>\n        <ImageComparisonLabel position=\"after\">Dark</ImageComparisonLabel>\n        <ImageComparisonSlider />\n      </ImageComparison>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
