@@ -1,4 +1,4 @@
-export const PREVIEW_CDN_BASE = "https://cdn.magicui.design/components/v1"
+export const PREVIEW_CDN_BASE = "https://cdn.magicui.design/components/v2"
 
 export const COMPONENT_PREVIEW_SLUGS = [
   "android",
@@ -83,10 +83,28 @@ export const COMPONENT_PREVIEW_SLUGS = [
 
 export type ComponentPreviewSlug = (typeof COMPONENT_PREVIEW_SLUGS)[number]
 
+/**
+ * Intentionally static design components whose gallery cards only need crisp
+ * light/dark WebP posters without mounting `<video>` elements.
+ */
+export const STATIC_COMPONENT_PREVIEWS = new Set<ComponentPreviewSlug>([
+  "avatar-circles",
+  "dotted-map",
+  "grid-pattern",
+  "hexagon-pattern",
+  "noise-texture",
+  "striped-pattern",
+  "tweet-card",
+])
+
 const COMPONENT_PREVIEW_SET = new Set<string>(COMPONENT_PREVIEW_SLUGS)
 
 export function hasComponentPreview(slug: string): boolean {
   return COMPONENT_PREVIEW_SET.has(slug)
+}
+
+export function isStaticComponentPreview(slug: string): boolean {
+  return STATIC_COMPONENT_PREVIEWS.has(slug as ComponentPreviewSlug)
 }
 
 export function getComponentPreviewUrls(slug: string) {

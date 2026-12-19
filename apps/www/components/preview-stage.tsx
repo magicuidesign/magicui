@@ -1,13 +1,23 @@
 "use client"
 
 import * as React from "react"
-import { useTheme } from "next-themes"
+import { ThemeProvider } from "next-themes"
 
-interface PreviewStageProps {
+export interface PreviewStageProps {
   theme: "light" | "dark"
   scrollable?: boolean
   extraScrollHeight?: boolean
+  armed?: boolean
+  fixedScale?: number
+  stageClassName?: string
   children: React.ReactNode
+}
+
+declare global {
+  interface Window {
+    __previewMount?: () => void
+    __previewRemount?: () => void
+  }
 }
 
 const STAGE_PADDING = 64
@@ -17,22 +27,67 @@ export function PreviewStage({
   theme,
   scrollable = false,
   extraScrollHeight = false,
+  armed = false,
+  fixedScale,
+  stageClassName,
   children,
 }: PreviewStageProps) {
-  const { setTheme } = useTheme()
   const contentRef = React.useRef<HTMLDivElement>(null)
-  const [scale, setScale] = React.useState(1)
-
-  React.useLayoutEffect(() => {
-    const root = document.documentElement
-    root.classList.remove("light", "dark")
-    root.classList.add(theme)
-    root.style.colorScheme = theme
-    setTheme(theme)
-  }, [theme, setTheme])
+  const [scale, setScale] = React.useState(fixedScale ?? 1)
+  const [isMounted, setIsMounted] = React.useState(!armed)
+  const [mountKey, setMountKey] = React.useState(0)
 
   React.useEffect(() => {
-    if (scrollable) {
+    const root = document.documentElement
+    const hadLight = root.classList.contains("light")
+    const hadDark = root.classList.contains("dark")
+    const prevColorScheme = root.style.colorScheme
+
+    const applyRootTheme = () => {
+      root.classList.remove("light", "dark")
+      root.classList.add(theme)
+      root.style.colorScheme = theme
+    }
+
+    // Apply immediately and again on the next frame so it wins over root
+    // ThemeProvider hydration without touching localStorage.
+    applyRootTheme()
+    const rafId = window.requestAnimationFrame(applyRootTheme)
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      root.classList.remove("light", "dark")
+      if (hadLight) {
+        root.classList.add("light")
+      }
+      if (hadDark) {
+        root.classList.add("dark")
+      }
+      root.style.colorScheme = prevColorScheme
+    }
+  }, [theme])
+
+  React.useEffect(() => {
+    const triggerMount = () => {
+      setIsMounted(true)
+      setMountKey((prev) => prev + 1)
+    }
+
+    window.__previewMount = triggerMount
+    window.__previewRemount = triggerMount
+
+    return () => {
+      if (window.__previewMount === triggerMount) {
+        window.__previewMount = undefined
+      }
+      if (window.__previewRemount === triggerMount) {
+        window.__previewRemount = undefined
+      }
+    }
+  }, [])
+
+  React.useEffect(() => {
+    if (scrollable || !isMounted || typeof fixedScale === "number") {
       return
     }
 
@@ -66,44 +121,67 @@ export function PreviewStage({
       observer.disconnect()
       window.removeEventListener("resize", updateScale)
     }
-  }, [scrollable])
+  }, [scrollable, isMounted, fixedScale])
 
-  if (scrollable) {
-    return (
-      <div
-        data-preview-stage="scrollable"
-        className={
-          extraScrollHeight
-            ? "bg-background relative min-h-[260vh] w-full"
-            : "bg-background relative min-h-screen w-full"
-        }
-      >
-        {extraScrollHeight ? (
-          <div className="sticky top-0 flex h-screen w-full items-center justify-center p-8">
-            <React.Suspense fallback={null}>{children}</React.Suspense>
-          </div>
-        ) : (
-          <React.Suspense fallback={null}>{children}</React.Suspense>
-        )}
-      </div>
-    )
-  }
+  const effectiveScale = typeof fixedScale === "number" ? fixedScale : scale
+
+  const renderedChildren = isMounted ? (
+    <React.Fragment key={mountKey}>
+      <React.Suspense fallback={null}>{children}</React.Suspense>
+    </React.Fragment>
+  ) : null
 
   return (
-    <div
-      data-preview-stage="centered"
-      className="bg-background relative flex h-screen w-screen items-center justify-center overflow-hidden p-8"
+    <ThemeProvider
+      attribute="class"
+      forcedTheme={theme}
+      enableSystem={false}
+      disableTransitionOnChange
+      storageKey="__magicui_preview_isolated__"
     >
-      <div
-        ref={contentRef}
-        className="flex w-full max-w-[896px] items-center justify-center"
-        style={{
-          transform: scale < 1 ? `scale(${scale})` : undefined,
-          transformOrigin: "center center",
-        }}
-      >
-        <React.Suspense fallback={null}>{children}</React.Suspense>
-      </div>
-    </div>
+      {scrollable ? (
+        <div
+          data-preview-stage="scrollable"
+          data-preview-armed={isMounted ? "mounted" : "waiting"}
+          style={{ colorScheme: theme }}
+          className={
+            extraScrollHeight
+              ? `${theme} bg-background text-foreground relative min-h-[260vh] w-full ${stageClassName ?? ""}`
+              : `${theme} bg-background text-foreground relative min-h-screen w-full ${stageClassName ?? ""}`
+          }
+        >
+          {extraScrollHeight ? (
+            <div className="sticky top-0 flex h-screen w-full items-center justify-center p-8">
+              {renderedChildren}
+            </div>
+          ) : (
+            renderedChildren
+          )}
+        </div>
+      ) : (
+        <div
+          data-preview-stage="centered"
+          data-preview-armed={isMounted ? "mounted" : "waiting"}
+          style={{ colorScheme: theme }}
+          className={`${theme} bg-background text-foreground relative flex h-screen w-screen items-center justify-center overflow-hidden p-8 ${stageClassName ?? ""}`}
+        >
+          <div
+            ref={contentRef}
+            className={
+              typeof fixedScale === "number"
+                ? "flex items-center justify-center"
+                : "flex w-full max-w-[896px] items-center justify-center"
+            }
+            style={{
+              transform:
+                effectiveScale !== 1 ? `scale(${effectiveScale})` : undefined,
+              transformOrigin: "center center",
+            }}
+          >
+            {renderedChildren}
+          </div>
+        </div>
+      )}
+    </ThemeProvider>
   )
 }

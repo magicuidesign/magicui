@@ -1,4 +1,7 @@
-import { hasComponentPreview } from "@/config/component-previews"
+import {
+  hasComponentPreview,
+  isStaticComponentPreview,
+} from "@/config/component-previews"
 import { source } from "@/lib/source"
 import { ComponentPreviewCard } from "@/components/component-preview-card"
 
@@ -34,6 +37,7 @@ export function ComponentsList() {
             slug={slug}
             description={description}
             hasPreview={hasComponentPreview(slug)}
+            isStatic={isStaticComponentPreview(slug)}
           />
         )
       })}
