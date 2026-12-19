@@ -1,0 +1,132 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "America/New_York",
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "semanticCommitScope": "deps",
+  "separateMajorMinor": true,
+  "platformAutomerge": false,
+  "automerge": false,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "ignoreTests": false,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    {
+      "description": "Use ci(deps) Conventional Commits, monthly schedule, and single group for GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "deps",
+      "schedule": ["before 6am on the first day of the month"],
+      "groupName": "github-actions"
+    },
+    {
+      "description": "Ignore Node and pnpm engines constraints so CI and workspace requirements stay aligned",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "description": "Ignore runtime tool versions in GitHub Actions inputs (node-version, pnpm version) so workflow pins stay aligned with .nvmrc and packageManager",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "enabled": false
+    },
+    {
+      "description": "Group all other npm minor and patch updates into one weekly PR",
+      "matchManagers": ["npm"],
+      "matchDepTypes": [
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "minor-and-patch"
+    },
+    {
+      "description": "Group Next.js packages together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["next", "eslint-config-next", "/^@next\\//"],
+      "groupName": "next"
+    },
+    {
+      "description": "Group React packages and type definitions together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ],
+      "groupName": "react"
+    },
+    {
+      "description": "Group Radix UI packages together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^@radix-ui\\//"],
+      "groupName": "radix"
+    },
+    {
+      "description": "Group Tailwind CSS ecosystem packages together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "tailwindcss",
+        "/^@tailwindcss\\//",
+        "prettier-plugin-tailwindcss",
+        "tailwind-merge",
+        "tw-animate-css"
+      ],
+      "groupName": "tailwind"
+    },
+    {
+      "description": "Group Fumadocs packages together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^fumadocs-/"],
+      "groupName": "fumadocs"
+    },
+    {
+      "description": "Group Shiki and rehype-pretty-code packages together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["shiki", "/^@shikijs\\//", "rehype-pretty-code"],
+      "groupName": "shiki"
+    },
+    {
+      "description": "Group Commitlint packages together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^@commitlint\\//"],
+      "groupName": "commitlint"
+    },
+    {
+      "description": "Merge non-major updates after reported checks pass",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Keep major updates on separate branches and require human review",
+      "matchUpdateTypes": ["major"],
+      "additionalBranchPrefix": "major-",
+      "commitMessageSuffix": "(major)",
+      "automerge": false
+    },
+    {
+      "description": "Keep packageManager updates standalone without automerge so CI pnpm version pins stay in sync",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["packageManager"],
+      "groupName": null,
+      "automerge": false
+    }
+  ],
+  "enabledManagers": ["npm", "github-actions"]
+}
