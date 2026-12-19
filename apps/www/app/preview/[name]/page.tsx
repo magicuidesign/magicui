@@ -5,7 +5,7 @@ import { PreviewStage } from "@/components/preview-stage"
 import { Index } from "@/registry/__index__"
 
 import { PreviewContent } from "./preview-overrides"
-import { PREVIEW_STAGE_CONFIG } from "./preview-stage-config"
+import { BLUR_FADE_PHOTOS, PREVIEW_STAGE_CONFIG } from "./preview-stage-config"
 
 export const metadata: Metadata = {
   robots: {
@@ -65,6 +65,11 @@ export default async function PreviewPage({
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      {!useRaw &&
+        name === "blur-fade-demo" &&
+        BLUR_FADE_PHOTOS.map(({ src }) => (
+          <link key={src} rel="preload" as="image" href={src} />
+        ))}
       <PreviewStage
         theme={theme}
         scrollable={scrollable}

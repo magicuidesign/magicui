@@ -1,4 +1,4 @@
-export const PREVIEW_CDN_BASE = "https://cdn.magicui.design/components/v2"
+const PREVIEW_CDN_BASE = "https://cdn.magicui.design"
 
 export const COMPONENT_PREVIEW_SLUGS = [
   "android",
@@ -107,8 +107,14 @@ export function isStaticComponentPreview(slug: string): boolean {
   return STATIC_COMPONENT_PREVIEWS.has(slug as ComponentPreviewSlug)
 }
 
+export function getComponentPreviewPrefix(slug: string) {
+  return slug === "blur-fade" || slug === "animated-beam"
+    ? "components/v3"
+    : "components/v2"
+}
+
 export function getComponentPreviewUrls(slug: string) {
-  const base = `${PREVIEW_CDN_BASE}/${slug}`
+  const base = `${PREVIEW_CDN_BASE}/${getComponentPreviewPrefix(slug)}/${slug}`
   return {
     light: {
       mp4: `${base}/light.mp4`,

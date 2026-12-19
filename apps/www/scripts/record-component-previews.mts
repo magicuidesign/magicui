@@ -5,7 +5,10 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { promisify } from "node:util"
 
-import { isStaticComponentPreview } from "../config/component-previews"
+import {
+  getComponentPreviewPrefix,
+  isStaticComponentPreview,
+} from "../config/component-previews"
 
 const execFileAsync = promisify(execFile)
 
@@ -228,10 +231,7 @@ function getR2UploadConfig(): R2UploadConfig {
   const mcpUrl = process.env.R2_MCP_URL?.trim() ?? ""
   const accountId = process.env.R2_ACCOUNT_ID?.trim() ?? ""
   const bucket = process.env.R2_BUCKET?.trim() ?? ""
-  const prefix = (process.env.R2_PREFIX?.trim() || "components/v2").replace(
-    /^\/+|\/+$/g,
-    ""
-  )
+  const prefix = (process.env.R2_PREFIX?.trim() ?? "").replace(/^\/+|\/+$/g, "")
   const cdnBase = (
     process.env.PREVIEW_CDN_BASE?.trim() || "https://cdn.magicui.design"
   ).replace(/\/$/, "")
@@ -1980,17 +1980,18 @@ async function main() {
     }
 
     console.log(
-      `Uploading ${uploadTargets.length} validated components (${uploadTargets.length * 6} files) to R2 bucket "${r2Config.bucket}" under "${r2Config.prefix}"...`
+      `Uploading ${uploadTargets.length} validated components (${uploadTargets.length * 6} files) to R2 bucket "${r2Config.bucket}"...`
     )
     const mcp = new CloudflareMcpClient(r2Config)
     try {
       await mcp.connect()
       for (let i = 0; i < uploadTargets.length; i++) {
         const target = uploadTargets[i]
+        const prefix = r2Config.prefix || getComponentPreviewPrefix(target.slug)
         const items = getComponentUploadItems(
           target.slug,
           path.join(options.outDir, target.slug),
-          r2Config.prefix
+          prefix
         )
         let uploaded = false
         for (let attempt = 1; attempt <= 3 && !uploaded; attempt++) {
@@ -2008,7 +2009,7 @@ async function main() {
           }
         }
         console.log(
-          `[upload ${i + 1}/${uploadTargets.length}] ${r2Config.cdnBase}/${r2Config.prefix}/${target.slug}/{light,dark}.{mp4,webm,webp}`
+          `[upload ${i + 1}/${uploadTargets.length}] ${r2Config.cdnBase}/${prefix}/${target.slug}/{light,dark}.{mp4,webm,webp}`
         )
       }
     } finally {

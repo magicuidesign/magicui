@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { ArrowRightIcon } from "@radix-ui/react-icons"
 import { motion } from "motion/react"
 
@@ -18,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Icons } from "@/components/icons"
 import { Android } from "@/registry/magicui/android"
 import { AnimatedBeam } from "@/registry/magicui/animated-beam"
 import { AnimatedCircularProgressBar } from "@/registry/magicui/animated-circular-progress-bar"
@@ -75,6 +77,8 @@ import { TypingAnimation } from "@/registry/magicui/typing-animation"
 import { VideoText } from "@/registry/magicui/video-text"
 import { WordRotate } from "@/registry/magicui/word-rotate"
 
+import { BLUR_FADE_PHOTOS } from "./preview-stage-config"
+
 export type PreviewTheme = "light" | "dark"
 
 export interface PreviewContentProps {
@@ -120,12 +124,12 @@ const HERO_VIDEO_DATA_URI = `data:text/html;charset=utf-8,${encodeURIComponent(H
 
 const BeamCircle = React.forwardRef<
   HTMLDivElement,
-  { className?: string; children?: React.ReactNode }
+  { className?: string; children: React.ReactNode }
 >(({ className, children }, ref) => (
   <div
     ref={ref}
     className={cn(
-      "z-10 flex size-14 items-center justify-center rounded-full border-2 border-neutral-200 bg-white p-3 text-neutral-900 shadow-md dark:border-neutral-700 dark:bg-neutral-900 dark:text-white",
+      "z-10 flex size-28 items-center justify-center rounded-full border-2 border-neutral-200 bg-white text-neutral-950 shadow-md dark:border-neutral-600",
       className
     )}
   >
@@ -136,138 +140,53 @@ BeamCircle.displayName = "BeamCircle"
 
 function AnimatedBeamPreview() {
   const containerRef = React.useRef<HTMLDivElement>(null)
-  const div1Ref = React.useRef<HTMLDivElement>(null)
-  const div2Ref = React.useRef<HTMLDivElement>(null)
-  const div3Ref = React.useRef<HTMLDivElement>(null)
-  const div4Ref = React.useRef<HTMLDivElement>(null)
-  const div5Ref = React.useRef<HTMLDivElement>(null)
-  const div6Ref = React.useRef<HTMLDivElement>(null)
-  const div7Ref = React.useRef<HTMLDivElement>(null)
+  const drive = React.useRef<HTMLDivElement>(null)
+  const notion = React.useRef<HTMLDivElement>(null)
+  const github = React.useRef<HTMLDivElement>(null)
+  const assistant = React.useRef<HTMLDivElement>(null)
+  const user = React.useRef<HTMLDivElement>(null)
+
+  const beam = {
+    containerRef,
+    duration: 4,
+    pathWidth: 12,
+    pathOpacity: 0.32,
+    gradientStartColor: "#2563eb",
+    gradientStopColor: "#0ea5e9",
+  }
 
   return (
     <div
       ref={containerRef}
-      className="relative flex h-[380px] w-full max-w-[840px] items-center justify-center overflow-hidden p-8"
+      className="relative flex h-[460px] w-full max-w-[780px] items-center justify-between"
     >
-      <div className="flex size-full max-h-[330px] max-w-[740px] flex-col items-stretch justify-between gap-10">
-        <div className="flex flex-row items-center justify-between">
-          <BeamCircle ref={div1Ref}>
-            <span className="text-base font-bold text-blue-600 dark:text-blue-400">
-              G
-            </span>
-          </BeamCircle>
-          <BeamCircle ref={div5Ref}>
-            <span className="text-base font-bold text-emerald-600 dark:text-emerald-400">
-              D
-            </span>
-          </BeamCircle>
-        </div>
-        <div className="flex flex-row items-center justify-between">
-          <BeamCircle ref={div2Ref}>
-            <span className="text-base font-bold">N</span>
-          </BeamCircle>
-          <BeamCircle
-            ref={div4Ref}
-            className="size-20 border-violet-500/60 shadow-lg"
-          >
-            <span className="bg-linear-to-br from-amber-500 to-violet-600 bg-clip-text text-xl font-extrabold text-transparent">
-              AI
-            </span>
-          </BeamCircle>
-          <BeamCircle ref={div6Ref}>
-            <span className="text-base font-bold text-orange-500">Z</span>
-          </BeamCircle>
-        </div>
-        <div className="flex flex-row items-center justify-between">
-          <BeamCircle ref={div3Ref}>
-            <span className="text-base font-bold text-green-600 dark:text-green-400">
-              W
-            </span>
-          </BeamCircle>
-          <BeamCircle ref={div7Ref}>
-            <span className="text-base font-bold text-pink-600 dark:text-pink-400">
-              M
-            </span>
-          </BeamCircle>
-        </div>
+      <div className="flex h-full flex-col justify-between">
+        <BeamCircle ref={drive}>
+          <Icons.googleDrive aria-label="Google Drive" className="size-16" />
+        </BeamCircle>
+        <BeamCircle ref={notion}>
+          <Icons.notion aria-label="Notion" className="size-16" />
+        </BeamCircle>
+        <BeamCircle ref={github}>
+          <Icons.gitHub aria-label="GitHub" className="size-16" />
+        </BeamCircle>
       </div>
-
+      <BeamCircle ref={assistant} className="size-36 shadow-lg">
+        <Icons.openai aria-label="OpenAI" className="size-24 fill-current" />
+      </BeamCircle>
+      <BeamCircle ref={user}>
+        <Icons.user aria-label="User" className="size-16" />
+      </BeamCircle>
+      <AnimatedBeam {...beam} fromRef={user} toRef={assistant} reverse />
+      <AnimatedBeam {...beam} fromRef={drive} toRef={assistant} delay={0.65} />
+      <AnimatedBeam {...beam} fromRef={notion} toRef={assistant} delay={1.4} />
+      <AnimatedBeam {...beam} fromRef={github} toRef={assistant} delay={2.15} />
       <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div1Ref}
-        toRef={div4Ref}
-        curvature={-75}
-        endYOffset={-10}
-        duration={2}
-        delay={0}
-        pathWidth={13}
-        pathOpacity={0.18}
-        gradientStartColor="#ff7b00"
-        gradientStopColor="#7c3aed"
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div2Ref}
-        toRef={div4Ref}
-        duration={2}
-        delay={0.66}
-        pathWidth={13}
-        pathOpacity={0.18}
-        gradientStartColor="#06b6d4"
-        gradientStopColor="#7c3aed"
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div3Ref}
-        toRef={div4Ref}
-        curvature={75}
-        endYOffset={10}
-        duration={2}
-        delay={1.33}
-        pathWidth={13}
-        pathOpacity={0.18}
-        gradientStartColor="#10b981"
-        gradientStopColor="#3b82f6"
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div5Ref}
-        toRef={div4Ref}
-        curvature={-75}
-        endYOffset={-10}
-        duration={2}
-        delay={0.33}
-        pathWidth={13}
-        pathOpacity={0.18}
-        gradientStartColor="#f43f5e"
-        gradientStopColor="#8b5cf6"
-        reverse
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div6Ref}
-        toRef={div4Ref}
-        duration={2}
-        delay={1}
-        pathWidth={13}
-        pathOpacity={0.18}
-        gradientStartColor="#f59e0b"
-        gradientStopColor="#ec4899"
-        reverse
-      />
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={div7Ref}
-        toRef={div4Ref}
-        curvature={75}
-        endYOffset={10}
-        duration={2}
-        delay={1.66}
-        pathWidth={13}
-        pathOpacity={0.18}
-        gradientStartColor="#3b82f6"
-        gradientStopColor="#ec4899"
-        reverse
+        {...beam}
+        fromRef={assistant}
+        toRef={user}
+        pathOpacity={0}
+        delay={2.45}
       />
     </div>
   )
@@ -395,70 +314,31 @@ function BacklightPreview() {
   )
 }
 
-const BLUR_FADE_CARDS = [
-  {
-    id: "bf-1",
-    title: "Aurora",
-    tag: "Motion",
-    gradient: "from-violet-600 via-fuchsia-500 to-pink-500",
-    aspect: "h-44",
-  },
-  {
-    id: "bf-2",
-    title: "Ocean",
-    tag: "Shaders",
-    gradient: "from-cyan-500 via-blue-600 to-indigo-700",
-    aspect: "h-32",
-  },
-  {
-    id: "bf-3",
-    title: "Sunset",
-    tag: "Effects",
-    gradient: "from-amber-400 via-orange-500 to-rose-600",
-    aspect: "h-36",
-  },
-  {
-    id: "bf-4",
-    title: "Emerald",
-    tag: "Canvas",
-    gradient: "from-emerald-400 via-teal-500 to-cyan-600",
-    aspect: "h-44",
-  },
-  {
-    id: "bf-5",
-    title: "Prism",
-    tag: "Layout",
-    gradient: "from-indigo-500 via-purple-500 to-pink-500",
-    aspect: "h-36",
-  },
-  {
-    id: "bf-6",
-    title: "Solar",
-    tag: "UI",
-    gradient: "from-rose-500 via-red-500 to-amber-500",
-    aspect: "h-32",
-  },
-]
-
 function BlurFadePreview() {
   return (
-    <div className="grid w-full max-w-[740px] grid-cols-3 gap-4">
-      {BLUR_FADE_CARDS.map((card, idx) => (
-        <BlurFade key={card.id} delay={0.18 + idx * 0.24} duration={0.55}>
-          <div
-            className={cn(
-              "relative flex w-full flex-col justify-end overflow-hidden rounded-xl bg-linear-to-br p-4 text-white shadow-md",
-              card.gradient,
-              card.aspect
-            )}
-          >
-            <span className="text-[11px] font-medium tracking-wider text-white/80 uppercase">
-              {card.tag}
-            </span>
-            <span className="text-lg font-bold tracking-tight">
-              {card.title}
-            </span>
-          </div>
+    <div className="grid h-[476px] w-full max-w-[800px] grid-flow-dense grid-cols-3 grid-rows-5 gap-4">
+      {BLUR_FADE_PHOTOS.map(({ src, alt }, index) => (
+        <BlurFade
+          key={src}
+          className={cn(
+            "relative overflow-hidden rounded-2xl",
+            index % 2 === 0 ? "row-span-3" : "row-span-2"
+          )}
+          style={{ gridColumn: (index % 3) + 1 }}
+          delay={index * 0.32}
+          duration={0.85}
+          blur="16px"
+          direction="up"
+          offset={22}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            unoptimized
+            loading="eager"
+            className="object-cover"
+          />
         </BlurFade>
       ))}
     </div>
