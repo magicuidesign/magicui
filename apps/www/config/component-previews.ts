@@ -107,19 +107,19 @@ export function isStaticComponentPreview(slug: string): boolean {
   return STATIC_COMPONENT_PREVIEWS.has(slug as ComponentPreviewSlug)
 }
 
-const V4_COMPONENT_PREVIEWS = new Set<string>([
-  "animated-beam",
-  "backlight",
-  "border-beam",
-  "dither",
-  "hero-video-dialog",
+const PREVIEW_VERSIONS = new Map<string, number>([
+  ["animated-beam", 4],
+  ["backlight", 4],
+  ["blur-fade", 3],
+  ["border-beam", 4],
+  ["dither", 4],
+  ["hero-video-dialog", 4],
+  ["scroll-progress", 5],
+  ["shine-border", 5],
 ])
 
 export function getComponentPreviewPrefix(slug: string) {
-  if (V4_COMPONENT_PREVIEWS.has(slug)) {
-    return "components/v4"
-  }
-  return slug === "blur-fade" ? "components/v3" : "components/v2"
+  return `components/v${PREVIEW_VERSIONS.get(slug) ?? 2}`
 }
 
 export function getComponentPreviewUrls(slug: string) {

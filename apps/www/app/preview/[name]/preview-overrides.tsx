@@ -748,7 +748,7 @@ function ScrollProgressPreview() {
           <span>Showcase</span>
         </div>
       </div>
-      <ScrollProgress className="top-14 h-2" />
+      <ScrollProgress className="top-14 h-[3px]" />
       <div className="mx-auto flex max-w-2xl flex-col gap-5 px-8 pt-8 pb-16">
         <span className="text-xs font-semibold tracking-[0.25em] text-indigo-600 uppercase dark:text-indigo-400">
           Scroll Progress Indicator
@@ -1175,7 +1175,7 @@ function ShineBorderPreview() {
   return (
     <Card className="relative w-[420px] overflow-hidden">
       <ShineBorder
-        borderWidth={4}
+        borderWidth={2}
         duration={4}
         shineColor={["#7c3aed", "#ec4899", "#f59e0b"]}
       />
