@@ -1243,6 +1243,12 @@ export const ui: Registry["items"] = [
         animation: "none",
         "mix-blend-mode": "normal",
       },
+      'html[data-magicui-theme-vt="active"]::view-transition-group(root)': {
+        "animation-duration": "var(--magicui-theme-toggle-vt-duration)",
+      },
+      'html[data-magicui-theme-vt="active"]::view-transition-new(root)': {
+        "clip-path": "var(--magicui-theme-vt-clip-from)",
+      },
     },
   },
   {

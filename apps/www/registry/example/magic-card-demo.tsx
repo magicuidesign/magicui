@@ -1,5 +1,6 @@
 "use client"
 
+import { useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -15,12 +16,22 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { MagicCard } from "@/registry/magicui/magic-card"
 
+const emptySubscribe = () => () => {}
+
 export default function MagicCardDemo() {
-  const { theme } = useTheme()
+  const { resolvedTheme } = useTheme()
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+
   return (
     <Card className="w-full max-w-sm border-none p-0 shadow-none">
       <MagicCard
-        gradientColor={theme === "dark" ? "#262626" : "#D9D9D955"}
+        gradientColor={
+          mounted && resolvedTheme === "dark" ? "#262626" : "#D9D9D955"
+        }
         className="p-0"
       >
         <CardHeader className="border-border border-b p-4 [.border-b]:pb-4">
@@ -44,7 +55,9 @@ export default function MagicCardDemo() {
           </form>
         </CardContent>
         <CardFooter className="border-border border-t p-4 [.border-t]:pt-4">
-          <Button className="w-full">Sign In</Button>
+          <Button type="button" className="w-full">
+            Sign In
+          </Button>
         </CardFooter>
       </MagicCard>
     </Card>
