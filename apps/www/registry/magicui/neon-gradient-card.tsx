@@ -132,11 +132,11 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
           "before:absolute before:-top-(--border-size) before:-left-(--border-size) before:-z-10 before:block",
           "before:h-(--pseudo-element-height) before:w-(--pseudo-element-width) before:rounded-(--border-radius) before:content-['']",
           "before:bg-[linear-gradient(0deg,var(--neon-first-color),var(--neon-second-color))] before:bg-size-[100%_200%]",
-          "before:animate-background-position-spin",
+          "before:animate-background-position-spin motion-reduce:before:animate-none",
           "after:absolute after:-top-(--border-size) after:-left-(--border-size) after:-z-10 after:block",
           "after:h-(--pseudo-element-height) after:w-(--pseudo-element-width) after:rounded-(--border-radius) after:blur-(--after-blur) after:content-['']",
           "after:bg-[linear-gradient(0deg,var(--neon-first-color),var(--neon-second-color))] after:bg-size-[100%_200%] after:opacity-80",
-          "after:animate-background-position-spin",
+          "after:animate-background-position-spin motion-reduce:after:animate-none",
           "dark:bg-neutral-900",
           "wrap-break-word"
         )}
