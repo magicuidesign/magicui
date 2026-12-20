@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-glow",
+  "title": "Animated Beam Glow",
+  "description": "Layer a wide, blurred beam under a thin one.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-glow.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamGlow() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const beam = {\n    containerRef,\n    fromRef,\n    toRef,\n    curvature: 64,\n    duration: 2.8,\n    gradientStartColor: \"#22d3ee\",\n    gradientStopColor: \"#8b5cf6\",\n  }\n\n  return (\n    <div\n      className=\"relative flex h-36 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        {...beam}\n        className=\"blur-sm\"\n        pathWidth={10}\n        pathOpacity={0}\n      />\n      <AnimatedBeam\n        {...beam}\n        pathWidth={2}\n        pathColor=\"currentColor\"\n        pathOpacity={0.18}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
