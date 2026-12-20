@@ -148,7 +148,7 @@ export function ImageComparison({
     }
     const clamped = clampPosition(position)
     targetPositionRef.current = clamped
-    if (shouldReduceMotion) {
+    if (isDraggingRef.current || shouldReduceMotion) {
       motionPosition.jump(clamped)
       return
     }
@@ -163,6 +163,10 @@ export function ImageComparison({
   const updatePosition = useCallback(
     (nextPosition: number, immediate = false) => {
       const clamped = clampPosition(nextPosition)
+      if (isControlled) {
+        onPositionChange?.(clamped)
+        return
+      }
       targetPositionRef.current = clamped
 
       if (immediate || shouldReduceMotion) {
@@ -171,12 +175,9 @@ export function ImageComparison({
         motionPosition.set(clamped)
       }
 
-      if (!isControlled) {
-        setInternalPosition((prev) =>
-          Math.round(prev) === Math.round(clamped) ? prev : clamped
-        )
-      }
-
+      setInternalPosition((prev) =>
+        Math.round(prev) === Math.round(clamped) ? prev : clamped
+      )
       onPositionChange?.(clamped)
     },
     [isControlled, motionPosition, onPositionChange, shouldReduceMotion]
