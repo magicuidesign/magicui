@@ -3,6 +3,7 @@ import React, { useId } from "react"
 import { cn } from "@/lib/utils"
 
 interface StripedPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Line direction. */
   direction?: "left" | "right"
 }
 

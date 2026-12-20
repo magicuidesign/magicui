@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { NextResponse, type NextRequest } from "next/server"
 
-import { replaceComponentSource } from "@/lib/docs"
+import { getDocsMarkdown } from "@/lib/docs"
 import { source } from "@/lib/source"
 
 export const revalidate = false
@@ -17,10 +17,7 @@ export async function GET(
     notFound()
   }
 
-  let mdx = await page.data.getText("raw")
-
-  // Replace component tags with actual source code
-  mdx = await replaceComponentSource(mdx)
+  const mdx = await getDocsMarkdown(await page.data.getText("raw"))
 
   return new NextResponse(mdx, {
     headers: {

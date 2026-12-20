@@ -121,14 +121,7 @@ Pass `theme` and `onThemeChange` to keep `useTheme()` subscribers in sync on tog
 
 `AnimatedThemeToggler` also accepts all standard `button` props.
 
-| Prop            | Type                                 | Default    | Description                                                                         |
-| --------------- | ------------------------------------ | ---------- | ----------------------------------------------------------------------------------- |
-| `className`     | `string`                             | —          | Additional classes for the button                                                   |
-| `duration`      | `number`                             | `400`      | Duration of the theme transition animation in milliseconds                          |
-| `variant`       | `TransitionVariant`                  | `"circle"` | Shape used for the view-transition clip-path reveal                                 |
-| `fromCenter`    | `boolean`                            | `false`    | If true, the clip expands from the viewport center instead of the button            |
-| `theme`         | `"light" \| "dark"`                  | —          | Controlled theme value. When set, the parent owns persistence (e.g. `next-themes`). |
-| `onThemeChange` | `(theme: "light" \| "dark") => void` | —          | Called on toggle. Pair with `theme` for controlled usage.                           |
+<PropsTable name="animated-theme-toggler.AnimatedThemeToggler" />
 
 Export `TransitionVariant` from the same module when you need typed props or menus. When `prefers-reduced-motion: reduce` is enabled or the View Transitions API is unsupported, the theme toggles immediately without animation.
 

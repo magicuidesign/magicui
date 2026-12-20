@@ -31,8 +31,11 @@ type MotionElementType = Extract<
 
 interface LineShadowTextProps
   extends Omit<HTMLAttributes<HTMLElement>, keyof MotionProps>, MotionProps {
+  /** The text to display with shadow effect. */
   children: string
+  /** The color of the shadow effect. */
   shadowColor?: string
+  /** The HTML element to render the text as. */
   as?: MotionElementType
 }
 

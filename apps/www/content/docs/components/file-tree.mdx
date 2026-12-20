@@ -71,48 +71,20 @@ When you pass `elements` and omit `children`, the tree is rendered from data and
 
 ### Tree
 
-| Prop                   | Type                                        | Default     | Description                                                           |
-| ---------------------- | ------------------------------------------- | ----------- | --------------------------------------------------------------------- |
-| `initialSelectedId`    | `string`                                    | `-`         | The ID of the initially selected item.                                |
-| `indicator`            | `boolean`                                   | `true`      | Whether to show the tree indicator line.                              |
-| `elements`             | `TreeViewElement[]`                         | `-`         | An array of tree view elements to render when `children` are omitted. |
-| `initialExpandedItems` | `string[]`                                  | `-`         | An array of IDs for items that should be initially expanded.          |
-| `openIcon`             | `React.ReactNode`                           | `-`         | Custom icon for open folders.                                         |
-| `closeIcon`            | `React.ReactNode`                           | `-`         | Custom icon for closed folders.                                       |
-| `sort`                 | `"default" \| "none" \| ((a, b) => number)` | `"default"` | Sorting mode used for data-driven trees rendered from `elements`.     |
-| `dir`                  | `"rtl" \| "ltr"`                            | `"ltr"`     | The text direction of the tree.                                       |
+<PropsTable name="file-tree.Tree" />
 
 ### TreeViewElement
 
-| Prop           | Type                 | Default  | Description                                           |
-| -------------- | -------------------- | -------- | ----------------------------------------------------- |
-| `id`           | `string`             | Required | A unique identifier for the node.                     |
-| `name`         | `string`             | Required | The label rendered for the node in data-driven mode.  |
-| `type`         | `"file" \| "folder"` | `-`      | Explicit node type. Use `"folder"` for empty folders. |
-| `isSelectable` | `boolean`            | `true`   | Whether the node can be selected.                     |
-| `children`     | `TreeViewElement[]`  | `-`      | Child nodes for folders.                              |
+<PropsTable name="file-tree.TreeViewElement" />
 
 ### Folder
 
-| Prop           | Type      | Default  | Description                               |
-| -------------- | --------- | -------- | ----------------------------------------- |
-| `element`      | `string`  | Required | The name of the folder.                   |
-| `value`        | `string`  | Required | The unique identifier for the folder.     |
-| `isSelectable` | `boolean` | `true`   | Whether the folder can be selected.       |
-| `isSelect`     | `boolean` | `-`      | Whether the folder is currently selected. |
+<PropsTable name="file-tree.Folder" />
 
 ### File
 
-| Prop           | Type              | Default  | Description                             |
-| -------------- | ----------------- | -------- | --------------------------------------- |
-| `value`        | `string`          | Required | The unique identifier for the file.     |
-| `isSelectable` | `boolean`         | `true`   | Whether the file can be selected.       |
-| `isSelect`     | `boolean`         | `-`      | Whether the file is currently selected. |
-| `fileIcon`     | `React.ReactNode` | `-`      | Custom icon for the file.               |
+<PropsTable name="file-tree.File" />
 
 ### CollapseButton
 
-| Prop        | Type                | Default  | Description                                |
-| ----------- | ------------------- | -------- | ------------------------------------------ |
-| `elements`  | `TreeViewElement[]` | Required | An array of tree view elements to control. |
-| `expandAll` | `boolean`           | `false`  | Whether to expand all elements initially.  |
+<PropsTable name="file-tree.CollapseButton" />

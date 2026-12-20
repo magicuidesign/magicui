@@ -5,17 +5,26 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 interface BentoGridProps extends ComponentPropsWithoutRef<"div"> {
+  /** The `BentoCard` elements rendered inside the grid. */
   children: ReactNode
+  /** Additional CSS classes for the grid container. */
   className?: string
 }
 
 interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
+  /** The heading title of the card. */
   name: string
+  /** Additional CSS classes for sizing and placement. */
   className?: string
+  /** Background visual rendered behind the card content. */
   background: ReactNode
+  /** Icon component rendered above the title. */
   Icon: React.ElementType
+  /** Supporting copy displayed below the title. */
   description: string
+  /** Destination URL for the call-to-action link. */
   href: string
+  /** Label for the call-to-action link. */
   cta: string
 }
 

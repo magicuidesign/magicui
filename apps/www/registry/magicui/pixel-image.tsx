@@ -20,12 +20,19 @@ const DEFAULT_GRIDS: Record<string, Grid> = {
 type PredefinedGridKey = keyof typeof DEFAULT_GRIDS
 
 interface PixelImageProps {
+  /** The image source URL. */
   src: string
+  /** Predefined grid layout. */
   grid?: PredefinedGridKey
+  /** Custom grid layout (overrides `grid`). */
   customGrid?: Grid
+  /** Whether to animate from grayscale to color. */
   grayscaleAnimation?: boolean
+  /** Duration (ms) for each pixel fade-in animation. */
   pixelFadeInDuration?: number // in ms
+  /** Maximum random delay (ms) for pixel animation. */
   maxAnimationDelay?: number // in ms
+  /** Delay (ms) before revealing color. */
   colorRevealDelay?: number // in ms
 }
 

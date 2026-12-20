@@ -6,9 +6,13 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 type ComicTextProps = {
+  /** The text to be displayed. */
   children: string
+  /** The class name to be applied to the component. */
   className?: string
+  /** The style of the text. */
   style?: CSSProperties
+  /** The font size of the text. */
   fontSize?: number
 }
 

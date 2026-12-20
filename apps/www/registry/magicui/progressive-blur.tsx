@@ -5,10 +5,15 @@ import React from "react"
 import { cn } from "@/lib/utils"
 
 export interface ProgressiveBlurProps {
+  /** Additional classes to apply to the blur container. */
   className?: string
+  /** Height of the blur effect container. */
   height?: string
+  /** Position of the blur effect. */
   position?: "top" | "bottom" | "both"
+  /** Array of blur values (in px) for progressive effect. */
   blurLevels?: number[]
+  /** Optional content to render within the blur container. */
   children?: React.ReactNode
 }
 

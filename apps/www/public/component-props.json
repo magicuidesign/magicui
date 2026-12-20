@@ -1,0 +1,4271 @@
+{
+  "android.Android": [
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "The width of the Android window.",
+      "default": "433"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "The height of the Android window.",
+      "default": "882"
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "The source of the image to display."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "required": false,
+      "description": "The source of the video to display."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "animated-beam.AnimatedBeam": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name for the component."
+    },
+    {
+      "name": "containerRef",
+      "type": "RefObject<HTMLElement | null>",
+      "required": true,
+      "description": "The container ref."
+    },
+    {
+      "name": "fromRef",
+      "type": "RefObject<HTMLElement | null>",
+      "required": true,
+      "description": "The ref of the element from which the beam should start."
+    },
+    {
+      "name": "toRef",
+      "type": "RefObject<HTMLElement | null>",
+      "required": true,
+      "description": "The ref of the element to which the beam should end."
+    },
+    {
+      "name": "curvature",
+      "type": "number",
+      "required": false,
+      "description": "The curvature of the beam.",
+      "default": "0"
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the beam should be reversed.",
+      "default": "false"
+    },
+    {
+      "name": "pathColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the beam.",
+      "default": "\"gray\""
+    },
+    {
+      "name": "pathWidth",
+      "type": "number",
+      "required": false,
+      "description": "The width of the beam.",
+      "default": "2"
+    },
+    {
+      "name": "pathOpacity",
+      "type": "number",
+      "required": false,
+      "description": "The opacity of the beam.",
+      "default": "0.2"
+    },
+    {
+      "name": "gradientStartColor",
+      "type": "string",
+      "required": false,
+      "description": "The start color of the gradient.",
+      "default": "\"#ffaa40\""
+    },
+    {
+      "name": "gradientStopColor",
+      "type": "string",
+      "required": false,
+      "description": "The stop color of the gradient.",
+      "default": "\"#9c40ff\""
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "The delay of the beam.",
+      "default": "0"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the beam.",
+      "default": "5"
+    },
+    {
+      "name": "repeat",
+      "type": "number",
+      "required": false,
+      "description": "The number of times the beam animation should repeat.",
+      "default": "Infinity"
+    },
+    {
+      "name": "repeatDelay",
+      "type": "number",
+      "required": false,
+      "description": "The delay between repeated beam animation cycles.",
+      "default": "0"
+    },
+    {
+      "name": "startXOffset",
+      "type": "number",
+      "required": false,
+      "description": "The start x offset of the beam.",
+      "default": "0"
+    },
+    {
+      "name": "startYOffset",
+      "type": "number",
+      "required": false,
+      "description": "The start y offset of the beam.",
+      "default": "0"
+    },
+    {
+      "name": "endXOffset",
+      "type": "number",
+      "required": false,
+      "description": "The end x offset of the beam.",
+      "default": "0"
+    },
+    {
+      "name": "endYOffset",
+      "type": "number",
+      "required": false,
+      "description": "The end y offset of the beam.",
+      "default": "0"
+    }
+  ],
+  "animated-circular-progress-bar.AnimatedCircularProgressBar": [
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "The maximum value of the gauge.",
+      "default": "100"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "The minimum value of the gauge.",
+      "default": "0"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "The current value of the gauge.",
+      "default": "0"
+    },
+    {
+      "name": "gaugePrimaryColor",
+      "type": "string",
+      "required": true,
+      "description": "The primary color of the gauge."
+    },
+    {
+      "name": "gaugeSecondaryColor",
+      "type": "string",
+      "required": true,
+      "description": "The secondary color of the gauge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    }
+  ],
+  "animated-gradient-text.AnimatedGradientText": [
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "description": "The speed of the gradient animation.",
+      "default": "1"
+    },
+    {
+      "name": "colorFrom",
+      "type": "string",
+      "required": false,
+      "description": "The starting color of the gradient.",
+      "default": "\"#ffaa40\""
+    },
+    {
+      "name": "colorTo",
+      "type": "string",
+      "required": false,
+      "description": "The ending color of the gradient.",
+      "default": "\"#9c40ff\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    }
+  ],
+  "animated-grid-pattern.AnimatedGridPattern": [
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Width of the pattern.",
+      "default": "40"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height of the pattern.",
+      "default": "40"
+    },
+    {
+      "name": "x",
+      "type": "number",
+      "required": false,
+      "description": "X offset of the pattern.",
+      "default": "-1"
+    },
+    {
+      "name": "y",
+      "type": "number",
+      "required": false,
+      "description": "Y offset of the pattern.",
+      "default": "-1"
+    },
+    {
+      "name": "strokeDasharray",
+      "type": "number",
+      "required": false,
+      "description": "Stroke dash array of the pattern.",
+      "default": "0"
+    },
+    {
+      "name": "numSquares",
+      "type": "number",
+      "required": false,
+      "description": "Number of squares in the pattern.",
+      "default": "50"
+    },
+    {
+      "name": "maxOpacity",
+      "type": "number",
+      "required": false,
+      "description": "Maximum opacity of the pattern.",
+      "default": "0.5"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of the animation.",
+      "default": "4"
+    },
+    {
+      "name": "repeatDelay",
+      "type": "number",
+      "required": false,
+      "description": "Repeat delay of the animation.",
+      "default": "0.5"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "animated-list.AnimatedList": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Items to reveal in sequence."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "The delay between each item in ms.",
+      "default": "1000"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "animated-list.AnimatedListItem": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Content to animate when the item enters or leaves the list."
+    }
+  ],
+  "animated-shiny-text.AnimatedShinyText": [
+    {
+      "name": "shimmerWidth",
+      "type": "number",
+      "required": false,
+      "description": "The width of the shimmer in pixels.",
+      "default": "100"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    }
+  ],
+  "animated-theme-toggler.AnimatedThemeToggler": [
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of the theme transition animation in milliseconds.",
+      "default": "400"
+    },
+    {
+      "name": "variant",
+      "type": "\"circle\" | \"square\" | \"triangle\" | \"diamond\" | \"hexagon\" | \"rectangle\" | \"star\"",
+      "required": false,
+      "description": "Shape used for the view-transition clip-path reveal.",
+      "default": "\"circle\""
+    },
+    {
+      "name": "fromCenter",
+      "type": "boolean",
+      "required": false,
+      "description": "When true, the transition expands from the viewport center instead of the button center.",
+      "default": "false"
+    },
+    {
+      "name": "theme",
+      "type": "\"light\" | \"dark\"",
+      "required": false,
+      "description": "Controlled theme value. When provided, the parent owns persistence (e.g. `next-themes`) and this component will not write to localStorage."
+    },
+    {
+      "name": "onThemeChange",
+      "type": "((theme: \"light\" | \"dark\") => void)",
+      "required": false,
+      "description": "Called on toggle. Pair with `theme` for controlled usage."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Called when the element is clicked."
+    }
+  ],
+  "aurora-text.AuroraText": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Children elements."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component.",
+      "default": "\"\""
+    },
+    {
+      "name": "colors",
+      "type": "string[]",
+      "required": false,
+      "description": "Array of colors used for the aurora effect.",
+      "default": "[\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"]"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "description": "Animation speed multiplier (1 is default, 2 is twice as fast).",
+      "default": "1"
+    }
+  ],
+  "avatar-circles.AvatarCircles": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    },
+    {
+      "name": "numPeople",
+      "type": "number",
+      "required": false,
+      "description": "Extra count shown in the trailing `+N` circle when greater than `0`."
+    },
+    {
+      "name": "avatarUrls",
+      "type": "Avatar[]",
+      "required": true,
+      "description": "List of avatars with image URL, profile URL, and optional alt."
+    }
+  ],
+  "backlight.Backlight": [
+    {
+      "name": "children",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": false,
+      "description": "The video, image, or SVG element to apply the backlight effect to."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional class names for the wrapper div."
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "required": false,
+      "description": "The blur intensity of the backlight glow effect.",
+      "default": "20"
+    }
+  ],
+  "bento-grid.BentoCard": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The heading title of the card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for sizing and placement."
+    },
+    {
+      "name": "background",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Background visual rendered behind the card content."
+    },
+    {
+      "name": "Icon",
+      "type": "ElementType<any, keyof JSX.IntrinsicElements>",
+      "required": true,
+      "description": "Icon component rendered above the title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "Supporting copy displayed below the title."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": true,
+      "description": "Destination URL for the call-to-action link."
+    },
+    {
+      "name": "cta",
+      "type": "string",
+      "required": true,
+      "description": "Label for the call-to-action link."
+    }
+  ],
+  "bento-grid.BentoGrid": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The `BentoCard` elements rendered inside the grid."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the grid container."
+    }
+  ],
+  "blur-fade.BlurFade": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The content to be animated."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    },
+    {
+      "name": "variant",
+      "type": "{ hidden: { y: number; }; visible: { y: number; }; }",
+      "required": false,
+      "description": "Custom animation variants for motion component."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration (seconds) for the animation.",
+      "default": "0.4"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Delay (seconds) before the animation starts.",
+      "default": "0"
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "required": false,
+      "description": "Offset for the animation.",
+      "default": "6"
+    },
+    {
+      "name": "direction",
+      "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+      "required": false,
+      "description": "Direction for the animation (`up`, `down`, `left`, `right`).",
+      "default": "\"down\""
+    },
+    {
+      "name": "inView",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to trigger animation when component is in view.",
+      "default": "false"
+    },
+    {
+      "name": "inViewMargin",
+      "type": "MarginType",
+      "required": false,
+      "description": "Margin for triggering the in-view animation.",
+      "default": "\"-50px\""
+    },
+    {
+      "name": "blur",
+      "type": "string",
+      "required": false,
+      "description": "Amount of blur to apply during the animation.",
+      "default": "\"6px\""
+    }
+  ],
+  "border-beam.BorderBeam": [
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "description": "The size of the border beam.",
+      "default": "50"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the border beam.",
+      "default": "6"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "The delay of the border beam.",
+      "default": "0"
+    },
+    {
+      "name": "colorFrom",
+      "type": "string",
+      "required": false,
+      "description": "The color of the border beam from.",
+      "default": "\"#ffaa40\""
+    },
+    {
+      "name": "colorTo",
+      "type": "string",
+      "required": false,
+      "description": "The color of the border beam to.",
+      "default": "\"#9c40ff\""
+    },
+    {
+      "name": "transition",
+      "type": "Transition",
+      "required": false,
+      "description": "The motion transition of the border beam."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name of the border beam."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "The style of the border beam."
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to reverse the animation direction.",
+      "default": "false"
+    },
+    {
+      "name": "initialOffset",
+      "type": "number",
+      "required": false,
+      "description": "The initial offset position (0-100).",
+      "default": "0"
+    },
+    {
+      "name": "borderWidth",
+      "type": "number",
+      "required": false,
+      "description": "The border width of the beam.",
+      "default": "1"
+    }
+  ],
+  "client-tweet-card.ClientTweetCard": [
+    {
+      "name": "onError",
+      "type": "((error: any) => any)",
+      "required": false,
+      "description": "Called if the tweet cannot be loaded."
+    },
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to show while the tweet loads.",
+      "default": "<TweetSkeleton />"
+    },
+    {
+      "name": "components",
+      "type": "TwitterComponents",
+      "required": false,
+      "description": "Custom components for rendering the tweet."
+    },
+    {
+      "name": "fetchOptions",
+      "type": "RequestInit",
+      "required": false,
+      "description": "Request options for loading the tweet."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "ID of the tweet to display."
+    },
+    {
+      "name": "apiUrl",
+      "type": "string",
+      "required": false,
+      "description": "Endpoint used to fetch the tweet."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the container."
+    },
+    {
+      "name": "logo",
+      "type": "\"x\" | \"twitter\"",
+      "required": false,
+      "description": "The logo shown in the top right corner.",
+      "default": "\"twitter\""
+    }
+  ],
+  "code-comparison.CodeComparison": [
+    {
+      "name": "beforeCode",
+      "type": "string",
+      "required": true,
+      "description": "The code snippet to display in the \"before\" section."
+    },
+    {
+      "name": "afterCode",
+      "type": "string",
+      "required": true,
+      "description": "The code snippet to display in the \"after\" section."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": true,
+      "description": "The language of the code snippets (e.g., \"typescript\")."
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "required": true,
+      "description": "The filename to display for the code snippets."
+    },
+    {
+      "name": "lightTheme",
+      "type": "string",
+      "required": true,
+      "description": "The theme to use for light mode."
+    },
+    {
+      "name": "darkTheme",
+      "type": "string",
+      "required": true,
+      "description": "The theme to use for dark mode."
+    },
+    {
+      "name": "highlightColor",
+      "type": "string",
+      "required": false,
+      "description": "The color to use for highlighting the code snippets.",
+      "default": "\"#ff3333\""
+    }
+  ],
+  "comic-text.ComicText": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The text to be displayed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "The style of the text."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "required": false,
+      "description": "The font size of the text.",
+      "default": "5"
+    }
+  ],
+  "confetti.Confetti": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to render inside the component."
+    },
+    {
+      "name": "options",
+      "type": "ConfettiOptions",
+      "required": false,
+      "description": "Default options for automatic or imperative confetti triggers."
+    },
+    {
+      "name": "globalOptions",
+      "type": "ConfettiGlobalOptions",
+      "required": false,
+      "description": "Global options passed to `canvas-confetti.create()`.",
+      "default": "{ resize: true, useWorker: true }"
+    },
+    {
+      "name": "manualstart",
+      "type": "boolean",
+      "required": false,
+      "description": "Prevents automatic confetti firing on component mount.",
+      "default": "false"
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<ConfettiRef>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "confetti.Confetti.options": [
+    {
+      "name": "angle",
+      "type": "number",
+      "required": false,
+      "description": "The angle in which to launch the confetti, in degrees. 90 is straight up.",
+      "default": "90"
+    },
+    {
+      "name": "colors",
+      "type": "string[]",
+      "required": false,
+      "description": "An array of color strings, in the HEX format... you know, like #bada55."
+    },
+    {
+      "name": "decay",
+      "type": "number",
+      "required": false,
+      "description": "How quickly the confetti will lose speed. Keep this number between 0 and 1, otherwise the confetti will gain speed. Better yet, just never change it.",
+      "default": "0.9"
+    },
+    {
+      "name": "disableForReducedMotion",
+      "type": "boolean",
+      "required": false,
+      "description": "Disables confetti entirely for users that prefer reduced motion. The confetti() promise will resolve immediately in this case.",
+      "default": "false"
+    },
+    {
+      "name": "drift",
+      "type": "number",
+      "required": false,
+      "description": "How much to the side the confetti will drift. The default is 0, meaning that they will fall straight down. Use a negative number for left and positive number for right",
+      "default": "0"
+    },
+    {
+      "name": "flat",
+      "type": "boolean",
+      "required": false,
+      "description": "Optionally turns off the tilt and wobble that three dimensional confetti would have in the real world. Yeah, they look a little sad, but y'all asked for them, so don't blame me.",
+      "default": "false"
+    },
+    {
+      "name": "gravity",
+      "type": "number",
+      "required": false,
+      "description": "How quickly the particles are pulled down. 1 is full gravity, 0.5 is half gravity, etc., but there are no limits.",
+      "default": "1"
+    },
+    {
+      "name": "origin",
+      "type": "confetti.Origin",
+      "required": false,
+      "description": "Where to start firing confetti from. Feel free to launch off-screen if you'd like."
+    },
+    {
+      "name": "particleCount",
+      "type": "number",
+      "required": false,
+      "description": "The number of confetti to launch. More is always fun... but be cool, there's a lot of math involved.",
+      "default": "50"
+    },
+    {
+      "name": "scalar",
+      "type": "number",
+      "required": false,
+      "description": "Scale factor for each confetti particle. Use decimals to make the confetti smaller.",
+      "default": "1"
+    },
+    {
+      "name": "shapes",
+      "type": "confetti.Shape[]",
+      "required": false,
+      "description": "The possible values are square, circle, and star. The default is to use both squares and circles in an even mix.",
+      "default": "['square','circle']"
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "required": false,
+      "description": "How far off center the confetti can go, in degrees. 45 means the confetti will launch at the defined angle plus or minus 22.5 degrees.",
+      "default": "45"
+    },
+    {
+      "name": "startVelocity",
+      "type": "number",
+      "required": false,
+      "description": "How fast the confetti will start going, in pixels.",
+      "default": "45"
+    },
+    {
+      "name": "ticks",
+      "type": "number",
+      "required": false,
+      "description": "How many times the confetti will move. This is abstract... but play with it if the confetti disappear too quickly for you.",
+      "default": "200"
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "required": false,
+      "description": "The confetti should be on top, after all. But if you have a crazy high page, you can set it even higher.",
+      "default": "100"
+    }
+  ],
+  "confetti.ConfettiButton": [
+    {
+      "name": "options",
+      "type": "(ConfettiOptions & ConfettiGlobalOptions & { canvas?: HTMLCanvasElement; })",
+      "required": false,
+      "description": "Options for the confetti launched on button click."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Called when the element is clicked."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "confetti.ConfettiRef": [
+    {
+      "name": "fire",
+      "type": "(options?: ConfettiOptions) => Promise<void> | void",
+      "required": true,
+      "description": "Imperatively triggers a confetti burst on the canvas."
+    }
+  ],
+  "cool-mode.CoolMode": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Element that triggers the particle effect."
+    },
+    {
+      "name": "options",
+      "type": "CoolParticleOptions",
+      "required": false,
+      "description": "Particle settings for the click effect."
+    }
+  ],
+  "cool-mode.CoolParticleOptions": [
+    {
+      "name": "particleCount",
+      "type": "number",
+      "required": false,
+      "description": "Reserved for compatibility. The effect does not use this value."
+    },
+    {
+      "name": "speedHorz",
+      "type": "number",
+      "required": false,
+      "description": "Horizontal speed of the particles.",
+      "default": "Random value from 0 to 10"
+    },
+    {
+      "name": "speedUp",
+      "type": "number",
+      "required": false,
+      "description": "Upward speed of the particles.",
+      "default": "Random value from 0 to 25"
+    },
+    {
+      "name": "particle",
+      "type": "string",
+      "required": false,
+      "description": "The particle URL for a custom particle.",
+      "default": "\"circle\""
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "description": "Size of the particle.",
+      "default": "Random choice of 15, 20, 25, 35 or 45"
+    }
+  ],
+  "dia-text-reveal.DiaTextReveal": [
+    {
+      "name": "text",
+      "type": "string | string[]",
+      "required": true,
+      "description": "Text to reveal. Pass multiple strings to rotate when {@link DiaTextRevealProps.repeat} is `true`."
+    },
+    {
+      "name": "colors",
+      "type": "string[]",
+      "required": false,
+      "description": "Colors sampled across the moving gradient band. Defaults to a built-in palette.",
+      "default": "[\"#c679c4\", \"#fa3d1d\", \"#ffb005\", \"#e1e1fe\", \"#0358f7\"]"
+    },
+    {
+      "name": "textColor",
+      "type": "string",
+      "required": false,
+      "description": "CSS color for revealed text after the sweep and for leading/trailing regions during the animation.",
+      "default": "\"var(--foreground)\""
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of one sweep pass, in seconds.",
+      "default": "1.5"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Delay before the sweep starts, in seconds.",
+      "default": "0"
+    },
+    {
+      "name": "repeat",
+      "type": "boolean",
+      "required": false,
+      "description": "When `text` is an array, replay the sweep and advance to the next string after each completion.",
+      "default": "false"
+    },
+    {
+      "name": "repeatDelay",
+      "type": "number",
+      "required": false,
+      "description": "Pause between cycles when {@link DiaTextRevealProps.repeat} is `true`, in seconds.",
+      "default": "0.5"
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "If `true`, the animation starts only after the element enters the viewport.",
+      "default": "true"
+    },
+    {
+      "name": "once",
+      "type": "boolean",
+      "required": false,
+      "description": "Passed to `useInView`: if `true`, in-view detection fires at most once (no replay on scroll-back).",
+      "default": "true"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional class names for the animated `span` (e.g. typography utilities)."
+    },
+    {
+      "name": "fixedWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "When `text` has multiple entries, use the widest string’s width for layout instead of animating width per line.",
+      "default": "false"
+    }
+  ],
+  "dither.Dither": [
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "pattern",
+      "type": "\"horizon\" | \"glow\" | \"aurora\" | \"waves\" | \"clouds\" | \"sunset\" | \"planet\" | \"moonrise\" | \"orbit\" | \"meridian\" | \"eclipse\" | \"ridgeline\" | \"contour\" | \"dunes\" | \"corona\" | \"orb\" | \"veil\"",
+      "required": false,
+      "description": "A built-in picture. `horizon`, `glow`, `aurora`, `waves` and `clouds` are light patterns that dither in `colors` over a clear background. The others are palette patterns with their own ground and colours.",
+      "default": "\"horizon\""
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "An image or video URL to dither. Bright areas get more dots. URLs that end in .mp4, .webm, .ogv, .mov or .m4v, and `data:video/` URLs, play as muted, looping video. Remote files must allow CORS."
+    },
+    {
+      "name": "shader",
+      "type": "string",
+      "required": false,
+      "description": "GLSL that defines `float field(vec2 uv, float t)`. `uv` runs from 0 to 1 across the element, from the bottom-left corner. `t` is the time in seconds times `speed`. Return the brightness from 0 to 1. See [Shader](#shader)."
+    },
+    {
+      "name": "colors",
+      "type": "string | readonly string[]",
+      "required": false,
+      "description": "One CSS colour, or colour stops from the dimmest dots to the brightest. `var(--primary)`, `currentColor` and `transparent` all work. One colour fades from 35% to full opacity. Palette patterns default to their own palette, and one colour there draws over a clear ground.",
+      "default": "\"currentColor\""
+    },
+    {
+      "name": "matrix",
+      "type": "2 | 4 | 8",
+      "required": false,
+      "description": "The size of the Bayer matrix. Smaller matrices give coarser, more graphic banding.",
+      "default": "8, or the size the pattern was drawn with"
+    },
+    {
+      "name": "dotSize",
+      "type": "number",
+      "required": false,
+      "description": "The size of one dot in CSS pixels. Dots snap to whole device pixels.",
+      "default": "1"
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "required": false,
+      "description": "Brightness of the field. 0 shows only the pointer glow, if `interactive` is on. Above 1 fills more.",
+      "default": "0.75"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "description": "Animation speed multiplier. `0` holds a still frame.",
+      "default": "1"
+    },
+    {
+      "name": "fps",
+      "type": "number",
+      "required": false,
+      "description": "Frame rate cap. The dots read as a still texture, so 30 is plenty.",
+      "default": "30"
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": "Brighten the field around the mouse, the pen or a held finger.",
+      "default": "false"
+    }
+  ],
+  "dock.Dock": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom CSS class for styling."
+    },
+    {
+      "name": "iconSize",
+      "type": "number",
+      "required": false,
+      "description": "Size of the icon.",
+      "default": "40"
+    },
+    {
+      "name": "iconMagnification",
+      "type": "number",
+      "required": false,
+      "description": "Level of icon magnification.",
+      "default": "60"
+    },
+    {
+      "name": "disableMagnification",
+      "type": "boolean",
+      "required": false,
+      "description": "Disable Magnification on hover.",
+      "default": "false"
+    },
+    {
+      "name": "iconDistance",
+      "type": "number",
+      "required": false,
+      "description": "Distance from cursor to magnify icon.",
+      "default": "140"
+    },
+    {
+      "name": "direction",
+      "type": "\"bottom\" | \"top\" | \"middle\"",
+      "required": false,
+      "description": "Direction of the dock.",
+      "default": "\"middle\""
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Children elements."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "dock.DockIcon": [
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "description": "Size of the icon.",
+      "default": "40"
+    },
+    {
+      "name": "magnification",
+      "type": "number",
+      "required": false,
+      "description": "Level of icon magnification.",
+      "default": "60"
+    },
+    {
+      "name": "disableMagnification",
+      "type": "boolean",
+      "required": false,
+      "description": "Disable the magnification effect on hover."
+    },
+    {
+      "name": "distance",
+      "type": "number",
+      "required": false,
+      "description": "Distance from cursor to magnify icon.",
+      "default": "140"
+    },
+    {
+      "name": "mouseX",
+      "type": "MotionValue<number>",
+      "required": false,
+      "description": "Mouse X position for magnification."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom CSS class for styling."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Children elements."
+    },
+    {
+      "name": "props",
+      "type": "{ children?: React.ReactNode | undefined; }",
+      "required": false,
+      "description": "Additional props."
+    }
+  ],
+  "dot-pattern.DotPattern": [
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Width of the dot pattern.",
+      "default": "16"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height of the dot pattern.",
+      "default": "16"
+    },
+    {
+      "name": "x",
+      "type": "number",
+      "required": false,
+      "description": "X position of the dot.",
+      "default": "0"
+    },
+    {
+      "name": "y",
+      "type": "number",
+      "required": false,
+      "description": "Y position of the dot.",
+      "default": "0"
+    },
+    {
+      "name": "cx",
+      "type": "number",
+      "required": false,
+      "description": "X position of the circle.",
+      "default": "1"
+    },
+    {
+      "name": "cy",
+      "type": "number",
+      "required": false,
+      "description": "Y position of the circle.",
+      "default": "1"
+    },
+    {
+      "name": "cr",
+      "type": "number",
+      "required": false,
+      "description": "Radius of the circle.",
+      "default": "1"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Class name of the dot pattern."
+    },
+    {
+      "name": "glow",
+      "type": "boolean",
+      "required": false,
+      "description": "Activates the glow effect in the dot pattern.",
+      "default": "false"
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "dotted-map.DottedMap": [
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Width of the SVG map.",
+      "default": "150"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height of the SVG map.",
+      "default": "75"
+    },
+    {
+      "name": "mapSamples",
+      "type": "number",
+      "required": false,
+      "description": "Number of sample points for map generation.",
+      "default": "5000"
+    },
+    {
+      "name": "markers",
+      "type": "M[]",
+      "required": false,
+      "description": "Array of markers to display on the map.",
+      "default": "[]"
+    },
+    {
+      "name": "dotColor",
+      "type": "string",
+      "required": false,
+      "description": "Color of the map dots (uses currentColor if not set).",
+      "default": "\"currentColor\""
+    },
+    {
+      "name": "markerColor",
+      "type": "string",
+      "required": false,
+      "description": "Color of the markers.",
+      "default": "\"#FF6900\""
+    },
+    {
+      "name": "dotRadius",
+      "type": "number",
+      "required": false,
+      "description": "Radius of the map dots.",
+      "default": "0.2"
+    },
+    {
+      "name": "stagger",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to stagger dots in alternating rows for visual effect.",
+      "default": "true"
+    },
+    {
+      "name": "pulse",
+      "type": "boolean",
+      "required": false,
+      "description": "Enables built-in pulse animation for markers.",
+      "default": "false"
+    },
+    {
+      "name": "renderMarkerOverlay",
+      "type": "((args: { marker: MapMarker<M>; index: number; x: number; y: number; r: number; }) => React.ReactNode)",
+      "required": false,
+      "description": "Custom render function for marker overlays."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "file-tree.CollapseButton": [
+    {
+      "name": "elements",
+      "type": "TreeViewElement[]",
+      "required": true,
+      "description": "An array of tree view elements to control."
+    },
+    {
+      "name": "expandAll",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to expand all elements initially.",
+      "default": "false"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "file-tree.File": [
+    {
+      "name": "value",
+      "type": "string | (string & readonly string[])",
+      "required": true,
+      "description": "The unique identifier for the file."
+    },
+    {
+      "name": "handleSelect",
+      "type": "((id: string) => void)",
+      "required": false,
+      "description": "Called with the file identifier on selection."
+    },
+    {
+      "name": "isSelectable",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the file can be selected.",
+      "default": "true"
+    },
+    {
+      "name": "isSelect",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the file is currently selected."
+    },
+    {
+      "name": "fileIcon",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom icon for the file."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Called when the element is clicked."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "file-tree.Folder": [
+    {
+      "name": "expandedItems",
+      "type": "string[]",
+      "required": false,
+      "description": "Identifiers of expanded folders."
+    },
+    {
+      "name": "element",
+      "type": "string",
+      "required": true,
+      "description": "The name of the folder."
+    },
+    {
+      "name": "isSelectable",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the folder can be selected.",
+      "default": "true"
+    },
+    {
+      "name": "isSelect",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the folder is currently selected."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "Identifier of the item."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "file-tree.Tree": [
+    {
+      "name": "initialSelectedId",
+      "type": "string",
+      "required": false,
+      "description": "The ID of the initially selected item."
+    },
+    {
+      "name": "indicator",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to show the tree indicator line.",
+      "default": "true"
+    },
+    {
+      "name": "elements",
+      "type": "TreeViewElement[]",
+      "required": false,
+      "description": "An array of tree view elements to render when `children` are omitted."
+    },
+    {
+      "name": "initialExpandedItems",
+      "type": "string[]",
+      "required": false,
+      "description": "An array of IDs for items that should be initially expanded."
+    },
+    {
+      "name": "openIcon",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom icon for open folders."
+    },
+    {
+      "name": "closeIcon",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom icon for closed folders."
+    },
+    {
+      "name": "sort",
+      "type": "TreeSortMode",
+      "required": false,
+      "description": "Sorting mode used for data-driven trees rendered from `elements`.",
+      "default": "\"default\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "dir",
+      "type": "\"ltr\" | \"rtl\"",
+      "required": false,
+      "description": "Reading direction."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "file-tree.TreeViewElement": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "A unique identifier for the node."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The label rendered for the node in data-driven mode."
+    },
+    {
+      "name": "type",
+      "type": "\"file\" | \"folder\"",
+      "required": false,
+      "description": "Explicit node type. Use `\"folder\"` for empty folders."
+    },
+    {
+      "name": "isSelectable",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the node can be selected.",
+      "default": "true"
+    },
+    {
+      "name": "children",
+      "type": "TreeViewElement[]",
+      "required": false,
+      "description": "Child nodes for folders."
+    }
+  ],
+  "flickering-grid.FlickeringGrid": [
+    {
+      "name": "squareSize",
+      "type": "number",
+      "required": false,
+      "description": "Size of each square in the grid.",
+      "default": "4"
+    },
+    {
+      "name": "gridGap",
+      "type": "number",
+      "required": false,
+      "description": "Gap between squares in the grid.",
+      "default": "6"
+    },
+    {
+      "name": "flickerChance",
+      "type": "number",
+      "required": false,
+      "description": "Probability of a square flickering.",
+      "default": "0.3"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Color of the squares.",
+      "default": "\"rgb(0, 0, 0)\""
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Width of the canvas."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height of the canvas."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the canvas."
+    },
+    {
+      "name": "maxOpacity",
+      "type": "number",
+      "required": false,
+      "description": "Maximum opacity of the squares.",
+      "default": "0.3"
+    }
+  ],
+  "floating-3d-particles.Floating3DParticles": [
+    {
+      "name": "quantity",
+      "type": "number",
+      "required": false,
+      "description": "Number of particles rendered on desktop viewports. On mobile screens (< 768px), particle count automatically scales down to 20 % to preserve smooth frame rates.",
+      "default": "400"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Particle color — 3 or 6 digit hex string.",
+      "default": "\"#8B5CF6\""
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "description": "Mean particle radius in px. Each particle is randomly assigned a size within ±40 % of this value.",
+      "default": "5"
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "required": false,
+      "description": "Mean particle opacity (0–1). Each particle randomly varies within ±0.2 of this value, clamped to [0, 1].",
+      "default": "0.3"
+    },
+    {
+      "name": "drift",
+      "type": "number",
+      "required": false,
+      "description": "Vertical floating speed in px per frame. Positive values drift upward, negative values downward.",
+      "default": "0.8"
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "required": false,
+      "description": "3-D depth intensity on a 0–1 scale. `0` produces a flat 2D plane; `1` creates strong perspective with pronounced near/far scaling.",
+      "default": "0.5"
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "glare-hover.GlareHover": [
+    {
+      "name": "width",
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS width on the root element (e.g. `\"100%\"`, `\"320px\"`)."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS height on the root element (e.g. `\"auto\"`, `\"200px\"`)."
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "required": false,
+      "description": "Background color of the wrapper (CSS color string).",
+      "default": "\"#000\""
+    },
+    {
+      "name": "color",
+      "type": "`#${string}`",
+      "required": false,
+      "description": "Glare highlight as `#rrggbb` or `#rgb`; parsed to `rgba` for the gradient.",
+      "default": "\"#ffffff\""
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "required": false,
+      "description": "Opacity applied to the glare color when converting hex to `rgba` (0–1).",
+      "default": "0.5"
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "required": false,
+      "description": "Gradient angle in degrees (`--gh-angle`).",
+      "default": "-45"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "description": "Glare tile size as a percentage of the element (`--gh-size`, `background-size`).",
+      "default": "250"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Transition duration for the glare sweep in milliseconds (`--gh-duration`).",
+      "default": "650"
+    },
+    {
+      "name": "playOnce",
+      "type": "boolean",
+      "required": false,
+      "description": "When `true`, the glare transition only runs on hover (no animation until pointer enters).",
+      "default": "false"
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    }
+  ],
+  "globe.Globe": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The css classes for the component."
+    },
+    {
+      "name": "config",
+      "type": "COBEOptions",
+      "required": false,
+      "description": "Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app).",
+      "default": "GLOBE_CONFIG"
+    }
+  ],
+  "glyph-matrix.GlyphMatrix": [
+    {
+      "name": "glyphs",
+      "type": "string",
+      "required": false,
+      "description": "Characters to randomly pick from",
+      "default": "\"01·•+*/\\\\<>=\""
+    },
+    {
+      "name": "cellSize",
+      "type": "number",
+      "required": false,
+      "description": "Cell size in px (also font size)",
+      "default": "14"
+    },
+    {
+      "name": "mutationRate",
+      "type": "number",
+      "required": false,
+      "description": "Probability (0-1) a cell mutates each tick",
+      "default": "0.04"
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "required": false,
+      "description": "Tick interval in ms",
+      "default": "90"
+    },
+    {
+      "name": "fadeBottom",
+      "type": "number",
+      "required": false,
+      "description": "Fade out toward bottom (0 = no fade)",
+      "default": "0.6"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Glyph color (any CSS color). Pass a theme-aware value from the consumer.",
+      "default": "\"#6B7280\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    }
+  ],
+  "grid-pattern.GridPattern": [
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Width of the pattern.",
+      "default": "40"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height of the pattern.",
+      "default": "40"
+    },
+    {
+      "name": "x",
+      "type": "number",
+      "required": false,
+      "description": "X offset of the pattern.",
+      "default": "-1"
+    },
+    {
+      "name": "y",
+      "type": "number",
+      "required": false,
+      "description": "Y offset of the pattern.",
+      "default": "-1"
+    },
+    {
+      "name": "squares",
+      "type": "[x: number, y: number][]",
+      "required": false,
+      "description": "X Y coordinates of filled squares as 2D array."
+    },
+    {
+      "name": "strokeDasharray",
+      "type": "string",
+      "required": false,
+      "description": "Stroke dash array for the pattern.",
+      "default": "\"0\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the container."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "hero-video-dialog.HeroVideoDialog": [
+    {
+      "name": "animationStyle",
+      "type": "\"from-bottom\" | \"from-center\" | \"from-top\" | \"from-left\" | \"from-right\" | \"fade\" | \"top-in-bottom-out\" | \"left-in-right-out\"",
+      "required": false,
+      "description": "Animation style for the dialog.",
+      "default": "\"from-center\""
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "required": true,
+      "description": "URL of the video to be played."
+    },
+    {
+      "name": "thumbnailSrc",
+      "type": "string",
+      "required": true,
+      "description": "URL of the thumbnail image."
+    },
+    {
+      "name": "thumbnailAlt",
+      "type": "string",
+      "required": false,
+      "description": "Alt text for the thumbnail image.",
+      "default": "\"Video thumbnail\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the container."
+    }
+  ],
+  "hexagon-pattern.HexagonPattern": [
+    {
+      "name": "radius",
+      "type": "number",
+      "required": false,
+      "description": "The radius of each hexagon (center to vertex).",
+      "default": "40"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "description": "Spacing in pixels between adjacent hexagons. The tile grows by this amount while the visual radius stays fixed, so the gap is evenly distributed on all sides of each hexagon.",
+      "default": "0"
+    },
+    {
+      "name": "x",
+      "type": "number",
+      "required": false,
+      "description": "Offset applied to the pattern origin on the x-axis.",
+      "default": "-1"
+    },
+    {
+      "name": "y",
+      "type": "number",
+      "required": false,
+      "description": "Offset applied to the pattern origin on the y-axis.",
+      "default": "-1"
+    },
+    {
+      "name": "direction",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "description": "Controls the orientation of the hexagons. - `\"horizontal\"` — flat-top hexagons tiled in a horizontal honeycomb grid. - `\"vertical\"` — pointy-top hexagons tiled in a vertical honeycomb grid.",
+      "default": "\"horizontal\""
+    },
+    {
+      "name": "strokeDasharray",
+      "type": "string",
+      "required": false,
+      "description": "SVG stroke-dasharray applied to each hexagon outline.",
+      "default": "\"0\""
+    },
+    {
+      "name": "hexagons",
+      "type": "[col: number, row: number][]",
+      "required": false,
+      "description": "Array of [col, row] coordinates for hexagons that should be highlighted (filled) on top of the repeating pattern — mirrors the `squares` prop of GridPattern."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes on the root SVG (for example Tailwind color utilities)."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "highlighter.Highlighter": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The content to be highlighted/annotated."
+    },
+    {
+      "name": "action",
+      "type": "\"circle\" | \"highlight\" | \"underline\" | \"box\" | \"strike-through\" | \"crossed-off\" | \"bracket\"",
+      "required": false,
+      "description": "The type of annotation effect to apply.",
+      "default": "\"highlight\""
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "The color of the highlight.",
+      "default": "\"#ffd1dc\""
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "description": "The width of the annotation stroke.",
+      "default": "1.5"
+    },
+    {
+      "name": "animationDuration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of the animation in milliseconds.",
+      "default": "600"
+    },
+    {
+      "name": "iterations",
+      "type": "number",
+      "required": false,
+      "description": "Number of times to draw the annotation (adds a sketchy effect when > 1).",
+      "default": "2"
+    },
+    {
+      "name": "padding",
+      "type": "number",
+      "required": false,
+      "description": "Padding between the element and the annotation.",
+      "default": "2"
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to annotate across multiple lines or treat content as a single line.",
+      "default": "true"
+    },
+    {
+      "name": "isView",
+      "type": "boolean",
+      "required": false,
+      "description": "Controls whether the animation starts only when the element enters viewport.",
+      "default": "false"
+    }
+  ],
+  "hyper-text.HyperText": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The text content to be animated"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Optional className for styling"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of the animation in milliseconds",
+      "default": "800"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Delay before animation starts in milliseconds",
+      "default": "0"
+    },
+    {
+      "name": "as",
+      "type": "\"div\" | \"article\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"li\" | \"p\" | \"section\" | \"span\"",
+      "required": false,
+      "description": "Component to render as - defaults to div",
+      "default": "\"div\""
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to start animation when element comes into view",
+      "default": "false"
+    },
+    {
+      "name": "animateOnHover",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to trigger animation on hover",
+      "default": "true"
+    },
+    {
+      "name": "characterSet",
+      "type": "CharacterSet",
+      "required": false,
+      "description": "Custom character set for scramble effect. Defaults to uppercase alphabet",
+      "default": "Object.freeze( \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\".split(\"\") ) as readonly string[]"
+    }
+  ],
+  "icon-cloud.IconCloud": [
+    {
+      "name": "icons",
+      "type": "React.ReactNode[]",
+      "required": false,
+      "description": "Array of icons to render in the cloud."
+    },
+    {
+      "name": "images",
+      "type": "string[]",
+      "required": false,
+      "description": "Array of image URLs to render in the cloud."
+    },
+    {
+      "name": "showControl",
+      "type": "boolean",
+      "required": false,
+      "description": "Show play/pause control button.",
+      "default": "true"
+    }
+  ],
+  "interactive-grid-pattern.InteractiveGridPattern": [
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "Width of each square in the grid.",
+      "default": "40"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Height of each square in the grid.",
+      "default": "40"
+    },
+    {
+      "name": "squares",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Number of squares in the grid. First number is horizontal squares, second is vertical squares.",
+      "default": "[24, 24]"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Class name applied to the grid container."
+    },
+    {
+      "name": "squaresClassName",
+      "type": "string",
+      "required": false,
+      "description": "Class name applied to individual squares in the grid."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "interactive-hover-button.InteractiveHoverButton": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    }
+  ],
+  "iphone.Iphone": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "The source of the image to display."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "required": false,
+      "description": "The source of the video to display."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    }
+  ],
+  "kinetic-text.KineticText": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component.",
+      "default": "\"\""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The text content to render with the kinetic effect."
+    },
+    {
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"",
+      "required": false,
+      "description": "The HTML element to render as.",
+      "default": "\"h1\""
+    }
+  ],
+  "lens.Lens": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The children of the lens"
+    },
+    {
+      "name": "zoomFactor",
+      "type": "number",
+      "required": false,
+      "description": "The zoom factor of the lens",
+      "default": "1.3"
+    },
+    {
+      "name": "lensSize",
+      "type": "number",
+      "required": false,
+      "description": "The size of the lens",
+      "default": "170"
+    },
+    {
+      "name": "position",
+      "type": "Position",
+      "required": false,
+      "description": "The position of the lens",
+      "default": "{ x: 0, y: 0 }"
+    },
+    {
+      "name": "defaultPosition",
+      "type": "Position",
+      "required": false,
+      "description": "The default position of the lens"
+    },
+    {
+      "name": "isStatic",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the lens is static",
+      "default": "false"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the animation",
+      "default": "0.1"
+    },
+    {
+      "name": "lensColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the lens",
+      "default": "\"black\""
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "description": "The aria label of the lens",
+      "default": "\"Zoom Area\""
+    }
+  ],
+  "light-rays.LightRays": [
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref to the root element."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "Total number of animated rays.",
+      "default": "7"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Base colour used for the gradients.",
+      "default": "\"rgba(160, 210, 255, 0.2)\""
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "required": false,
+      "description": "Pixel radius applied to the blur filter.",
+      "default": "36"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "description": "Average seconds each ray takes to complete a cycle.",
+      "default": "14"
+    },
+    {
+      "name": "length",
+      "type": "string",
+      "required": false,
+      "description": "CSS length for the ray height.",
+      "default": "\"70vh\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    }
+  ],
+  "line-shadow-text.LineShadowText": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The text to display with shadow effect."
+    },
+    {
+      "name": "shadowColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the shadow effect.",
+      "default": "\"black\""
+    },
+    {
+      "name": "as",
+      "type": "\"div\" | \"article\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"li\" | \"p\" | \"section\" | \"span\"",
+      "required": false,
+      "description": "The HTML element to render the text as.",
+      "default": "\"span\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "magic-card.MagicCard": [
+    {
+      "name": "mode",
+      "type": "\"orb\" | \"gradient\"",
+      "required": false,
+      "description": "Display mode: gradient or orb effect.",
+      "default": "\"gradient\""
+    },
+    {
+      "name": "gradientColor",
+      "type": "string",
+      "required": false,
+      "description": "Color of the gradient effect (gradient mode only).",
+      "default": "\"#262626\""
+    },
+    {
+      "name": "gradientOpacity",
+      "type": "number",
+      "required": false,
+      "description": "Opacity of the gradient effect (gradient mode only).",
+      "default": "0.8"
+    },
+    {
+      "name": "glowFrom",
+      "type": "string",
+      "required": false,
+      "description": "Start color of the orb glow effect (orb mode only).",
+      "default": "\"#ee4f27\""
+    },
+    {
+      "name": "glowTo",
+      "type": "string",
+      "required": false,
+      "description": "End color of the orb glow effect (orb mode only).",
+      "default": "\"#6b21ef\""
+    },
+    {
+      "name": "glowAngle",
+      "type": "number",
+      "required": false,
+      "description": "Angle of the orb glow gradient (orb mode only).",
+      "default": "90"
+    },
+    {
+      "name": "glowSize",
+      "type": "number",
+      "required": false,
+      "description": "Size of the orb glow effect (orb mode only).",
+      "default": "420"
+    },
+    {
+      "name": "glowBlur",
+      "type": "number",
+      "required": false,
+      "description": "Blur amount of the orb glow effect (orb mode only).",
+      "default": "60"
+    },
+    {
+      "name": "glowOpacity",
+      "type": "number",
+      "required": false,
+      "description": "Opacity of the orb glow effect (orb mode only).",
+      "default": "0.9"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The content to be rendered inside the card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply to the card."
+    },
+    {
+      "name": "gradientSize",
+      "type": "number",
+      "required": false,
+      "description": "Size of the gradient effect.",
+      "default": "200"
+    },
+    {
+      "name": "gradientFrom",
+      "type": "string",
+      "required": false,
+      "description": "Start color of the gradient border.",
+      "default": "\"#9E7AFF\""
+    },
+    {
+      "name": "gradientTo",
+      "type": "string",
+      "required": false,
+      "description": "End color of the gradient border.",
+      "default": "\"#FE8BBB\""
+    },
+    {
+      "name": "style",
+      "type": "MotionStyle",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    },
+    {
+      "name": "onPointerMove",
+      "type": "React.PointerEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": "Called when the pointer moves across the card."
+    },
+    {
+      "name": "onPointerEnter",
+      "type": "React.PointerEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": "Called when the pointer enters the card."
+    },
+    {
+      "name": "onPointerLeave",
+      "type": "React.PointerEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": "Called when the pointer leaves the card."
+    }
+  ],
+  "marquee.Marquee": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS class name to apply custom styles"
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to reverse the animation direction",
+      "default": "false"
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to pause the animation on hover",
+      "default": "false"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Content to be displayed in the marquee"
+    },
+    {
+      "name": "vertical",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to animate vertically instead of horizontally",
+      "default": "false"
+    },
+    {
+      "name": "repeat",
+      "type": "number",
+      "required": false,
+      "description": "Number of times to repeat the content",
+      "default": "4"
+    }
+  ],
+  "meteors.Meteors": [
+    {
+      "name": "number",
+      "type": "number",
+      "required": false,
+      "description": "Number of meteors.",
+      "default": "20"
+    },
+    {
+      "name": "minDelay",
+      "type": "number",
+      "required": false,
+      "description": "Minimum delay in seconds before meteor animation starts.",
+      "default": "0.2"
+    },
+    {
+      "name": "maxDelay",
+      "type": "number",
+      "required": false,
+      "description": "Maximum delay in seconds before meteor animation starts.",
+      "default": "1.2"
+    },
+    {
+      "name": "minDuration",
+      "type": "number",
+      "required": false,
+      "description": "Minimum duration in seconds for meteor animation.",
+      "default": "2"
+    },
+    {
+      "name": "maxDuration",
+      "type": "number",
+      "required": false,
+      "description": "Maximum duration in seconds for meteor animation.",
+      "default": "10"
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "required": false,
+      "description": "Angle in degrees for meteor trajectory.",
+      "default": "215"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Optional additional CSS classes."
+    }
+  ],
+  "morphing-text.MorphingText": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes for the container."
+    },
+    {
+      "name": "texts",
+      "type": "string[]",
+      "required": true,
+      "description": "Array of texts to morph between."
+    }
+  ],
+  "neon-gradient-card.NeonGradientCard": [
+    {
+      "name": "as",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": false,
+      "description": "Reserved for compatibility. This prop does not change the rendered element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the card."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content rendered inside the card."
+    },
+    {
+      "name": "borderSize",
+      "type": "number",
+      "required": false,
+      "description": "Border width in pixels.",
+      "default": "2"
+    },
+    {
+      "name": "borderRadius",
+      "type": "number",
+      "required": false,
+      "description": "Corner radius in pixels.",
+      "default": "20"
+    },
+    {
+      "name": "neonColors",
+      "type": "NeonColorsProps",
+      "required": false,
+      "description": "Start and end colors of the gradient.",
+      "default": "{ firstColor: \"#ff00aa\", secondColor: \"#00FFF1\", }"
+    }
+  ],
+  "noise-texture.NoiseTexture": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra classes merged onto the root `svg` element."
+    },
+    {
+      "name": "frequency",
+      "type": "number",
+      "required": false,
+      "description": "`baseFrequency` for `feTurbulence`; higher values yield finer-grained noise.",
+      "default": "0.4"
+    },
+    {
+      "name": "octaves",
+      "type": "number",
+      "required": false,
+      "description": "`numOctaves` for `feTurbulence`; more octaves add detail at smaller scales.",
+      "default": "6"
+    },
+    {
+      "name": "slope",
+      "type": "number",
+      "required": false,
+      "description": "Linear slope on each channel after desaturation; adjusts contrast of the noise.",
+      "default": "0.15"
+    },
+    {
+      "name": "noiseOpacity",
+      "type": "number",
+      "required": false,
+      "description": "Opacity of the filled noise layer (`rect`).",
+      "default": "0.6"
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "number-ticker.NumberTicker": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "The value to count to."
+    },
+    {
+      "name": "startValue",
+      "type": "number",
+      "required": false,
+      "description": "The value to start counting from.",
+      "default": "0"
+    },
+    {
+      "name": "direction",
+      "type": "\"up\" | \"down\"",
+      "required": false,
+      "description": "The direction to count in.",
+      "default": "\"up\""
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "The delay before counting.",
+      "default": "0"
+    },
+    {
+      "name": "decimalPlaces",
+      "type": "number",
+      "required": false,
+      "description": "The number of decimal places to show.",
+      "default": "0"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "orbiting-circles.OrbitingCircles": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The children nodes of the component."
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "required": false,
+      "description": "If true, the animation plays in reverse."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the animation in seconds.",
+      "default": "20"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Reserved for compatibility. The animation does not use this value."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "required": false,
+      "description": "The radius of the orbit in pixels.",
+      "default": "160"
+    },
+    {
+      "name": "path",
+      "type": "boolean",
+      "required": false,
+      "description": "If true, a path is displayed for the orbit.",
+      "default": "true"
+    },
+    {
+      "name": "iconSize",
+      "type": "number",
+      "required": false,
+      "description": "The size of the icon in pixels.",
+      "default": "30"
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "description": "The speed of the animation.",
+      "default": "1"
+    }
+  ],
+  "particles.Particles": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name for the component.",
+      "default": "\"\""
+    },
+    {
+      "name": "quantity",
+      "type": "number",
+      "required": false,
+      "description": "The number of particles.",
+      "default": "100"
+    },
+    {
+      "name": "staticity",
+      "type": "number",
+      "required": false,
+      "description": "The staticity of the particles.",
+      "default": "50"
+    },
+    {
+      "name": "ease",
+      "type": "number",
+      "required": false,
+      "description": "The ease of the particles.",
+      "default": "50"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "description": "The size of the particles.",
+      "default": "0.4"
+    },
+    {
+      "name": "refresh",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to refresh the particles.",
+      "default": "false"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "The color of the particles.",
+      "default": "\"#ffffff\""
+    },
+    {
+      "name": "vx",
+      "type": "number",
+      "required": false,
+      "description": "The x velocity of the particles.",
+      "default": "0"
+    },
+    {
+      "name": "vy",
+      "type": "number",
+      "required": false,
+      "description": "The y velocity of the particles.",
+      "default": "0"
+    }
+  ],
+  "pixel-image.PixelImage": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "description": "The image source URL."
+    },
+    {
+      "name": "grid",
+      "type": "string",
+      "required": false,
+      "description": "Predefined grid layout.",
+      "default": "\"6x4\""
+    },
+    {
+      "name": "customGrid",
+      "type": "Grid",
+      "required": false,
+      "description": "Custom grid layout (overrides `grid`)."
+    },
+    {
+      "name": "grayscaleAnimation",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to animate from grayscale to color.",
+      "default": "true"
+    },
+    {
+      "name": "pixelFadeInDuration",
+      "type": "number",
+      "required": false,
+      "description": "Duration (ms) for each pixel fade-in animation.",
+      "default": "1000"
+    },
+    {
+      "name": "maxAnimationDelay",
+      "type": "number",
+      "required": false,
+      "description": "Maximum random delay (ms) for pixel animation.",
+      "default": "1200"
+    },
+    {
+      "name": "colorRevealDelay",
+      "type": "number",
+      "required": false,
+      "description": "Delay (ms) before revealing color.",
+      "default": "1300"
+    }
+  ],
+  "pointer.Pointer": [
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "MotionStyle",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode | MotionValueNumber | MotionValueString",
+      "required": false,
+      "description": "Content rendered inside the component."
+    }
+  ],
+  "progressive-blur.ProgressiveBlur": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional classes to apply to the blur container."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "description": "Height of the blur effect container.",
+      "default": "\"30%\""
+    },
+    {
+      "name": "position",
+      "type": "\"bottom\" | \"top\" | \"both\"",
+      "required": false,
+      "description": "Position of the blur effect.",
+      "default": "\"bottom\""
+    },
+    {
+      "name": "blurLevels",
+      "type": "number[]",
+      "required": false,
+      "description": "Array of blur values (in px) for progressive effect.",
+      "default": "[0.5, 1, 2, 4, 8, 16, 32, 64]"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional content to render within the blur container."
+    }
+  ],
+  "pulsating-button.PulsatingButton": [
+    {
+      "name": "pulseColor",
+      "type": "string",
+      "required": false,
+      "description": "Any valid CSS color for the pulsing waves.",
+      "default": "Derived from the button background"
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "required": false,
+      "description": "The duration of one pulse.",
+      "default": "\"1.5s\""
+    },
+    {
+      "name": "distance",
+      "type": "string",
+      "required": false,
+      "description": "How far the pulse expands from the button.",
+      "default": "\"8px\""
+    },
+    {
+      "name": "variant",
+      "type": "\"pulse\" | \"ripple\"",
+      "required": false,
+      "description": "The pulse animation style.",
+      "default": "\"pulse\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "rainbow-button.RainbowButton": [
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "required": false,
+      "description": "Render the child element as the button.",
+      "default": "false"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Button label or the element to render when `asChild` is set."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"default\" | null",
+      "required": false,
+      "description": "Visual variant of the button."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
+      "required": false,
+      "description": "Size of the button."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "retro-grid.RetroGrid": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply to the grid container"
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "required": false,
+      "description": "Rotation angle of the grid in degrees",
+      "default": "65"
+    },
+    {
+      "name": "cellSize",
+      "type": "number",
+      "required": false,
+      "description": "Grid cell size in pixels",
+      "default": "60"
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "required": false,
+      "description": "Grid opacity value between 0 and 1",
+      "default": "0.5"
+    },
+    {
+      "name": "lightLineColor",
+      "type": "string",
+      "required": false,
+      "description": "Grid line color in light mode",
+      "default": "\"gray\""
+    },
+    {
+      "name": "darkLineColor",
+      "type": "string",
+      "required": false,
+      "description": "Grid line color in dark mode",
+      "default": "\"gray\""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    }
+  ],
+  "ripple-button.RippleButton": [
+    {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the rippling waves.",
+      "default": "\"#ffffff\""
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "required": false,
+      "description": "The time span of one ripple.",
+      "default": "\"600ms\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Called when the element is clicked."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "ripple.Ripple": [
+    {
+      "name": "mainCircleSize",
+      "type": "number",
+      "required": false,
+      "description": "The size of the main circle in pixels.",
+      "default": "210"
+    },
+    {
+      "name": "mainCircleOpacity",
+      "type": "number",
+      "required": false,
+      "description": "The opacity of the main circle.",
+      "default": "0.24"
+    },
+    {
+      "name": "numCircles",
+      "type": "number",
+      "required": false,
+      "description": "The number of ripple circles to render.",
+      "default": "8"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "safari.Safari": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": false,
+      "description": "The URL to display in the Safari address bar."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "required": false,
+      "description": "The source URL of the image to display in the Safari window."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "required": false,
+      "description": "The source URL of the video to display in the Safari window."
+    },
+    {
+      "name": "mode",
+      "type": "\"default\" | \"simple\"",
+      "required": false,
+      "description": "The display mode of the Safari window.",
+      "default": "\"default\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    }
+  ],
+  "scroll-based-velocity.ScrollVelocityContainer": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content rendered inside the component."
+    }
+  ],
+  "scroll-based-velocity.ScrollVelocityRow": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Content to be duplicated and scrolled."
+    },
+    {
+      "name": "baseVelocity",
+      "type": "number",
+      "required": false,
+      "description": "Base scroll velocity percentage of content width.",
+      "default": "5"
+    },
+    {
+      "name": "direction",
+      "type": "1 | -1",
+      "required": false,
+      "description": "Scroll direction (1 = left-to-right, -1 = reverse).",
+      "default": "1"
+    },
+    {
+      "name": "scrollReactivity",
+      "type": "boolean",
+      "required": false,
+      "description": "Toggles scroll interactivity.",
+      "default": "true"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "scroll-progress.ScrollProgress": [
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Ref to the root element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "shimmer-button.ShimmerButton": [
+    {
+      "name": "shimmerColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the shimmer.",
+      "default": "\"#ffffff\""
+    },
+    {
+      "name": "shimmerSize",
+      "type": "string",
+      "required": false,
+      "description": "The size of the shimmer.",
+      "default": "\"0.05em\""
+    },
+    {
+      "name": "borderRadius",
+      "type": "string",
+      "required": false,
+      "description": "The border radius of the button.",
+      "default": "\"100px\""
+    },
+    {
+      "name": "shimmerDuration",
+      "type": "string",
+      "required": false,
+      "description": "The duration of the spark animation.",
+      "default": "\"3s\""
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "required": false,
+      "description": "The background of the button.",
+      "default": "\"rgba(0, 0, 0, 1)\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name of the button."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The children of the button."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "shine-border.ShineBorder": [
+    {
+      "name": "borderWidth",
+      "type": "number",
+      "required": false,
+      "description": "Width of the border in pixels",
+      "default": "1"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of the animation in seconds",
+      "default": "14"
+    },
+    {
+      "name": "shineColor",
+      "type": "string | string[]",
+      "required": false,
+      "description": "Color of the border, can be a single color or an array of colors",
+      "default": "\"#000000\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    }
+  ],
+  "shiny-button.ShinyButton": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The content to be displayed inside the button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "smooth-cursor.SmoothCursor": [
+    {
+      "name": "cursor",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Custom cursor component to replace the default cursor.",
+      "default": "<DefaultCursorSVG />"
+    },
+    {
+      "name": "springConfig",
+      "type": "{ damping: number; stiffness: number; mass: number; restDelta: number; }",
+      "required": false,
+      "description": "Configuration object for the spring animation behavior.",
+      "default": "{ damping: 45, stiffness: 400, mass: 1, restDelta: 0.001, }"
+    }
+  ],
+  "sparkles-text.SparklesText": [
+    {
+      "name": "as",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": false,
+      "description": "Reserved for compatibility. This prop does not change the rendered element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the text."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Content to surround with sparkles."
+    },
+    {
+      "name": "sparklesCount",
+      "type": "number",
+      "required": false,
+      "description": "Number of sparkles to display.",
+      "default": "10"
+    },
+    {
+      "name": "colors",
+      "type": "{ first: string; second: string; }",
+      "required": false,
+      "description": "Start and end colors of the sparkles.",
+      "default": "{ first: \"#9E7AFF\", second: \"#FE8BBB\" }"
+    }
+  ],
+  "spinning-text.SpinningText": [
+    {
+      "name": "children",
+      "type": "string | string[]",
+      "required": true,
+      "description": "Text to arrange in a circle. An array of strings is joined without a separator."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the full circular rotation animation.",
+      "default": "10"
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "required": false,
+      "description": "Determines if the animation should rotate in reverse.",
+      "default": "false"
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "required": false,
+      "description": "The radius of the circular path for the text animation.",
+      "default": "5"
+    },
+    {
+      "name": "transition",
+      "type": "Transition",
+      "required": false,
+      "description": "Custom transition effects for the animation."
+    },
+    {
+      "name": "variants",
+      "type": "{ container?: Variants; item?: Variants; }",
+      "required": false,
+      "description": "Variants for container and item animations."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "striped-pattern.StripedPattern": [
+    {
+      "name": "direction",
+      "type": "\"left\" | \"right\"",
+      "required": false,
+      "description": "Line direction.",
+      "default": "\"left\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "height",
+      "type": "string | number",
+      "required": false,
+      "description": "Height of the pattern tile.",
+      "default": "10"
+    },
+    {
+      "name": "width",
+      "type": "string | number",
+      "required": false,
+      "description": "Width of the pattern tile.",
+      "default": "10"
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<SVGSVGElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "terminal.AnimatedSpan": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Content to be faded in."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Delay in ms before animation starts (used when `sequence` is `false`).",
+      "default": "0"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom CSS class for styling."
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "If `true`, waits for viewport visibility before animating when unsequenced.",
+      "default": "false"
+    },
+    {
+      "name": "onAnimationComplete",
+      "type": "((definition: AnimationDefinition) => void)",
+      "required": false,
+      "description": "Called when the animation finishes."
+    }
+  ],
+  "terminal.Terminal": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Terminal content: a list of `TypingAnimation`/`AnimatedSpan`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom CSS class for styling."
+    },
+    {
+      "name": "sequence",
+      "type": "boolean",
+      "required": false,
+      "description": "Enable auto sequencing so each line starts after the previous.",
+      "default": "true"
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "Start sequencing when the terminal enters the viewport.",
+      "default": "true"
+    }
+  ],
+  "terminal.TypingAnimation": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "Text to be typed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom CSS class for styling."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Milliseconds per character.",
+      "default": "60"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Delay in ms before typing starts (used when `sequence` is `false`).",
+      "default": "0"
+    },
+    {
+      "name": "as",
+      "type": "\"div\" | \"article\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"li\" | \"p\" | \"section\" | \"span\"",
+      "required": false,
+      "description": "The component type to render.",
+      "default": "\"span\""
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "If `true`, waits for viewport visibility before typing when unsequenced.",
+      "default": "true"
+    }
+  ],
+  "text-3d-flip.default": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The content to be displayed and animated."
+    },
+    {
+      "name": "as",
+      "type": "React.ElementType",
+      "required": false,
+      "description": "HTML element to render the component as.",
+      "default": "\"p\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Class name for the main container element."
+    },
+    {
+      "name": "textClassName",
+      "type": "string",
+      "required": false,
+      "description": "Class name for each letter (visible before flip)."
+    },
+    {
+      "name": "flipTextClassName",
+      "type": "string",
+      "required": false,
+      "description": "Class name for each letter (revealed after flip)."
+    },
+    {
+      "name": "staggerDuration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of stagger delay between each letter in seconds.",
+      "default": "0.05"
+    },
+    {
+      "name": "staggerFrom",
+      "type": "number | \"center\" | \"first\" | \"last\" | \"random\"",
+      "required": false,
+      "description": "Direction to stagger animations from. Use a number to stagger from a specific character index.",
+      "default": "\"first\""
+    },
+    {
+      "name": "transition",
+      "type": "ValueAnimationTransition<any> | AnimationOptions",
+      "required": false,
+      "description": "Animation transition configuration from Motion.",
+      "default": "{ type: \"spring\", damping: 30, stiffness: 300, }"
+    },
+    {
+      "name": "rotateDirection",
+      "type": "\"left\" | \"right\" | \"bottom\" | \"top\"",
+      "required": false,
+      "description": "Direction of 3D rotation on hover.",
+      "default": "\"right\""
+    }
+  ],
+  "text-animate.TextAnimate": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The text content to animate"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component"
+    },
+    {
+      "name": "segmentClassName",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to each segment"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "The delay before the animation starts",
+      "default": "0"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the animation",
+      "default": "0.3"
+    },
+    {
+      "name": "variants",
+      "type": "Variants",
+      "required": false,
+      "description": "Custom motion variants for the animation"
+    },
+    {
+      "name": "as",
+      "type": "\"div\" | \"article\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"li\" | \"p\" | \"section\" | \"span\"",
+      "required": false,
+      "description": "The element type to render",
+      "default": "\"p\""
+    },
+    {
+      "name": "by",
+      "type": "\"line\" | \"text\" | \"word\" | \"character\"",
+      "required": false,
+      "description": "How to split the text (\"text\", \"word\", \"character\")",
+      "default": "\"word\""
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to start animation when component enters viewport",
+      "default": "true"
+    },
+    {
+      "name": "once",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to animate only once",
+      "default": "false"
+    },
+    {
+      "name": "animation",
+      "type": "\"fadeIn\" | \"blurIn\" | \"blurInUp\" | \"blurInDown\" | \"slideUp\" | \"slideDown\" | \"slideLeft\" | \"slideRight\" | \"scaleUp\" | \"scaleDown\"",
+      "required": false,
+      "description": "The animation preset to use",
+      "default": "\"fadeIn\""
+    },
+    {
+      "name": "accessible",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to enable accessibility features (default: true)",
+      "default": "true"
+    }
+  ],
+  "text-reveal.TextReveal": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "Text to reveal as the user scrolls."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "tweet-card.TweetCard": [
+    {
+      "name": "onError",
+      "type": "((error: any) => any)",
+      "required": false,
+      "description": "Called if the tweet cannot be loaded."
+    },
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to show while the tweet loads.",
+      "default": "<TweetSkeleton />"
+    },
+    {
+      "name": "components",
+      "type": "TwitterComponents",
+      "required": false,
+      "description": "Custom components for rendering the tweet."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "ID of the tweet to display."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the container."
+    },
+    {
+      "name": "logo",
+      "type": "\"x\" | \"twitter\"",
+      "required": false,
+      "description": "The logo shown in the top right corner.",
+      "default": "\"twitter\""
+    }
+  ],
+  "typing-animation.TypingAnimation": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": false,
+      "description": "Single string to animate."
+    },
+    {
+      "name": "words",
+      "type": "string[]",
+      "required": false,
+      "description": "Array of strings to type and delete in sequence."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration for each character.",
+      "default": "100"
+    },
+    {
+      "name": "typeSpeed",
+      "type": "number",
+      "required": false,
+      "description": "Time to type each character in milliseconds.",
+      "default": "duration"
+    },
+    {
+      "name": "deleteSpeed",
+      "type": "number",
+      "required": false,
+      "description": "Time to delete each character in milliseconds.",
+      "default": "Half the typing interval"
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "description": "Delay before animation starts (in ms).",
+      "default": "0"
+    },
+    {
+      "name": "pauseDelay",
+      "type": "number",
+      "required": false,
+      "description": "Pause duration between words (in ms).",
+      "default": "1000"
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to loop the animation.",
+      "default": "false"
+    },
+    {
+      "name": "as",
+      "type": "\"div\" | \"article\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"li\" | \"p\" | \"section\" | \"span\"",
+      "required": false,
+      "description": "Component to render as.",
+      "default": "\"span\""
+    },
+    {
+      "name": "startOnView",
+      "type": "boolean",
+      "required": false,
+      "description": "Start animation when component is in view.",
+      "default": "true"
+    },
+    {
+      "name": "showCursor",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to show the typing cursor.",
+      "default": "true"
+    },
+    {
+      "name": "blinkCursor",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the cursor should blink.",
+      "default": "true"
+    },
+    {
+      "name": "cursorStyle",
+      "type": "\"line\" | \"block\" | \"underscore\"",
+      "required": false,
+      "description": "Style of the cursor (like VSCode).",
+      "default": "\"line\""
+    }
+  ],
+  "video-text.VideoText": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "description": "The video source URL"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional className for the container",
+      "default": "\"\""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to autoplay the video",
+      "default": "true"
+    },
+    {
+      "name": "muted",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to mute the video",
+      "default": "true"
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to loop the video",
+      "default": "true"
+    },
+    {
+      "name": "preload",
+      "type": "\"metadata\" | \"none\" | \"auto\"",
+      "required": false,
+      "description": "Whether to preload the video",
+      "default": "\"auto\""
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The content to display (will have the video \"inside\" it)"
+    },
+    {
+      "name": "fontSize",
+      "type": "string | number",
+      "required": false,
+      "description": "Font size for the text mask (in viewport width units)",
+      "default": "20"
+    },
+    {
+      "name": "fontWeight",
+      "type": "string | number",
+      "required": false,
+      "description": "Font weight for the text mask",
+      "default": "\"bold\""
+    },
+    {
+      "name": "textAnchor",
+      "type": "string",
+      "required": false,
+      "description": "Text anchor for the text mask",
+      "default": "\"middle\""
+    },
+    {
+      "name": "dominantBaseline",
+      "type": "string",
+      "required": false,
+      "description": "Dominant baseline for the text mask",
+      "default": "\"middle\""
+    },
+    {
+      "name": "fontFamily",
+      "type": "string",
+      "required": false,
+      "description": "Font family for the text mask",
+      "default": "\"sans-serif\""
+    },
+    {
+      "name": "as",
+      "type": "React.ElementType",
+      "required": false,
+      "description": "The element type to render for the text",
+      "default": "\"div\""
+    }
+  ],
+  "warp-background.WarpBackground": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The content to be put inside the warp animation."
+    },
+    {
+      "name": "perspective",
+      "type": "number",
+      "required": false,
+      "description": "The perspective of the warp animation.",
+      "default": "100"
+    },
+    {
+      "name": "beamsPerSide",
+      "type": "number",
+      "required": false,
+      "description": "The number of beams per side.",
+      "default": "3"
+    },
+    {
+      "name": "beamSize",
+      "type": "number",
+      "required": false,
+      "description": "The size of the beams.",
+      "default": "5"
+    },
+    {
+      "name": "beamDelayMax",
+      "type": "number",
+      "required": false,
+      "description": "The maximum delay of the beams.",
+      "default": "3"
+    },
+    {
+      "name": "beamDelayMin",
+      "type": "number",
+      "required": false,
+      "description": "The minimum delay of the beams.",
+      "default": "0"
+    },
+    {
+      "name": "beamDuration",
+      "type": "number",
+      "required": false,
+      "description": "The duration of the beams.",
+      "default": "3"
+    },
+    {
+      "name": "gridColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the grid lines.",
+      "default": "\"var(--border)\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    }
+  ],
+  "word-rotate.WordRotate": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "required": true,
+      "description": "An array of words to rotate through."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Duration of the animation.",
+      "default": "2500"
+    },
+    {
+      "name": "motionProps",
+      "type": "MotionProps",
+      "required": false,
+      "description": "An object containing motion animation props.",
+      "default": "{ initial: { opacity: 0, y: -50 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 50 }, transition: { duration: 0.25, ease: \"easeOut\" }, }"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "The class name to be applied to the component."
+    }
+  ]
+}

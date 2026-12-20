@@ -311,7 +311,12 @@ export const TweetCard = async ({
   logo,
   ...props
 }: TweetProps & {
+  /** Additional CSS classes for the container. */
   className?: string
+  /**
+   * The logo shown in the top right corner.
+   * @default "twitter"
+   */
   logo?: TweetLogo
 }) => {
   const tweet = id

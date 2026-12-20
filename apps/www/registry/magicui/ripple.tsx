@@ -3,8 +3,11 @@ import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 
 interface RippleProps extends ComponentPropsWithoutRef<"div"> {
+  /** The size of the main circle in pixels. */
   mainCircleSize?: number
+  /** The opacity of the main circle. */
   mainCircleOpacity?: number
+  /** The number of ripple circles to render. */
   numCircles?: number
 }
 

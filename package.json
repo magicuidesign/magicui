@@ -17,7 +17,7 @@
     "registry-deps:check": "pnpm --filter=www registry-deps:check",
     "registry-deps:fix": "pnpm --filter=www registry-deps:fix",
     "build:registry": "pnpm --filter=www build:registry",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check"
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check && pnpm --filter www test:props"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

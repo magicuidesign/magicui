@@ -60,14 +60,23 @@ const DEFAULT_TRANSITION: ValueAnimationTransition = {
 }
 
 interface Text3DFlipProps {
+  /** The content to be displayed and animated. */
   children: React.ReactNode
+  /** HTML element to render the component as. */
   as?: ElementType
+  /** Class name for the main container element. */
   className?: string
+  /** Class name for each letter (visible before flip). */
   textClassName?: string
+  /** Class name for each letter (revealed after flip). */
   flipTextClassName?: string
+  /** Duration of stagger delay between each letter in seconds. */
   staggerDuration?: number
+  /** Direction to stagger animations from. Use a number to stagger from a specific character index. */
   staggerFrom?: "first" | "last" | "center" | number | "random"
+  /** Animation transition configuration from Motion. */
   transition?: ValueAnimationTransition | AnimationOptions
+  /** Direction of 3D rotation on hover. */
   rotateDirection?: "top" | "right" | "bottom" | "left"
 }
 

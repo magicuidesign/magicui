@@ -5,9 +5,16 @@ import React, { useImperativeHandle, useLayoutEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
 
 interface PulsatingButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /**
+   * Any valid CSS color for the pulsing waves.
+   * @default Derived from the button background
+   */
   pulseColor?: string
+  /** The duration of one pulse. */
   duration?: string
+  /** How far the pulse expands from the button. */
   distance?: string
+  /** The pulse animation style. */
   variant?: "pulse" | "ripple"
 }
 

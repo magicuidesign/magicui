@@ -40,7 +40,7 @@ export interface VideoTextProps {
   children: ReactNode
   /**
    * Font size for the text mask (in viewport width units)
-   * @default 10
+   * @default 20
    */
   fontSize?: string | number
   /**

@@ -11,13 +11,21 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface WarpBackgroundProps extends HTMLAttributes<HTMLDivElement> {
+  /** The content to be put inside the warp animation. */
   children: React.ReactNode
+  /** The perspective of the warp animation. */
   perspective?: number
+  /** The number of beams per side. */
   beamsPerSide?: number
+  /** The size of the beams. */
   beamSize?: number
+  /** The maximum delay of the beams. */
   beamDelayMax?: number
+  /** The minimum delay of the beams. */
   beamDelayMin?: number
+  /** The duration of the beams. */
   beamDuration?: number
+  /** The color of the grid lines. */
   gridColor?: string
 }
 

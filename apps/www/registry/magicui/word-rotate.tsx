@@ -11,9 +11,13 @@ import {
 import { cn } from "@/lib/utils"
 
 interface WordRotateProps {
+  /** An array of words to rotate through. */
   words: string[]
+  /** Duration of the animation. */
   duration?: number
+  /** An object containing motion animation props. */
   motionProps?: MotionProps
+  /** The class name to be applied to the component. */
   className?: string
 }
 

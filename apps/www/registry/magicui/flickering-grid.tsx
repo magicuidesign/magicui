@@ -5,13 +5,21 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
 interface FlickeringGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Size of each square in the grid. */
   squareSize?: number
+  /** Gap between squares in the grid. */
   gridGap?: number
+  /** Probability of a square flickering. */
   flickerChance?: number
+  /** Color of the squares. */
   color?: string
+  /** Width of the canvas. */
   width?: number
+  /** Height of the canvas. */
   height?: number
+  /** Additional CSS classes for the canvas. */
   className?: string
+  /** Maximum opacity of the squares. */
   maxOpacity?: number
 }
 

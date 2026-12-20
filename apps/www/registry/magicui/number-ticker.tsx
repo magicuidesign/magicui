@@ -6,10 +6,15 @@ import { useInView, useMotionValue, useSpring } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
+  /** The value to count to. */
   value: number
+  /** The value to start counting from. */
   startValue?: number
+  /** The direction to count in. */
   direction?: "up" | "down"
+  /** The delay before counting. */
   delay?: number
+  /** The number of decimal places to show. */
   decimalPlaces?: number
 }
 

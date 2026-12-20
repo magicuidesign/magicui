@@ -37,14 +37,23 @@ function MousePosition(): MousePosition {
 }
 
 interface ParticlesProps extends ComponentPropsWithoutRef<"div"> {
+  /** The class name for the component. */
   className?: string
+  /** The number of particles. */
   quantity?: number
+  /** The staticity of the particles. */
   staticity?: number
+  /** The ease of the particles. */
   ease?: number
+  /** The size of the particles. */
   size?: number
+  /** Whether to refresh the particles. */
   refresh?: boolean
+  /** The color of the particles. */
   color?: string
+  /** The x velocity of the particles. */
   vx?: number
+  /** The y velocity of the particles. */
   vy?: number
 }
 

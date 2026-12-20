@@ -3,8 +3,11 @@ import { type ComponentPropsWithoutRef } from "react"
 import { cn } from "@/lib/utils"
 
 export interface AnimatedGradientTextProps extends ComponentPropsWithoutRef<"div"> {
+  /** The speed of the gradient animation. */
   speed?: number
+  /** The starting color of the gradient. */
   colorFrom?: string
+  /** The ending color of the gradient. */
   colorTo?: string
 }
 

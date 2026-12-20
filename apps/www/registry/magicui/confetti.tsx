@@ -20,13 +20,18 @@ import confetti from "canvas-confetti"
 import { Button } from "@/components/ui/button"
 
 export type ConfettiRef = {
+  /** Imperatively triggers a confetti burst on the canvas. */
   fire: (options?: ConfettiOptions) => Promise<void> | void
 }
 
 type Props = React.ComponentPropsWithRef<"canvas"> & {
+  /** Default options for automatic or imperative confetti triggers. */
   options?: ConfettiOptions
+  /** Global options passed to `canvas-confetti.create()`. */
   globalOptions?: ConfettiGlobalOptions
+  /** Prevents automatic confetti firing on component mount. */
   manualstart?: boolean
+  /** Content to render inside the component. */
   children?: ReactNode
 }
 
@@ -106,6 +111,7 @@ export const Confetti = ConfettiComponent
 export interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<
   typeof Button
 > {
+  /** Options for the confetti launched on button click. */
   options?: ConfettiOptions &
     ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }
 }

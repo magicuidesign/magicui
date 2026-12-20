@@ -58,15 +58,14 @@ To add a new component to MagicUI, you will need to modify several files. Follow
 
 Create the main component in `registry/magicui/example-component.tsx`
 
-```typescript
-import React from 'react'
+```tsx
+interface ExampleComponentProps {
+  /** Text color for the message. */
+  color?: string
+}
 
-export default function ExampleComponent() {
-  return (
-    <div>
-      This is your component.
-    </div>
-  )
+export function ExampleComponent({ color = "blue" }: ExampleComponentProps) {
+  return <div style={{ color }}>This is your component.</div>
 }
 ```
 
@@ -75,7 +74,7 @@ export default function ExampleComponent() {
 Provide a basic example to showcase your component in `registry/example/example-component-demo.tsx`
 
 ```typescript
-import ExampleComponent from '@/registry/magicui/example-component'
+import { ExampleComponent } from "@/registry/magicui/example-component"
 
 export default function ExampleComponentDemo() {
   return (
@@ -165,10 +164,12 @@ npx shadcn@latest add @magicui/example-component
 
 ## Props
 
-| Prop    | Type     | Default  | Description                |
-| ------- | -------- | -------- | -------------------------- |
-| `color` | `String` | `"blue"` | The color of the component |
+<PropsTable name="example-component.ExampleComponent" />
 ````
+
+Use `file-name.ExportName` for each exported component or type. Use `file-name.default` for a default export. Put each tag on its own line with blank lines around it.
+
+Write the description above each prop in JSDoc. The build reads types, required flags and destructured defaults from TypeScript. Use `@default` for a fallback inside the component body. Run `pnpm --filter www build:props` to refresh the tables during development.
 
 ### 5. Update Registry
 
@@ -241,7 +242,7 @@ Make sure to add any necessary dependencies, tailwind configurations, or other p
 pnpm build:registry
 ```
 
-This regenerates the registry artifacts (the root `registry.json`, `apps/www/registry.json`, `registry/__index__.tsx`, `public/registry.json`, `public/r`, `public/llms.txt`, `public/llms-full.txt`). **Commit the generated files together with your component** — CI verifies they are up to date and fails otherwise.
+This regenerates the root `registry.json`, `apps/www/registry.json`, `registry/__index__.tsx`, `public/registry.json`, `public/r`, `public/component-props.json`, `public/llms.txt` and `public/llms-full.txt`. **Commit the generated files together with your component.** CI checks that they are up to date.
 
 ## Adding to the showcase
 

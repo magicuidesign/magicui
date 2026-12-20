@@ -17,7 +17,15 @@ export const ClientTweetCard = ({
   fetchOptions,
   onError,
   ...props
-}: TweetProps & { className?: string; logo?: TweetLogo }) => {
+}: TweetProps & {
+  /** Additional CSS classes for the container. */
+  className?: string
+  /**
+   * The logo shown in the top right corner.
+   * @default "twitter"
+   */
+  logo?: TweetLogo
+}) => {
   const { data, error, isLoading } = useTweet(id, apiUrl, fetchOptions)
 
   if (isLoading) return fallback

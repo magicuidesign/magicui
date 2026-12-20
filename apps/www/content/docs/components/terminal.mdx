@@ -69,29 +69,12 @@ The terminal sequences its children automatically. Each `TypingAnimation` or `An
 
 ### Terminal
 
-| Prop          | Type        | Default  | Description                                                    |
-| ------------- | ----------- | -------- | -------------------------------------------------------------- |
-| `children`    | `ReactNode` | Required | Terminal content: a list of `TypingAnimation`/`AnimatedSpan`.  |
-| `className`   | `string`    | `-`      | Custom CSS class for styling.                                  |
-| `sequence`    | `boolean`   | `true`   | Enable auto sequencing so each line starts after the previous. |
-| `startOnView` | `boolean`   | `true`   | Start sequencing when the terminal enters the viewport.        |
+<PropsTable name="terminal.Terminal" />
 
 ### AnimatedSpan
 
-| Prop          | Type        | Default  | Description                                                                 |
-| ------------- | ----------- | -------- | --------------------------------------------------------------------------- |
-| `children`    | `ReactNode` | Required | Content to be faded in.                                                     |
-| `className`   | `string`    | `-`      | Custom CSS class for styling.                                               |
-| `delay`       | `number`    | `0`      | Delay in ms before animation starts (used when `sequence` is `false`).      |
-| `startOnView` | `boolean`   | `false`  | If `true`, waits for viewport visibility before animating when unsequenced. |
+<PropsTable name="terminal.AnimatedSpan" />
 
 ### TypingAnimation
 
-| Prop          | Type                                                                                                       | Default  | Description                                                              |
-| ------------- | ---------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------ |
-| `children`    | `string`                                                                                                   | Required | Text to be typed.                                                        |
-| `className`   | `string`                                                                                                   | `-`      | Custom CSS class for styling.                                            |
-| `duration`    | `number`                                                                                                   | `60`     | Milliseconds per character.                                              |
-| `delay`       | `number`                                                                                                   | `0`      | Delay in ms before typing starts (used when `sequence` is `false`).      |
-| `as`          | `"article" \| "div" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"span"` | The component type to render.                                            |
-| `startOnView` | `boolean`                                                                                                  | `true`   | If `true`, waits for viewport visibility before typing when unsequenced. |
+<PropsTable name="terminal.TypingAnimation" />

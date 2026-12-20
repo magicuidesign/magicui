@@ -14,17 +14,25 @@ import {
 import { cn } from "@/lib/utils"
 
 interface MagicCardBaseProps extends Omit<HTMLMotionProps<"div">, "children"> {
+  /** The content to be rendered inside the card. */
   children?: React.ReactNode
+  /** Additional CSS classes to apply to the card. */
   className?: string
+  /** Size of the gradient effect. */
   gradientSize?: number
+  /** Start color of the gradient border. */
   gradientFrom?: string
+  /** End color of the gradient border. */
   gradientTo?: string
 }
 
 interface MagicCardGradientProps extends MagicCardBaseProps {
+  /** Display mode: gradient or orb effect. */
   mode?: "gradient"
 
+  /** Color of the gradient effect (gradient mode only). */
   gradientColor?: string
+  /** Opacity of the gradient effect (gradient mode only). */
   gradientOpacity?: number
 
   glowFrom?: never
@@ -38,11 +46,35 @@ interface MagicCardGradientProps extends MagicCardBaseProps {
 interface MagicCardOrbProps extends MagicCardBaseProps {
   mode: "orb"
 
+  /**
+   * Start color of the orb glow effect (orb mode only).
+   * @default "#ee4f27"
+   */
   glowFrom?: string
+  /**
+   * End color of the orb glow effect (orb mode only).
+   * @default "#6b21ef"
+   */
   glowTo?: string
+  /**
+   * Angle of the orb glow gradient (orb mode only).
+   * @default 90
+   */
   glowAngle?: number
+  /**
+   * Size of the orb glow effect (orb mode only).
+   * @default 420
+   */
   glowSize?: number
+  /**
+   * Blur amount of the orb glow effect (orb mode only).
+   * @default 60
+   */
   glowBlur?: number
+  /**
+   * Opacity of the orb glow effect (orb mode only).
+   * @default 0.9
+   */
   glowOpacity?: number
 
   gradientColor?: never

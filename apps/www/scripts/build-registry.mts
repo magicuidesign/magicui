@@ -5,6 +5,8 @@ import { rimraf } from "rimraf"
 import { Registry } from "shadcn/schema"
 
 import { siteConfig } from "../config/site"
+import { propsMarkdown, type PropCatalog } from "../lib/prop-reference"
+import { buildProps } from "./build-props"
 import {
   assertNoMissingExampleFiles,
   syncExampleRegistryDependencies,
@@ -211,6 +213,7 @@ async function generateLlmsContent(registry: Registry) {
     `- [Installation](${siteConfig.url}/docs/installation): Project setup and shadcn registry installation guide`,
     `- [MCP Server](${siteConfig.url}/docs/mcp): Setup instructions and tools for \`@magicuidesign/mcp\` and the shadcn MCP server`,
     `- [MCP Config JSON](${siteConfig.url}/mcp.json): Canonical MCP server configuration snippet`,
+    `- [Component props](${siteConfig.url}/component-props.json): Types, required props, defaults and descriptions by export`,
     `- [Agent Skill (skills/magic-ui)](${siteConfig.links.github}/tree/main/skills/magic-ui): Curated component selection and integration workflow for AI coding agents`,
     "",
     "## Components",
@@ -230,7 +233,8 @@ async function generateLlmsContent(registry: Registry) {
 
 async function generateLlmsFullContent(
   registry: Registry,
-  examplesByComponent: Map<string, string[]>
+  examplesByComponent: Map<string, string[]>,
+  catalog: PropCatalog
 ) {
   const components = registry.items
     .filter((item) => item.type === "registry:ui")
@@ -241,11 +245,19 @@ async function generateLlmsFullContent(
       const title = component.title || component.name
       const description = component.description || `The ${title} component.`
 
+      const tables = Object.entries(catalog)
+        .filter(([key]) => key.startsWith(`${component.name}.`))
+        .map(
+          ([key, rows]) =>
+            `### ${key.endsWith(".default") ? title : key.slice(component.name.length + 1)} props\n\n${propsMarkdown(rows)}\n`
+        )
+
       let content = [
         `===== COMPONENT: ${component.name} =====`,
         `Title: ${title}`,
         `Description: ${description}`,
         "",
+        ...tables,
         await readRegistryFilesContents(component),
       ].join("\n")
 
@@ -275,10 +287,11 @@ async function generateLlmsFullContent(
 
 async function buildLlmsFiles(registry: Registry) {
   const examplesByComponent = getComponentExamples(registry)
+  const catalog = await buildProps()
 
   const [minContent, fullContent] = await Promise.all([
     generateLlmsContent(registry),
-    generateLlmsFullContent(registry, examplesByComponent),
+    generateLlmsFullContent(registry, examplesByComponent, catalog),
   ])
 
   const publicDir = path.join(process.cwd(), "public")
