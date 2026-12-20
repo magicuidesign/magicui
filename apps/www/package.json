@@ -46,6 +46,7 @@
     "countries-list": "^3.2.2",
     "fumadocs-core": "^16.20.4",
     "fumadocs-mdx": "^15.6.5",
+    "fumadocs-ui": "16.20.4",
     "geist": "^1.10.0",
     "jotai": "^3.1.0",
     "lucide-react": "^0.544.0",

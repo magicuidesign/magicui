@@ -2,7 +2,9 @@ import * as React from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
+import { TypeTable } from "fumadocs-ui/components/type-table"
 
+import { getPropTypes } from "@/lib/mdx-props"
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -140,11 +142,26 @@ export const mdxComponents = {
       />
     </div>
   ),
-  table: ({ className, ...props }: React.ComponentProps<"table">) => (
-    <div className="my-6 w-full overflow-x-auto rounded-lg border">
-      <table className={cn("relative w-full text-sm", className)} {...props} />
-    </div>
-  ),
+  table: ({ className, ...props }: React.ComponentProps<"table">) => {
+    const type = getPropTypes(props.children)
+    if (type) {
+      return (
+        <TypeTable
+          type={type}
+          className="wrap-anywhere [&_button]:pe-8 [&_code]:wrap-anywhere"
+        />
+      )
+    }
+
+    return (
+      <div className="my-6 w-full overflow-x-auto rounded-lg border">
+        <table
+          className={cn("relative w-full text-sm", className)}
+          {...props}
+        />
+      </div>
+    )
+  },
   thead: ({ className, ...props }: React.ComponentProps<"thead">) => (
     <thead className={cn("bg-muted border-b", className)} {...props} />
   ),
