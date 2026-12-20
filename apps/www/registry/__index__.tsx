@@ -2633,6 +2633,23 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "animated-beam-routing": {
+    name: "animated-beam-routing",
+    description: "Route an alert to the selected notification channel.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/animated-beam","@magicui/grid-pattern"],
+    files: [{
+      path: "registry/example/animated-beam-routing.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/animated-beam-routing.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "text-reveal-demo": {
     name: "text-reveal-demo",
     description: "Example showing text that fades in on scroll.",

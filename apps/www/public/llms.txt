@@ -170,6 +170,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Animated Beam Bidirectional](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-bidirectional.tsx): Example usage
 - [Animated Beam Multiple Inputs](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-multiple-inputs.tsx): Example usage
 - [Animated Beam Multiple Outputs](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-multiple-outputs.tsx): Example usage
+- [Animated Beam Routing](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-routing.tsx): Example usage
 - [Text Reveal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/text-reveal-demo.tsx): Example usage
 - [Dia Text Reveal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dia-text-reveal-demo.tsx): Example usage
 - [Dia Text Reveal Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dia-text-reveal-demo-2.tsx): Example usage

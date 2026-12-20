@@ -2577,6 +2577,25 @@
       "type": "registry:example"
     },
     {
+      "name": "animated-beam-routing",
+      "title": "Animated Beam Routing",
+      "description": "Route an alert to the selected notification channel.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/animated-beam",
+        "@magicui/grid-pattern"
+      ],
+      "files": [
+        {
+          "path": "registry/example/animated-beam-routing.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "text-reveal-demo",
       "title": "Text Reveal Demo",
       "description": "Example showing text that fades in on scroll.",

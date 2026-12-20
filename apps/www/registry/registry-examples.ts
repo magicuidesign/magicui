@@ -1023,6 +1023,20 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "animated-beam-routing",
+    type: "registry:example",
+    title: "Animated Beam Routing",
+    description: "Route an alert to the selected notification channel.",
+    registryDependencies: ["@magicui/animated-beam", "@magicui/grid-pattern"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/animated-beam-routing.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "text-reveal-demo",
     type: "registry:example",
     title: "Text Reveal Demo",
