@@ -3,6 +3,7 @@ import { promises as fs } from "fs"
 import path from "path"
 import { rimraf } from "rimraf"
 import { Registry } from "shadcn/schema"
+import { Node, Project, SyntaxKind } from "ts-morph"
 
 import { siteConfig } from "../config/site"
 import {
@@ -11,16 +12,74 @@ import {
 } from "./sync-example-registry-dependencies.mts"
 
 // llms-full.txt is read by LLMs writing code for a consumer project, so it shows install paths, not repo paths.
-const installDirBySourceDir: Record<string, string> = {
+const defaultInstallDirBySourceDir: Record<string, string> = {
   magicui: "components/ui",
   example: "components",
 }
-const sourceDirs = Object.keys(installDirBySourceDir).join("|")
-const registryImportRegex = new RegExp(
-  `(?<=["'])@/registry/(${sourceDirs})/`,
-  "g"
-)
-const registryFilePathRegex = new RegExp(`^(${sourceDirs})/`)
+const registryAlias = "@/registry/"
+const sourceExtensionRegex = /\.tsx?$/
+
+type InstallPaths = Map<string, string>
+
+// Same rule as getFileTarget in lib/registry.ts: an explicit target wins over the default.
+function buildInstallPaths(registry: Registry): InstallPaths {
+  const installPaths: InstallPaths = new Map()
+  for (const item of registry.items) {
+    for (const file of (item.files ?? []) as FileEntry[]) {
+      const sourcePath = typeof file === "string" ? file : file.path
+      const target = typeof file === "string" ? undefined : file.target
+      const [sourceDir, ...rest] = sourcePath.split("/")
+      const defaultDir = defaultInstallDirBySourceDir[sourceDir]
+      const installPath =
+        target || (defaultDir && `${defaultDir}/${rest.join("/")}`)
+      if (installPath) {
+        installPaths.set(sourcePath, installPath)
+      }
+    }
+  }
+  return installPaths
+}
+
+// Splices only module specifiers so every other byte of the source is kept.
+function rewriteRegistryImports(
+  filePath: string,
+  source: string,
+  installPaths: InstallPaths
+) {
+  const sourceFile = new Project({
+    useInMemoryFileSystem: true,
+  }).createSourceFile(filePath, source)
+  const specifiers = [
+    ...sourceFile.getDescendantsOfKind(SyntaxKind.ImportDeclaration),
+    ...sourceFile.getDescendantsOfKind(SyntaxKind.ExportDeclaration),
+  ]
+    .map((declaration) => declaration.getModuleSpecifier())
+    .concat(
+      sourceFile
+        .getDescendantsOfKind(SyntaxKind.CallExpression)
+        .filter(
+          (call) => call.getExpression().getKind() === SyntaxKind.ImportKeyword
+        )
+        .map((call) => call.getArguments().at(0))
+        .filter(Node.isStringLiteral)
+    )
+
+  let content = source
+  for (const specifier of specifiers.reverse()) {
+    const value = specifier?.getLiteralText()
+    if (!specifier || !value?.startsWith(registryAlias)) {
+      continue
+    }
+    const sourcePath = value.slice(registryAlias.length)
+    const installPath =
+      installPaths.get(`${sourcePath}.tsx`) ??
+      installPaths.get(`${sourcePath}.ts`)
+    if (installPath) {
+      content = `${content.slice(0, specifier.getStart() + 1)}@/${installPath.replace(sourceExtensionRegex, "")}${content.slice(specifier.getEnd() - 1)}`
+    }
+  }
+  return content
+}
 
 async function loadRegistry(): Promise<Registry> {
   const { registry } = await import("../registry/index.ts")
@@ -137,7 +196,10 @@ type RegistryItem = Registry["items"][number]
 
 type FileEntry = string | { path: string; type?: string; target?: string }
 
-async function readRegistryFilesContents(item: RegistryItem): Promise<string> {
+async function readRegistryFilesContents(
+  item: RegistryItem,
+  installPaths: InstallPaths
+): Promise<string> {
   if (!item.files?.length) return ""
 
   const paths = item.files
@@ -148,23 +210,15 @@ async function readRegistryFilesContents(item: RegistryItem): Promise<string> {
   // Read all files in parallel
   const contents = await Promise.all(
     paths.map(async (filePath) => {
-      try {
-        const source = await fs.readFile(
-          path.join(process.cwd(), "registry", filePath),
-          "utf8"
-        )
-        const content = source.replace(
-          registryImportRegex,
-          (_match, dir: string) => `@/${installDirBySourceDir[dir]}/`
-        )
-        const installPath = filePath.replace(
-          registryFilePathRegex,
-          (_match, dir: string) => `${installDirBySourceDir[dir]}/`
-        )
-        return `--- file: ${installPath} ---\n${content.endsWith("\n") ? content : content + "\n"}`
-      } catch {
-        return null // Skip missing files
+      const source = await fs
+        .readFile(path.join(process.cwd(), "registry", filePath), "utf8")
+        .catch(() => null) // Skip missing files
+      if (source === null) {
+        return null
       }
+      const content = rewriteRegistryImports(filePath, source, installPaths)
+      const installPath = installPaths.get(filePath) ?? filePath
+      return `--- file: ${installPath} ---\n${content.endsWith("\n") ? content : content + "\n"}`
     })
   )
 
@@ -255,6 +309,7 @@ async function generateLlmsFullContent(
   const components = registry.items
     .filter((item) => item.type === "registry:ui")
     .sort((a, b) => a.name.localeCompare(b.name))
+  const installPaths = buildInstallPaths(registry)
 
   const componentContents = await Promise.all(
     components.map(async (component) => {
@@ -266,7 +321,7 @@ async function generateLlmsFullContent(
         `Title: ${title}`,
         `Description: ${description}`,
         "",
-        await readRegistryFilesContents(component),
+        await readRegistryFilesContents(component, installPaths),
       ].join("\n")
 
       // Add examples for this component
@@ -281,7 +336,7 @@ async function generateLlmsFullContent(
             `===== EXAMPLE: ${exampleName} =====`,
             `Title: ${exTitle}`,
             "",
-            await readRegistryFilesContents(example),
+            await readRegistryFilesContents(example, installPaths),
           ].join("\n")
         }
       }
