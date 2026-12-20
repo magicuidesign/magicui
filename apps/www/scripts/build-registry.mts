@@ -3,7 +3,7 @@ import { promises as fs } from "fs"
 import path from "path"
 import { rimraf } from "rimraf"
 import { Registry } from "shadcn/schema"
-import { Node, Project, SyntaxKind } from "ts-morph"
+import { Project } from "ts-morph"
 
 import { siteConfig } from "../config/site"
 import {
@@ -48,26 +48,17 @@ function rewriteRegistryImports(
 ) {
   const sourceFile = new Project({
     useInMemoryFileSystem: true,
+    compilerOptions: { noLib: true },
   }).createSourceFile(filePath, source)
-  const specifiers = [
-    ...sourceFile.getDescendantsOfKind(SyntaxKind.ImportDeclaration),
-    ...sourceFile.getDescendantsOfKind(SyntaxKind.ExportDeclaration),
-  ]
-    .map((declaration) => declaration.getModuleSpecifier())
-    .concat(
-      sourceFile
-        .getDescendantsOfKind(SyntaxKind.CallExpression)
-        .filter(
-          (call) => call.getExpression().getKind() === SyntaxKind.ImportKeyword
-        )
-        .map((call) => call.getArguments().at(0))
-        .filter(Node.isStringLiteral)
-    )
+  // Rewrite from the end so earlier offsets stay valid when paths change length.
+  const specifiers = sourceFile
+    .getImportStringLiterals()
+    .sort((a, b) => b.getStart() - a.getStart())
 
   let content = source
-  for (const specifier of specifiers.reverse()) {
-    const value = specifier?.getLiteralText()
-    if (!specifier || !value?.startsWith(registryAlias)) {
+  for (const specifier of specifiers) {
+    const value = specifier.getLiteralText()
+    if (!value.startsWith(registryAlias)) {
       continue
     }
     const sourcePath = value.slice(registryAlias.length)
