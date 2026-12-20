@@ -14,12 +14,19 @@ import type { MotionProps } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
+  /** Custom CSS class for styling. */
   className?: string
+  /** Size of the icon. */
   iconSize?: number
+  /** Level of icon magnification. */
   iconMagnification?: number
+  /** Disable Magnification on hover. */
   disableMagnification?: boolean
+  /** Distance from cursor to magnify icon. */
   iconDistance?: number
+  /** Direction of the dock. */
   direction?: "top" | "middle" | "bottom"
+  /** Children elements. */
   children: React.ReactNode
 }
 
@@ -91,13 +98,21 @@ export interface DockIconProps extends Omit<
   MotionProps & React.HTMLAttributes<HTMLDivElement>,
   "children"
 > {
+  /** Size of the icon. */
   size?: number
+  /** Level of icon magnification. */
   magnification?: number
+  /** Disable the magnification effect on hover. */
   disableMagnification?: boolean
+  /** Distance from cursor to magnify icon. */
   distance?: number
+  /** Mouse X position for magnification. */
   mouseX?: MotionValue<number>
+  /** Custom CSS class for styling. */
   className?: string
+  /** Children elements. */
   children?: React.ReactNode
+  /** Additional props. */
   props?: PropsWithChildren
 }
 

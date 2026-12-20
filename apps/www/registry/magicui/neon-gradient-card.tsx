@@ -17,51 +17,21 @@ interface NeonColorsProps {
 }
 
 interface NeonGradientCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /**
-   * @default <div />
-   * @type ReactElement
-   * @description
-   * The component to be rendered as the card
-   * */
+  /** Reserved for compatibility. This prop does not change the rendered element. */
   as?: ReactElement
-  /**
-   * @default ""
-   * @type string
-   * @description
-   * The className of the card
-   */
+  /** Additional CSS classes for the card. */
   className?: string
 
-  /**
-   * @default ""
-   * @type ReactNode
-   * @description
-   * The children of the card
-   * */
+  /** Content rendered inside the card. */
   children?: ReactNode
 
-  /**
-   * @default 5
-   * @type number
-   * @description
-   * The size of the border in pixels
-   * */
+  /** Border width in pixels. */
   borderSize?: number
 
-  /**
-   * @default 20
-   * @type number
-   * @description
-   * The size of the radius in pixels
-   * */
+  /** Corner radius in pixels. */
   borderRadius?: number
 
-  /**
-   * @default "{ firstColor: '#ff00aa', secondColor: '#00FFF1' }"
-   * @type string
-   * @description
-   * The colors of the neon gradient
-   * */
+  /** Start and end colors of the gradient. */
   neonColors?: NeonColorsProps
 }
 

@@ -16,14 +16,23 @@ type AnnotationAction =
   | "bracket"
 
 interface HighlighterProps {
+  /** The content to be highlighted/annotated. */
   children: React.ReactNode
+  /** The type of annotation effect to apply. */
   action?: AnnotationAction
+  /** The color of the highlight. */
   color?: string
+  /** The width of the annotation stroke. */
   strokeWidth?: number
+  /** Duration of the animation in milliseconds. */
   animationDuration?: number
+  /** Number of times to draw the annotation (adds a sketchy effect when > 1). */
   iterations?: number
+  /** Padding between the element and the annotation. */
   padding?: number
+  /** Whether to annotate across multiple lines or treat content as a single line. */
   multiline?: boolean
+  /** Controls whether the animation starts only when the element enters viewport. */
   isView?: boolean
 }
 

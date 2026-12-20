@@ -3,14 +3,23 @@ import React from "react"
 import { cn } from "@/lib/utils"
 
 export interface OrbitingCirclesProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The class name for the component. */
   className?: string
+  /** The children nodes of the component. */
   children?: React.ReactNode
+  /** If true, the animation plays in reverse. */
   reverse?: boolean
+  /** The duration of the animation in seconds. */
   duration?: number
+  /** Reserved for compatibility. The animation does not use this value. */
   delay?: number
+  /** The radius of the orbit in pixels. */
   radius?: number
+  /** If true, a path is displayed for the orbit. */
   path?: boolean
+  /** The size of the icon in pixels. */
   iconSize?: number
+  /** The speed of the animation. */
   speed?: number
 }
 

@@ -17,7 +17,9 @@ const RADIUS_H = (SCREEN_RADIUS / SCREEN_WIDTH) * 100
 const RADIUS_V = (SCREEN_RADIUS / SCREEN_HEIGHT) * 100
 
 export interface IphoneProps extends HTMLAttributes<HTMLDivElement> {
+  /** The source of the image to display. */
   src?: string
+  /** The source of the video to display. */
   videoSrc?: string
 }
 

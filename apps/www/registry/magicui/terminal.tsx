@@ -58,12 +58,17 @@ type TerminalTypingMotionComponent = ComponentType<
 >
 
 interface AnimatedSpanProps extends MotionProps {
+  /** Content to be faded in. */
   children: React.ReactNode
+  /** Delay in ms before animation starts (used when `sequence` is `false`). */
   delay?: number
+  /** Custom CSS class for styling. */
   className?: string
+  /** If `true`, waits for viewport visibility before animating when unsequenced. */
   startOnView?: boolean
 }
 
+/** @param props.onAnimationComplete - Called when the animation finishes. */
 export const AnimatedSpan = ({
   children,
   delay = 0,
@@ -113,11 +118,17 @@ export const AnimatedSpan = ({
 }
 
 interface TypingAnimationProps extends Omit<MotionProps, "children"> {
+  /** Text to be typed. */
   children: string
+  /** Custom CSS class for styling. */
   className?: string
+  /** Milliseconds per character. */
   duration?: number
+  /** Delay in ms before typing starts (used when `sequence` is `false`). */
   delay?: number
+  /** The component type to render. */
   as?: MotionElementType
+  /** If `true`, waits for viewport visibility before typing when unsequenced. */
   startOnView?: boolean
 }
 
@@ -229,9 +240,13 @@ export const TypingAnimation = ({
 }
 
 interface TerminalProps {
+  /** Terminal content: a list of `TypingAnimation`/`AnimatedSpan`. */
   children: React.ReactNode
+  /** Custom CSS class for styling. */
   className?: string
+  /** Enable auto sequencing so each line starts after the previous. */
   sequence?: boolean
+  /** Start sequencing when the terminal enters the viewport. */
   startOnView?: boolean
 }
 

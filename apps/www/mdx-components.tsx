@@ -22,6 +22,7 @@ import { ComponentSource } from "@/components/component-source"
 import { ComponentsList } from "@/components/components-list"
 import { CopyButton } from "@/components/copy-button"
 import { getIconForLanguageExtension } from "@/components/icons"
+import { PropsTable } from "@/components/props-table"
 import { TechStack } from "@/components/tech-stack"
 import { TemplateOpen } from "@/components/template-open"
 import { TemplatePreview } from "@/components/template-preview"
@@ -371,4 +372,13 @@ export const mdxComponents = {
   Tweet: ({ id, className }: { id: string; className?: string }) => (
     <TweetCard id={id} className={cn("mx-auto", className)} />
   ),
+}
+
+export function getDocComponents(slug: string) {
+  return {
+    ...mdxComponents,
+    PropsTable: ({ name = slug }: { name?: string }) => (
+      <PropsTable name={name} />
+    ),
+  }
 }

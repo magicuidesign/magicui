@@ -39,9 +39,16 @@ interface RainbowButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof rainbowButtonVariants> {
+  /** Render the child element as the button. */
   asChild?: boolean
+  /** Button label or the element to render when `asChild` is set. */
+  children?: React.ReactNode
 }
 
+/**
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
+ */
 const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"

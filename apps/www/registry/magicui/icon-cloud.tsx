@@ -16,8 +16,11 @@ interface Icon {
 }
 
 interface IconCloudProps {
+  /** Array of icons to render in the cloud. */
   icons?: React.ReactNode[]
+  /** Array of image URLs to render in the cloud. */
   images?: string[]
+  /** Show play/pause control button. */
   showControl?: boolean
 }
 

@@ -13,14 +13,23 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface AnimatedGridPatternProps extends ComponentPropsWithoutRef<"svg"> {
+  /** Width of the pattern. */
   width?: number
+  /** Height of the pattern. */
   height?: number
+  /** X offset of the pattern. */
   x?: number
+  /** Y offset of the pattern. */
   y?: number
+  /** Stroke dash array of the pattern. */
   strokeDasharray?: number
+  /** Number of squares in the pattern. */
   numSquares?: number
+  /** Maximum opacity of the pattern. */
   maxOpacity?: number
+  /** Duration of the animation. */
   duration?: number
+  /** Repeat delay of the animation. */
   repeatDelay?: number
 }
 

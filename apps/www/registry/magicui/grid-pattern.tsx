@@ -3,12 +3,19 @@ import { useId } from "react"
 import { cn } from "@/lib/utils"
 
 interface GridPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Width of the pattern. */
   width?: number
+  /** Height of the pattern. */
   height?: number
+  /** X offset of the pattern. */
   x?: number
+  /** Y offset of the pattern. */
   y?: number
+  /** X Y coordinates of filled squares as 2D array. */
   squares?: Array<[x: number, y: number]>
+  /** Stroke dash array for the pattern. */
   strokeDasharray?: string
+  /** Additional CSS classes for the container. */
   className?: string
   [key: string]: unknown
 }

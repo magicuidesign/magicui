@@ -13,18 +13,28 @@ import {
 type MarginType = UseInViewOptions["margin"]
 
 interface BlurFadeProps extends MotionProps {
+  /** The content to be animated. */
   children: React.ReactNode
+  /** The class name to be applied to the component. */
   className?: string
+  /** Custom animation variants for motion component. */
   variant?: {
     hidden: { y: number }
     visible: { y: number }
   }
+  /** Duration (seconds) for the animation. */
   duration?: number
+  /** Delay (seconds) before the animation starts. */
   delay?: number
+  /** Offset for the animation. */
   offset?: number
+  /** Direction for the animation (`up`, `down`, `left`, `right`). */
   direction?: "up" | "down" | "left" | "right"
+  /** Whether to trigger animation when component is in view. */
   inView?: boolean
+  /** Margin for triggering the in-view animation. */
   inViewMargin?: MarginType
+  /** Amount of blur to apply during the animation. */
   blur?: string
 }
 

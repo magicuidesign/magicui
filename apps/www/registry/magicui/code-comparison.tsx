@@ -10,12 +10,19 @@ import { FileIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface CodeComparisonProps {
+  /** The code snippet to display in the "before" section. */
   beforeCode: string
+  /** The code snippet to display in the "after" section. */
   afterCode: string
+  /** The language of the code snippets (e.g., "typescript"). */
   language: string
+  /** The filename to display for the code snippets. */
   filename: string
+  /** The theme to use for light mode. */
   lightTheme: string
+  /** The theme to use for dark mode. */
   darkTheme: string
+  /** The color to use for highlighting the code snippets. */
   highlightColor?: string
 }
 

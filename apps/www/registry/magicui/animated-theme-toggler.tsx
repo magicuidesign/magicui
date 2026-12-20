@@ -16,7 +16,12 @@ export type TransitionVariant =
   | "star"
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
+  /** Duration of the theme transition animation in milliseconds. */
   duration?: number
+  /**
+   * Shape used for the view-transition clip-path reveal.
+   * @default "circle"
+   */
   variant?: TransitionVariant
   /** When true, the transition expands from the viewport center instead of the button center. */
   fromCenter?: boolean

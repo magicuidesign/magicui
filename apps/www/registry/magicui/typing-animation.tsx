@@ -43,19 +43,39 @@ type TypingAnimationMotionComponent = ComponentType<
 >
 
 interface TypingAnimationProps extends Omit<MotionProps, "children"> {
+  /** Single string to animate. */
   children?: string
+  /** Array of strings to type and delete in sequence. */
   words?: string[]
+  /** The class name to be applied to the component. */
   className?: string
+  /** Duration for each character. */
   duration?: number
+  /**
+   * Time to type each character in milliseconds.
+   * @default duration
+   */
   typeSpeed?: number
+  /**
+   * Time to delete each character in milliseconds.
+   * @default Half the typing interval
+   */
   deleteSpeed?: number
+  /** Delay before animation starts (in ms). */
   delay?: number
+  /** Pause duration between words (in ms). */
   pauseDelay?: number
+  /** Whether to loop the animation. */
   loop?: boolean
+  /** Component to render as. */
   as?: MotionElementType
+  /** Start animation when component is in view. */
   startOnView?: boolean
+  /** Whether to show the typing cursor. */
   showCursor?: boolean
+  /** Whether the cursor should blink. */
   blinkCursor?: boolean
+  /** Style of the cursor (like VSCode). */
   cursorStyle?: "line" | "block" | "underscore"
 }
 

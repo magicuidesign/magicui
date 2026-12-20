@@ -41,7 +41,7 @@ export function LogoButton() {
       <ContextMenuTrigger asChild>
         <Link
           href="/"
-          className="relative mr-6 flex items-center space-x-2"
+          className="relative flex items-center space-x-2 sm:mr-6"
           aria-label="Home"
         >
           <Icons.logo className="size-6" />
