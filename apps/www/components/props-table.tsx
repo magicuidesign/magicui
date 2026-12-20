@@ -27,12 +27,12 @@ function description(text: string) {
 }
 
 export function PropsTable({ name }: { name: string }) {
-  const rows = getProps(catalog, name)
   const type: Record<string, TypeNode> = {}
-  for (const prop of rows) {
+  for (const prop of getProps(catalog, name)) {
+    const signature = <code>{prop.type}</code>
     type[prop.name] = {
-      type: <code>{prop.type}</code>,
-      typeDescription: <code>{prop.type}</code>,
+      type: signature,
+      typeDescription: signature,
       required: prop.required,
       description: description(prop.description),
       default: prop.default !== undefined && <code>{prop.default}</code>,
@@ -47,19 +47,19 @@ export function PropsTable({ name }: { name: string }) {
           <span className="hidden group-open:inline">Collapse all</span>
         </summary>
         <dl className="divide-y text-sm">
-          {rows.map((prop) => (
-            <div key={prop.name} className="space-y-1.5 px-4 py-3">
+          {Object.entries(type).map(([key, prop]) => (
+            <div key={key} className="space-y-1.5 px-4 py-3">
               <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <code className="font-medium">
-                  {prop.name}
+                  {key}
                   {!prop.required && "?"}
                 </code>
-                <code className="text-muted-foreground">{prop.type}</code>
+                <span className="text-muted-foreground">{prop.type}</span>
               </dt>
-              <dd>{type[prop.name].description}</dd>
-              {prop.default !== undefined && (
+              <dd>{prop.description}</dd>
+              {prop.default && (
                 <dd className="text-muted-foreground">
-                  Default <code>{prop.default}</code>
+                  Default {prop.default}
                 </dd>
               )}
             </div>

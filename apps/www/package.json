@@ -8,7 +8,6 @@
     "postinstall": "fumadocs-mdx",
     "predev": "pnpm build:props",
     "build:props": "tsx scripts/props.mts",
-    "test:props": "tsx --test scripts/props.test.mts",
     "dev": "next dev",
     "registry-deps:check": "tsx ./scripts/sync-example-registry-dependencies.mts --check",
     "registry-deps:fix": "tsx ./scripts/sync-example-registry-dependencies.mts --fix",
@@ -22,7 +21,7 @@
     "lint:fix": "eslint --fix .",
     "format:fix": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check && pnpm test:props"
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.4",

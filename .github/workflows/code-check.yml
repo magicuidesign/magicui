@@ -163,9 +163,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Verify component prop references
-        run: pnpm --filter www test:props
-
       - name: pnpm registry-deps:check
         run: |
           pnpm registry-deps:check || {

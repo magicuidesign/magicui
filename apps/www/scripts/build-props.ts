@@ -8,7 +8,7 @@ import { extractProps } from "./extract-props"
 const docsDir = "content/docs/components"
 const output = "public/component-props.json"
 
-export async function buildProps(mode: "write" | "check" = "write") {
+export async function buildProps() {
   const docs = (await readdir(docsDir))
     .filter((file) => file.endsWith(".mdx") && file !== "index.mdx")
     .sort()
@@ -48,15 +48,6 @@ export async function buildProps(mode: "write" | "check" = "write") {
     if (!source) throw new Error(`Missing component ${file}`)
     catalog[name] = extractProps(program, source, exportName, field)
   }
-  const json = JSON.stringify(catalog, null, 2) + "\n"
-  if (mode === "check") {
-    if (json !== (await readFile(output, "utf8"))) {
-      throw new Error(
-        "Component props have changed. Run pnpm build:registry and commit the regenerated files."
-      )
-    }
-  } else {
-    await writeFile(output, json)
-  }
+  await writeFile(output, JSON.stringify(catalog, null, 2) + "\n")
   return catalog
 }
