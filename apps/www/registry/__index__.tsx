@@ -2550,7 +2550,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam-demo": {
     name: "animated-beam-demo",
-    description: "Adjust the bend, duration and direction of a beam.",
+    description: "Combine three inputs and one output at a shared node.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2567,7 +2567,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam-unidirectional": {
     name: "animated-beam-unidirectional",
-    description: "Connect two elements inside a relative container.",
+    description: "Connect two elements inside a relatively positioned container.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2584,7 +2584,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam-bidirectional": {
     name: "animated-beam-bidirectional",
-    description: "Use two beams with opposite values of curvature.",
+    description: "Send light in opposite directions along two arcs.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2601,7 +2601,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam-multiple-inputs": {
     name: "animated-beam-multiple-inputs",
-    description: "Share one toRef across three beams.",
+    description: "Share one destination across three beams.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2618,7 +2618,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam-multiple-outputs": {
     name: "animated-beam-multiple-outputs",
-    description: "Share one fromRef and give each beam its own destination.",
+    description: "Share one source across three beams.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2633,35 +2633,35 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "animated-beam-routing": {
-    name: "animated-beam-routing",
-    description: "Switch the destination of a beam between three buttons.",
+  "animated-beam-curvature": {
+    name: "animated-beam-curvature",
+    description: "Compare positive, zero and negative curvature.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
-      path: "registry/example/animated-beam-routing.tsx",
+      path: "registry/example/animated-beam-curvature.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/animated-beam-routing.tsx")
+      const mod = await import("@/registry/example/animated-beam-curvature.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "animated-beam-pulse": {
-    name: "animated-beam-pulse",
-    description: "Send one pulse or a burst of three.",
+  "animated-beam-speed": {
+    name: "animated-beam-speed",
+    description: "Compare three animation durations on parallel paths.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
-      path: "registry/example/animated-beam-pulse.tsx",
+      path: "registry/example/animated-beam-speed.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/animated-beam-pulse.tsx")
+      const mod = await import("@/registry/example/animated-beam-speed.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
@@ -2669,7 +2669,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam-relay": {
     name: "animated-beam-relay",
-    description: "Give each segment its own container so the gradient travels its full width.",
+    description: "Stagger three beams to form a relay.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2684,9 +2684,26 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "animated-beam-pulse": {
+    name: "animated-beam-pulse",
+    description: "Group three pulses into a repeating burst.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [{
+      path: "registry/example/animated-beam-pulse.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/animated-beam-pulse.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "animated-beam-offsets": {
     name: "animated-beam-offsets",
-    description: "Move both ends to the edges with startXOffset and endXOffset.",
+    description: "Cross parallel lanes using endpoint offsets.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{
@@ -2718,9 +2735,43 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "animated-beam-gradient": {
+    name: "animated-beam-gradient",
+    description: "Compare three gradient color pairs.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [{
+      path: "registry/example/animated-beam-gradient.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/animated-beam-gradient.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "animated-beam-routing": {
+    name: "animated-beam-routing",
+    description: "Cycle through three destinations, one pass at a time.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [{
+      path: "registry/example/animated-beam-routing.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/animated-beam-routing.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "animated-beam-responsive": {
     name: "animated-beam-responsive",
-    description: "Drag the slider to resize the container.",
+    description: "Keep a beam attached as its container changes width.",
     type: "registry:example",
     registryDependencies: ["@magicui/animated-beam"],
     files: [{

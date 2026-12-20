@@ -2,14 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-beam-responsive",
   "title": "Responsive Animated Beam",
-  "description": "Drag the slider to resize the container.",
+  "description": "Keep a beam attached as its container changes width.",
+  "dependencies": [
+    "motion"
+  ],
   "registryDependencies": [
     "@magicui/animated-beam"
   ],
   "files": [
     {
       "path": "registry/example/animated-beam-responsive.tsx",
-      "content": "\"use client\"\n\nimport { useRef, useState } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamResponsive() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const [width, setWidth] = useState(80)\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-6\">\n      <div\n        className=\"relative flex h-36 w-full max-w-md items-center justify-between rounded-xl border border-dashed px-2\"\n        style={{ width: `${width}%` }}\n        ref={containerRef}\n      >\n        <div className={node} ref={fromRef} />\n        <div className={node} ref={toRef} />\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          curvature={84}\n          duration={2.5}\n        />\n      </div>\n      <label className=\"flex w-full max-w-xs items-center gap-3 text-sm\">\n        Width\n        <input\n          className=\"accent-foreground w-full min-w-0 cursor-pointer\"\n          type=\"range\"\n          min=\"55\"\n          max=\"100\"\n          value={width}\n          aria-valuetext={`${width}%`}\n          onChange={(event) => setWidth(event.target.valueAsNumber)}\n        />\n        <span aria-hidden=\"true\" className=\"w-12 text-right font-mono text-xs\">\n          {width}%\n        </span>\n      </label>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamResponsive() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const reducedMotion = useReducedMotion()\n\n  return (\n    <div className=\"flex w-full max-w-md justify-center\">\n      <motion.div\n        ref={containerRef}\n        className=\"relative flex h-40 items-center justify-between rounded-xl border border-dashed px-3\"\n        initial={false}\n        style={{ width: \"100%\" }}\n        whileInView={\n          reducedMotion\n            ? undefined\n            : {\n                width: \"60%\",\n                transition: {\n                  duration: 1.6,\n                  repeat: Infinity,\n                  repeatType: \"reverse\",\n                  repeatDelay: 1.2,\n                  ease: \"easeInOut\",\n                },\n              }\n        }\n      >\n        <div className={node} ref={fromRef} />\n        <div className={node} ref={toRef} />\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          curvature={84}\n          duration={2.5}\n        />\n      </motion.div>\n    </div>\n  )\n}\n",
       "type": "registry:example"
     }
   ],

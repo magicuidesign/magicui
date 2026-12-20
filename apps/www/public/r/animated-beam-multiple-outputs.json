@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-beam-multiple-outputs",
   "title": "Animated Beam Multiple Outputs",
-  "description": "Share one fromRef and give each beam its own destination.",
+  "description": "Share one source across three beams.",
   "registryDependencies": [
     "@magicui/animated-beam"
   ],

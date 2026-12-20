@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/registry/magicui/animated-beam"
 
@@ -11,45 +11,26 @@ export default function AnimatedBeamPulse() {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
   const toRef = useRef<HTMLDivElement>(null)
-  const [shot, setShot] = useState({ id: 0, count: 1 })
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div
-        className="relative flex h-24 w-full max-w-md items-center justify-between"
-        ref={containerRef}
-      >
-        <div className={node} ref={fromRef} />
-        <div className={node} ref={toRef} />
+    <div
+      className="relative flex h-24 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className={node} ref={fromRef} />
+      <div className={node} ref={toRef} />
+      {[0, 0.55, 1.1].map((delay) => (
         <AnimatedBeam
           containerRef={containerRef}
           fromRef={fromRef}
           toRef={toRef}
-          key={shot.id}
-          duration={1.3}
-          repeat={shot.count - 1}
-          repeatDelay={0.2}
+          key={delay}
+          duration={1.5}
+          delay={delay}
+          repeatDelay={1.5}
+          pathOpacity={delay === 0 ? 0.2 : 0}
         />
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {[1, 3].map((count) => (
-          <button
-            type="button"
-            className="bg-background hover:bg-muted rounded-full border px-3 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-            key={count}
-            onClick={() => setShot({ id: shot.id + 1, count })}
-          >
-            Send {count === 1 ? "one" : "three"}
-          </button>
-        ))}
-      </div>
-      <span
-        role="status"
-        className="sr-only motion-reduce:not-sr-only motion-reduce:text-sm"
-      >
-        {shot.id > 0 &&
-          (shot.count === 1 ? "Sent one pulse" : "Sent three pulses")}
-      </span>
+      ))}
     </div>
   )
 }

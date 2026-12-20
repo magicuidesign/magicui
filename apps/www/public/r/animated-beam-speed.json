@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-speed",
+  "title": "Animated Beam Speed",
+  "description": "Compare three animation durations on parallel paths.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-speed.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nfunction SpeedLane({ duration }: { duration: number }) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-12 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        duration={duration}\n      />\n    </div>\n  )\n}\n\nexport default function AnimatedBeamSpeed() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5\">\n      <SpeedLane duration={1} />\n      <SpeedLane duration={2} />\n      <SpeedLane duration={4} />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

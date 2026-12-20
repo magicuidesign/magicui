@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-beam-unidirectional",
   "title": "Unidirectional Animated Beam",
-  "description": "Connect two elements inside a relative container.",
+  "description": "Connect two elements inside a relatively positioned container.",
   "registryDependencies": [
     "@magicui/animated-beam"
   ],

@@ -9,7 +9,7 @@ video: https://cdn.magicui.design/animated-beam.mp4
 
 <ComponentPreview name="animated-beam-demo" compact />
 
-Change the curvature to bend the path above or below the endpoints. A shorter duration makes the pulse faster. With reduced motion enabled, beams show a static gradient.
+Three beams converge at the center and one continues to the right. With reduced motion enabled, beams show a static gradient.
 
 ## Installation
 
@@ -47,7 +47,7 @@ npx shadcn@latest add @magicui/animated-beam
 
 ### One-way beam
 
-Connect two elements inside a relatively positioned container. The beam measures the center of each element.
+Connect two elements inside a relative container. The beam measures the center of each element.
 
 <ComponentPreview name="animated-beam-unidirectional" compact />
 
@@ -69,39 +69,57 @@ Share one `fromRef` and give each beam its own destination. Matching durations k
 
 <ComponentPreview name="animated-beam-multiple-outputs" compact />
 
-### Change the destination
+### Curvature
 
-Select A, B or C. Moving `toRef` and changing the beam’s `key` makes it measure the selected button.
+Positive `curvature` bends the beam up. Zero keeps it straight. Negative values bend it down.
 
-<ComponentPreview name="animated-beam-routing" compact />
+<ComponentPreview name="animated-beam-curvature" compact />
 
-### Pulse on demand
+### Speed
 
-Send one pulse or a burst of three. Changing the `key` restarts the beam. Set `repeat` to `0` for one pass or `2` for three. `repeatDelay` sets the pause between passes.
+The top, middle and bottom beams have a `duration` of 1, 2 and 4 seconds. Shorter durations produce faster pulses.
 
-<ComponentPreview name="animated-beam-pulse" compact />
+<ComponentPreview name="animated-beam-speed" compact />
 
 ### Relay
 
-Give each segment its own container so the gradient travels its full width. Stagger the starts with `delay` or turn it off to run all three together.
+Each segment has its own container. Stagger the start of each beam with `delay` so the pulse travels from node to node.
 
 <ComponentPreview name="animated-beam-relay" compact />
 
+### Pulse burst
+
+Three pulses follow the same path, then pause. Each beam has a different `delay` and the same `repeatDelay` to keep the bursts in sync.
+
+<ComponentPreview name="animated-beam-pulse" compact />
+
 ### Offset lanes
 
-Move both ends to the edges with `startXOffset` and `endXOffset`. Set `startYOffset` and `endYOffset` to the same value for parallel lanes. Flip the end offset to cross them.
+Use `startXOffset` and `endXOffset` to connect the edges. Give `startYOffset` and `endYOffset` opposite signs to cross the outer lanes.
 
 <ComponentPreview name="animated-beam-offsets" compact />
 
-### Glow and track
+### Glow
 
-Layer a wide, blurred beam under a thin one. The two beams share `gradientStartColor` and `gradientStopColor`. Toggle the glow or hide the track with `pathOpacity`.
+Layer a wide, blurred beam under a thin one. Set `pathOpacity` to `0` on the blurred layer so only the pulse glows.
 
 <ComponentPreview name="animated-beam-glow" compact />
 
+### Gradients
+
+Set `gradientStartColor` and `gradientStopColor` to give each pulse its own color transition.
+
+<ComponentPreview name="animated-beam-gradient" compact />
+
+### Automatic routing
+
+The destination changes after each pass. Set `repeat` to `0` and change the beam’s `key` when `toRef` moves to the next node.
+
+<ComponentPreview name="animated-beam-routing" compact />
+
 ### Responsive width
 
-Drag the slider to resize the container. The beam measures both endpoints again when the container changes size.
+The container shrinks and expands. Animated Beam measures the endpoints again whenever the container changes size.
 
 <ComponentPreview name="animated-beam-responsive" compact />
 

@@ -959,8 +959,8 @@ export const examples: Registry["items"] = [
   {
     name: "animated-beam-demo",
     type: "registry:example",
-    title: "Animated Beam Playground",
-    description: "Adjust the bend, duration and direction of a beam.",
+    title: "Animated Beam Demo",
+    description: "Combine three inputs and one output at a shared node.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -973,7 +973,8 @@ export const examples: Registry["items"] = [
     name: "animated-beam-unidirectional",
     type: "registry:example",
     title: "Unidirectional Animated Beam",
-    description: "Connect two elements inside a relative container.",
+    description:
+      "Connect two elements inside a relatively positioned container.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -986,7 +987,7 @@ export const examples: Registry["items"] = [
     name: "animated-beam-bidirectional",
     type: "registry:example",
     title: "Bidirectional Animated Beam",
-    description: "Use two beams with opposite values of curvature.",
+    description: "Send light in opposite directions along two arcs.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -999,7 +1000,7 @@ export const examples: Registry["items"] = [
     name: "animated-beam-multiple-inputs",
     type: "registry:example",
     title: "Animated Beam Multiple Inputs",
-    description: "Share one toRef across three beams.",
+    description: "Share one destination across three beams.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1012,7 +1013,7 @@ export const examples: Registry["items"] = [
     name: "animated-beam-multiple-outputs",
     type: "registry:example",
     title: "Animated Beam Multiple Outputs",
-    description: "Share one fromRef and give each beam its own destination.",
+    description: "Share one source across three beams.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1022,27 +1023,27 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "animated-beam-routing",
+    name: "animated-beam-curvature",
     type: "registry:example",
-    title: "Animated Beam Routing",
-    description: "Switch the destination of a beam between three buttons.",
+    title: "Animated Beam Curvature",
+    description: "Compare positive, zero and negative curvature.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
-        path: "example/animated-beam-routing.tsx",
+        path: "example/animated-beam-curvature.tsx",
         type: "registry:example",
       },
     ],
   },
   {
-    name: "animated-beam-pulse",
+    name: "animated-beam-speed",
     type: "registry:example",
-    title: "Animated Beam Pulse on Demand",
-    description: "Send one pulse or a burst of three.",
+    title: "Animated Beam Speed",
+    description: "Compare three animation durations on parallel paths.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
-        path: "example/animated-beam-pulse.tsx",
+        path: "example/animated-beam-speed.tsx",
         type: "registry:example",
       },
     ],
@@ -1051,8 +1052,7 @@ export const examples: Registry["items"] = [
     name: "animated-beam-relay",
     type: "registry:example",
     title: "Animated Beam Relay",
-    description:
-      "Give each segment its own container so the gradient travels its full width.",
+    description: "Stagger three beams to form a relay.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1062,11 +1062,23 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "animated-beam-pulse",
+    type: "registry:example",
+    title: "Animated Beam Pulse Burst",
+    description: "Group three pulses into a repeating burst.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-pulse.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "animated-beam-offsets",
     type: "registry:example",
     title: "Animated Beam Offset Lanes",
-    description:
-      "Move both ends to the edges with startXOffset and endXOffset.",
+    description: "Cross parallel lanes using endpoint offsets.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1078,7 +1090,7 @@ export const examples: Registry["items"] = [
   {
     name: "animated-beam-glow",
     type: "registry:example",
-    title: "Animated Beam Glow and Track",
+    title: "Animated Beam Glow",
     description: "Layer a wide, blurred beam under a thin one.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
@@ -1089,11 +1101,39 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "animated-beam-gradient",
+    type: "registry:example",
+    title: "Animated Beam Gradients",
+    description: "Compare three gradient color pairs.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-gradient.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-beam-routing",
+    type: "registry:example",
+    title: "Animated Beam Routing",
+    description: "Cycle through three destinations, one pass at a time.",
+    registryDependencies: ["@magicui/animated-beam"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/animated-beam-routing.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "animated-beam-responsive",
     type: "registry:example",
     title: "Responsive Animated Beam",
-    description: "Drag the slider to resize the container.",
+    description: "Keep a beam attached as its container changes width.",
     registryDependencies: ["@magicui/animated-beam"],
+    dependencies: ["motion"],
     files: [
       {
         path: "example/animated-beam-responsive.tsx",

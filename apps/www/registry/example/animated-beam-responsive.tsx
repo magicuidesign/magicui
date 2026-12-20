@@ -1,6 +1,7 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { AnimatedBeam } from "@/registry/magicui/animated-beam"
 
@@ -11,14 +12,29 @@ export default function AnimatedBeamResponsive() {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
   const toRef = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(80)
+  const reducedMotion = useReducedMotion()
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div
-        className="relative flex h-36 w-full max-w-md items-center justify-between rounded-xl border border-dashed px-2"
-        style={{ width: `${width}%` }}
+    <div className="flex w-full max-w-md justify-center">
+      <motion.div
         ref={containerRef}
+        className="relative flex h-40 items-center justify-between rounded-xl border border-dashed px-3"
+        initial={false}
+        style={{ width: "100%" }}
+        whileInView={
+          reducedMotion
+            ? undefined
+            : {
+                width: "60%",
+                transition: {
+                  duration: 1.6,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  repeatDelay: 1.2,
+                  ease: "easeInOut",
+                },
+              }
+        }
       >
         <div className={node} ref={fromRef} />
         <div className={node} ref={toRef} />
@@ -29,22 +45,7 @@ export default function AnimatedBeamResponsive() {
           curvature={84}
           duration={2.5}
         />
-      </div>
-      <label className="flex w-full max-w-xs items-center gap-3 text-sm">
-        Width
-        <input
-          className="accent-foreground w-full min-w-0 cursor-pointer"
-          type="range"
-          min="55"
-          max="100"
-          value={width}
-          aria-valuetext={`${width}%`}
-          onChange={(event) => setWidth(event.target.valueAsNumber)}
-        />
-        <span aria-hidden="true" className="w-12 text-right font-mono text-xs">
-          {width}%
-        </span>
-      </label>
+      </motion.div>
     </div>
   )
 }

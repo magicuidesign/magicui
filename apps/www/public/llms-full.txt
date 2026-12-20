@@ -561,12 +561,12 @@ export default function BentoDemo() {
 
 
 ===== EXAMPLE: animated-beam-demo =====
-Title: Animated Beam Playground
+Title: Animated Beam Demo
 
 --- file: components/animated-beam-demo.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
@@ -575,74 +575,57 @@ const node =
 
 export default function AnimatedBeamDemo() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const fromRef = useRef<HTMLDivElement>(null)
-  const toRef = useRef<HTMLDivElement>(null)
-  const [curvature, setCurvature] = useState(96)
-  const [duration, setDuration] = useState(2)
-  const [reverse, setReverse] = useState(false)
+  const topRef = useRef<HTMLDivElement>(null)
+  const middleRef = useRef<HTMLDivElement>(null)
+  const bottomRef = useRef<HTMLDivElement>(null)
+  const hubRef = useRef<HTMLDivElement>(null)
+  const outputRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
+    <div
+      className="relative flex h-60 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className="flex flex-col gap-8">
+        <div className={node} ref={topRef} />
+        <div className={node} ref={middleRef} />
+        <div className={node} ref={bottomRef} />
+      </div>
       <div
-        className="relative flex h-44 w-full max-w-md items-center justify-between"
-        ref={containerRef}
-      >
-        <div className={node} ref={fromRef} />
-        <div className={node} ref={toRef} />
-        <AnimatedBeam
-          containerRef={containerRef}
-          fromRef={fromRef}
-          toRef={toRef}
-          key={`${duration}-${reverse}`}
-          curvature={curvature}
-          duration={duration}
-          reverse={reverse}
-          pathWidth={3}
-          gradientStartColor="#38bdf8"
-          gradientStopColor="#8b5cf6"
-        />
-      </div>
-      <div className="grid w-full max-w-xs gap-3 text-sm">
-        <label className="grid grid-cols-[1fr_auto] items-center gap-1">
-          Curvature
-          <input
-            type="range"
-            min="-140"
-            max="140"
-            value={curvature}
-            onChange={(event) => setCurvature(event.target.valueAsNumber)}
-            className="accent-foreground col-span-2 row-start-2 h-6 w-full min-w-0 cursor-pointer"
-          />
-          <span aria-hidden="true" className="text-right font-mono text-xs">
-            {curvature}
-          </span>
-        </label>
-        <label className="grid grid-cols-[1fr_auto] items-center gap-1">
-          Duration
-          <input
-            type="range"
-            min="0.5"
-            max="6"
-            step="0.5"
-            value={duration}
-            aria-valuetext={`${duration} seconds`}
-            onChange={(event) => setDuration(event.target.valueAsNumber)}
-            className="accent-foreground col-span-2 row-start-2 h-6 w-full min-w-0 cursor-pointer"
-          />
-          <span aria-hidden="true" className="text-right font-mono text-xs">
-            {duration}s
-          </span>
-        </label>
-        <label className="flex cursor-pointer items-center gap-2">
-          <input
-            type="checkbox"
-            checked={reverse}
-            onChange={(event) => setReverse(event.target.checked)}
-            className="accent-foreground size-4"
-          />
-          Reverse direction
-        </label>
-      </div>
+        ref={hubRef}
+        className="bg-foreground ring-foreground/10 after:bg-background absolute left-1/2 z-10 grid size-14 -translate-x-1/2 place-items-center rounded-full shadow-lg ring-4 after:size-4 after:rotate-45 after:rounded-xs"
+      />
+      <div className={node} ref={outputRef} />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={topRef}
+        toRef={hubRef}
+        duration={3}
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={middleRef}
+        toRef={hubRef}
+        duration={3}
+        delay={0.18}
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={bottomRef}
+        toRef={hubRef}
+        duration={3}
+        delay={0.36}
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={hubRef}
+        toRef={outputRef}
+        duration={3}
+        delay={0.36}
+        pathWidth={3}
+        gradientStartColor="#38bdf8"
+        gradientStopColor="#8b5cf6"
+      />
     </div>
   )
 }
@@ -863,117 +846,87 @@ export default function AnimatedBeamMultipleOutputs({
 }
 
 
-===== EXAMPLE: animated-beam-routing =====
-Title: Animated Beam Routing
+===== EXAMPLE: animated-beam-curvature =====
+Title: Animated Beam Curvature
 
---- file: components/animated-beam-routing.tsx ---
+--- file: components/animated-beam-curvature.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const node =
   "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground"
 
-export default function AnimatedBeamRouting() {
+export default function AnimatedBeamCurvature() {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
-  const toRef = useRef<HTMLButtonElement>(null)
-  const [target, setTarget] = useState("B")
+  const toRef = useRef<HTMLDivElement>(null)
 
   return (
     <div
       ref={containerRef}
-      className="relative flex w-full max-w-md items-center justify-between py-4"
+      className="relative flex h-48 w-full max-w-md items-center justify-between"
     >
       <div className={node} ref={fromRef} />
-      <div
-        className="relative z-10 flex flex-col gap-4"
-        role="group"
-        aria-label="Beam destination"
-      >
-        {["A", "B", "C"].map((name) => (
-          <button
-            type="button"
-            key={name}
-            ref={target === name ? toRef : null}
-            aria-pressed={target === name}
-            onClick={() => setTarget(name)}
-            className="bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background size-11 rounded-full border text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <AnimatedBeam
-        containerRef={containerRef}
-        fromRef={fromRef}
-        toRef={toRef}
-        key={target}
-        duration={2}
-      />
+      <div className={node} ref={toRef} />
+      {[136, 0, -136].map((curvature) => (
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={fromRef}
+          toRef={toRef}
+          key={curvature}
+          curvature={curvature}
+          duration={2.5}
+        />
+      ))}
     </div>
   )
 }
 
 
-===== EXAMPLE: animated-beam-pulse =====
-Title: Animated Beam Pulse on Demand
+===== EXAMPLE: animated-beam-speed =====
+Title: Animated Beam Speed
 
---- file: components/animated-beam-pulse.tsx ---
+--- file: components/animated-beam-speed.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const node =
   "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground"
 
-export default function AnimatedBeamPulse() {
+function SpeedLane({ duration }: { duration: number }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
   const toRef = useRef<HTMLDivElement>(null)
-  const [shot, setShot] = useState({ id: 0, count: 1 })
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div
-        className="relative flex h-24 w-full max-w-md items-center justify-between"
-        ref={containerRef}
-      >
-        <div className={node} ref={fromRef} />
-        <div className={node} ref={toRef} />
-        <AnimatedBeam
-          containerRef={containerRef}
-          fromRef={fromRef}
-          toRef={toRef}
-          key={shot.id}
-          duration={1.3}
-          repeat={shot.count - 1}
-          repeatDelay={0.2}
-        />
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {[1, 3].map((count) => (
-          <button
-            type="button"
-            className="bg-background hover:bg-muted rounded-full border px-3 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-            key={count}
-            onClick={() => setShot({ id: shot.id + 1, count })}
-          >
-            Send {count === 1 ? "one" : "three"}
-          </button>
-        ))}
-      </div>
-      <span
-        role="status"
-        className="sr-only motion-reduce:not-sr-only motion-reduce:text-sm"
-      >
-        {shot.id > 0 &&
-          (shot.count === 1 ? "Sent one pulse" : "Sent three pulses")}
-      </span>
+    <div
+      className="relative flex h-12 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className={node} ref={fromRef} />
+      <div className={node} ref={toRef} />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={fromRef}
+        toRef={toRef}
+        duration={duration}
+      />
+    </div>
+  )
+}
+
+export default function AnimatedBeamSpeed() {
+  return (
+    <div className="flex w-full max-w-md flex-col gap-5">
+      <SpeedLane duration={1} />
+      <SpeedLane duration={2} />
+      <SpeedLane duration={4} />
     </div>
   )
 }
@@ -985,7 +938,7 @@ Title: Animated Beam Relay
 --- file: components/animated-beam-relay.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
@@ -1017,24 +970,54 @@ function Segment({ delay }: { delay: number }) {
 }
 
 export default function AnimatedBeamRelay() {
-  const [staggered, setStaggered] = useState(true)
+  return (
+    <div className="flex w-full max-w-md items-center px-4">
+      <Segment delay={0} />
+      <Segment delay={0.75} />
+      <Segment delay={1.5} />
+      <span className="bg-foreground ring-foreground/5 z-10 -mx-4 size-8 shrink-0 rounded-full border ring-4" />
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-beam-pulse =====
+Title: Animated Beam Pulse Burst
+
+--- file: components/animated-beam-pulse.tsx ---
+"use client"
+
+import { useRef } from "react"
+
+import { AnimatedBeam } from "@/components/ui/animated-beam"
+
+const node =
+  "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground"
+
+export default function AnimatedBeamPulse() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const fromRef = useRef<HTMLDivElement>(null)
+  const toRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div key={String(staggered)} className="flex w-full items-center px-4">
-        <Segment delay={0} />
-        <Segment delay={staggered ? 0.75 : 0} />
-        <Segment delay={staggered ? 1.5 : 0} />
-        <span className="bg-foreground ring-foreground/5 z-10 -mx-4 size-8 shrink-0 rounded-full border ring-4" />
-      </div>
-      <button
-        type="button"
-        className="bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-        aria-pressed={staggered}
-        onClick={() => setStaggered(!staggered)}
-      >
-        Stagger starts
-      </button>
+    <div
+      className="relative flex h-24 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className={node} ref={fromRef} />
+      <div className={node} ref={toRef} />
+      {[0, 0.55, 1.1].map((delay) => (
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={fromRef}
+          toRef={toRef}
+          key={delay}
+          duration={1.5}
+          delay={delay}
+          repeatDelay={1.5}
+          pathOpacity={delay === 0 ? 0.2 : 0}
+        />
+      ))}
     </div>
   )
 }
@@ -1046,7 +1029,7 @@ Title: Animated Beam Offset Lanes
 --- file: components/animated-beam-offsets.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
@@ -1063,68 +1046,57 @@ export default function AnimatedBeamOffsets() {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
   const toRef = useRef<HTMLDivElement>(null)
-  const [crossed, setCrossed] = useState(true)
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div
-        className="relative flex h-32 w-full max-w-md items-center justify-between"
-        ref={containerRef}
-      >
-        <div className={node} ref={fromRef}>
-          {lanes.map(({ offset, color }) => (
-            <span
-              key={offset}
-              style={{ backgroundColor: color }}
-              className="size-2 rounded-full"
-            />
-          ))}
-        </div>
-        <div className={node} ref={toRef}>
-          {(crossed ? lanes.toReversed() : lanes).map(({ offset, color }) => (
-            <span
-              key={offset}
-              style={{ backgroundColor: color }}
-              className="size-2 rounded-full"
-            />
-          ))}
-        </div>
+    <div
+      className="relative flex h-32 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className={node} ref={fromRef}>
         {lanes.map(({ offset, color }) => (
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={fromRef}
-            toRef={toRef}
+          <span
             key={offset}
-            startXOffset={20}
-            endXOffset={-20}
-            startYOffset={offset}
-            endYOffset={crossed ? -offset : offset}
-            gradientStartColor={color}
-            gradientStopColor={color}
-            duration={2.5}
+            style={{ backgroundColor: color }}
+            className="size-2 rounded-full"
           />
         ))}
       </div>
-      <button
-        type="button"
-        className="bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-        aria-pressed={crossed}
-        onClick={() => setCrossed(!crossed)}
-      >
-        Cross lanes
-      </button>
+      <div className={node} ref={toRef}>
+        {lanes.toReversed().map(({ offset, color }) => (
+          <span
+            key={offset}
+            style={{ backgroundColor: color }}
+            className="size-2 rounded-full"
+          />
+        ))}
+      </div>
+      {lanes.map(({ offset, color }) => (
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={fromRef}
+          toRef={toRef}
+          key={offset}
+          startXOffset={20}
+          endXOffset={-20}
+          startYOffset={offset}
+          endYOffset={-offset}
+          gradientStartColor={color}
+          gradientStopColor={color}
+          duration={2.5}
+        />
+      ))}
     </div>
   )
 }
 
 
 ===== EXAMPLE: animated-beam-glow =====
-Title: Animated Beam Glow and Track
+Title: Animated Beam Glow
 
 --- file: components/animated-beam-glow.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
@@ -1135,57 +1107,146 @@ export default function AnimatedBeamGlow() {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
   const toRef = useRef<HTMLDivElement>(null)
-  const [glow, setGlow] = useState(true)
-  const [track, setTrack] = useState(true)
   const beam = {
     containerRef,
     fromRef,
     toRef,
-    curvature: 60,
-    duration: 2.5,
+    curvature: 64,
+    duration: 2.8,
     gradientStartColor: "#22d3ee",
     gradientStopColor: "#8b5cf6",
   }
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div
-        className="relative flex h-28 w-full max-w-md items-center justify-between"
-        ref={containerRef}
-      >
-        <div className={node} ref={fromRef} />
-        <div className={node} ref={toRef} />
-        <AnimatedBeam
-          {...beam}
-          className={glow ? "blur-sm" : "hidden"}
-          pathWidth={10}
-          pathOpacity={0}
-        />
-        <AnimatedBeam
-          {...beam}
-          pathWidth={2}
-          pathColor="currentColor"
-          pathOpacity={track ? 0.2 : 0}
-        />
+    <div
+      className="relative flex h-36 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className={node} ref={fromRef} />
+      <div className={node} ref={toRef} />
+      <AnimatedBeam
+        {...beam}
+        className="blur-sm"
+        pathWidth={10}
+        pathOpacity={0}
+      />
+      <AnimatedBeam
+        {...beam}
+        pathWidth={2}
+        pathColor="currentColor"
+        pathOpacity={0.18}
+      />
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-beam-gradient =====
+Title: Animated Beam Gradients
+
+--- file: components/animated-beam-gradient.tsx ---
+"use client"
+
+import { useRef } from "react"
+
+import { AnimatedBeam } from "@/components/ui/animated-beam"
+
+const node =
+  "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground"
+
+function GradientLane({ start, stop }: { start: string; stop: string }) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const fromRef = useRef<HTMLDivElement>(null)
+  const toRef = useRef<HTMLDivElement>(null)
+
+  return (
+    <div
+      className="relative flex h-12 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className={node} ref={fromRef} />
+      <div className={node} ref={toRef} />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={fromRef}
+        toRef={toRef}
+        duration={2.5}
+        gradientStartColor={start}
+        gradientStopColor={stop}
+      />
+    </div>
+  )
+}
+
+export default function AnimatedBeamGradient() {
+  return (
+    <div className="flex w-full max-w-md flex-col gap-5">
+      <GradientLane start="#22d3ee" stop="#2563eb" />
+      <GradientLane start="#a78bfa" stop="#db2777" />
+      <GradientLane start="#fbbf24" stop="#ea580c" />
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-beam-routing =====
+Title: Animated Beam Routing
+
+--- file: components/animated-beam-routing.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { useInView, useReducedMotion } from "motion/react"
+
+import { AnimatedBeam } from "@/components/ui/animated-beam"
+
+const node =
+  "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground data-[active=true]:bg-foreground data-[active=true]:after:bg-background"
+
+const destinations = ["top", "middle", "bottom"]
+
+export default function AnimatedBeamRouting() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const fromRef = useRef<HTMLDivElement>(null)
+  const toRef = useRef<HTMLDivElement>(null)
+  const [target, setTarget] = useState(0)
+  const inView = useInView(containerRef)
+  const reducedMotion = useReducedMotion()
+  const active = destinations.at(target)
+
+  useEffect(() => {
+    if (!inView || reducedMotion) return
+
+    const timer = window.setInterval(() => {
+      setTarget((current) => (current + 1) % destinations.length)
+    }, 1800)
+    return () => window.clearInterval(timer)
+  }, [inView, reducedMotion])
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative flex h-56 w-full max-w-md items-center justify-between"
+    >
+      <div className={node} ref={fromRef} />
+      <div className="flex flex-col gap-8">
+        {destinations.map((name) => (
+          <div
+            key={name}
+            ref={active === name ? toRef : null}
+            data-active={active === name}
+            className={node}
+          />
+        ))}
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button
-          type="button"
-          className="bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-          aria-pressed={glow}
-          onClick={() => setGlow(!glow)}
-        >
-          Glow
-        </button>
-        <button
-          type="button"
-          className="bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-          aria-pressed={track}
-          onClick={() => setTrack(!track)}
-        >
-          Track
-        </button>
-      </div>
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={fromRef}
+        toRef={toRef}
+        key={inView ? target : "idle"}
+        duration={1.8}
+        repeat={0}
+      />
     </div>
   )
 }
@@ -1197,7 +1258,8 @@ Title: Responsive Animated Beam
 --- file: components/animated-beam-responsive.tsx ---
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 
@@ -1208,14 +1270,29 @@ export default function AnimatedBeamResponsive() {
   const containerRef = useRef<HTMLDivElement>(null)
   const fromRef = useRef<HTMLDivElement>(null)
   const toRef = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(80)
+  const reducedMotion = useReducedMotion()
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
-      <div
-        className="relative flex h-36 w-full max-w-md items-center justify-between rounded-xl border border-dashed px-2"
-        style={{ width: `${width}%` }}
+    <div className="flex w-full max-w-md justify-center">
+      <motion.div
         ref={containerRef}
+        className="relative flex h-40 items-center justify-between rounded-xl border border-dashed px-3"
+        initial={false}
+        style={{ width: "100%" }}
+        whileInView={
+          reducedMotion
+            ? undefined
+            : {
+                width: "60%",
+                transition: {
+                  duration: 1.6,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  repeatDelay: 1.2,
+                  ease: "easeInOut",
+                },
+              }
+        }
       >
         <div className={node} ref={fromRef} />
         <div className={node} ref={toRef} />
@@ -1226,22 +1303,7 @@ export default function AnimatedBeamResponsive() {
           curvature={84}
           duration={2.5}
         />
-      </div>
-      <label className="flex w-full max-w-xs items-center gap-3 text-sm">
-        Width
-        <input
-          className="accent-foreground w-full min-w-0 cursor-pointer"
-          type="range"
-          min="55"
-          max="100"
-          value={width}
-          aria-valuetext={`${width}%`}
-          onChange={(event) => setWidth(event.target.valueAsNumber)}
-        />
-        <span aria-hidden="true" className="w-12 text-right font-mono text-xs">
-          {width}%
-        </span>
-      </label>
+      </motion.div>
     </div>
   )
 }

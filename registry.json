@@ -2500,8 +2500,8 @@
     },
     {
       "name": "animated-beam-demo",
-      "title": "Animated Beam Playground",
-      "description": "Adjust the bend, duration and direction of a beam.",
+      "title": "Animated Beam Demo",
+      "description": "Combine three inputs and one output at a shared node.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2516,7 +2516,7 @@
     {
       "name": "animated-beam-unidirectional",
       "title": "Unidirectional Animated Beam",
-      "description": "Connect two elements inside a relative container.",
+      "description": "Connect two elements inside a relatively positioned container.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2531,7 +2531,7 @@
     {
       "name": "animated-beam-bidirectional",
       "title": "Bidirectional Animated Beam",
-      "description": "Use two beams with opposite values of curvature.",
+      "description": "Send light in opposite directions along two arcs.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2546,7 +2546,7 @@
     {
       "name": "animated-beam-multiple-inputs",
       "title": "Animated Beam Multiple Inputs",
-      "description": "Share one toRef across three beams.",
+      "description": "Share one destination across three beams.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2561,7 +2561,7 @@
     {
       "name": "animated-beam-multiple-outputs",
       "title": "Animated Beam Multiple Outputs",
-      "description": "Share one fromRef and give each beam its own destination.",
+      "description": "Share one source across three beams.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2574,30 +2574,30 @@
       "type": "registry:example"
     },
     {
-      "name": "animated-beam-routing",
-      "title": "Animated Beam Routing",
-      "description": "Switch the destination of a beam between three buttons.",
+      "name": "animated-beam-curvature",
+      "title": "Animated Beam Curvature",
+      "description": "Compare positive, zero and negative curvature.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
       "files": [
         {
-          "path": "registry/example/animated-beam-routing.tsx",
+          "path": "registry/example/animated-beam-curvature.tsx",
           "type": "registry:example"
         }
       ],
       "type": "registry:example"
     },
     {
-      "name": "animated-beam-pulse",
-      "title": "Animated Beam Pulse on Demand",
-      "description": "Send one pulse or a burst of three.",
+      "name": "animated-beam-speed",
+      "title": "Animated Beam Speed",
+      "description": "Compare three animation durations on parallel paths.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
       "files": [
         {
-          "path": "registry/example/animated-beam-pulse.tsx",
+          "path": "registry/example/animated-beam-speed.tsx",
           "type": "registry:example"
         }
       ],
@@ -2606,7 +2606,7 @@
     {
       "name": "animated-beam-relay",
       "title": "Animated Beam Relay",
-      "description": "Give each segment its own container so the gradient travels its full width.",
+      "description": "Stagger three beams to form a relay.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2619,9 +2619,24 @@
       "type": "registry:example"
     },
     {
+      "name": "animated-beam-pulse",
+      "title": "Animated Beam Pulse Burst",
+      "description": "Group three pulses into a repeating burst.",
+      "registryDependencies": [
+        "@magicui/animated-beam"
+      ],
+      "files": [
+        {
+          "path": "registry/example/animated-beam-pulse.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "animated-beam-offsets",
       "title": "Animated Beam Offset Lanes",
-      "description": "Move both ends to the edges with startXOffset and endXOffset.",
+      "description": "Cross parallel lanes using endpoint offsets.",
       "registryDependencies": [
         "@magicui/animated-beam"
       ],
@@ -2635,7 +2650,7 @@
     },
     {
       "name": "animated-beam-glow",
-      "title": "Animated Beam Glow and Track",
+      "title": "Animated Beam Glow",
       "description": "Layer a wide, blurred beam under a thin one.",
       "registryDependencies": [
         "@magicui/animated-beam"
@@ -2649,9 +2664,45 @@
       "type": "registry:example"
     },
     {
+      "name": "animated-beam-gradient",
+      "title": "Animated Beam Gradients",
+      "description": "Compare three gradient color pairs.",
+      "registryDependencies": [
+        "@magicui/animated-beam"
+      ],
+      "files": [
+        {
+          "path": "registry/example/animated-beam-gradient.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "animated-beam-routing",
+      "title": "Animated Beam Routing",
+      "description": "Cycle through three destinations, one pass at a time.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/animated-beam"
+      ],
+      "files": [
+        {
+          "path": "registry/example/animated-beam-routing.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "animated-beam-responsive",
       "title": "Responsive Animated Beam",
-      "description": "Drag the slider to resize the container.",
+      "description": "Keep a beam attached as its container changes width.",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "@magicui/animated-beam"
       ],

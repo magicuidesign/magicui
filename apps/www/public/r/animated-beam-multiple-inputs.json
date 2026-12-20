@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-beam-multiple-inputs",
   "title": "Animated Beam Multiple Inputs",
-  "description": "Share one toRef across three beams.",
+  "description": "Share one destination across three beams.",
   "registryDependencies": [
     "@magicui/animated-beam"
   ],

@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-beam-pulse",
-  "title": "Animated Beam Pulse on Demand",
-  "description": "Send one pulse or a burst of three.",
+  "title": "Animated Beam Pulse Burst",
+  "description": "Group three pulses into a repeating burst.",
   "registryDependencies": [
     "@magicui/animated-beam"
   ],
   "files": [
     {
       "path": "registry/example/animated-beam-pulse.tsx",
-      "content": "\"use client\"\n\nimport { useRef, useState } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamPulse() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const [shot, setShot] = useState({ id: 0, count: 1 })\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-6\">\n      <div\n        className=\"relative flex h-24 w-full max-w-md items-center justify-between\"\n        ref={containerRef}\n      >\n        <div className={node} ref={fromRef} />\n        <div className={node} ref={toRef} />\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          key={shot.id}\n          duration={1.3}\n          repeat={shot.count - 1}\n          repeatDelay={0.2}\n        />\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        {[1, 3].map((count) => (\n          <button\n            type=\"button\"\n            className=\"bg-background hover:bg-muted rounded-full border px-3 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2\"\n            key={count}\n            onClick={() => setShot({ id: shot.id + 1, count })}\n          >\n            Send {count === 1 ? \"one\" : \"three\"}\n          </button>\n        ))}\n      </div>\n      <span\n        role=\"status\"\n        className=\"sr-only motion-reduce:not-sr-only motion-reduce:text-sm\"\n      >\n        {shot.id > 0 &&\n          (shot.count === 1 ? \"Sent one pulse\" : \"Sent three pulses\")}\n      </span>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamPulse() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-24 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      {[0, 0.55, 1.1].map((delay) => (\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          key={delay}\n          duration={1.5}\n          delay={delay}\n          repeatDelay={1.5}\n          pathOpacity={delay === 0 ? 0.2 : 0}\n        />\n      ))}\n    </div>\n  )\n}\n",
       "type": "registry:example"
     }
   ],

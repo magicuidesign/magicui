@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-curvature",
+  "title": "Animated Beam Curvature",
+  "description": "Compare positive, zero and negative curvature.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-curvature.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamCurvature() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-48 w-full max-w-md items-center justify-between\"\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      {[136, 0, -136].map((curvature) => (\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          key={curvature}\n          curvature={curvature}\n          duration={2.5}\n        />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

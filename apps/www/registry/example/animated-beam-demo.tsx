@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 import { AnimatedBeam } from "@/registry/magicui/animated-beam"
 
@@ -9,74 +9,57 @@ const node =
 
 export default function AnimatedBeamDemo() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const fromRef = useRef<HTMLDivElement>(null)
-  const toRef = useRef<HTMLDivElement>(null)
-  const [curvature, setCurvature] = useState(96)
-  const [duration, setDuration] = useState(2)
-  const [reverse, setReverse] = useState(false)
+  const topRef = useRef<HTMLDivElement>(null)
+  const middleRef = useRef<HTMLDivElement>(null)
+  const bottomRef = useRef<HTMLDivElement>(null)
+  const hubRef = useRef<HTMLDivElement>(null)
+  const outputRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-6">
+    <div
+      className="relative flex h-60 w-full max-w-md items-center justify-between"
+      ref={containerRef}
+    >
+      <div className="flex flex-col gap-8">
+        <div className={node} ref={topRef} />
+        <div className={node} ref={middleRef} />
+        <div className={node} ref={bottomRef} />
+      </div>
       <div
-        className="relative flex h-44 w-full max-w-md items-center justify-between"
-        ref={containerRef}
-      >
-        <div className={node} ref={fromRef} />
-        <div className={node} ref={toRef} />
-        <AnimatedBeam
-          containerRef={containerRef}
-          fromRef={fromRef}
-          toRef={toRef}
-          key={`${duration}-${reverse}`}
-          curvature={curvature}
-          duration={duration}
-          reverse={reverse}
-          pathWidth={3}
-          gradientStartColor="#38bdf8"
-          gradientStopColor="#8b5cf6"
-        />
-      </div>
-      <div className="grid w-full max-w-xs gap-3 text-sm">
-        <label className="grid grid-cols-[1fr_auto] items-center gap-1">
-          Curvature
-          <input
-            type="range"
-            min="-140"
-            max="140"
-            value={curvature}
-            onChange={(event) => setCurvature(event.target.valueAsNumber)}
-            className="accent-foreground col-span-2 row-start-2 h-6 w-full min-w-0 cursor-pointer"
-          />
-          <span aria-hidden="true" className="text-right font-mono text-xs">
-            {curvature}
-          </span>
-        </label>
-        <label className="grid grid-cols-[1fr_auto] items-center gap-1">
-          Duration
-          <input
-            type="range"
-            min="0.5"
-            max="6"
-            step="0.5"
-            value={duration}
-            aria-valuetext={`${duration} seconds`}
-            onChange={(event) => setDuration(event.target.valueAsNumber)}
-            className="accent-foreground col-span-2 row-start-2 h-6 w-full min-w-0 cursor-pointer"
-          />
-          <span aria-hidden="true" className="text-right font-mono text-xs">
-            {duration}s
-          </span>
-        </label>
-        <label className="flex cursor-pointer items-center gap-2">
-          <input
-            type="checkbox"
-            checked={reverse}
-            onChange={(event) => setReverse(event.target.checked)}
-            className="accent-foreground size-4"
-          />
-          Reverse direction
-        </label>
-      </div>
+        ref={hubRef}
+        className="bg-foreground ring-foreground/10 after:bg-background absolute left-1/2 z-10 grid size-14 -translate-x-1/2 place-items-center rounded-full shadow-lg ring-4 after:size-4 after:rotate-45 after:rounded-xs"
+      />
+      <div className={node} ref={outputRef} />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={topRef}
+        toRef={hubRef}
+        duration={3}
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={middleRef}
+        toRef={hubRef}
+        duration={3}
+        delay={0.18}
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={bottomRef}
+        toRef={hubRef}
+        duration={3}
+        delay={0.36}
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={hubRef}
+        toRef={outputRef}
+        duration={3}
+        delay={0.36}
+        pathWidth={3}
+        gradientStartColor="#38bdf8"
+        gradientStopColor="#8b5cf6"
+      />
     </div>
   )
 }
