@@ -46,8 +46,8 @@ interface RainbowButtonProps
 }
 
 /**
- * @param props.variant - Visual variant of the button.
- * @param props.size - Size of the button.
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
  */
 const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {

@@ -5536,7 +5536,7 @@ Description: Confetti animations are best used to delight your users when someth
 | --- | --- | --- | --- |
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `ReactNode` | - | Content to render inside the component. |
-| `options` | `ConfettiOptions` | - | Default options for automatic or imperative confetti triggers. |
+| `options` | `ConfettiOptions` | `{}` | Default options for automatic or imperative confetti triggers. |
 | `globalOptions` | `ConfettiGlobalOptions` | `{ resize: true, useWorker: true }` | Global options passed to `canvas-confetti.create()`. |
 | `manualstart` | `boolean` | `false` | Prevents automatic confetti firing on component mount. |
 | `ref` | `React.Ref<ConfettiRef>` | - | Ref forwarded to the component. |
@@ -5552,7 +5552,7 @@ Description: Confetti animations are best used to delight your users when someth
 | `drift` | `number` | `0` | How much to the side the confetti will drift. The default is 0, meaning that they will fall straight down. Use a negative number for left and positive number for right |
 | `flat` | `boolean` | `false` | Optionally turns off the tilt and wobble that three dimensional confetti would have in the real world. Yeah, they look a little sad, but y'all asked for them, so don't blame me. |
 | `gravity` | `number` | `1` | How quickly the particles are pulled down. 1 is full gravity, 0.5 is half gravity, etc., but there are no limits. |
-| `origin` | `confetti.Origin` | - | Where to start firing confetti from. Feel free to launch off-screen if you'd like. |
+| `origin` | `confetti.Origin` | `{ x: 0.5, y: 0.5 }` | Starting point as a fraction of the canvas width and height. |
 | `particleCount` | `number` | `50` | The number of confetti to launch. More is always fun... but be cool, there's a lot of math involved. |
 | `scalar` | `number` | `1` | Scale factor for each confetti particle. Use decimals to make the confetti smaller. |
 | `shapes` | `confetti.Shape[]` | `['square','circle']` | The possible values are square, circle, and star. The default is to use both squares and circles in an even mix. |
@@ -5565,13 +5565,13 @@ Description: Confetti animations are best used to delight your users when someth
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `(ConfettiOptions & ConfettiGlobalOptions & { canvas?: HTMLCanvasElement; })` | - | Options for the confetti launched on button click. |
+| `options` | `(ConfettiOptions & ConfettiGlobalOptions & { canvas?: HTMLCanvasElement; })` | `{}` | Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden. |
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `ReactNode` | - | Content rendered inside the component. |
 | `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
-| `variant` | `"link" \| "outline" \| "default" \| "destructive" \| "secondary" \| "ghost" \| "rainbow" \| "rainbow-outline" \| null` | - | Visual variant of the button. |
-| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | - | Size of the button. |
-| `asChild` | `boolean` | - | Render the child element as the button. |
+| `variant` | `"link" \| "outline" \| "default" \| "destructive" \| "secondary" \| "ghost" \| "rainbow" \| "rainbow-outline" \| null` | `"default"` | Visual variant of the button. |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | `"default"` | Size of the button. |
+| `asChild` | `boolean` | `false` | Render the child element as the button. |
 | `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
 
 ### ConfettiRef props
@@ -5608,7 +5608,10 @@ export type ConfettiRef = {
 }
 
 type Props = React.ComponentPropsWithRef<"canvas"> & {
-  /** Default options for automatic or imperative confetti triggers. */
+  /**
+   * Default options for automatic or imperative confetti triggers.
+   * @default {}
+   */
   options?: ConfettiOptions
   /** Global options passed to `canvas-confetti.create()`. */
   globalOptions?: ConfettiGlobalOptions
@@ -5689,20 +5692,24 @@ const ConfettiComponent = forwardRef<ConfettiRef, Props>((props, ref) => {
 
 ConfettiComponent.displayName = "Confetti"
 
+/** @param [props.options.origin={ x: 0.5, y: 0.5 }] - Starting point as a fraction of the canvas width and height. */
 export const Confetti = ConfettiComponent
 
 export interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<
   typeof Button
 > {
-  /** Options for the confetti launched on button click. */
+  /**
+   * Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden.
+   * @default {}
+   */
   options?: ConfettiOptions &
     ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }
 }
 
 /**
- * @param props.variant - Visual variant of the button.
- * @param props.size - Size of the button.
- * @param props.asChild - Render the child element as the button.
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
+ * @param [props.asChild=false] - Render the child element as the button.
  */
 export const ConfettiButton = forwardRef<
   HTMLButtonElement,
@@ -6474,13 +6481,13 @@ Description: A horizontal color band sweeps across text, revealing a gradient sh
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `text` | `string \| string[]` | Required | Text to reveal. Pass multiple strings to rotate when {@link DiaTextRevealProps.repeat} is `true`. |
+| `text` | `string \| string[]` | Required | Text to reveal. Pass multiple strings to rotate when `repeat` is `true`. |
 | `colors` | `string[]` | `["#c679c4", "#fa3d1d", "#ffb005", "#e1e1fe", "#0358f7"]` | Colors sampled across the moving gradient band. Defaults to a built-in palette. |
 | `textColor` | `string` | `"var(--foreground)"` | CSS color for revealed text after the sweep and for leading/trailing regions during the animation. |
 | `duration` | `number` | `1.5` | Duration of one sweep pass, in seconds. |
 | `delay` | `number` | `0` | Delay before the sweep starts, in seconds. |
 | `repeat` | `boolean` | `false` | When `text` is an array, replay the sweep and advance to the next string after each completion. |
-| `repeatDelay` | `number` | `0.5` | Pause between cycles when {@link DiaTextRevealProps.repeat} is `true`, in seconds. |
+| `repeatDelay` | `number` | `0.5` | Pause between cycles when `repeat` is `true`, in seconds. |
 | `startOnView` | `boolean` | `true` | If `true`, the animation starts only after the element enters the viewport. |
 | `once` | `boolean` | `true` | Passed to `useInView`: if `true`, in-view detection fires at most once (no replay on scroll-back). |
 | `className` | `string` | - | Additional class names for the animated `span` (e.g. typography utilities). |
@@ -10352,7 +10359,7 @@ Description: A component used to showcase the folder and file structure of a dir
 | `closeIcon` | `React.ReactNode` | - | Custom icon for closed folders. |
 | `sort` | `TreeSortMode` | `"default"` | Sorting mode used for data-driven trees rendered from `elements`. |
 | `className` | `string` | - | Additional CSS classes for the component. |
-| `dir` | `"ltr" \| "rtl"` | - | Reading direction of the tree. |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Reading direction of the tree. |
 | `children` | `React.ReactNode` | - | Content rendered inside the component. |
 | `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
 
@@ -10543,7 +10550,7 @@ type TreeViewProps = {
   "defaultValue" | "onValueChange" | "type" | "value"
 >
 
-/** @param props.dir - Reading direction of the tree. */
+/** @param [props.dir="ltr"] - Reading direction of the tree. */
 const Tree = forwardRef<HTMLDivElement, TreeViewProps>(
   (
     {
@@ -18889,8 +18896,8 @@ Description: An animated button with a rainbow effect.
 | `asChild` | `boolean` | `false` | Render the child element as the button. |
 | `children` | `React.ReactNode` | - | Button label or the element to render when `asChild` is set. |
 | `className` | `string` | - | Additional CSS classes for the component. |
-| `variant` | `"outline" \| "default" \| null` | - | Visual variant of the button. |
-| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | - | Size of the button. |
+| `variant` | `"outline" \| "default" \| null` | `"default"` | Visual variant of the button. |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | `"default"` | Size of the button. |
 | `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
 
 --- file: components/ui/rainbow-button.tsx ---
@@ -18942,8 +18949,8 @@ interface RainbowButtonProps
 }
 
 /**
- * @param props.variant - Visual variant of the button.
- * @param props.size - Size of the button.
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
  */
 const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {

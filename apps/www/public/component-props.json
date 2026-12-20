@@ -828,7 +828,8 @@
       "name": "options",
       "type": "ConfettiOptions",
       "required": false,
-      "description": "Default options for automatic or imperative confetti triggers."
+      "description": "Default options for automatic or imperative confetti triggers.",
+      "default": "{}"
     },
     {
       "name": "globalOptions",
@@ -904,7 +905,8 @@
       "name": "origin",
       "type": "confetti.Origin",
       "required": false,
-      "description": "Where to start firing confetti from. Feel free to launch off-screen if you'd like."
+      "description": "Starting point as a fraction of the canvas width and height.",
+      "default": "{ x: 0.5, y: 0.5 }"
     },
     {
       "name": "particleCount",
@@ -961,7 +963,8 @@
       "name": "options",
       "type": "(ConfettiOptions & ConfettiGlobalOptions & { canvas?: HTMLCanvasElement; })",
       "required": false,
-      "description": "Options for the confetti launched on button click."
+      "description": "Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden.",
+      "default": "{}"
     },
     {
       "name": "className",
@@ -985,19 +988,22 @@
       "name": "variant",
       "type": "\"link\" | \"outline\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | \"rainbow\" | \"rainbow-outline\" | null",
       "required": false,
-      "description": "Visual variant of the button."
+      "description": "Visual variant of the button.",
+      "default": "\"default\""
     },
     {
       "name": "size",
       "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
       "required": false,
-      "description": "Size of the button."
+      "description": "Size of the button.",
+      "default": "\"default\""
     },
     {
       "name": "asChild",
       "type": "boolean",
       "required": false,
-      "description": "Render the child element as the button."
+      "description": "Render the child element as the button.",
+      "default": "false"
     },
     {
       "name": "ref",
@@ -1069,7 +1075,7 @@
       "name": "text",
       "type": "string | string[]",
       "required": true,
-      "description": "Text to reveal. Pass multiple strings to rotate when {@link DiaTextRevealProps.repeat} is `true`."
+      "description": "Text to reveal. Pass multiple strings to rotate when `repeat` is `true`."
     },
     {
       "name": "colors",
@@ -1110,7 +1116,7 @@
       "name": "repeatDelay",
       "type": "number",
       "required": false,
-      "description": "Pause between cycles when {@link DiaTextRevealProps.repeat} is `true`, in seconds.",
+      "description": "Pause between cycles when `repeat` is `true`, in seconds.",
       "default": "0.5"
     },
     {
@@ -1692,7 +1698,8 @@
       "name": "dir",
       "type": "\"ltr\" | \"rtl\"",
       "required": false,
-      "description": "Reading direction of the tree."
+      "description": "Reading direction of the tree.",
+      "default": "\"ltr\""
     },
     {
       "name": "children",
@@ -3223,13 +3230,15 @@
       "name": "variant",
       "type": "\"outline\" | \"default\" | null",
       "required": false,
-      "description": "Visual variant of the button."
+      "description": "Visual variant of the button.",
+      "default": "\"default\""
     },
     {
       "name": "size",
       "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
       "required": false,
-      "description": "Size of the button."
+      "description": "Size of the button.",
+      "default": "\"default\""
     },
     {
       "name": "ref",

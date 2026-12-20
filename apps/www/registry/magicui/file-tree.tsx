@@ -174,7 +174,7 @@ type TreeViewProps = {
   "defaultValue" | "onValueChange" | "type" | "value"
 >
 
-/** @param props.dir - Reading direction of the tree. */
+/** @param [props.dir="ltr"] - Reading direction of the tree. */
 const Tree = forwardRef<HTMLDivElement, TreeViewProps>(
   (
     {

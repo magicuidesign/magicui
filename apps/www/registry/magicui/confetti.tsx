@@ -25,7 +25,10 @@ export type ConfettiRef = {
 }
 
 type Props = React.ComponentPropsWithRef<"canvas"> & {
-  /** Default options for automatic or imperative confetti triggers. */
+  /**
+   * Default options for automatic or imperative confetti triggers.
+   * @default {}
+   */
   options?: ConfettiOptions
   /** Global options passed to `canvas-confetti.create()`. */
   globalOptions?: ConfettiGlobalOptions
@@ -106,20 +109,24 @@ const ConfettiComponent = forwardRef<ConfettiRef, Props>((props, ref) => {
 
 ConfettiComponent.displayName = "Confetti"
 
+/** @param [props.options.origin={ x: 0.5, y: 0.5 }] - Starting point as a fraction of the canvas width and height. */
 export const Confetti = ConfettiComponent
 
 export interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<
   typeof Button
 > {
-  /** Options for the confetti launched on button click. */
+  /**
+   * Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden.
+   * @default {}
+   */
   options?: ConfettiOptions &
     ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }
 }
 
 /**
- * @param props.variant - Visual variant of the button.
- * @param props.size - Size of the button.
- * @param props.asChild - Render the child element as the button.
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
+ * @param [props.asChild=false] - Render the child element as the button.
  */
 export const ConfettiButton = forwardRef<
   HTMLButtonElement,

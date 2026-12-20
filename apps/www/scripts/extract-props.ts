@@ -86,21 +86,39 @@ const commonDescriptions = new Map([
   ["onClick", "Called when the element is clicked."],
 ])
 
-const propParam = /^props\.(\w+)\s+(?:-\s+)?(.+)$/
+const parameterDefault = /^\s*=\s*(.+?)\](?:\s|$)/
+const parameterDash = /^-\s+/
+const inlineLink = /\{@link(?:code|plain)?\s+([^\s|}]+)(?:[\s|]+([^}]*))?\}/g
 
-function parameterDocs(symbol: ts.Symbol, checker: ts.TypeChecker) {
-  const descriptions = new Map<string, string>()
-  for (const tag of symbol.getJsDocTags(checker)) {
-    if (tag.name !== "param") continue
-    const match = propParam.exec(compact(ts.displayPartsToString(tag.text)))
-    if (!match) continue
-    const [, name, description] = match
-    if (descriptions.has(name)) {
+function formatLinks(text: string) {
+  return text.replace(inlineLink, (_, target: string, label?: string) => {
+    if (target.startsWith("https://")) return `[${label || target}](${target})`
+    return label || `\`${target.split(".").at(-1)}\``
+  })
+}
+
+function parameterDocs(symbol: ts.Symbol, field?: string) {
+  const docs = new Map<string, { description: string; default?: string }>()
+  const prefix = field ? `props.${field}.` : "props."
+  const declaration = symbol.valueDeclaration
+  if (!declaration) return docs
+  for (const tag of ts.getJSDocTags(declaration)) {
+    if (!ts.isJSDocParameterTag(tag)) continue
+    const path = tag.name.getText()
+    if (!path.startsWith(prefix)) continue
+    const name = path.slice(prefix.length)
+    if (name.includes(".")) continue
+    if (docs.has(name)) {
       throw new Error(`Duplicate @param for ${symbol.name}.${name}`)
     }
-    descriptions.set(name, description)
+    const comment = ts.getTextOfJSDocComment(tag.comment) ?? ""
+    const suffix = tag.getSourceFile().text.slice(tag.name.end, tag.end)
+    docs.set(name, {
+      description: compact(comment).replace(parameterDash, ""),
+      default: tag.isBracketed ? parameterDefault.exec(suffix)?.[1] : undefined,
+    })
   }
-  return descriptions
+  return docs
 }
 
 function propType(
@@ -222,7 +240,7 @@ export function extractProps(
 
   const bindings =
     parameter && !field ? bindingsFor(checker, symbol) : undefined
-  const docs = parameterDocs(symbol, checker)
+  const docs = parameterDocs(symbol, field)
   const rows: PropInfo[] = []
   for (const [name, members] of publicProperties(props)) {
     const [prop] = members
@@ -243,15 +261,17 @@ export function extractProps(
       continue
     }
     const initial = bindings?.get(name)
+    const param = docs.get(name)
     const value = initial
       ? defaultText(checker, initial)
-      : tagText(prop, "default", checker) ||
-        tagText(prop, "defaultValue", checker)
+      : (param?.default ??
+        (tagText(prop, "default", checker) ||
+          tagText(prop, "defaultValue", checker)))
     const required =
       props.getProperty(name) !== undefined &&
       !(prop.flags & ts.SymbolFlags.Optional)
     const description =
-      docs.get(name) ||
+      param?.description ||
       (inherited && commonDescriptions.get(name)) ||
       compact(ts.displayPartsToString(prop.getDocumentationComment(checker))) ||
       tagText(prop, "description", checker) ||
@@ -263,7 +283,9 @@ export function extractProps(
         ...new Set(members.map((member) => propType(checker, member, file))),
       ].join(" | "),
       required,
-      description: description && note ? `${description} ${note}` : description,
+      description: formatLinks(
+        description && note ? `${description} ${note}` : description
+      ),
       ...(!required && value ? { default: value } : {}),
     })
   }
