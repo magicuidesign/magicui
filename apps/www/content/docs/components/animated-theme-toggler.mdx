@@ -45,9 +45,13 @@ The component sets `--magicui-theme-toggle-vt-duration` and a `data-magicui-them
   mix-blend-mode: normal;
 }
 
-/* Scoped to AnimatedThemeToggler — the toggler sets the data-attribute and the variable only during a theme toggle. */
+/* Scoped to AnimatedThemeToggler — the toggler sets the data-attribute and the variables only during a theme toggle. */
 html[data-magicui-theme-vt="active"]::view-transition-group(root) {
   animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
 }
 ```
 
@@ -115,6 +119,8 @@ Pass `theme` and `onThemeChange` to keep `useTheme()` subscribers in sync on tog
 
 ## Props
 
+`AnimatedThemeToggler` also accepts all standard `button` props.
+
 | Prop            | Type                                 | Default    | Description                                                                         |
 | --------------- | ------------------------------------ | ---------- | ----------------------------------------------------------------------------------- |
 | `className`     | `string`                             | —          | Additional classes for the button                                                   |
@@ -124,7 +130,7 @@ Pass `theme` and `onThemeChange` to keep `useTheme()` subscribers in sync on tog
 | `theme`         | `"light" \| "dark"`                  | —          | Controlled theme value. When set, the parent owns persistence (e.g. `next-themes`). |
 | `onThemeChange` | `(theme: "light" \| "dark") => void` | —          | Called on toggle. Pair with `theme` for controlled usage.                           |
 
-Export `TransitionVariant` from the same module when you need typed props or menus.
+Export `TransitionVariant` from the same module when you need typed props or menus. When `prefers-reduced-motion: reduce` is enabled or the View Transitions API is unsupported, the theme toggles immediately without animation.
 
 ## Credits
 

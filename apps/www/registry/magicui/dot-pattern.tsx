@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useId, useRef, useState } from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -36,18 +36,21 @@ function Dot({
   cy,
   r,
   glow,
+  reduceMotion,
   gradientId,
 }: {
   cx: number
   cy: number
   r: number
   glow: boolean
+  reduceMotion: boolean
   gradientId: string
 }) {
   const [timing] = useState(() => ({
     delay: Math.random() * 5,
     duration: Math.random() * 3 + 2,
   }))
+  const animated = glow && !reduceMotion
 
   return (
     <motion.circle
@@ -57,7 +60,7 @@ function Dot({
       fill={glow ? `url(#${gradientId})` : "currentColor"}
       initial={glow ? { opacity: 0.4, scale: 1 } : {}}
       animate={
-        glow
+        animated
           ? {
               opacity: [0.4, 1, 0.4],
               scale: [1, 1.5, 1],
@@ -65,7 +68,7 @@ function Dot({
           : {}
       }
       transition={
-        glow
+        animated
           ? {
               duration: timing.duration,
               repeat: Infinity,
@@ -122,6 +125,7 @@ export function DotPattern({
   ...props
 }: DotPatternProps) {
   const id = useId()
+  const reduceMotion = useReducedMotion() ?? false
   const containerRef = useRef<SVGSVGElement>(null)
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
 
@@ -177,6 +181,7 @@ export function DotPattern({
           cy={dot.y}
           r={cr}
           glow={glow}
+          reduceMotion={reduceMotion}
           gradientId={`${id}-gradient`}
         />
       ))}

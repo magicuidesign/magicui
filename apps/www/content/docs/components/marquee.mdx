@@ -96,11 +96,15 @@ import { Marquee } from "@/components/ui/marquee"
 
 ## Props
 
-| Prop           | Type      | Default | Description                                                                  |
-| -------------- | --------- | ------- | ---------------------------------------------------------------------------- |
-| `className`    | `string`  | `-`     | The class name to apply to the component.                                    |
-| `reverse`      | `boolean` | `false` | Whether or not to reverse the direction of the marquee.                      |
-| `pauseOnHover` | `boolean` | `false` | Whether or not to pause the marquee when the user hovers over the component. |
-| `vertical`     | `boolean` | `false` | Whether or not to display the marquee vertically.                            |
-| `children`     | `node`    | `-`     | The content to display in the marquee.                                       |
-| `repeat`       | `number`  | `4`     | The number of times to repeat the content.                                   |
+`Marquee` also accepts all standard `div` props.
+
+| Prop           | Type              | Default | Description                                                                        |
+| -------------- | ----------------- | ------- | ---------------------------------------------------------------------------------- |
+| `className`    | `string`          | `-`     | The class name to apply to the component.                                          |
+| `reverse`      | `boolean`         | `false` | Whether or not to reverse the direction of the marquee.                            |
+| `pauseOnHover` | `boolean`         | `false` | Whether to pause the marquee when hovered or when a child receives keyboard focus. |
+| `vertical`     | `boolean`         | `false` | Whether or not to display the marquee vertically.                                  |
+| `children`     | `React.ReactNode` | `-`     | The content to display in the marquee.                                             |
+| `repeat`       | `number`          | `4`     | The number of times to repeat the content.                                         |
+
+Duplicate tracks (`repeat > 1`) are marked `aria-hidden="true"` so screen readers announce marquee items once. Animation stops automatically when `prefers-reduced-motion: reduce` is enabled. Customize animation speed and spacing with the `--duration` (default `40s`) and `--gap` (default `1rem`) CSS variables.

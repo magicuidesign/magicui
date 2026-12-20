@@ -163,6 +163,11 @@ export default async function DocPage({ params }: DocPageProps) {
     breadcrumbStructuredData
   ).replace(/</g, "\\u003c")
 
+  const isComponentsIndex = page.url === "/docs/components"
+  const contentWidthClass = isComponentsIndex
+    ? "max-w-5xl md:px-4 lg:px-6"
+    : "max-w-3xl md:px-0"
+
   return (
     <>
       <script
@@ -180,7 +185,9 @@ export default async function DocPage({ params }: DocPageProps) {
         className="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full"
       >
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-neutral-800 md:px-0 lg:py-8 dark:text-neutral-300">
+          <div
+            className={`mx-auto flex w-full ${contentWidthClass} min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-neutral-800 lg:py-8 dark:text-neutral-300`}
+          >
             <div className="flex flex-col gap-2">
               <div className="flex flex-col gap-2">
                 {breadcrumbs.length > 1 ? (
@@ -268,7 +275,9 @@ export default async function DocPage({ params }: DocPageProps) {
               <MDX components={mdxComponents} />
             </div>
           </div>
-          <div className="mx-auto hidden h-16 w-full max-w-3xl items-center gap-2 px-4 sm:flex md:px-0">
+          <div
+            className={`mx-auto hidden h-16 w-full ${contentWidthClass} items-center gap-2 px-4 sm:flex`}
+          >
             {neighbours.previous && (
               <Button
                 variant="secondary"
@@ -295,17 +304,19 @@ export default async function DocPage({ params }: DocPageProps) {
             )}
           </div>
         </div>
-        <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--footer-height)+2rem)] w-84 flex-col gap-4 overflow-hidden overscroll-none xl:flex">
-          <div className="h-(--top-spacing) shrink-0" />
-          {doc.toc?.length ? (
-            <div className="no-scrollbar overflow-y-auto px-8">
-              <DocsTableOfContents toc={doc.toc} />
-              <Contribute page={page} />
-              <div className="h-8" />
-              <SidebarCTA />
-            </div>
-          ) : null}
-        </div>
+        {!isComponentsIndex ? (
+          <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--footer-height)+2rem)] w-84 flex-col gap-4 overflow-hidden overscroll-none xl:flex">
+            <div className="h-(--top-spacing) shrink-0" />
+            {doc.toc?.length ? (
+              <div className="no-scrollbar overflow-y-auto px-8">
+                <DocsTableOfContents toc={doc.toc} />
+                <Contribute page={page} />
+                <div className="h-8" />
+                <SidebarCTA />
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </>
   )

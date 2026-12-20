@@ -6,14 +6,30 @@ Use this document to choose the right Magic UI component and avoid integration m
 
 ## Install Contract
 
+- Prefer the project's local `shadcn` binary (for example `pnpm exec shadcn` or `npx --no-install shadcn`) when installed; otherwise pin an explicit CLI version instead of `@latest`.
 - Initialize shadcn once per project:
 ```bash
-npx shadcn@latest init
+npx shadcn@4.24.1 init
+```
+- Configure the `@magicui` registry in `components.json` if not already present:
+```json
+{
+  "registries": {
+    "@magicui": "https://magicui.design/r/{name}.json"
+  }
+}
+```
+- For the full live catalog of all Magic UI components beyond the curated families below, consult `https://magicui.design/llms.txt`.
+- Preview registry files or changes before writing:
+```bash
+npx shadcn@4.24.1 view @magicui/<component-slug>
+npx shadcn@4.24.1 add @magicui/<component-slug> --dry-run
 ```
 - Add components via registry:
 ```bash
-npx shadcn@latest add @magicui/<component-slug>
+npx shadcn@4.24.1 add @magicui/<component-slug>
 ```
+- Review the fetched files and `git diff` after installation to check generated code, dependencies, and CSS/config edits.
 - Default import path is usually:
 ```tsx
 import { ComponentName } from "@/components/ui/<component-slug>"
