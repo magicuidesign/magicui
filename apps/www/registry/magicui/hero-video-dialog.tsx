@@ -17,10 +17,15 @@ type AnimationStyle =
   | "left-in-right-out"
 
 interface HeroVideoProps {
+  /** Animation style for the dialog. */
   animationStyle?: AnimationStyle
+  /** URL of the video to be played. */
   videoSrc: string
+  /** URL of the thumbnail image. */
   thumbnailSrc: string
+  /** Alt text for the thumbnail image. */
   thumbnailAlt?: string
+  /** Additional CSS classes for the container. */
   className?: string
 }
 

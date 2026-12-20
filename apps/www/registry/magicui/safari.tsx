@@ -16,9 +16,13 @@ const HEIGHT_PCT = (SCREEN_HEIGHT / SAFARI_HEIGHT) * 100
 type SafariMode = "default" | "simple"
 
 export interface SafariProps extends HTMLAttributes<HTMLDivElement> {
+  /** The URL to display in the Safari address bar. */
   url?: string
+  /** The source URL of the image to display in the Safari window. */
   imageSrc?: string
+  /** The source URL of the video to display in the Safari window. */
   videoSrc?: string
+  /** The display mode of the Safari window. */
   mode?: SafariMode
 }
 

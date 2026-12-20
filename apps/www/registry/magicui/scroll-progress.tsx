@@ -8,6 +8,7 @@ interface ScrollProgressProps extends Omit<
   React.HTMLAttributes<HTMLElement>,
   keyof MotionProps
 > {
+  /** Ref to the root element. */
   ref?: React.Ref<HTMLDivElement>
 }
 

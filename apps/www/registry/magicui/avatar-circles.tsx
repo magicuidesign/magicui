@@ -8,8 +8,11 @@ interface Avatar {
   alt?: string
 }
 interface AvatarCirclesProps {
+  /** The class name to be applied to the component. */
   className?: string
+  /** Extra count shown in the trailing `+N` circle when greater than `0`. */
   numPeople?: number
+  /** List of avatars with image URL, profile URL, and optional alt. */
   avatarUrls: Avatar[]
 }
 

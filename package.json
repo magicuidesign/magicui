@@ -6,7 +6,7 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "dev": "turbo run dev --parallel",
+    "dev": "turbo watch dev",
     "build": "turbo run build",
     "start": "turbo run start",
     "lint": "turbo run lint",

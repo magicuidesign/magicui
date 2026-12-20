@@ -16,10 +16,18 @@ import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
 type TreeViewElement = {
+  /** A unique identifier for the node. */
   id: string
+  /** The label rendered for the node in data-driven mode. */
   name: string
+  /** Explicit node type. Use `"folder"` for empty folders. */
   type?: "file" | "folder"
+  /**
+   * Whether the node can be selected.
+   * @default true
+   */
   isSelectable?: boolean
+  /** Child nodes for folders. */
   children?: TreeViewElement[]
 }
 
@@ -147,18 +155,26 @@ const renderTreeElements = (
   })
 
 type TreeViewProps = {
+  /** The ID of the initially selected item. */
   initialSelectedId?: string
+  /** Whether to show the tree indicator line. */
   indicator?: boolean
+  /** An array of tree view elements to render when `children` are omitted. */
   elements?: TreeViewElement[]
+  /** An array of IDs for items that should be initially expanded. */
   initialExpandedItems?: string[]
+  /** Custom icon for open folders. */
   openIcon?: React.ReactNode
+  /** Custom icon for closed folders. */
   closeIcon?: React.ReactNode
+  /** Sorting mode used for data-driven trees rendered from `elements`. */
   sort?: TreeSortMode
 } & Omit<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root>,
   "defaultValue" | "onValueChange" | "type" | "value"
 >
 
+/** @param [props.dir="ltr"] - Reading direction of the tree. */
 const Tree = forwardRef<HTMLDivElement, TreeViewProps>(
   (
     {
@@ -302,12 +318,17 @@ const TreeIndicator = forwardRef<
 TreeIndicator.displayName = "TreeIndicator"
 
 type FolderProps = {
+  /** Identifiers of expanded folders. */
   expandedItems?: string[]
+  /** The name of the folder. */
   element: string
+  /** Whether the folder can be selected. */
   isSelectable?: boolean
+  /** Whether the folder is currently selected. */
   isSelect?: boolean
 } & React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 
+/** @param props.value - Unique identifier for this folder. */
 const Folder = forwardRef<
   HTMLDivElement,
   FolderProps & React.HTMLAttributes<HTMLDivElement>
@@ -385,10 +406,15 @@ Folder.displayName = "Folder"
 const File = forwardRef<
   HTMLButtonElement,
   {
+    /** The unique identifier for the file. */
     value: string
+    /** Called with the file identifier on selection. */
     handleSelect?: (id: string) => void
+    /** Whether the file can be selected. */
     isSelectable?: boolean
+    /** Whether the file is currently selected. */
     isSelect?: boolean
+    /** Custom icon for the file. */
     fileIcon?: React.ReactNode
   } & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(
@@ -441,7 +467,9 @@ File.displayName = "File"
 const CollapseButton = forwardRef<
   HTMLButtonElement,
   {
+    /** An array of tree view elements to control. */
     elements: TreeViewElement[]
+    /** Whether to expand all elements initially. */
     expandAll?: boolean
   } & React.HTMLAttributes<HTMLButtonElement>
 >(({ className, elements, expandAll = false, children, ...props }, ref) => {

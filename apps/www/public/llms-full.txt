@@ -2,13 +2,28 @@
 Title: Android
 Description: A mockup of an Android device.
 
+### Android props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number` | `433` | The width of the Android window. |
+| `height` | `number` | `882` | The height of the Android window. |
+| `src` | `string` | - | The source of the image to display. |
+| `videoSrc` | `string` | - | The source of the video to display. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `ref` | `Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/android.tsx ---
 import { type SVGProps } from "react"
 
 export interface AndroidProps extends SVGProps<SVGSVGElement> {
+  /** The width of the Android window. */
   width?: number
+  /** The height of the Android window. */
   height?: number
+  /** The source of the image to display. */
   src?: string
+  /** The source of the video to display. */
   videoSrc?: string
 }
 
@@ -163,6 +178,30 @@ export default function AndroidDemo() {
 Title: Animated Beam
 Description: An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
 
+### AnimatedBeam props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | The class name for the component. |
+| `containerRef` | `RefObject<HTMLElement \| null>` | Required | The container ref. |
+| `fromRef` | `RefObject<HTMLElement \| null>` | Required | The ref of the element from which the beam should start. |
+| `toRef` | `RefObject<HTMLElement \| null>` | Required | The ref of the element to which the beam should end. |
+| `curvature` | `number` | `0` | The curvature of the beam. |
+| `reverse` | `boolean` | `false` | Whether the beam should be reversed. |
+| `pathColor` | `string` | `"gray"` | The color of the beam. |
+| `pathWidth` | `number` | `2` | The width of the beam. |
+| `pathOpacity` | `number` | `0.2` | The opacity of the beam. |
+| `gradientStartColor` | `string` | `"#ffaa40"` | The start color of the gradient. |
+| `gradientStopColor` | `string` | `"#9c40ff"` | The stop color of the gradient. |
+| `delay` | `number` | `0` | The delay of the beam. |
+| `duration` | `number` | `5` | The duration of the beam. |
+| `repeat` | `number` | `Infinity` | The number of times the beam animation should repeat. |
+| `repeatDelay` | `number` | `0` | The delay between repeated beam animation cycles. |
+| `startXOffset` | `number` | `0` | The start x offset of the beam. |
+| `startYOffset` | `number` | `0` | The start y offset of the beam. |
+| `endXOffset` | `number` | `0` | The end x offset of the beam. |
+| `endYOffset` | `number` | `0` | The end y offset of the beam. |
+
 --- file: components/ui/animated-beam.tsx ---
 "use client"
 
@@ -172,24 +211,43 @@ import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface AnimatedBeamProps {
+  /** The class name for the component. */
   className?: string
-  containerRef: RefObject<HTMLElement | null> // Container ref
+  /** The container ref. */
+  containerRef: RefObject<HTMLElement | null>
+  /** The ref of the element from which the beam should start. */
   fromRef: RefObject<HTMLElement | null>
+  /** The ref of the element to which the beam should end. */
   toRef: RefObject<HTMLElement | null>
+  /** The curvature of the beam. */
   curvature?: number
+  /** Whether the beam should be reversed. */
   reverse?: boolean
+  /** The color of the beam. */
   pathColor?: string
+  /** The width of the beam. */
   pathWidth?: number
+  /** The opacity of the beam. */
   pathOpacity?: number
+  /** The start color of the gradient. */
   gradientStartColor?: string
+  /** The stop color of the gradient. */
   gradientStopColor?: string
+  /** The delay of the beam. */
   delay?: number
+  /** The duration of the beam. */
   duration?: number
+  /** The number of times the beam animation should repeat. */
   repeat?: number
+  /** The delay between repeated beam animation cycles. */
   repeatDelay?: number
+  /** The start x offset of the beam. */
   startXOffset?: number
+  /** The start y offset of the beam. */
   startYOffset?: number
+  /** The end x offset of the beam. */
   endXOffset?: number
+  /** The end y offset of the beam. */
   endYOffset?: number
 }
 
@@ -2232,15 +2290,32 @@ const Icons = {
 Title: Animated Circular Progress Bar
 Description: Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
 
+### AnimatedCircularProgressBar props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `max` | `number` | `100` | The maximum value of the gauge. |
+| `min` | `number` | `0` | The minimum value of the gauge. |
+| `value` | `number` | `0` | The current value of the gauge. |
+| `gaugePrimaryColor` | `string` | Required | The primary color of the gauge. |
+| `gaugeSecondaryColor` | `string` | Required | The secondary color of the gauge. |
+| `className` | `string` | - | The class name to be applied to the component. |
+
 --- file: components/ui/animated-circular-progress-bar.tsx ---
 import { cn } from "@/lib/utils"
 
 interface AnimatedCircularProgressBarProps {
+  /** The maximum value of the gauge. */
   max?: number
+  /** The minimum value of the gauge. */
   min?: number
+  /** The current value of the gauge. */
   value?: number
+  /** The primary color of the gauge. */
   gaugePrimaryColor: string
+  /** The secondary color of the gauge. */
   gaugeSecondaryColor: string
+  /** The class name to be applied to the component. */
   className?: string
 }
 
@@ -2383,14 +2458,27 @@ export default function AnimatedCircularProgressBarDemo() {
 Title: Animated Gradient Text
 Description: An animated gradient background which transitions between colors for text.
 
+### AnimatedGradientText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `speed` | `number` | `1` | The speed of the gradient animation. |
+| `colorFrom` | `string` | `"#ffaa40"` | The starting color of the gradient. |
+| `colorTo` | `string` | `"#9c40ff"` | The ending color of the gradient. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `ReactNode` | - | Content rendered inside the component. |
+
 --- file: components/ui/animated-gradient-text.tsx ---
 import { type ComponentPropsWithoutRef } from "react"
 
 import { cn } from "@/lib/utils"
 
 export interface AnimatedGradientTextProps extends ComponentPropsWithoutRef<"div"> {
+  /** The speed of the gradient animation. */
   speed?: number
+  /** The starting color of the gradient. */
   colorFrom?: string
+  /** The ending color of the gradient. */
   colorTo?: string
 }
 
@@ -2483,6 +2571,21 @@ export default function AnimatedGradientTextDemo() {
 Title: Animated Grid Pattern
 Description: A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 
+### AnimatedGridPattern props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number` | `40` | Width of the pattern. |
+| `height` | `number` | `40` | Height of the pattern. |
+| `x` | `number` | `-1` | X offset of the pattern. |
+| `y` | `number` | `-1` | Y offset of the pattern. |
+| `strokeDasharray` | `number` | `0` | Stroke dash array of the pattern. |
+| `numSquares` | `number` | `50` | Number of squares in the pattern. |
+| `maxOpacity` | `number` | `0.5` | Maximum opacity of the pattern. |
+| `duration` | `number` | `4` | Duration of the animation. |
+| `repeatDelay` | `number` | `0.5` | Repeat delay of the animation. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/animated-grid-pattern.tsx ---
 "use client"
 
@@ -2499,14 +2602,23 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface AnimatedGridPatternProps extends ComponentPropsWithoutRef<"svg"> {
+  /** Width of the pattern. */
   width?: number
+  /** Height of the pattern. */
   height?: number
+  /** X offset of the pattern. */
   x?: number
+  /** Y offset of the pattern. */
   y?: number
+  /** Stroke dash array of the pattern. */
   strokeDasharray?: number
+  /** Number of squares in the pattern. */
   numSquares?: number
+  /** Maximum opacity of the pattern. */
   maxOpacity?: number
+  /** Duration of the animation. */
   duration?: number
+  /** Repeat delay of the animation. */
   repeatDelay?: number
 }
 
@@ -2693,6 +2805,20 @@ export default function AnimatedGridPatternDemo() {
 Title: Animated List
 Description: A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.
 
+### AnimatedList props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Items to reveal in sequence. |
+| `delay` | `number` | `1000` | The delay between each item in ms. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
+### AnimatedListItem props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Content to animate when the item enters or leaves the list. |
+
 --- file: components/ui/animated-list.tsx ---
 "use client"
 
@@ -2706,7 +2832,12 @@ import { AnimatePresence, motion, type MotionProps } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
-export function AnimatedListItem({ children }: { children: React.ReactNode }) {
+export function AnimatedListItem({
+  children,
+}: {
+  /** Content to animate when the item enters or leaves the list. */
+  children: React.ReactNode
+}) {
   const animations: MotionProps = {
     initial: { scale: 0, opacity: 0 },
     animate: { scale: 1, opacity: 1, originY: 0 },
@@ -2722,7 +2853,9 @@ export function AnimatedListItem({ children }: { children: React.ReactNode }) {
 }
 
 export interface AnimatedListProps extends ComponentPropsWithoutRef<"div"> {
+  /** Items to reveal in sequence. */
   children: React.ReactNode
+  /** The delay between each item in ms. */
   delay?: number
 }
 
@@ -3015,6 +3148,14 @@ export default function AnimatedListDemo({
 Title: Animated Shiny Text
 Description: A light glare effect which pans across text making it appear as if it is shimmering.
 
+### AnimatedShinyText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shimmerWidth` | `number` | `100` | The width of the shimmer in pixels. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `ReactNode` | - | Content rendered inside the component. |
+
 --- file: components/ui/animated-shiny-text.tsx ---
 import {
   type ComponentPropsWithoutRef,
@@ -3025,6 +3166,7 @@ import {
 import { cn } from "@/lib/utils"
 
 export interface AnimatedShinyTextProps extends ComponentPropsWithoutRef<"span"> {
+  /** The width of the shimmer in pixels. */
   shimmerWidth?: number
 }
 
@@ -3092,6 +3234,18 @@ export default function AnimatedShinyTextDemo() {
 Title: Theme Toggler
 Description: Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.
 
+### AnimatedThemeToggler props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `duration` | `number` | `400` | Duration of the theme transition animation in milliseconds. |
+| `variant` | `"circle" \| "square" \| "triangle" \| "diamond" \| "hexagon" \| "rectangle" \| "star"` | `"circle"` | Shape used for the view-transition clip-path reveal. |
+| `fromCenter` | `boolean` | `false` | When true, the transition expands from the viewport center instead of the button center. |
+| `theme` | `"light" \| "dark"` | - | Controlled theme value. When provided, the parent owns persistence (e.g. `next-themes`) and this component will not write to localStorage. |
+| `onThemeChange` | `((theme: "light" \| "dark") => void)` | - | Called on toggle. Pair with `theme` for controlled usage. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `onClick` | `MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
+
 --- file: components/ui/animated-theme-toggler.tsx ---
 "use client"
 
@@ -3111,7 +3265,12 @@ export type TransitionVariant =
   | "star"
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
+  /** Duration of the theme transition animation in milliseconds. */
   duration?: number
+  /**
+   * Shape used for the view-transition clip-path reveal.
+   * @default "circle"
+   */
   variant?: TransitionVariant
   /** When true, the transition expands from the viewport center instead of the button center. */
   fromCenter?: boolean
@@ -3597,15 +3756,28 @@ export default function AnimatedThemeTogglerNextThemesDemo() {
 Title: Aurora Text
 Description: A beautiful aurora text effect
 
+### AuroraText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Children elements. |
+| `className` | `string` | `""` | The class name to be applied to the component. |
+| `colors` | `string[]` | `["#FF0080", "#7928CA", "#0070F3", "#38bdf8"]` | Array of colors used for the aurora effect. |
+| `speed` | `number` | `1` | Animation speed multiplier (1 is default, 2 is twice as fast). |
+
 --- file: components/ui/aurora-text.tsx ---
 "use client"
 
 import React, { memo } from "react"
 
 interface AuroraTextProps {
+  /** Children elements. */
   children: React.ReactNode
+  /** The class name to be applied to the component. */
   className?: string
+  /** Array of colors used for the aurora effect. */
   colors?: string[]
+  /** Animation speed multiplier (1 is default, 2 is twice as fast). */
   speed?: number
 }
 
@@ -3663,6 +3835,14 @@ export default function AuroraTextDemo() {
 Title: Avatar Circles
 Description: Overlapping circles of avatars.
 
+### AvatarCircles props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | The class name to be applied to the component. |
+| `numPeople` | `number` | - | Extra count shown in the trailing `+N` circle when greater than `0`. |
+| `avatarUrls` | `Avatar[]` | Required | List of avatars with image URL, profile URL, and optional alt. |
+
 --- file: components/ui/avatar-circles.tsx ---
 "use client"
 
@@ -3674,8 +3854,11 @@ interface Avatar {
   alt?: string
 }
 interface AvatarCirclesProps {
+  /** The class name to be applied to the component. */
   className?: string
+  /** Extra count shown in the trailing `+N` circle when greater than `0`. */
   numPeople?: number
+  /** List of avatars with image URL, profile URL, and optional alt. */
   avatarUrls: Avatar[]
 }
 
@@ -3854,12 +4037,23 @@ export default function AvatarCirclesDemo() {
 Title: Backlight
 Description: A backlight glow effect for videos, images, and SVGs.
 
+### Backlight props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | - | The video, image, or SVG element to apply the backlight effect to. |
+| `className` | `string` | - | Additional class names for the wrapper div. |
+| `blur` | `number` | `20` | The blur intensity of the backlight glow effect. |
+
 --- file: components/ui/backlight.tsx ---
 import { useId, type ReactElement } from "react"
 
 type BacklightProps = {
+  /** The video, image, or SVG element to apply the backlight effect to. */
   children?: ReactElement
+  /** Additional class names for the wrapper div. */
   className?: string
+  /** The blur intensity of the backlight glow effect. */
   blur?: number
 }
 
@@ -4034,6 +4228,25 @@ export default function BacklightSVGDemo() {
 Title: Bento Grid
 Description: Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
 
+### BentoCard props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | Required | The heading title of the card. |
+| `className` | `string` | - | Additional CSS classes for sizing and placement. |
+| `background` | `ReactNode` | Required | Background visual rendered behind the card content. |
+| `Icon` | `ElementType<any, keyof JSX.IntrinsicElements>` | Required | Icon component rendered above the title. |
+| `description` | `string` | Required | Supporting copy displayed below the title. |
+| `href` | `string` | Required | Destination URL for the call-to-action link. |
+| `cta` | `string` | Required | Label for the call-to-action link. |
+
+### BentoGrid props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | Required | The `BentoCard` elements rendered inside the grid. |
+| `className` | `string` | - | Additional CSS classes for the grid container. |
+
 --- file: components/ui/bento-grid.tsx ---
 import { type ComponentPropsWithoutRef, type ReactNode } from "react"
 import { ArrowRightIcon } from "@radix-ui/react-icons"
@@ -4042,17 +4255,26 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 interface BentoGridProps extends ComponentPropsWithoutRef<"div"> {
+  /** The `BentoCard` elements rendered inside the grid. */
   children: ReactNode
+  /** Additional CSS classes for the grid container. */
   className?: string
 }
 
 interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
+  /** The heading title of the card. */
   name: string
+  /** Additional CSS classes for sizing and placement. */
   className?: string
+  /** Background visual rendered behind the card content. */
   background: ReactNode
+  /** Icon component rendered above the title. */
   Icon: React.ElementType
+  /** Supporting copy displayed below the title. */
   description: string
+  /** Destination URL for the call-to-action link. */
   href: string
+  /** Label for the call-to-action link. */
   cta: string
 }
 
@@ -4345,6 +4567,21 @@ export default function BentoDemo() {
 Title: Blur Fade
 Description: Blur fade in and out animation. Used to smoothly fade in and out content.
 
+### BlurFade props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | Required | The content to be animated. |
+| `className` | `string` | - | The class name to be applied to the component. |
+| `variant` | `{ hidden: { y: number; }; visible: { y: number; }; }` | - | Custom animation variants for motion component. |
+| `duration` | `number` | `0.4` | Duration (seconds) for the animation. |
+| `delay` | `number` | `0` | Delay (seconds) before the animation starts. |
+| `offset` | `number` | `6` | Offset for the animation. |
+| `direction` | `"up" \| "down" \| "left" \| "right"` | `"down"` | Direction for the animation (`up`, `down`, `left`, `right`). |
+| `inView` | `boolean` | `false` | Whether to trigger animation when component is in view. |
+| `inViewMargin` | `MarginType` | `"-50px"` | Margin for triggering the in-view animation. |
+| `blur` | `string` | `"6px"` | Amount of blur to apply during the animation. |
+
 --- file: components/ui/blur-fade.tsx ---
 "use client"
 
@@ -4361,18 +4598,28 @@ import {
 type MarginType = UseInViewOptions["margin"]
 
 interface BlurFadeProps extends MotionProps {
+  /** The content to be animated. */
   children: React.ReactNode
+  /** The class name to be applied to the component. */
   className?: string
+  /** Custom animation variants for motion component. */
   variant?: {
     hidden: { y: number }
     visible: { y: number }
   }
+  /** Duration (seconds) for the animation. */
   duration?: number
+  /** Delay (seconds) before the animation starts. */
   delay?: number
+  /** Offset for the animation. */
   offset?: number
+  /** Direction for the animation (`up`, `down`, `left`, `right`). */
   direction?: "up" | "down" | "left" | "right"
+  /** Whether to trigger animation when component is in view. */
   inView?: boolean
+  /** Margin for triggering the in-view animation. */
   inViewMargin?: MarginType
+  /** Amount of blur to apply during the animation. */
   blur?: string
 }
 
@@ -4502,6 +4749,22 @@ export default function BlurFadeTextDemo() {
 ===== COMPONENT: border-beam =====
 Title: Border Beam
 Description: An animated beam of light which travels along the border of its container.
+
+### BorderBeam props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` | `50` | The size of the border beam. |
+| `duration` | `number` | `6` | The duration of the border beam. |
+| `delay` | `number` | `0` | The delay of the border beam. |
+| `colorFrom` | `string` | `"#ffaa40"` | The color of the border beam from. |
+| `colorTo` | `string` | `"#9c40ff"` | The color of the border beam to. |
+| `transition` | `Transition` | - | The motion transition of the border beam. |
+| `className` | `string` | - | The class name of the border beam. |
+| `style` | `CSSProperties` | - | The style of the border beam. |
+| `reverse` | `boolean` | `false` | Whether to reverse the animation direction. |
+| `initialOffset` | `number` | `0` | The initial offset position (0-100). |
+| `borderWidth` | `number` | `1` | The border width of the beam. |
 
 --- file: components/ui/border-beam.tsx ---
 "use client"
@@ -4821,6 +5084,19 @@ export default function Component() {
 Title: Client Tweet Card
 Description: A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.
 
+### ClientTweetCard props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onError` | `((error: any) => any)` | - | Called if the tweet cannot be loaded. |
+| `fallback` | `ReactNode` | `<TweetSkeleton />` | Content to show while the tweet loads. |
+| `components` | `TwitterComponents` | - | Custom components for rendering the tweet. |
+| `fetchOptions` | `RequestInit` | - | Request options for loading the tweet. |
+| `id` | `string` | - | Tweet ID. Provide this or `apiUrl`. |
+| `apiUrl` | `string` | - | Endpoint to fetch the tweet. Required when `id` is omitted. |
+| `className` | `string` | - | Additional CSS classes for the container. |
+| `logo` | `"x" \| "twitter"` | `"twitter"` | The logo shown in the top right corner. |
+
 --- file: components/ui/client-tweet-card.tsx ---
 "use client"
 
@@ -4833,6 +5109,14 @@ import {
   type TweetLogo,
 } from "@/components/ui/tweet-card"
 
+/**
+ * @param props.id - Tweet ID. Provide this or `apiUrl`.
+ * @param props.apiUrl - Endpoint to fetch the tweet. Required when `id` is omitted.
+ * @param props.fetchOptions - Request options for loading the tweet.
+ * @param props.fallback - Content to show while the tweet loads.
+ * @param props.components - Custom components for rendering the tweet.
+ * @param props.onError - Called if the tweet cannot be loaded.
+ */
 export const ClientTweetCard = ({
   id,
   apiUrl,
@@ -4841,7 +5125,15 @@ export const ClientTweetCard = ({
   fetchOptions,
   onError,
   ...props
-}: TweetProps & { className?: string; logo?: TweetLogo }) => {
+}: TweetProps & {
+  /** Additional CSS classes for the container. */
+  className?: string
+  /**
+   * The logo shown in the top right corner.
+   * @default "twitter"
+   */
+  logo?: TweetLogo
+}) => {
   const { data, error, isLoading } = useTweet(id, apiUrl, fetchOptions)
 
   if (isLoading) return fallback
@@ -4896,6 +5188,18 @@ export default function TweetMetaPreview() {
 Title: Code Comparison
 Description: A component which compares two code snippets.
 
+### CodeComparison props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `beforeCode` | `string` | Required | The code snippet to display in the "before" section. |
+| `afterCode` | `string` | Required | The code snippet to display in the "after" section. |
+| `language` | `string` | Required | The language of the code snippets (e.g., "typescript"). |
+| `filename` | `string` | Required | The filename to display for the code snippets. |
+| `lightTheme` | `string` | Required | The theme to use for light mode. |
+| `darkTheme` | `string` | Required | The theme to use for dark mode. |
+| `highlightColor` | `string` | `"#ff3333"` | The color to use for highlighting the code snippets. |
+
 --- file: components/ui/code-comparison.tsx ---
 "use client"
 
@@ -4909,12 +5213,19 @@ import { FileIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface CodeComparisonProps {
+  /** The code snippet to display in the "before" section. */
   beforeCode: string
+  /** The code snippet to display in the "after" section. */
   afterCode: string
+  /** The language of the code snippets (e.g., "typescript"). */
   language: string
+  /** The filename to display for the code snippets. */
   filename: string
+  /** The theme to use for light mode. */
   lightTheme: string
+  /** The theme to use for dark mode. */
   darkTheme: string
+  /** The color to use for highlighting the code snippets. */
   highlightColor?: string
 }
 
@@ -5122,6 +5433,15 @@ export default function CodeComparisonDemo() {
 Title: Comic Text
 Description: Comic text animation
 
+### ComicText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | Required | The text to be displayed. |
+| `className` | `string` | - | The class name to be applied to the component. |
+| `style` | `CSSProperties` | - | The style of the text. |
+| `fontSize` | `number` | `5` | The font size of the text. |
+
 --- file: components/ui/comic-text.tsx ---
 "use client"
 
@@ -5131,9 +5451,13 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 type ComicTextProps = {
+  /** The text to be displayed. */
   children: string
+  /** The class name to be applied to the component. */
   className?: string
+  /** The style of the text. */
   style?: CSSProperties
+  /** The font size of the text. */
   fontSize?: number
 }
 
@@ -5206,6 +5530,56 @@ export default function ComicTextDemo() {
 Title: Confetti
 Description: Confetti animations are best used to delight your users when something special happens
 
+### Confetti props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `ReactNode` | - | Content to render inside the component. |
+| `options` | `ConfettiOptions` | `{}` | Default options for automatic or imperative confetti triggers. |
+| `globalOptions` | `ConfettiGlobalOptions` | `{ resize: true, useWorker: true }` | Global options passed to `canvas-confetti.create()`. |
+| `manualstart` | `boolean` | `false` | Prevents automatic confetti firing on component mount. |
+| `ref` | `React.Ref<ConfettiRef>` | - | Ref forwarded to the component. |
+
+### Confetti.options props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `angle` | `number` | `90` | The angle in which to launch the confetti, in degrees. 90 is straight up. |
+| `colors` | `string[]` | - | An array of color strings, in the HEX format... you know, like #bada55. |
+| `decay` | `number` | `0.9` | How quickly the confetti will lose speed. Keep this number between 0 and 1, otherwise the confetti will gain speed. Better yet, just never change it. |
+| `disableForReducedMotion` | `boolean` | `false` | Disables confetti entirely for users that prefer reduced motion. The confetti() promise will resolve immediately in this case. |
+| `drift` | `number` | `0` | How much to the side the confetti will drift. The default is 0, meaning that they will fall straight down. Use a negative number for left and positive number for right |
+| `flat` | `boolean` | `false` | Optionally turns off the tilt and wobble that three dimensional confetti would have in the real world. Yeah, they look a little sad, but y'all asked for them, so don't blame me. |
+| `gravity` | `number` | `1` | How quickly the particles are pulled down. 1 is full gravity, 0.5 is half gravity, etc., but there are no limits. |
+| `origin` | `confetti.Origin` | `{ x: 0.5, y: 0.5 }` | Starting point as a fraction of the canvas width and height. |
+| `particleCount` | `number` | `50` | The number of confetti to launch. More is always fun... but be cool, there's a lot of math involved. |
+| `scalar` | `number` | `1` | Scale factor for each confetti particle. Use decimals to make the confetti smaller. |
+| `shapes` | `confetti.Shape[]` | `['square','circle']` | The possible values are square, circle, and star. The default is to use both squares and circles in an even mix. |
+| `spread` | `number` | `45` | How far off center the confetti can go, in degrees. 45 means the confetti will launch at the defined angle plus or minus 22.5 degrees. |
+| `startVelocity` | `number` | `45` | How fast the confetti will start going, in pixels. |
+| `ticks` | `number` | `200` | How many times the confetti will move. This is abstract... but play with it if the confetti disappear too quickly for you. |
+| `zIndex` | `number` | `100` | The confetti should be on top, after all. But if you have a crazy high page, you can set it even higher. |
+
+### ConfettiButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `(ConfettiOptions & ConfettiGlobalOptions & { canvas?: HTMLCanvasElement; })` | `{}` | Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `ReactNode` | - | Content rendered inside the component. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
+| `variant` | `"link" \| "outline" \| "default" \| "destructive" \| "secondary" \| "ghost" \| "rainbow" \| "rainbow-outline" \| null` | `"default"` | Visual variant of the button. |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | `"default"` | Size of the button. |
+| `asChild` | `boolean` | `false` | Render the child element as the button. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
+### ConfettiRef props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `fire` | `(options?: ConfettiOptions) => Promise<void> \| void` | Required | Imperatively triggers a confetti burst on the canvas. |
+
 --- file: components/ui/confetti.tsx ---
 "use client"
 
@@ -5229,13 +5603,21 @@ import confetti from "canvas-confetti"
 import { Button } from "@/components/ui/button"
 
 export type ConfettiRef = {
+  /** Imperatively triggers a confetti burst on the canvas. */
   fire: (options?: ConfettiOptions) => Promise<void> | void
 }
 
 type Props = React.ComponentPropsWithRef<"canvas"> & {
+  /**
+   * Default options for automatic or imperative confetti triggers.
+   * @default {}
+   */
   options?: ConfettiOptions
+  /** Global options passed to `canvas-confetti.create()`. */
   globalOptions?: ConfettiGlobalOptions
+  /** Prevents automatic confetti firing on component mount. */
   manualstart?: boolean
+  /** Content to render inside the component. */
   children?: ReactNode
 }
 
@@ -5310,15 +5692,25 @@ const ConfettiComponent = forwardRef<ConfettiRef, Props>((props, ref) => {
 
 ConfettiComponent.displayName = "Confetti"
 
+/** @param [props.options.origin={ x: 0.5, y: 0.5 }] - Starting point as a fraction of the canvas width and height. */
 export const Confetti = ConfettiComponent
 
 export interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<
   typeof Button
 > {
+  /**
+   * Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden.
+   * @default {}
+   */
   options?: ConfettiOptions &
     ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }
 }
 
+/**
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
+ * @param [props.asChild=false] - Render the child element as the button.
+ */
 export const ConfettiButton = forwardRef<
   HTMLButtonElement,
   ConfettiButtonProps
@@ -5703,6 +6095,23 @@ export default function ConfettiEmoji() {
 Title: Cool Mode
 Description: Cool mode effect for buttons, links, and other DOMs
 
+### CoolMode props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Element that triggers the particle effect. |
+| `options` | `CoolParticleOptions` | - | Particle settings for the click effect. |
+
+### CoolParticleOptions props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `particleCount` | `number` | - | Reserved for compatibility. The effect does not use this value. |
+| `speedHorz` | `number` | `Random value from 0 to 10` | Horizontal speed of the particles. |
+| `speedUp` | `number` | `Random value from 0 to 25` | Upward speed of the particles. |
+| `particle` | `string` | `"circle"` | The particle URL for a custom particle. |
+| `size` | `number` | `Random choice of 15, 20, 25, 35 or 45` | Size of the particle. |
+
 --- file: components/ui/cool-mode.tsx ---
 "use client"
 
@@ -5716,7 +6125,15 @@ export interface BaseParticle {
 }
 
 export interface BaseParticleOptions {
+  /**
+   * The particle URL for a custom particle.
+   * @default "circle"
+   */
   particle?: string
+  /**
+   * Size of the particle.
+   * @default Random choice of 15, 20, 25, 35 or 45
+   */
   size?: number
 }
 
@@ -5729,8 +6146,17 @@ export interface CoolParticle extends BaseParticle {
 }
 
 export interface CoolParticleOptions extends BaseParticleOptions {
+  /** Reserved for compatibility. The effect does not use this value. */
   particleCount?: number
+  /**
+   * Horizontal speed of the particles.
+   * @default Random value from 0 to 10
+   */
   speedHorz?: number
+  /**
+   * Upward speed of the particles.
+   * @default Random value from 0 to 25
+   */
   speedUp?: number
 }
 
@@ -5978,7 +6404,9 @@ const applyParticleEffect = (
 }
 
 interface CoolModeProps {
+  /** Element that triggers the particle effect. */
   children: ReactNode
+  /** Particle settings for the click effect. */
   options?: CoolParticleOptions
 }
 
@@ -6048,6 +6476,22 @@ export default function CoolModeCustom() {
 ===== COMPONENT: dia-text-reveal =====
 Title: Dia Text Reveal
 Description: A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.
+
+### DiaTextReveal props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string \| string[]` | Required | Text to reveal. Pass multiple strings to rotate when `repeat` is `true`. |
+| `colors` | `string[]` | `["#c679c4", "#fa3d1d", "#ffb005", "#e1e1fe", "#0358f7"]` | Colors sampled across the moving gradient band. Defaults to a built-in palette. |
+| `textColor` | `string` | `"var(--foreground)"` | CSS color for revealed text after the sweep and for leading/trailing regions during the animation. |
+| `duration` | `number` | `1.5` | Duration of one sweep pass, in seconds. |
+| `delay` | `number` | `0` | Delay before the sweep starts, in seconds. |
+| `repeat` | `boolean` | `false` | When `text` is an array, replay the sweep and advance to the next string after each completion. |
+| `repeatDelay` | `number` | `0.5` | Pause between cycles when `repeat` is `true`, in seconds. |
+| `startOnView` | `boolean` | `true` | If `true`, the animation starts only after the element enters the viewport. |
+| `once` | `boolean` | `true` | Passed to `useInView`: if `true`, in-view detection fires at most once (no replay on scroll-back). |
+| `className` | `string` | - | Additional class names for the animated `span` (e.g. typography utilities). |
+| `fixedWidth` | `boolean` | `false` | When `text` has multiple entries, use the widest string’s width for layout instead of animating width per line. |
 
 --- file: components/ui/dia-text-reveal.tsx ---
 "use client"
@@ -6386,6 +6830,24 @@ export default function DiaTextRevealDemo4() {
 ===== COMPONENT: dither =====
 Title: Dither
 Description: An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.
+
+### Dither props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
+| `ref` | `Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `pattern` | `"horizon" \| "glow" \| "aurora" \| "waves" \| "clouds" \| "sunset" \| "planet" \| "moonrise" \| "orbit" \| "meridian" \| "eclipse" \| "ridgeline" \| "contour" \| "dunes" \| "corona" \| "orb" \| "veil"` | `"horizon"` | A built-in picture. `horizon`, `glow`, `aurora`, `waves` and `clouds` are light patterns that dither in `colors` over a clear background. The others are palette patterns with their own ground and colours. |
+| `src` | `string` | - | An image or video URL to dither. Bright areas get more dots. URLs that end in .mp4, .webm, .ogv, .mov or .m4v, and `data:video/` URLs, play as muted, looping video. Remote files must allow CORS. |
+| `shader` | `string` | - | GLSL that defines `float field(vec2 uv, float t)`. `uv` runs from 0 to 1 across the element, from the bottom-left corner. `t` is the time in seconds times `speed`. Return the brightness from 0 to 1. See [Shader](#shader). |
+| `colors` | `string \| readonly string[]` | `"currentColor"` | One CSS colour, or colour stops from the dimmest dots to the brightest. `var(--primary)`, `currentColor` and `transparent` all work. One colour fades from 35% to full opacity. Palette patterns default to their own palette, and one colour there draws over a clear ground. |
+| `matrix` | `2 \| 4 \| 8` | `8, or the size the pattern was drawn with` | The size of the Bayer matrix. Smaller matrices give coarser, more graphic banding. |
+| `dotSize` | `number` | `1` | The size of one dot in CSS pixels. Dots snap to whole device pixels. |
+| `intensity` | `number` | `0.75` | Brightness of the field. 0 shows only the pointer glow, if `interactive` is on. Above 1 fills more. |
+| `speed` | `number` | `1` | Animation speed multiplier. `0` holds a still frame. |
+| `fps` | `number` | `30` | Frame rate cap. The dots read as a still texture, so 30 is plenty. |
+| `interactive` | `boolean` | `false` | Brighten the field around the mouse, the pen or a held finger. |
 
 --- file: components/ui/dither.tsx ---
 "use client"
@@ -6854,6 +7316,7 @@ type DitherSource =
        * GLSL that defines `float field(vec2 uv, float t)`. `uv` runs from 0
        * to 1 across the element, from the bottom-left corner. `t` is the time
        * in seconds times `speed`. Return the brightness from 0 to 1.
+       * See [Shader](#shader).
        */
       shader: string
       pattern?: never
@@ -8535,6 +8998,32 @@ export default function DitherShaderDemo() {
 Title: Dock
 Description: An implementation of the MacOS dock using react + tailwindcss + motion
 
+### Dock props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Custom CSS class for styling. |
+| `iconSize` | `number` | `40` | Size of the icon. |
+| `iconMagnification` | `number` | `60` | Level of icon magnification. |
+| `disableMagnification` | `boolean` | `false` | Disable Magnification on hover. |
+| `iconDistance` | `number` | `140` | Distance from cursor to magnify icon. |
+| `direction` | `"bottom" \| "top" \| "middle"` | `"middle"` | Direction of the dock. |
+| `children` | `React.ReactNode` | Required | Children elements. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+
+### DockIcon props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` | `40` | Size of the icon. |
+| `magnification` | `number` | `60` | Level of icon magnification. |
+| `disableMagnification` | `boolean` | - | Disable the magnification effect on hover. |
+| `distance` | `number` | `140` | Distance from cursor to magnify icon. |
+| `mouseX` | `MotionValue<number>` | - | Mouse X position for magnification. |
+| `className` | `string` | - | Custom CSS class for styling. |
+| `children` | `React.ReactNode` | - | Children elements. |
+| `props` | `{ children?: React.ReactNode \| undefined; }` | - | Additional props. |
+
 --- file: components/ui/dock.tsx ---
 "use client"
 
@@ -8552,12 +9041,19 @@ import type { MotionProps } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
+  /** Custom CSS class for styling. */
   className?: string
+  /** Size of the icon. */
   iconSize?: number
+  /** Level of icon magnification. */
   iconMagnification?: number
+  /** Disable Magnification on hover. */
   disableMagnification?: boolean
+  /** Distance from cursor to magnify icon. */
   iconDistance?: number
+  /** Direction of the dock. */
   direction?: "top" | "middle" | "bottom"
+  /** Children elements. */
   children: React.ReactNode
 }
 
@@ -8629,13 +9125,21 @@ export interface DockIconProps extends Omit<
   MotionProps & React.HTMLAttributes<HTMLDivElement>,
   "children"
 > {
+  /** Size of the icon. */
   size?: number
+  /** Level of icon magnification. */
   magnification?: number
+  /** Disable the magnification effect on hover. */
   disableMagnification?: boolean
+  /** Distance from cursor to magnify icon. */
   distance?: number
+  /** Mouse X position for magnification. */
   mouseX?: MotionValue<number>
+  /** Custom CSS class for styling. */
   className?: string
+  /** Children elements. */
   children?: React.ReactNode
+  /** Additional props. */
   props?: PropsWithChildren
 }
 
@@ -9148,6 +9652,21 @@ const Icons = {
 Title: Dot Pattern
 Description: A background dot pattern made with SVGs, fully customizable using Tailwind CSS.
 
+### DotPattern props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number` | `16` | Width of the dot pattern. |
+| `height` | `number` | `16` | Height of the dot pattern. |
+| `x` | `number` | `0` | X position of the dot. |
+| `y` | `number` | `0` | Y position of the dot. |
+| `cx` | `number` | `1` | X position of the circle. |
+| `cy` | `number` | `1` | Y position of the circle. |
+| `cr` | `number` | `1` | Radius of the circle. |
+| `className` | `string` | - | Class name of the dot pattern. |
+| `glow` | `boolean` | `false` | Activates the glow effect in the dot pattern. |
+| `ref` | `React.Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/dot-pattern.tsx ---
 "use client"
 
@@ -9170,14 +9689,23 @@ import { cn } from "@/lib/utils"
  * @param {boolean} [glow=false] - Whether dots should have a glowing animation effect
  */
 interface DotPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Width of the dot pattern. */
   width?: number
+  /** Height of the dot pattern. */
   height?: number
+  /** X position of the dot. */
   x?: number
+  /** Y position of the dot. */
   y?: number
+  /** X position of the circle. */
   cx?: number
+  /** Y position of the circle. */
   cy?: number
+  /** Radius of the circle. */
   cr?: number
+  /** Class name of the dot pattern. */
   className?: string
+  /** Activates the glow effect in the dot pattern. */
   glow?: boolean
   [key: string]: unknown
 }
@@ -9418,6 +9946,24 @@ export default function DotPatternWithGlowEffectDemo() {
 Title: Dotted Map
 Description: A component with a dotted map.
 
+### DottedMap props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number` | `150` | Width of the SVG map. |
+| `height` | `number` | `75` | Height of the SVG map. |
+| `mapSamples` | `number` | `5000` | Number of sample points for map generation. |
+| `markers` | `M[]` | `[]` | Array of markers to display on the map. |
+| `dotColor` | `string` | `"currentColor"` | Color of the map dots (uses currentColor if not set). |
+| `markerColor` | `string` | `"#FF6900"` | Color of the markers. |
+| `dotRadius` | `number` | `0.2` | Radius of the map dots. |
+| `stagger` | `boolean` | `true` | Whether to stagger dots in alternating rows for visual effect. |
+| `pulse` | `boolean` | `false` | Enables built-in pulse animation for markers. |
+| `renderMarkerOverlay` | `((args: { marker: MapMarker<M>; index: number; x: number; y: number; r: number; }) => React.ReactNode)` | - | Custom render function for marker overlays. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
+| `ref` | `React.Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/dotted-map.tsx ---
 import * as React from "react"
 import { createMap } from "svg-dotted-map"
@@ -9440,16 +9986,26 @@ type MapMarker<M extends Marker> = Omit<M, "lat" | "lng"> & {
 export interface DottedMapProps<
   M extends Marker = Marker,
 > extends React.SVGProps<SVGSVGElement> {
+  /** Width of the SVG map. */
   width?: number
+  /** Height of the SVG map. */
   height?: number
+  /** Number of sample points for map generation. */
   mapSamples?: number
+  /** Array of markers to display on the map. */
   markers?: M[]
+  /** Color of the map dots (uses currentColor if not set). */
   dotColor?: string
+  /** Color of the markers. */
   markerColor?: string
+  /** Radius of the map dots. */
   dotRadius?: number
+  /** Whether to stagger dots in alternating rows for visual effect. */
   stagger?: boolean
+  /** Enables built-in pulse animation for markers. */
   pulse?: boolean
 
+  /** Custom render function for marker overlays. */
   renderMarkerOverlay?: (args: {
     marker: MapMarker<M>
     index: number
@@ -9754,6 +10310,69 @@ export default function Component() {
 Title: File Tree
 Description: A component used to showcase the folder and file structure of a directory.
 
+### CollapseButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `elements` | `TreeViewElement[]` | Required | An array of tree view elements to control. |
+| `expandAll` | `boolean` | `false` | Whether to expand all elements initially. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
+### File props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string \| (string & readonly string[])` | Required | The unique identifier for the file. |
+| `handleSelect` | `((id: string) => void)` | - | Called with the file identifier on selection. |
+| `isSelectable` | `boolean` | `true` | Whether the file can be selected. |
+| `isSelect` | `boolean` | - | Whether the file is currently selected. |
+| `fileIcon` | `React.ReactNode` | - | Custom icon for the file. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
+### Folder props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `expandedItems` | `string[]` | - | Identifiers of expanded folders. |
+| `element` | `string` | Required | The name of the folder. |
+| `isSelectable` | `boolean` | `true` | Whether the folder can be selected. |
+| `isSelect` | `boolean` | - | Whether the folder is currently selected. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+| `value` | `string` | Required | Unique identifier for this folder. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+
+### Tree props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `initialSelectedId` | `string` | - | The ID of the initially selected item. |
+| `indicator` | `boolean` | `true` | Whether to show the tree indicator line. |
+| `elements` | `TreeViewElement[]` | - | An array of tree view elements to render when `children` are omitted. |
+| `initialExpandedItems` | `string[]` | - | An array of IDs for items that should be initially expanded. |
+| `openIcon` | `React.ReactNode` | - | Custom icon for open folders. |
+| `closeIcon` | `React.ReactNode` | - | Custom icon for closed folders. |
+| `sort` | `TreeSortMode` | `"default"` | Sorting mode used for data-driven trees rendered from `elements`. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Reading direction of the tree. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+
+### TreeViewElement props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | Required | A unique identifier for the node. |
+| `name` | `string` | Required | The label rendered for the node in data-driven mode. |
+| `type` | `"file" \| "folder"` | - | Explicit node type. Use `"folder"` for empty folders. |
+| `isSelectable` | `boolean` | `true` | Whether the node can be selected. |
+| `children` | `TreeViewElement[]` | - | Child nodes for folders. |
+
 --- file: components/ui/file-tree.tsx ---
 "use client"
 
@@ -9773,10 +10392,18 @@ import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
 type TreeViewElement = {
+  /** A unique identifier for the node. */
   id: string
+  /** The label rendered for the node in data-driven mode. */
   name: string
+  /** Explicit node type. Use `"folder"` for empty folders. */
   type?: "file" | "folder"
+  /**
+   * Whether the node can be selected.
+   * @default true
+   */
   isSelectable?: boolean
+  /** Child nodes for folders. */
   children?: TreeViewElement[]
 }
 
@@ -9904,18 +10531,26 @@ const renderTreeElements = (
   })
 
 type TreeViewProps = {
+  /** The ID of the initially selected item. */
   initialSelectedId?: string
+  /** Whether to show the tree indicator line. */
   indicator?: boolean
+  /** An array of tree view elements to render when `children` are omitted. */
   elements?: TreeViewElement[]
+  /** An array of IDs for items that should be initially expanded. */
   initialExpandedItems?: string[]
+  /** Custom icon for open folders. */
   openIcon?: React.ReactNode
+  /** Custom icon for closed folders. */
   closeIcon?: React.ReactNode
+  /** Sorting mode used for data-driven trees rendered from `elements`. */
   sort?: TreeSortMode
 } & Omit<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root>,
   "defaultValue" | "onValueChange" | "type" | "value"
 >
 
+/** @param [props.dir="ltr"] - Reading direction of the tree. */
 const Tree = forwardRef<HTMLDivElement, TreeViewProps>(
   (
     {
@@ -10059,12 +10694,17 @@ const TreeIndicator = forwardRef<
 TreeIndicator.displayName = "TreeIndicator"
 
 type FolderProps = {
+  /** Identifiers of expanded folders. */
   expandedItems?: string[]
+  /** The name of the folder. */
   element: string
+  /** Whether the folder can be selected. */
   isSelectable?: boolean
+  /** Whether the folder is currently selected. */
   isSelect?: boolean
 } & React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 
+/** @param props.value - Unique identifier for this folder. */
 const Folder = forwardRef<
   HTMLDivElement,
   FolderProps & React.HTMLAttributes<HTMLDivElement>
@@ -10142,10 +10782,15 @@ Folder.displayName = "Folder"
 const File = forwardRef<
   HTMLButtonElement,
   {
+    /** The unique identifier for the file. */
     value: string
+    /** Called with the file identifier on selection. */
     handleSelect?: (id: string) => void
+    /** Whether the file can be selected. */
     isSelectable?: boolean
+    /** Whether the file is currently selected. */
     isSelect?: boolean
+    /** Custom icon for the file. */
     fileIcon?: React.ReactNode
   } & React.ButtonHTMLAttributes<HTMLButtonElement>
 >(
@@ -10198,7 +10843,9 @@ File.displayName = "File"
 const CollapseButton = forwardRef<
   HTMLButtonElement,
   {
+    /** An array of tree view elements to control. */
     elements: TreeViewElement[]
+    /** Whether to expand all elements initially. */
     expandAll?: boolean
   } & React.HTMLAttributes<HTMLButtonElement>
 >(({ className, elements, expandAll = false, children, ...props }, ref) => {
@@ -10357,6 +11004,19 @@ const ELEMENTS: TreeViewElement[] = [
 Title: Flickering Grid
 Description: A flickering grid background made with SVGs, fully customizable using Tailwind CSS.
 
+### FlickeringGrid props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `squareSize` | `number` | `4` | Size of each square in the grid. |
+| `gridGap` | `number` | `6` | Gap between squares in the grid. |
+| `flickerChance` | `number` | `0.3` | Probability of a square flickering. |
+| `color` | `string` | `"rgb(0, 0, 0)"` | Color of the squares. |
+| `width` | `number` | - | Width of the canvas. |
+| `height` | `number` | - | Height of the canvas. |
+| `className` | `string` | - | Additional CSS classes for the canvas. |
+| `maxOpacity` | `number` | `0.3` | Maximum opacity of the squares. |
+
 --- file: components/ui/flickering-grid.tsx ---
 "use client"
 
@@ -10365,13 +11025,21 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
 interface FlickeringGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Size of each square in the grid. */
   squareSize?: number
+  /** Gap between squares in the grid. */
   gridGap?: number
+  /** Probability of a square flickering. */
   flickerChance?: number
+  /** Color of the squares. */
   color?: string
+  /** Width of the canvas. */
   width?: number
+  /** Height of the canvas. */
   height?: number
+  /** Additional CSS classes for the canvas. */
   className?: string
+  /** Maximum opacity of the squares. */
   maxOpacity?: number
 }
 
@@ -10610,6 +11278,19 @@ export default function FlickeringGridRoundedDemo() {
 ===== COMPONENT: floating-3d-particles =====
 Title: Floating 3D Particles
 Description: A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.
+
+### Floating3DParticles props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `quantity` | `number` | `400` | Number of particles rendered on desktop viewports. On mobile screens (< 768px), particle count automatically scales down to 20 % to preserve smooth frame rates. |
+| `color` | `string` | `"#8B5CF6"` | Particle color — 3 or 6 digit hex string. |
+| `size` | `number` | `5` | Mean particle radius in px. Each particle is randomly assigned a size within ±40 % of this value. |
+| `opacity` | `number` | `0.3` | Mean particle opacity (0–1). Each particle randomly varies within ±0.2 of this value, clamped to [0, 1]. |
+| `drift` | `number` | `0.8` | Vertical floating speed in px per frame. Positive values drift upward, negative values downward. |
+| `depth` | `number` | `0.5` | 3-D depth intensity on a 0–1 scale. `0` produces a flat 2D plane; `1` creates strong perspective with pronounced near/far scaling. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
+| `className` | `string` | - | Additional CSS classes for the component. |
 
 --- file: components/ui/floating-3d-particles.tsx ---
 "use client"
@@ -11033,6 +11714,24 @@ export default function Component() {
 Title: Glare Hover
 Description: A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).
 
+### GlareHover props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `string` | - | Optional CSS width on the root element (e.g. `"100%"`, `"320px"`). |
+| `height` | `string` | - | Optional CSS height on the root element (e.g. `"auto"`, `"200px"`). |
+| `background` | `string` | `"#000"` | Background color of the wrapper (CSS color string). |
+| `color` | `` `#${string}` `` | `"#ffffff"` | Glare highlight as `#rrggbb` or `#rgb`; parsed to `rgba` for the gradient. |
+| `opacity` | `number` | `0.5` | Opacity applied to the glare color when converting hex to `rgba` (0–1). |
+| `angle` | `number` | `-45` | Gradient angle in degrees (`--gh-angle`). |
+| `size` | `number` | `250` | Glare tile size as a percentage of the element (`--gh-size`, `background-size`). |
+| `duration` | `number` | `650` | Transition duration for the glare sweep in milliseconds (`--gh-duration`). |
+| `playOnce` | `boolean` | `false` | When `true`, the glare transition only runs on hover (no animation until pointer enters). |
+| `ref` | `Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
+| `children` | `ReactNode` | - | Content rendered inside the component. |
+
 --- file: components/ui/glare-hover.tsx ---
 import type { ComponentProps, CSSProperties } from "react"
 import { useMemo } from "react"
@@ -11363,6 +12062,13 @@ export default function Alerts() {
 Title: Globe
 Description: An autorotating, interactive, and highly performant globe made using WebGL.
 
+### Globe props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | The css classes for the component. |
+| `config` | `COBEOptions` | `GLOBE_CONFIG` | Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app). |
+
 --- file: components/ui/globe.tsx ---
 "use client"
 
@@ -11406,7 +12112,9 @@ export function Globe({
   className,
   config = GLOBE_CONFIG,
 }: {
+  /** The css classes for the component. */
   className?: string
+  /** Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app). */
   config?: COBEOptions
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -11517,6 +12225,19 @@ export default function GlobeDemo() {
 ===== COMPONENT: glyph-matrix =====
 Title: Glyph Matrix
 Description: An animated grid of subtly shifting glyphs with fade effect and theme support.
+
+### GlyphMatrix props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glyphs` | `string` | `"01·•+*/\\<>="` | Characters to randomly pick from |
+| `cellSize` | `number` | `14` | Cell size in px (also font size) |
+| `mutationRate` | `number` | `0.04` | Probability (0-1) a cell mutates each tick |
+| `interval` | `number` | `90` | Tick interval in ms |
+| `fadeBottom` | `number` | `0.6` | Fade out toward bottom (0 = no fade) |
+| `color` | `string` | `"#6B7280"` | Glyph color (any CSS color). Pass a theme-aware value from the consumer. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
 
 --- file: components/ui/glyph-matrix.tsx ---
 "use client"
@@ -11719,18 +12440,38 @@ export default function GlyphMatrixDemo() {
 Title: Grid Pattern
 Description: A background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 
+### GridPattern props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number` | `40` | Width of the pattern. |
+| `height` | `number` | `40` | Height of the pattern. |
+| `x` | `number` | `-1` | X offset of the pattern. |
+| `y` | `number` | `-1` | Y offset of the pattern. |
+| `squares` | `[x: number, y: number][]` | - | X Y coordinates of filled squares as 2D array. |
+| `strokeDasharray` | `string` | `"0"` | Stroke dash array for the pattern. |
+| `className` | `string` | - | Additional CSS classes for the container. |
+| `ref` | `Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/grid-pattern.tsx ---
 import { useId } from "react"
 
 import { cn } from "@/lib/utils"
 
 interface GridPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Width of the pattern. */
   width?: number
+  /** Height of the pattern. */
   height?: number
+  /** X offset of the pattern. */
   x?: number
+  /** Y offset of the pattern. */
   y?: number
+  /** X Y coordinates of filled squares as 2D array. */
   squares?: Array<[x: number, y: number]>
+  /** Stroke dash array for the pattern. */
   strokeDasharray?: string
+  /** Additional CSS classes for the container. */
   className?: string
   [key: string]: unknown
 }
@@ -11887,6 +12628,16 @@ export default function GridPatternDashed() {
 Title: Hero Video Dialog
 Description: A hero video dialog component.
 
+### HeroVideoDialog props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `animationStyle` | `"from-bottom" \| "from-center" \| "from-top" \| "from-left" \| "from-right" \| "fade" \| "top-in-bottom-out" \| "left-in-right-out"` | `"from-center"` | Animation style for the dialog. |
+| `videoSrc` | `string` | Required | URL of the video to be played. |
+| `thumbnailSrc` | `string` | Required | URL of the thumbnail image. |
+| `thumbnailAlt` | `string` | `"Video thumbnail"` | Alt text for the thumbnail image. |
+| `className` | `string` | - | Additional CSS classes for the container. |
+
 --- file: components/ui/hero-video-dialog.tsx ---
 "use client"
 
@@ -11907,10 +12658,15 @@ type AnimationStyle =
   | "left-in-right-out"
 
 interface HeroVideoProps {
+  /** Animation style for the dialog. */
   animationStyle?: AnimationStyle
+  /** URL of the video to be played. */
   videoSrc: string
+  /** URL of the thumbnail image. */
   thumbnailSrc: string
+  /** Alt text for the thumbnail image. */
   thumbnailAlt?: string
+  /** Additional CSS classes for the container. */
   className?: string
 }
 
@@ -12115,6 +12871,20 @@ export default function HeroVideoDialogDemoTopInBottomOut() {
 Title: Hexagon Pattern
 Description: A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.
 
+### HexagonPattern props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `radius` | `number` | `40` | The radius of each hexagon (center to vertex). |
+| `gap` | `number` | `0` | Spacing in pixels between adjacent hexagons. The tile grows by this amount while the visual radius stays fixed, so the gap is evenly distributed on all sides of each hexagon. |
+| `x` | `number` | `-1` | Offset applied to the pattern origin on the x-axis. |
+| `y` | `number` | `-1` | Offset applied to the pattern origin on the y-axis. |
+| `direction` | `"horizontal" \| "vertical"` | `"horizontal"` | Controls the orientation of the hexagons. - `"horizontal"` — flat-top hexagons tiled in a horizontal honeycomb grid. - `"vertical"` — pointy-top hexagons tiled in a vertical honeycomb grid. |
+| `strokeDasharray` | `string` | `"0"` | SVG stroke-dasharray applied to each hexagon outline. |
+| `hexagons` | `[col: number, row: number][]` | - | Array of [col, row] coordinates for hexagons that should be highlighted (filled) on top of the repeating pattern — mirrors the `squares` prop of GridPattern. |
+| `className` | `string` | - | Additional classes on the root SVG (for example Tailwind color utilities). |
+| `ref` | `Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/hexagon-pattern.tsx ---
 import { useId } from "react"
 
@@ -12161,6 +12931,7 @@ interface HexagonPatternProps extends React.SVGProps<SVGSVGElement> {
    * GridPattern.
    */
   hexagons?: Array<[col: number, row: number]>
+  /** Additional classes on the root SVG (for example Tailwind color utilities). */
   className?: string
   [key: string]: unknown
 }
@@ -12518,6 +13289,20 @@ export default function HexagonPatternSpacing() {
 Title: Highlighter
 Description: A text highlighter that mimics the effect of a human-drawn marker stroke.
 
+### Highlighter props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | The content to be highlighted/annotated. |
+| `action` | `"circle" \| "highlight" \| "underline" \| "box" \| "strike-through" \| "crossed-off" \| "bracket"` | `"highlight"` | The type of annotation effect to apply. |
+| `color` | `string` | `"#ffd1dc"` | The color of the highlight. |
+| `strokeWidth` | `number` | `1.5` | The width of the annotation stroke. |
+| `animationDuration` | `number` | `600` | Duration of the animation in milliseconds. |
+| `iterations` | `number` | `2` | Number of times to draw the annotation (adds a sketchy effect when > 1). |
+| `padding` | `number` | `2` | Padding between the element and the annotation. |
+| `multiline` | `boolean` | `true` | Whether to annotate across multiple lines or treat content as a single line. |
+| `isView` | `boolean` | `false` | Controls whether the animation starts only when the element enters viewport. |
+
 --- file: components/ui/highlighter.tsx ---
 "use client"
 
@@ -12537,14 +13322,23 @@ type AnnotationAction =
   | "bracket"
 
 interface HighlighterProps {
+  /** The content to be highlighted/annotated. */
   children: React.ReactNode
+  /** The type of annotation effect to apply. */
   action?: AnnotationAction
+  /** The color of the highlight. */
   color?: string
+  /** The width of the annotation stroke. */
   strokeWidth?: number
+  /** Duration of the animation in milliseconds. */
   animationDuration?: number
+  /** Number of times to draw the annotation (adds a sketchy effect when > 1). */
   iterations?: number
+  /** Padding between the element and the annotation. */
   padding?: number
+  /** Whether to annotate across multiple lines or treat content as a single line. */
   multiline?: boolean
+  /** Controls whether the animation starts only when the element enters viewport. */
   isView?: boolean
 }
 
@@ -12666,14 +13460,23 @@ type AnnotationAction =
   | "bracket"
 
 interface HighlighterProps {
+  /** The content to be highlighted/annotated. */
   children: React.ReactNode
+  /** The type of annotation effect to apply. */
   action?: AnnotationAction
+  /** The color of the highlight. */
   color?: string
+  /** The width of the annotation stroke. */
   strokeWidth?: number
+  /** Duration of the animation in milliseconds. */
   animationDuration?: number
+  /** Number of times to draw the annotation (adds a sketchy effect when > 1). */
   iterations?: number
+  /** Padding between the element and the annotation. */
   padding?: number
+  /** Whether to annotate across multiple lines or treat content as a single line. */
   multiline?: boolean
+  /** Controls whether the animation starts only when the element enters viewport. */
   isView?: boolean
 }
 
@@ -12756,6 +13559,19 @@ export function Highlighter({
 ===== COMPONENT: hyper-text =====
 Title: Hyper Text
 Description: A text animation that scrambles letters before revealing the final text.
+
+### HyperText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | Required | The text content to be animated |
+| `className` | `string` | - | Optional className for styling |
+| `duration` | `number` | `800` | Duration of the animation in milliseconds |
+| `delay` | `number` | `0` | Delay before animation starts in milliseconds |
+| `as` | `"div" \| "article" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"div"` | Component to render as - defaults to div |
+| `startOnView` | `boolean` | `false` | Whether to start animation when element comes into view |
+| `animateOnHover` | `boolean` | `true` | Whether to trigger animation on hover |
+| `characterSet` | `CharacterSet` | `Object.freeze( "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("") ) as readonly string[]` | Custom character set for scramble effect. Defaults to uppercase alphabet |
 
 --- file: components/ui/hyper-text.tsx ---
 "use client"
@@ -12961,6 +13777,14 @@ export default function HyperTextDemo() {
 Title: Icon Cloud
 Description: An interactive 3D tag cloud component
 
+### IconCloud props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icons` | `React.ReactNode[]` | - | Array of icons to render in the cloud. |
+| `images` | `string[]` | - | Array of image URLs to render in the cloud. |
+| `showControl` | `boolean` | `true` | Show play/pause control button. |
+
 --- file: components/ui/icon-cloud.tsx ---
 "use client"
 
@@ -12980,8 +13804,11 @@ interface Icon {
 }
 
 interface IconCloudProps {
+  /** Array of icons to render in the cloud. */
   icons?: React.ReactNode[]
+  /** Array of image URLs to render in the cloud. */
   images?: string[]
+  /** Show play/pause control button. */
   showControl?: boolean
 }
 
@@ -13601,6 +14428,17 @@ export default function IconCloudDemo() {
 Title: Interactive Grid Pattern
 Description: A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 
+### InteractiveGridPattern props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `number` | `40` | Width of each square in the grid. |
+| `height` | `number` | `40` | Height of each square in the grid. |
+| `squares` | `[number, number]` | `[24, 24]` | Number of squares in the grid. First number is horizontal squares, second is vertical squares. |
+| `className` | `string` | - | Class name applied to the grid container. |
+| `squaresClassName` | `string` | - | Class name applied to individual squares in the grid. |
+| `ref` | `React.Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/interactive-grid-pattern.tsx ---
 "use client"
 
@@ -13618,10 +14456,15 @@ import { cn } from "@/lib/utils"
  * @param squaresClassName - The class name of the squares.
  */
 interface InteractiveGridPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Width of each square in the grid. */
   width?: number
+  /** Height of each square in the grid. */
   height?: number
+  /** Number of squares in the grid. First number is horizontal squares, second is vertical squares. */
   squares?: [number, number] // [horizontal, vertical]
+  /** Class name applied to the grid container. */
   className?: string
+  /** Class name applied to individual squares in the grid. */
   squaresClassName?: string
 }
 
@@ -13731,6 +14574,13 @@ export default function InteractiveGridPatternDemo() {
 Title: interactive-hover-button
 Description: The interactive-hover-button component.
 
+### InteractiveHoverButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `ReactNode` | - | Content rendered inside the component. |
+
 --- file: components/ui/interactive-hover-button.tsx ---
 import { ArrowRight } from "lucide-react"
 
@@ -13783,6 +14633,15 @@ export default function InteractiveHoverButtonDemo() {
 Title: iPhone
 Description: A mockup of the iPhone
 
+### Iphone props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | - | The source of the image to display. |
+| `videoSrc` | `string` | - | The source of the video to display. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
+
 --- file: components/ui/iphone.tsx ---
 import type { HTMLAttributes } from "react"
 
@@ -13803,7 +14662,9 @@ const RADIUS_H = (SCREEN_RADIUS / SCREEN_WIDTH) * 100
 const RADIUS_V = (SCREEN_RADIUS / SCREEN_HEIGHT) * 100
 
 export interface IphoneProps extends HTMLAttributes<HTMLDivElement> {
+  /** The source of the image to display. */
   src?: string
+  /** The source of the video to display. */
   videoSrc?: string
 }
 
@@ -14013,6 +14874,15 @@ export default function Demo() {
 Title: Kinetic Text
 Description: A text component that animates font weight of characters on hover.
 
+### KineticText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `""` | Additional CSS classes for the component. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
+| `text` | `string` | Required | The text content to render with the kinetic effect. |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span"` | `"h1"` | The HTML element to render as. |
+
 --- file: components/ui/kinetic-text.tsx ---
 import React from "react"
 
@@ -14021,7 +14891,9 @@ import { cn } from "@/lib/utils"
 type As = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span"
 
 type KineticTextProps = React.HTMLAttributes<HTMLElement> & {
+  /** The text content to render with the kinetic effect. */
   text: string
+  /** The HTML element to render as. */
   as?: As
 }
 
@@ -14081,6 +14953,20 @@ export default function KineticTextDemo() {
 ===== COMPONENT: lens =====
 Title: Lens
 Description: A interactive component that enables zooming into images, videos and other elements.
+
+### Lens props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | The children of the lens |
+| `zoomFactor` | `number` | `1.3` | The zoom factor of the lens |
+| `lensSize` | `number` | `170` | The size of the lens |
+| `position` | `Position` | `{ x: 0, y: 0 }` | The position of the lens |
+| `defaultPosition` | `Position` | - | The default position of the lens |
+| `isStatic` | `boolean` | `false` | Whether the lens is static |
+| `duration` | `number` | `0.1` | The duration of the animation |
+| `lensColor` | `string` | `"black"` | The color of the lens |
+| `ariaLabel` | `string` | `"Zoom Area"` | The aria label of the lens |
 
 --- file: components/ui/lens.tsx ---
 "use client"
@@ -14361,6 +15247,19 @@ export default function LensDemo() {
 Title: Light Rays
 Description: A component with animated light rays which shine down from above.
 
+### LightRays props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ref` | `Ref<HTMLDivElement>` | - | Ref to the root element. |
+| `count` | `number` | `7` | Total number of animated rays. |
+| `color` | `string` | `"rgba(160, 210, 255, 0.2)"` | Base colour used for the gradients. |
+| `blur` | `number` | `36` | Pixel radius applied to the blur filter. |
+| `speed` | `number` | `14` | Average seconds each ray takes to complete a cycle. |
+| `length` | `string` | `"70vh"` | CSS length for the ray height. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
+
 --- file: components/ui/light-rays.tsx ---
 "use client"
 
@@ -14370,11 +15269,17 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface LightRaysProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Ref to the root element. */
   ref?: React.Ref<HTMLDivElement>
+  /** Total number of animated rays. */
   count?: number
+  /** Base colour used for the gradients. */
   color?: string
+  /** Pixel radius applied to the blur filter. */
   blur?: number
+  /** Average seconds each ray takes to complete a cycle. */
   speed?: number
+  /** CSS length for the ray height. */
   length?: string
 }
 
@@ -14545,6 +15450,15 @@ export default function Component() {
 Title: Line Shadow Text
 Description: A text component with a moving line shadow.
 
+### LineShadowText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | Required | The text to display with shadow effect. |
+| `shadowColor` | `string` | `"black"` | The color of the shadow effect. |
+| `as` | `"div" \| "article" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"span"` | The HTML element to render the text as. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/line-shadow-text.tsx ---
 "use client"
 
@@ -14579,8 +15493,11 @@ type MotionElementType = Extract<
 
 interface LineShadowTextProps
   extends Omit<HTMLAttributes<HTMLElement>, keyof MotionProps>, MotionProps {
+  /** The text to display with shadow effect. */
   children: string
+  /** The color of the shadow effect. */
   shadowColor?: string
+  /** The HTML element to render the text as. */
   as?: MotionElementType
 }
 
@@ -14642,6 +15559,30 @@ export default function LineShadowTextDemo() {
 Title: Magic Card
 Description: A spotlight effect that follows your mouse cursor and highlights borders on hover.
 
+### MagicCard props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"orb" \| "gradient"` | `"gradient"` | Display mode: gradient or orb effect. |
+| `gradientColor` | `string` | `"#262626"` | Color of the gradient effect (gradient mode only). |
+| `gradientOpacity` | `number` | `0.8` | Opacity of the gradient effect (gradient mode only). |
+| `glowFrom` | `string` | `"#ee4f27"` | Start color of the orb glow effect (orb mode only). |
+| `glowTo` | `string` | `"#6b21ef"` | End color of the orb glow effect (orb mode only). |
+| `glowAngle` | `number` | `90` | Angle of the orb glow gradient (orb mode only). |
+| `glowSize` | `number` | `420` | Size of the orb glow effect (orb mode only). |
+| `glowBlur` | `number` | `60` | Blur amount of the orb glow effect (orb mode only). |
+| `glowOpacity` | `number` | `0.9` | Opacity of the orb glow effect (orb mode only). |
+| `children` | `React.ReactNode` | - | The content to be rendered inside the card. |
+| `className` | `string` | - | Additional CSS classes to apply to the card. |
+| `gradientSize` | `number` | `200` | Size of the gradient effect. |
+| `gradientFrom` | `string` | `"#9E7AFF"` | Start color of the gradient border. |
+| `gradientTo` | `string` | `"#FE8BBB"` | End color of the gradient border. |
+| `style` | `MotionStyle` | - | Inline styles for the component. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+| `onPointerMove` | `React.PointerEventHandler<HTMLDivElement>` | - | Called when the pointer moves across the card. |
+| `onPointerEnter` | `React.PointerEventHandler<HTMLDivElement>` | - | Called when the pointer enters the card. |
+| `onPointerLeave` | `React.PointerEventHandler<HTMLDivElement>` | - | Called when the pointer leaves the card. |
+
 --- file: components/ui/magic-card.tsx ---
 "use client"
 
@@ -14659,17 +15600,25 @@ import {
 import { cn } from "@/lib/utils"
 
 interface MagicCardBaseProps extends Omit<HTMLMotionProps<"div">, "children"> {
+  /** The content to be rendered inside the card. */
   children?: React.ReactNode
+  /** Additional CSS classes to apply to the card. */
   className?: string
+  /** Size of the gradient effect. */
   gradientSize?: number
+  /** Start color of the gradient border. */
   gradientFrom?: string
+  /** End color of the gradient border. */
   gradientTo?: string
 }
 
 interface MagicCardGradientProps extends MagicCardBaseProps {
+  /** Display mode: gradient or orb effect. */
   mode?: "gradient"
 
+  /** Color of the gradient effect (gradient mode only). */
   gradientColor?: string
+  /** Opacity of the gradient effect (gradient mode only). */
   gradientOpacity?: number
 
   glowFrom?: never
@@ -14683,11 +15632,35 @@ interface MagicCardGradientProps extends MagicCardBaseProps {
 interface MagicCardOrbProps extends MagicCardBaseProps {
   mode: "orb"
 
+  /**
+   * Start color of the orb glow effect (orb mode only).
+   * @default "#ee4f27"
+   */
   glowFrom?: string
+  /**
+   * End color of the orb glow effect (orb mode only).
+   * @default "#6b21ef"
+   */
   glowTo?: string
+  /**
+   * Angle of the orb glow gradient (orb mode only).
+   * @default 90
+   */
   glowAngle?: number
+  /**
+   * Size of the orb glow effect (orb mode only).
+   * @default 420
+   */
   glowSize?: number
+  /**
+   * Blur amount of the orb glow effect (orb mode only).
+   * @default 60
+   */
   glowBlur?: number
+  /**
+   * Opacity of the orb glow effect (orb mode only).
+   * @default 0.9
+   */
   glowOpacity?: number
 
   gradientColor?: never
@@ -14701,6 +15674,11 @@ function isOrbMode(props: MagicCardProps): props is MagicCardOrbProps {
   return props.mode === "orb"
 }
 
+/**
+ * @param props.onPointerMove - Called when the pointer moves across the card.
+ * @param props.onPointerEnter - Called when the pointer enters the card.
+ * @param props.onPointerLeave - Called when the pointer leaves the card.
+ */
 export function MagicCard(props: MagicCardProps) {
   const {
     children,
@@ -15109,6 +16087,17 @@ export default function MagicCardDemo() {
 ===== COMPONENT: marquee =====
 Title: Marquee
 Description: An infinite scrolling component that can be used to display text, images, or videos.
+
+### Marquee props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Optional CSS class name to apply custom styles |
+| `reverse` | `boolean` | `false` | Whether to reverse the animation direction |
+| `pauseOnHover` | `boolean` | `false` | Whether to pause the animation on hover |
+| `children` | `ReactNode` | Required | Content to be displayed in the marquee |
+| `vertical` | `boolean` | `false` | Whether to animate vertically instead of horizontally |
+| `repeat` | `number` | `4` | Number of times to repeat the content |
 
 --- file: components/ui/marquee.tsx ---
 import { type ComponentPropsWithoutRef } from "react"
@@ -15676,6 +16665,18 @@ export default function BentoDemo() {
 Title: Meteors
 Description: A meteor shower effect.
 
+### Meteors props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `number` | `number` | `20` | Number of meteors. |
+| `minDelay` | `number` | `0.2` | Minimum delay in seconds before meteor animation starts. |
+| `maxDelay` | `number` | `1.2` | Maximum delay in seconds before meteor animation starts. |
+| `minDuration` | `number` | `2` | Minimum duration in seconds for meteor animation. |
+| `maxDuration` | `number` | `10` | Maximum duration in seconds for meteor animation. |
+| `angle` | `number` | `215` | Angle in degrees for meteor trajectory. |
+| `className` | `string` | - | Optional additional CSS classes. |
+
 --- file: components/ui/meteors.tsx ---
 "use client"
 
@@ -15684,12 +16685,19 @@ import React, { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
 
 interface MeteorsProps {
+  /** Number of meteors. */
   number?: number
+  /** Minimum delay in seconds before meteor animation starts. */
   minDelay?: number
+  /** Maximum delay in seconds before meteor animation starts. */
   maxDelay?: number
+  /** Minimum duration in seconds for meteor animation. */
   minDuration?: number
+  /** Maximum duration in seconds for meteor animation. */
   maxDuration?: number
+  /** Angle in degrees for meteor trajectory. */
   angle?: number
+  /** Optional additional CSS classes. */
   className?: string
 }
 
@@ -15762,6 +16770,13 @@ export default function MeteorDemo() {
 ===== COMPONENT: morphing-text =====
 Title: Morphing Text
 Description: A dynamic text morphing component for Magic UI.
+
+### MorphingText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Additional classes for the container. |
+| `texts` | `string[]` | Required | Array of texts to morph between. |
 
 --- file: components/ui/morphing-text.tsx ---
 "use client"
@@ -15858,7 +16873,9 @@ const useMorphingText = (texts: string[]) => {
 }
 
 interface MorphingTextProps {
+  /** Additional classes for the container. */
   className?: string
+  /** Array of texts to morph between. */
   texts: string[]
 }
 
@@ -15943,6 +16960,17 @@ export default function MorphingTextDemo() {
 Title: Neon Gradient Card
 Description: A beautiful neon card effect
 
+### NeonGradientCard props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | - | Reserved for compatibility. This prop does not change the rendered element. |
+| `className` | `string` | - | Additional CSS classes for the card. |
+| `children` | `ReactNode` | - | Content rendered inside the card. |
+| `borderSize` | `number` | `2` | Border width in pixels. |
+| `borderRadius` | `number` | `20` | Corner radius in pixels. |
+| `neonColors` | `NeonColorsProps` | `{ firstColor: "#ff00aa", secondColor: "#00FFF1", }` | Start and end colors of the gradient. |
+
 --- file: components/ui/neon-gradient-card.tsx ---
 "use client"
 
@@ -15963,51 +16991,21 @@ interface NeonColorsProps {
 }
 
 interface NeonGradientCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /**
-   * @default <div />
-   * @type ReactElement
-   * @description
-   * The component to be rendered as the card
-   * */
+  /** Reserved for compatibility. This prop does not change the rendered element. */
   as?: ReactElement
-  /**
-   * @default ""
-   * @type string
-   * @description
-   * The className of the card
-   */
+  /** Additional CSS classes for the card. */
   className?: string
 
-  /**
-   * @default ""
-   * @type ReactNode
-   * @description
-   * The children of the card
-   * */
+  /** Content rendered inside the card. */
   children?: ReactNode
 
-  /**
-   * @default 5
-   * @type number
-   * @description
-   * The size of the border in pixels
-   * */
+  /** Border width in pixels. */
   borderSize?: number
 
-  /**
-   * @default 20
-   * @type number
-   * @description
-   * The size of the radius in pixels
-   * */
+  /** Corner radius in pixels. */
   borderRadius?: number
 
-  /**
-   * @default "{ firstColor: '#ff00aa', secondColor: '#00FFF1' }"
-   * @type string
-   * @description
-   * The colors of the neon gradient
-   * */
+  /** Start and end colors of the gradient. */
   neonColors?: NeonColorsProps
 }
 
@@ -16115,6 +17113,17 @@ export default function NeonGradientCardDemo() {
 ===== COMPONENT: noise-texture =====
 Title: Noise Texture
 Description: An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.
+
+### NoiseTexture props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Extra classes merged onto the root `svg` element. |
+| `frequency` | `number` | `0.4` | `baseFrequency` for `feTurbulence`; higher values yield finer-grained noise. |
+| `octaves` | `number` | `6` | `numOctaves` for `feTurbulence`; more octaves add detail at smaller scales. |
+| `slope` | `number` | `0.15` | Linear slope on each channel after desaturation; adjusts contrast of the noise. |
+| `noiseOpacity` | `number` | `0.6` | Opacity of the filled noise layer (`rect`). |
+| `ref` | `Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
 
 --- file: components/ui/noise-texture.tsx ---
 "use client"
@@ -16322,6 +17331,17 @@ export default function NoiseTextureDemo4() {
 Title: Number Ticker
 Description: Animate numbers to count up or down to a target number
 
+### NumberTicker props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Required | The value to count to. |
+| `startValue` | `number` | `0` | The value to start counting from. |
+| `direction` | `"up" \| "down"` | `"up"` | The direction to count in. |
+| `delay` | `number` | `0` | The delay before counting. |
+| `decimalPlaces` | `number` | `0` | The number of decimal places to show. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/number-ticker.tsx ---
 "use client"
 
@@ -16331,10 +17351,15 @@ import { useInView, useMotionValue, useSpring } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
+  /** The value to count to. */
   value: number
+  /** The value to start counting from. */
   startValue?: number
+  /** The direction to count in. */
   direction?: "up" | "down"
+  /** The delay before counting. */
   delay?: number
+  /** The number of decimal places to show. */
   decimalPlaces?: number
 }
 
@@ -16459,20 +17484,43 @@ export default function NumberTickerDemo() {
 Title: Orbiting Circles
 Description: A collection of circles which move in orbit along a circular path
 
+### OrbitingCircles props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | The class name for the component. |
+| `children` | `React.ReactNode` | - | The children nodes of the component. |
+| `reverse` | `boolean` | - | If true, the animation plays in reverse. |
+| `duration` | `number` | `20` | The duration of the animation in seconds. |
+| `delay` | `number` | - | Reserved for compatibility. The animation does not use this value. |
+| `radius` | `number` | `160` | The radius of the orbit in pixels. |
+| `path` | `boolean` | `true` | If true, a path is displayed for the orbit. |
+| `iconSize` | `number` | `30` | The size of the icon in pixels. |
+| `speed` | `number` | `1` | The speed of the animation. |
+
 --- file: components/ui/orbiting-circles.tsx ---
 import React from "react"
 
 import { cn } from "@/lib/utils"
 
 export interface OrbitingCirclesProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The class name for the component. */
   className?: string
+  /** The children nodes of the component. */
   children?: React.ReactNode
+  /** If true, the animation plays in reverse. */
   reverse?: boolean
+  /** The duration of the animation in seconds. */
   duration?: number
+  /** Reserved for compatibility. The animation does not use this value. */
   delay?: number
+  /** The radius of the orbit in pixels. */
   radius?: number
+  /** If true, a path is displayed for the orbit. */
   path?: boolean
+  /** The size of the icon in pixels. */
   iconSize?: number
+  /** The speed of the animation. */
   speed?: number
 }
 
@@ -16694,6 +17742,20 @@ const Icons = {
 Title: Particles
 Description: Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.
 
+### Particles props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `""` | The class name for the component. |
+| `quantity` | `number` | `100` | The number of particles. |
+| `staticity` | `number` | `50` | The staticity of the particles. |
+| `ease` | `number` | `50` | The ease of the particles. |
+| `size` | `number` | `0.4` | The size of the particles. |
+| `refresh` | `boolean` | `false` | Whether to refresh the particles. |
+| `color` | `string` | `"#ffffff"` | The color of the particles. |
+| `vx` | `number` | `0` | The x velocity of the particles. |
+| `vy` | `number` | `0` | The y velocity of the particles. |
+
 --- file: components/ui/particles.tsx ---
 "use client"
 
@@ -16734,14 +17796,23 @@ function MousePosition(): MousePosition {
 }
 
 interface ParticlesProps extends ComponentPropsWithoutRef<"div"> {
+  /** The class name for the component. */
   className?: string
+  /** The number of particles. */
   quantity?: number
+  /** The staticity of the particles. */
   staticity?: number
+  /** The ease of the particles. */
   ease?: number
+  /** The size of the particles. */
   size?: number
+  /** Whether to refresh the particles. */
   refresh?: boolean
+  /** The color of the particles. */
   color?: string
+  /** The x velocity of the particles. */
   vx?: number
+  /** The y velocity of the particles. */
   vy?: number
 }
 
@@ -17058,6 +18129,18 @@ export default function ParticlesDemo() {
 Title: Pixel Image
 Description: A component that displays an image with a pixelated effect, creating a retro aesthetic.
 
+### PixelImage props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | Required | The image source URL. |
+| `grid` | `string` | `"6x4"` | Predefined grid layout. |
+| `customGrid` | `Grid` | - | Custom grid layout (overrides `grid`). |
+| `grayscaleAnimation` | `boolean` | `true` | Whether to animate from grayscale to color. |
+| `pixelFadeInDuration` | `number` | `1000` | Duration (ms) for each pixel fade-in animation. |
+| `maxAnimationDelay` | `number` | `1200` | Maximum random delay (ms) for pixel animation. |
+| `colorRevealDelay` | `number` | `1300` | Delay (ms) before revealing color. |
+
 --- file: components/ui/pixel-image.tsx ---
 "use client"
 
@@ -17081,12 +18164,19 @@ const DEFAULT_GRIDS: Record<string, Grid> = {
 type PredefinedGridKey = keyof typeof DEFAULT_GRIDS
 
 interface PixelImageProps {
+  /** The image source URL. */
   src: string
+  /** Predefined grid layout. */
   grid?: PredefinedGridKey
+  /** Custom grid layout (overrides `grid`). */
   customGrid?: Grid
+  /** Whether to animate from grayscale to color. */
   grayscaleAnimation?: boolean
+  /** Duration (ms) for each pixel fade-in animation. */
   pixelFadeInDuration?: number // in ms
+  /** Maximum random delay (ms) for pixel animation. */
   maxAnimationDelay?: number // in ms
+  /** Delay (ms) before revealing color. */
   colorRevealDelay?: number // in ms
 }
 
@@ -17212,6 +18302,15 @@ export default function Home() {
 ===== COMPONENT: pointer =====
 Title: Pointer
 Description: A component that displays a pointer when hovering over an element
+
+### Pointer props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ref` | `Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `MotionStyle` | - | Inline styles for the component. |
+| `children` | `ReactNode \| MotionValueNumber \| MotionValueString` | - | Content rendered inside the component. |
 
 --- file: components/ui/pointer.tsx ---
 "use client"
@@ -17440,6 +18539,16 @@ export default function PointerDemo1() {
 Title: Progressive Blur
 Description: The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.
 
+### ProgressiveBlur props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Additional classes to apply to the blur container. |
+| `height` | `string` | `"30%"` | Height of the blur effect container. |
+| `position` | `"bottom" \| "top" \| "both"` | `"bottom"` | Position of the blur effect. |
+| `blurLevels` | `number[]` | `[0.5, 1, 2, 4, 8, 16, 32, 64]` | Array of blur values (in px) for progressive effect. |
+| `children` | `React.ReactNode` | - | Optional content to render within the blur container. |
+
 --- file: components/ui/progressive-blur.tsx ---
 "use client"
 
@@ -17448,10 +18557,15 @@ import React from "react"
 import { cn } from "@/lib/utils"
 
 export interface ProgressiveBlurProps {
+  /** Additional classes to apply to the blur container. */
   className?: string
+  /** Height of the blur effect container. */
   height?: string
+  /** Position of the blur effect. */
   position?: "top" | "bottom" | "both"
+  /** Array of blur values (in px) for progressive effect. */
   blurLevels?: number[]
+  /** Optional content to render within the blur container. */
   children?: React.ReactNode
 }
 
@@ -17591,6 +18705,18 @@ export default function ProgressiveBlurDemo() {
 Title: Pulsating Button
 Description: An animated pulsating button useful for capturing attention of users.
 
+### PulsatingButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pulseColor` | `string` | `Derived from the button background` | Any valid CSS color for the pulsing waves. |
+| `duration` | `string` | `"1.5s"` | The duration of one pulse. |
+| `distance` | `string` | `"8px"` | How far the pulse expands from the button. |
+| `variant` | `"pulse" \| "ripple"` | `"pulse"` | The pulse animation style. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/pulsating-button.tsx ---
 "use client"
 
@@ -17599,9 +18725,16 @@ import React, { useImperativeHandle, useLayoutEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
 
 interface PulsatingButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /**
+   * Any valid CSS color for the pulsing waves.
+   * @default Derived from the button background
+   */
   pulseColor?: string
+  /** The duration of one pulse. */
   duration?: string
+  /** How far the pulse expands from the button. */
   distance?: string
+  /** The pulse animation style. */
   variant?: "pulse" | "ripple"
 }
 
@@ -17756,6 +18889,17 @@ export default function PulsatingButtonDemo2() {
 Title: Rainbow Button
 Description: An animated button with a rainbow effect.
 
+### RainbowButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Render the child element as the button. |
+| `children` | `React.ReactNode` | - | Button label or the element to render when `asChild` is set. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `variant` | `"outline" \| "default" \| null` | `"default"` | Visual variant of the button. |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | `"default"` | Size of the button. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/rainbow-button.tsx ---
 import React from "react"
 import { Slot } from "@radix-ui/react-slot"
@@ -17798,9 +18942,16 @@ interface RainbowButtonProps
   extends
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof rainbowButtonVariants> {
+  /** Render the child element as the button. */
   asChild?: boolean
+  /** Button label or the element to render when `asChild` is set. */
+  children?: React.ReactNode
 }
 
+/**
+ * @param [props.variant="default"] - Visual variant of the button.
+ * @param [props.size="default"] - Size of the button.
+ */
 const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
@@ -17846,6 +18997,18 @@ export default function RainbowButtonDemo() {
 ===== COMPONENT: retro-grid =====
 Title: Retro Grid
 Description: An animated scrolling retro grid effect
+
+### RetroGrid props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Additional CSS classes to apply to the grid container |
+| `angle` | `number` | `65` | Rotation angle of the grid in degrees |
+| `cellSize` | `number` | `60` | Grid cell size in pixels |
+| `opacity` | `number` | `0.5` | Grid opacity value between 0 and 1 |
+| `lightLineColor` | `string` | `"gray"` | Grid line color in light mode |
+| `darkLineColor` | `string` | `"gray"` | Grid line color in dark mode |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
 
 --- file: components/ui/retro-grid.tsx ---
 "use client"
@@ -18742,14 +19905,26 @@ export default function RetroGridDemo() {
 Title: Ripple
 Description: An animated ripple effect typically used behind elements to emphasize them.
 
+### Ripple props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mainCircleSize` | `number` | `210` | The size of the main circle in pixels. |
+| `mainCircleOpacity` | `number` | `0.24` | The opacity of the main circle. |
+| `numCircles` | `number` | `8` | The number of ripple circles to render. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/ripple.tsx ---
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
 
 interface RippleProps extends ComponentPropsWithoutRef<"div"> {
+  /** The size of the main circle in pixels. */
   mainCircleSize?: number
+  /** The opacity of the main circle. */
   mainCircleOpacity?: number
+  /** The number of ripple circles to render. */
   numCircles?: number
 }
 
@@ -18826,6 +20001,17 @@ export default function RippleDemo() {
 Title: Ripple Button
 Description: An animated button with ripple useful for user engagement.
 
+### RippleButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `rippleColor` | `string` | `"#ffffff"` | The color of the rippling waves. |
+| `duration` | `string` | `"600ms"` | The time span of one ripple. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/ripple-button.tsx ---
 "use client"
 
@@ -18840,7 +20026,9 @@ import React, {
 import { cn } from "@/lib/utils"
 
 interface RippleButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** The color of the rippling waves. */
   rippleColor?: string
+  /** The time span of one ripple. */
   duration?: string
 }
 
@@ -18980,6 +20168,17 @@ export default function RippleButtonDemo() {
 Title: Safari
 Description: A safari browser mockup to showcase your website.
 
+### Safari props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `url` | `string` | - | The URL to display in the Safari address bar. |
+| `imageSrc` | `string` | - | The source URL of the image to display in the Safari window. |
+| `videoSrc` | `string` | - | The source URL of the video to display in the Safari window. |
+| `mode` | `"default" \| "simple"` | `"default"` | The display mode of the Safari window. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
+
 --- file: components/ui/safari.tsx ---
 import type { HTMLAttributes } from "react"
 
@@ -18999,9 +20198,13 @@ const HEIGHT_PCT = (SCREEN_HEIGHT / SAFARI_HEIGHT) * 100
 type SafariMode = "default" | "simple"
 
 export interface SafariProps extends HTMLAttributes<HTMLDivElement> {
+  /** The URL to display in the Safari address bar. */
   url?: string
+  /** The source URL of the image to display in the Safari window. */
   imageSrc?: string
+  /** The source URL of the video to display in the Safari window. */
   videoSrc?: string
+  /** The display mode of the Safari window. */
   mode?: SafariMode
 }
 
@@ -19292,6 +20495,23 @@ export default function SafariDemo() {
 Title: Scroll Based Velocity
 Description: Scrolling text whose speed changes based on scroll speed
 
+### ScrollVelocityContainer props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `children` | `React.ReactNode` | - | Content rendered inside the component. |
+
+### ScrollVelocityRow props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Content to be duplicated and scrolled. |
+| `baseVelocity` | `number` | `5` | Base scroll velocity percentage of content width. |
+| `direction` | `1 \| -1` | `1` | Scroll direction (1 = left-to-right, -1 = reverse). |
+| `scrollReactivity` | `boolean` | `true` | Toggles scroll interactivity. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/scroll-based-velocity.tsx ---
 "use client"
 
@@ -19310,9 +20530,22 @@ import type { MotionValue } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface ScrollVelocityRowProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Content to be duplicated and scrolled. */
   children: React.ReactNode
+  /**
+   * Base scroll velocity percentage of content width.
+   * @default 5
+   */
   baseVelocity?: number
+  /**
+   * Scroll direction (1 = left-to-right, -1 = reverse).
+   * @default 1
+   */
   direction?: 1 | -1
+  /**
+   * Toggles scroll interactivity.
+   * @default true
+   */
   scrollReactivity?: boolean
 }
 
@@ -19607,6 +20840,13 @@ export default function ScrollBasedVelocityImagesDemo() {
 Title: Scroll Progress
 Description: Animated Scroll Progress for your pages
 
+### ScrollProgress props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ref` | `Ref<HTMLDivElement>` | - | Ref to the root element. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/scroll-progress.tsx ---
 "use client"
 
@@ -19618,6 +20858,7 @@ interface ScrollProgressProps extends Omit<
   React.HTMLAttributes<HTMLElement>,
   keyof MotionProps
 > {
+  /** Ref to the root element. */
   ref?: React.Ref<HTMLDivElement>
 }
 
@@ -19667,18 +20908,38 @@ export default function ScrollProgressDemo() {
 Title: Shimmer Button
 Description: A button with a shimmering light which travels around the perimeter.
 
+### ShimmerButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shimmerColor` | `string` | `"#ffffff"` | The color of the shimmer. |
+| `shimmerSize` | `string` | `"0.05em"` | The size of the shimmer. |
+| `borderRadius` | `string` | `"100px"` | The border radius of the button. |
+| `shimmerDuration` | `string` | `"3s"` | The duration of the spark animation. |
+| `background` | `string` | `"rgba(0, 0, 0, 1)"` | The background of the button. |
+| `className` | `string` | - | The class name of the button. |
+| `children` | `React.ReactNode` | - | The children of the button. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/shimmer-button.tsx ---
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
 
 export interface ShimmerButtonProps extends ComponentPropsWithoutRef<"button"> {
+  /** The color of the shimmer. */
   shimmerColor?: string
+  /** The size of the shimmer. */
   shimmerSize?: string
+  /** The border radius of the button. */
   borderRadius?: string
+  /** The duration of the spark animation. */
   shimmerDuration?: string
+  /** The background of the button. */
   background?: string
+  /** The class name of the button. */
   className?: string
+  /** The children of the button. */
   children?: React.ReactNode
 }
 
@@ -19787,6 +21048,16 @@ export default function ShimmerButtonDemo() {
 ===== COMPONENT: shine-border =====
 Title: Shine Border
 Description: Shine border is an animated background border effect.
+
+### ShineBorder props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `borderWidth` | `number` | `1` | Width of the border in pixels |
+| `duration` | `number` | `14` | Duration of the animation in seconds |
+| `shineColor` | `string \| string[]` | `"#000000"` | Color of the border, can be a single color or an array of colors |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
 
 --- file: components/ui/shine-border.tsx ---
 "use client"
@@ -19962,6 +21233,14 @@ export default function ShineBorderDemo2() {
 Title: Shiny Button
 Description: A shiny button component with dynamic styles in the dark mode or light mode.
 
+### ShinyButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | The content to be displayed inside the button. |
+| `className` | `string` | - | The class name to be applied to the component. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
 --- file: components/ui/shiny-button.tsx ---
 "use client"
 
@@ -20003,7 +21282,9 @@ interface ShinyButtonProps
   extends
     Omit<React.HTMLAttributes<HTMLElement>, keyof MotionProps>,
     MotionProps {
+  /** The content to be displayed inside the button. */
   children: React.ReactNode
+  /** The class name to be applied to the component. */
   className?: string
 }
 
@@ -20065,6 +21346,13 @@ export default function ShinyButtonDemo() {
 Title: smooth-cursor
 Description: A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
 
+### SmoothCursor props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `cursor` | `ReactNode` | `<DefaultCursorSVG />` | Custom cursor component to replace the default cursor. |
+| `springConfig` | `{ damping: number; stiffness: number; mass: number; restDelta: number; }` | `{ damping: 45, stiffness: 400, mass: 1, restDelta: 0.001, }` | Configuration object for the spring animation behavior. |
+
 --- file: components/ui/smooth-cursor.tsx ---
 "use client"
 
@@ -20077,7 +21365,9 @@ interface Position {
 }
 
 export interface SmoothCursorProps {
+  /** Custom cursor component to replace the default cursor. */
   cursor?: React.ReactNode
+  /** Configuration object for the spring animation behavior. */
   springConfig?: {
     damping: number
     stiffness: number
@@ -20355,6 +21645,16 @@ export default function SmoothCursorDemo() {
 Title: Sparkles Text
 Description: A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
 
+### SparklesText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | - | Reserved for compatibility. This prop does not change the rendered element. |
+| `className` | `string` | - | Additional CSS classes for the text. |
+| `children` | `ReactNode` | Required | Content to surround with sparkles. |
+| `sparklesCount` | `number` | `10` | Number of sparkles to display. |
+| `colors` | `{ first: string; second: string; }` | `{ first: "#9E7AFF", second: "#FE8BBB" }` | Start and end colors of the sparkles. |
+
 --- file: components/ui/sparkles-text.tsx ---
 "use client"
 
@@ -20413,44 +21713,19 @@ const Sparkle: React.FC<Sparkle> = ({ id, x, y, color, delay, scale }) => {
 }
 
 interface SparklesTextProps {
-  /**
-   * @default <div />
-   * @type ReactElement
-   * @description
-   * The component to be rendered as the text
-   * */
+  /** Reserved for compatibility. This prop does not change the rendered element. */
   as?: ReactElement
 
-  /**
-   * @default ""
-   * @type string
-   * @description
-   * The className of the text
-   */
+  /** Additional CSS classes for the text. */
   className?: string
 
-  /**
-   * @required
-   * @type ReactNode
-   * @description
-   * The content to be displayed
-   * */
+  /** Content to surround with sparkles. */
   children: React.ReactNode
 
-  /**
-   * @default 10
-   * @type number
-   * @description
-   * The count of sparkles
-   * */
+  /** Number of sparkles to display. */
   sparklesCount?: number
 
-  /**
-   * @default "{first: '#9E7AFF', second: '#FE8BBB'}"
-   * @type string
-   * @description
-   * The colors of the sparkles
-   * */
+  /** Start and end colors of the sparkles. */
   colors?: {
     first: string
     second: string
@@ -20542,6 +21817,19 @@ export default function SparklesTextDemo() {
 Title: Spinning Text
 Description: The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
 
+### SpinningText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string \| string[]` | Required | Text to arrange in a circle. An array of strings is joined without a separator. |
+| `duration` | `number` | `10` | The duration of the full circular rotation animation. |
+| `reverse` | `boolean` | `false` | Determines if the animation should rotate in reverse. |
+| `radius` | `number` | `5` | The radius of the circular path for the text animation. |
+| `transition` | `Transition` | - | Custom transition effects for the animation. |
+| `variants` | `{ container?: Variants; item?: Variants; }` | - | Variants for container and item animations. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/spinning-text.tsx ---
 "use client"
 
@@ -20556,11 +21844,17 @@ import {
 import { cn } from "@/lib/utils"
 
 interface SpinningTextProps extends ComponentPropsWithoutRef<"div"> {
+  /** Text to arrange in a circle. An array of strings is joined without a separator. */
   children: string | string[]
+  /** The duration of the full circular rotation animation. */
   duration?: number
+  /** Determines if the animation should rotate in reverse. */
   reverse?: boolean
+  /** The radius of the circular path for the text animation. */
   radius?: number
+  /** Custom transition effects for the animation. */
   transition?: Transition
+  /** Variants for container and item animations. */
   variants?: {
     container?: Variants
     item?: Variants
@@ -20695,15 +21989,30 @@ export default function SpinningTextBasic() {
 Title: Striped Pattern
 Description: A background striped pattern made with SVGs, fully customizable using Tailwind CSS.
 
+### StripedPattern props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `"left" \| "right"` | `"left"` | Line direction. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `height` | `string \| number` | `10` | Height of the pattern tile. |
+| `width` | `string \| number` | `10` | Width of the pattern tile. |
+| `ref` | `React.Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
+
 --- file: components/magicui/striped-pattern.tsx ---
 import React, { useId } from "react"
 
 import { cn } from "@/lib/utils"
 
 interface StripedPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Line direction. */
   direction?: "left" | "right"
 }
 
+/**
+ * @param props.width - Width of the pattern tile.
+ * @param props.height - Height of the pattern tile.
+ */
 export function StripedPattern({
   direction = "left",
   className,
@@ -20798,6 +22107,36 @@ export default function StripedPatternRight() {
 Title: Terminal
 Description: A terminal component
 
+### AnimatedSpan props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | Required | Content to be faded in. |
+| `delay` | `number` | `0` | Delay in ms before animation starts (used when `sequence` is `false`). |
+| `className` | `string` | - | Custom CSS class for styling. |
+| `startOnView` | `boolean` | `false` | If `true`, waits for viewport visibility before animating when unsequenced. |
+| `onAnimationComplete` | `((definition: AnimationDefinition) => void)` | - | Called when the animation finishes. |
+
+### Terminal props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | Required | Terminal content: a list of `TypingAnimation`/`AnimatedSpan`. |
+| `className` | `string` | - | Custom CSS class for styling. |
+| `sequence` | `boolean` | `true` | Enable auto sequencing so each line starts after the previous. |
+| `startOnView` | `boolean` | `true` | Start sequencing when the terminal enters the viewport. |
+
+### TypingAnimation props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | Required | Text to be typed. |
+| `className` | `string` | - | Custom CSS class for styling. |
+| `duration` | `number` | `60` | Milliseconds per character. |
+| `delay` | `number` | `0` | Delay in ms before typing starts (used when `sequence` is `false`). |
+| `as` | `"div" \| "article" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"span"` | The component type to render. |
+| `startOnView` | `boolean` | `true` | If `true`, waits for viewport visibility before typing when unsequenced. |
+
 --- file: components/ui/terminal.tsx ---
 "use client"
 
@@ -20859,12 +22198,17 @@ type TerminalTypingMotionComponent = ComponentType<
 >
 
 interface AnimatedSpanProps extends MotionProps {
+  /** Content to be faded in. */
   children: React.ReactNode
+  /** Delay in ms before animation starts (used when `sequence` is `false`). */
   delay?: number
+  /** Custom CSS class for styling. */
   className?: string
+  /** If `true`, waits for viewport visibility before animating when unsequenced. */
   startOnView?: boolean
 }
 
+/** @param props.onAnimationComplete - Called when the animation finishes. */
 export const AnimatedSpan = ({
   children,
   delay = 0,
@@ -20914,11 +22258,17 @@ export const AnimatedSpan = ({
 }
 
 interface TypingAnimationProps extends Omit<MotionProps, "children"> {
+  /** Text to be typed. */
   children: string
+  /** Custom CSS class for styling. */
   className?: string
+  /** Milliseconds per character. */
   duration?: number
+  /** Delay in ms before typing starts (used when `sequence` is `false`). */
   delay?: number
+  /** The component type to render. */
   as?: MotionElementType
+  /** If `true`, waits for viewport visibility before typing when unsequenced. */
   startOnView?: boolean
 }
 
@@ -21030,9 +22380,13 @@ export const TypingAnimation = ({
 }
 
 interface TerminalProps {
+  /** Terminal content: a list of `TypingAnimation`/`AnimatedSpan`. */
   children: React.ReactNode
+  /** Custom CSS class for styling. */
   className?: string
+  /** Enable auto sequencing so each line starts after the previous. */
   sequence?: boolean
+  /** Start sequencing when the terminal enters the viewport. */
   startOnView?: boolean
 }
 
@@ -21207,6 +22561,20 @@ export default function TerminalDemo2() {
 Title: Text 3D Flip
 Description: A text effect that flips each letter in 3D with a staggered animation on hover.
 
+### Text 3D Flip props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | The content to be displayed and animated. |
+| `as` | `React.ElementType` | `"p"` | HTML element to render the component as. |
+| `className` | `string` | - | Class name for the main container element. |
+| `textClassName` | `string` | - | Class name for each letter (visible before flip). |
+| `flipTextClassName` | `string` | - | Class name for each letter (revealed after flip). |
+| `staggerDuration` | `number` | `0.05` | Duration of stagger delay between each letter in seconds. |
+| `staggerFrom` | `number \| "center" \| "first" \| "last" \| "random"` | `"first"` | Direction to stagger animations from. Use a number to stagger from a specific character index. |
+| `transition` | `ValueAnimationTransition<any> \| AnimationOptions` | `{ type: "spring", damping: 30, stiffness: 300, }` | Animation transition configuration from Motion. |
+| `rotateDirection` | `"left" \| "right" \| "bottom" \| "top"` | `"right"` | Direction of 3D rotation on hover. |
+
 --- file: components/ui/text-3d-flip.tsx ---
 "use client"
 
@@ -21270,14 +22638,23 @@ const DEFAULT_TRANSITION: ValueAnimationTransition = {
 }
 
 interface Text3DFlipProps {
+  /** The content to be displayed and animated. */
   children: React.ReactNode
+  /** HTML element to render the component as. */
   as?: ElementType
+  /** Class name for the main container element. */
   className?: string
+  /** Class name for each letter (visible before flip). */
   textClassName?: string
+  /** Class name for each letter (revealed after flip). */
   flipTextClassName?: string
+  /** Duration of stagger delay between each letter in seconds. */
   staggerDuration?: number
+  /** Direction to stagger animations from. Use a number to stagger from a specific character index. */
   staggerFrom?: "first" | "last" | "center" | number | "random"
+  /** Animation transition configuration from Motion. */
   transition?: ValueAnimationTransition | AnimationOptions
+  /** Direction of 3D rotation on hover. */
   rotateDirection?: "top" | "right" | "bottom" | "left"
 }
 
@@ -21528,6 +22905,23 @@ export default function Text3DFlipDemo2() {
 ===== COMPONENT: text-animate =====
 Title: Text Animate
 Description: A text animation component that animates text using a variety of different animations.
+
+### TextAnimate props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | Required | The text content to animate |
+| `className` | `string` | - | The class name to be applied to the component |
+| `segmentClassName` | `string` | - | The class name to be applied to each segment |
+| `delay` | `number` | `0` | The delay before the animation starts |
+| `duration` | `number` | `0.3` | The duration of the animation |
+| `variants` | `Variants` | - | Custom motion variants for the animation |
+| `as` | `"div" \| "article" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"p"` | The element type to render |
+| `by` | `"line" \| "text" \| "word" \| "character"` | `"word"` | How to split the text ("text", "word", "character") |
+| `startOnView` | `boolean` | `true` | Whether to start animation when component enters viewport |
+| `once` | `boolean` | `false` | Whether to animate only once |
+| `animation` | `"fadeIn" \| "blurIn" \| "blurInUp" \| "blurInDown" \| "slideUp" \| "slideDown" \| "slideLeft" \| "slideRight" \| "scaleUp" \| "scaleDown"` | `"fadeIn"` | The animation preset to use |
+| `accessible` | `boolean` | `true` | Whether to enable accessibility features (default: true) |
 
 --- file: components/ui/text-animate.tsx ---
 "use client"
@@ -22165,6 +23559,13 @@ export default function TextAnimateDemo9() {
 Title: Text Reveal
 Description: Fade in text as you scroll down the page.
 
+### TextReveal props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | Required | Text to reveal as the user scrolls. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/text-reveal.tsx ---
 "use client"
 
@@ -22179,6 +23580,7 @@ import { motion, MotionValue, useScroll, useTransform } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface TextRevealProps extends ComponentPropsWithoutRef<"div"> {
+  /** Text to reveal as the user scrolls. */
   children: string
 }
 
@@ -22258,6 +23660,17 @@ export default function TextRevealDemo() {
 ===== COMPONENT: tweet-card =====
 Title: Tweet Card
 Description: A card that displays a tweet with the author's name, handle, and profile picture.
+
+### TweetCard props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onError` | `((error: any) => any)` | - | Called if the tweet cannot be loaded. |
+| `fallback` | `ReactNode` | `<TweetSkeleton />` | Content to show while the tweet loads. |
+| `components` | `TwitterComponents` | - | Custom components for rendering the tweet. |
+| `id` | `string` | - | Tweet ID. The server component shows the missing tweet fallback without it. |
+| `className` | `string` | - | Additional CSS classes for the container. |
+| `logo` | `"x" \| "twitter"` | `"twitter"` | The logo shown in the top right corner. |
 
 --- file: components/ui/tweet-card.tsx ---
 import { Suspense } from "react"
@@ -22564,6 +23977,10 @@ export const MagicTweet = ({
 
 /**
  * TweetCard (Server Side Only)
+ * @param props.id - Tweet ID. The server component shows the missing tweet fallback without it.
+ * @param props.fallback - Content to show while the tweet loads.
+ * @param props.components - Custom components for rendering the tweet.
+ * @param props.onError - Called if the tweet cannot be loaded.
  */
 export const TweetCard = async ({
   id,
@@ -22573,7 +23990,12 @@ export const TweetCard = async ({
   logo,
   ...props
 }: TweetProps & {
+  /** Additional CSS classes for the container. */
   className?: string
+  /**
+   * The logo shown in the top right corner.
+   * @default "twitter"
+   */
   logo?: TweetLogo
 }) => {
   const tweet = id
@@ -22641,6 +24063,25 @@ export default function TweetMetaPreview() {
 Title: Typing Animation
 Description: Characters appearing in typed animation
 
+### TypingAnimation props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | - | Single string to animate. |
+| `words` | `string[]` | - | Array of strings to type and delete in sequence. |
+| `className` | `string` | - | The class name to be applied to the component. |
+| `duration` | `number` | `100` | Duration for each character. |
+| `typeSpeed` | `number` | `duration` | Time to type each character in milliseconds. |
+| `deleteSpeed` | `number` | `Half the typing interval` | Time to delete each character in milliseconds. |
+| `delay` | `number` | `0` | Delay before animation starts (in ms). |
+| `pauseDelay` | `number` | `1000` | Pause duration between words (in ms). |
+| `loop` | `boolean` | `false` | Whether to loop the animation. |
+| `as` | `"div" \| "article" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"span"` | Component to render as. |
+| `startOnView` | `boolean` | `true` | Start animation when component is in view. |
+| `showCursor` | `boolean` | `true` | Whether to show the typing cursor. |
+| `blinkCursor` | `boolean` | `true` | Whether the cursor should blink. |
+| `cursorStyle` | `"line" \| "block" \| "underscore"` | `"line"` | Style of the cursor (like VSCode). |
+
 --- file: components/ui/typing-animation.tsx ---
 "use client"
 
@@ -22687,19 +24128,39 @@ type TypingAnimationMotionComponent = ComponentType<
 >
 
 interface TypingAnimationProps extends Omit<MotionProps, "children"> {
+  /** Single string to animate. */
   children?: string
+  /** Array of strings to type and delete in sequence. */
   words?: string[]
+  /** The class name to be applied to the component. */
   className?: string
+  /** Duration for each character. */
   duration?: number
+  /**
+   * Time to type each character in milliseconds.
+   * @default duration
+   */
   typeSpeed?: number
+  /**
+   * Time to delete each character in milliseconds.
+   * @default Half the typing interval
+   */
   deleteSpeed?: number
+  /** Delay before animation starts (in ms). */
   delay?: number
+  /** Pause duration between words (in ms). */
   pauseDelay?: number
+  /** Whether to loop the animation. */
   loop?: boolean
+  /** Component to render as. */
   as?: MotionElementType
+  /** Start animation when component is in view. */
   startOnView?: boolean
+  /** Whether to show the typing cursor. */
   showCursor?: boolean
+  /** Whether the cursor should blink. */
   blinkCursor?: boolean
+  /** Style of the cursor (like VSCode). */
   cursorStyle?: "line" | "block" | "underscore"
 }
 
@@ -23050,6 +24511,24 @@ export default function Component() {
 Title: Video Text
 Description: A component that displays text with a video playing in the background.
 
+### VideoText props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | Required | The video source URL |
+| `className` | `string` | `""` | Additional className for the container |
+| `autoPlay` | `boolean` | `true` | Whether to autoplay the video |
+| `muted` | `boolean` | `true` | Whether to mute the video |
+| `loop` | `boolean` | `true` | Whether to loop the video |
+| `preload` | `"metadata" \| "none" \| "auto"` | `"auto"` | Whether to preload the video |
+| `children` | `React.ReactNode` | Required | The content to display (will have the video "inside" it) |
+| `fontSize` | `string \| number` | `20` | Font size for the text mask (in viewport width units) |
+| `fontWeight` | `string \| number` | `"bold"` | Font weight for the text mask |
+| `textAnchor` | `string` | `"middle"` | Text anchor for the text mask |
+| `dominantBaseline` | `string` | `"middle"` | Dominant baseline for the text mask |
+| `fontFamily` | `string` | `"sans-serif"` | Font family for the text mask |
+| `as` | `React.ElementType` | `"div"` | The element type to render for the text |
+
 --- file: components/ui/video-text.tsx ---
 "use client"
 
@@ -23093,7 +24572,7 @@ export interface VideoTextProps {
   children: ReactNode
   /**
    * Font size for the text mask (in viewport width units)
-   * @default 10
+   * @default 20
    */
   fontSize?: string | number
   /**
@@ -23214,6 +24693,20 @@ export default function VideoTextDemo() {
 Title: Warp Background
 Description: A card with a time warping background effect.
 
+### WarpBackground props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | The content to be put inside the warp animation. |
+| `perspective` | `number` | `100` | The perspective of the warp animation. |
+| `beamsPerSide` | `number` | `3` | The number of beams per side. |
+| `beamSize` | `number` | `5` | The size of the beams. |
+| `beamDelayMax` | `number` | `3` | The maximum delay of the beams. |
+| `beamDelayMin` | `number` | `0` | The minimum delay of the beams. |
+| `beamDuration` | `number` | `3` | The duration of the beams. |
+| `gridColor` | `string` | `"var(--border)"` | The color of the grid lines. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+
 --- file: components/ui/warp-background.tsx ---
 "use client"
 
@@ -23228,13 +24721,21 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface WarpBackgroundProps extends HTMLAttributes<HTMLDivElement> {
+  /** The content to be put inside the warp animation. */
   children: React.ReactNode
+  /** The perspective of the warp animation. */
   perspective?: number
+  /** The number of beams per side. */
   beamsPerSide?: number
+  /** The size of the beams. */
   beamSize?: number
+  /** The maximum delay of the beams. */
   beamDelayMax?: number
+  /** The minimum delay of the beams. */
   beamDelayMin?: number
+  /** The duration of the beams. */
   beamDuration?: number
+  /** The color of the grid lines. */
   gridColor?: string
 }
 
@@ -23409,6 +24910,15 @@ export default function ExampleComponentDemo() {
 Title: Word Rotate
 Description: A vertical rotation of words
 
+### WordRotate props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `words` | `string[]` | Required | An array of words to rotate through. |
+| `duration` | `number` | `2500` | Duration of the animation. |
+| `motionProps` | `MotionProps` | `{ initial: { opacity: 0, y: -50 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 50 }, transition: { duration: 0.25, ease: "easeOut" }, }` | An object containing motion animation props. |
+| `className` | `string` | - | The class name to be applied to the component. |
+
 --- file: components/ui/word-rotate.tsx ---
 "use client"
 
@@ -23423,9 +24933,13 @@ import {
 import { cn } from "@/lib/utils"
 
 interface WordRotateProps {
+  /** An array of words to rotate through. */
   words: string[]
+  /** Duration of the animation. */
   duration?: number
+  /** An object containing motion animation props. */
   motionProps?: MotionProps
+  /** The class name to be applied to the component. */
   className?: string
 }
 

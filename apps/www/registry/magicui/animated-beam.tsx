@@ -6,24 +6,43 @@ import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 export interface AnimatedBeamProps {
+  /** The class name for the component. */
   className?: string
-  containerRef: RefObject<HTMLElement | null> // Container ref
+  /** The container ref. */
+  containerRef: RefObject<HTMLElement | null>
+  /** The ref of the element from which the beam should start. */
   fromRef: RefObject<HTMLElement | null>
+  /** The ref of the element to which the beam should end. */
   toRef: RefObject<HTMLElement | null>
+  /** The curvature of the beam. */
   curvature?: number
+  /** Whether the beam should be reversed. */
   reverse?: boolean
+  /** The color of the beam. */
   pathColor?: string
+  /** The width of the beam. */
   pathWidth?: number
+  /** The opacity of the beam. */
   pathOpacity?: number
+  /** The start color of the gradient. */
   gradientStartColor?: string
+  /** The stop color of the gradient. */
   gradientStopColor?: string
+  /** The delay of the beam. */
   delay?: number
+  /** The duration of the beam. */
   duration?: number
+  /** The number of times the beam animation should repeat. */
   repeat?: number
+  /** The delay between repeated beam animation cycles. */
   repeatDelay?: number
+  /** The start x offset of the beam. */
   startXOffset?: number
+  /** The start y offset of the beam. */
   startYOffset?: number
+  /** The end x offset of the beam. */
   endXOffset?: number
+  /** The end y offset of the beam. */
   endYOffset?: number
 }
 

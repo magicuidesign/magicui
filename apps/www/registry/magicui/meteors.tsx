@@ -5,12 +5,19 @@ import React, { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
 
 interface MeteorsProps {
+  /** Number of meteors. */
   number?: number
+  /** Minimum delay in seconds before meteor animation starts. */
   minDelay?: number
+  /** Maximum delay in seconds before meteor animation starts. */
   maxDelay?: number
+  /** Minimum duration in seconds for meteor animation. */
   minDuration?: number
+  /** Maximum duration in seconds for meteor animation. */
   maxDuration?: number
+  /** Angle in degrees for meteor trajectory. */
   angle?: number
+  /** Optional additional CSS classes. */
   className?: string
 }
 

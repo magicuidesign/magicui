@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils"
 type As = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span"
 
 type KineticTextProps = React.HTMLAttributes<HTMLElement> & {
+  /** The text content to render with the kinetic effect. */
   text: string
+  /** The HTML element to render as. */
   as?: As
 }
 

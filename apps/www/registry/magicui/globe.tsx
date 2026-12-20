@@ -40,7 +40,9 @@ export function Globe({
   className,
   config = GLOBE_CONFIG,
 }: {
+  /** The css classes for the component. */
   className?: string
+  /** Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app). */
   config?: COBEOptions
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)

@@ -1,8 +1,11 @@
 import { useId, type ReactElement } from "react"
 
 type BacklightProps = {
+  /** The video, image, or SVG element to apply the backlight effect to. */
   children?: ReactElement
+  /** Additional class names for the wrapper div. */
   className?: string
+  /** The blur intensity of the backlight glow effect. */
   blur?: number
 }
 

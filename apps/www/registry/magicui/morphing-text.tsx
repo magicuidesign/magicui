@@ -92,7 +92,9 @@ const useMorphingText = (texts: string[]) => {
 }
 
 interface MorphingTextProps {
+  /** Additional classes for the container. */
   className?: string
+  /** Array of texts to morph between. */
   texts: string[]
 }
 

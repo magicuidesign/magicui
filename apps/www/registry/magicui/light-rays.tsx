@@ -6,11 +6,17 @@ import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface LightRaysProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Ref to the root element. */
   ref?: React.Ref<HTMLDivElement>
+  /** Total number of animated rays. */
   count?: number
+  /** Base colour used for the gradients. */
   color?: string
+  /** Pixel radius applied to the blur filter. */
   blur?: number
+  /** Average seconds each ray takes to complete a cycle. */
   speed?: number
+  /** CSS length for the ray height. */
   length?: string
 }
 

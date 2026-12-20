@@ -11,11 +11,17 @@ import {
 import { cn } from "@/lib/utils"
 
 interface SpinningTextProps extends ComponentPropsWithoutRef<"div"> {
+  /** Text to arrange in a circle. An array of strings is joined without a separator. */
   children: string | string[]
+  /** The duration of the full circular rotation animation. */
   duration?: number
+  /** Determines if the animation should rotate in reverse. */
   reverse?: boolean
+  /** The radius of the circular path for the text animation. */
   radius?: number
+  /** Custom transition effects for the animation. */
   transition?: Transition
+  /** Variants for container and item animations. */
   variants?: {
     container?: Variants
     item?: Variants

@@ -3,9 +3,14 @@ import React, { useId } from "react"
 import { cn } from "@/lib/utils"
 
 interface StripedPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Line direction. */
   direction?: "left" | "right"
 }
 
+/**
+ * @param props.width - Width of the pattern tile.
+ * @param props.height - Height of the pattern tile.
+ */
 export function StripedPattern({
   direction = "left",
   className,

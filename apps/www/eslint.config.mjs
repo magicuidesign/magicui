@@ -20,6 +20,23 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    files: ["{app,components,lib}/**/*.{ts,tsx}", "mdx-components.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["typescript", "typescript/**", "**/scripts/**"],
+              message:
+                "Keep build tools in scripts. Import generated data or shared helpers instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["registry/**/*.tsx"],
     rules: {
       "@next/next/no-img-element": "off",

@@ -1,9 +1,13 @@
 import { type SVGProps } from "react"
 
 export interface AndroidProps extends SVGProps<SVGSVGElement> {
+  /** The width of the Android window. */
   width?: number
+  /** The height of the Android window. */
   height?: number
+  /** The source of the image to display. */
   src?: string
+  /** The source of the video to display. */
   videoSrc?: string
 }
 

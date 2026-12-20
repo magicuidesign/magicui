@@ -55,44 +55,19 @@ const Sparkle: React.FC<Sparkle> = ({ id, x, y, color, delay, scale }) => {
 }
 
 interface SparklesTextProps {
-  /**
-   * @default <div />
-   * @type ReactElement
-   * @description
-   * The component to be rendered as the text
-   * */
+  /** Reserved for compatibility. This prop does not change the rendered element. */
   as?: ReactElement
 
-  /**
-   * @default ""
-   * @type string
-   * @description
-   * The className of the text
-   */
+  /** Additional CSS classes for the text. */
   className?: string
 
-  /**
-   * @required
-   * @type ReactNode
-   * @description
-   * The content to be displayed
-   * */
+  /** Content to surround with sparkles. */
   children: React.ReactNode
 
-  /**
-   * @default 10
-   * @type number
-   * @description
-   * The count of sparkles
-   * */
+  /** Number of sparkles to display. */
   sparklesCount?: number
 
-  /**
-   * @default "{first: '#9E7AFF', second: '#FE8BBB'}"
-   * @type string
-   * @description
-   * The colors of the sparkles
-   * */
+  /** Start and end colors of the sparkles. */
   colors?: {
     first: string
     second: string

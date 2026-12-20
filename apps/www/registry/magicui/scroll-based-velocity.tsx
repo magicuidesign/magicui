@@ -15,9 +15,22 @@ import type { MotionValue } from "motion/react"
 import { cn } from "@/lib/utils"
 
 interface ScrollVelocityRowProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Content to be duplicated and scrolled. */
   children: React.ReactNode
+  /**
+   * Base scroll velocity percentage of content width.
+   * @default 5
+   */
   baseVelocity?: number
+  /**
+   * Scroll direction (1 = left-to-right, -1 = reverse).
+   * @default 1
+   */
   direction?: 1 | -1
+  /**
+   * Toggles scroll interactivity.
+   * @default true
+   */
   scrollReactivity?: boolean
 }
 

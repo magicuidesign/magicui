@@ -10,7 +10,15 @@ export interface BaseParticle {
 }
 
 export interface BaseParticleOptions {
+  /**
+   * The particle URL for a custom particle.
+   * @default "circle"
+   */
   particle?: string
+  /**
+   * Size of the particle.
+   * @default Random choice of 15, 20, 25, 35 or 45
+   */
   size?: number
 }
 
@@ -23,8 +31,17 @@ export interface CoolParticle extends BaseParticle {
 }
 
 export interface CoolParticleOptions extends BaseParticleOptions {
+  /** Reserved for compatibility. The effect does not use this value. */
   particleCount?: number
+  /**
+   * Horizontal speed of the particles.
+   * @default Random value from 0 to 10
+   */
   speedHorz?: number
+  /**
+   * Upward speed of the particles.
+   * @default Random value from 0 to 25
+   */
   speedUp?: number
 }
 
@@ -272,7 +289,9 @@ const applyParticleEffect = (
 }
 
 interface CoolModeProps {
+  /** Element that triggers the particle effect. */
   children: ReactNode
+  /** Particle settings for the click effect. */
   options?: CoolParticleOptions
 }
 

@@ -58,15 +58,14 @@ To add a new component to MagicUI, you will need to modify several files. Follow
 
 Create the main component in `registry/magicui/example-component.tsx`
 
-```typescript
-import React from 'react'
+```tsx
+interface ExampleComponentProps {
+  /** Text color for the message. */
+  color?: string
+}
 
-export default function ExampleComponent() {
-  return (
-    <div>
-      This is your component.
-    </div>
-  )
+export function ExampleComponent({ color = "blue" }: ExampleComponentProps) {
+  return <div style={{ color }}>This is your component.</div>
 }
 ```
 
@@ -75,7 +74,7 @@ export default function ExampleComponent() {
 Provide a basic example to showcase your component in `registry/example/example-component-demo.tsx`
 
 ```typescript
-import ExampleComponent from '@/registry/magicui/example-component'
+import { ExampleComponent } from "@/registry/magicui/example-component"
 
 export default function ExampleComponentDemo() {
   return (
@@ -165,10 +164,12 @@ npx shadcn@latest add @magicui/example-component
 
 ## Props
 
-| Prop    | Type     | Default  | Description                |
-| ------- | -------- | -------- | -------------------------- |
-| `color` | `String` | `"blue"` | The color of the component |
+<PropsTable />
 ````
+
+Use `<PropsTable />` when the page name matches the component or the file has a default export. For multiple tables, name each export, for example `<PropsTable name="bento-grid.BentoCard" />`. Put each tag on its own line with blank lines around it.
+
+Describe each prop in JSDoc. For inherited props, add `@param props.width - Width of the pattern tile.` above the component. The build reads types and destructured defaults from TypeScript. Use `@default` for a fallback inside the component body. Run `pnpm dev` from the repo root to refresh tables as you edit.
 
 ### 5. Update Registry
 
@@ -241,7 +242,7 @@ Make sure to add any necessary dependencies, tailwind configurations, or other p
 pnpm build:registry
 ```
 
-This regenerates the registry artifacts (the root `registry.json`, `apps/www/registry.json`, `registry/__index__.tsx`, `public/registry.json`, `public/r`, `public/llms.txt`, `public/llms-full.txt`). **Commit the generated files together with your component** — CI verifies they are up to date and fails otherwise.
+This regenerates the root `registry.json`, `apps/www/registry.json`, `registry/__index__.tsx`, `public/registry.json`, `public/r`, `public/component-props.json`, `public/llms.txt` and `public/llms-full.txt`. **Commit the generated files together with your component.** CI checks that they are up to date.
 
 ## Adding to the showcase
 
