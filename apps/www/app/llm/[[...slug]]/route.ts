@@ -17,7 +17,10 @@ export async function GET(
     notFound()
   }
 
-  const mdx = await getDocsMarkdown(await page.data.getText("raw"))
+  const mdx = await getDocsMarkdown(
+    await page.data.getText("raw"),
+    page.slugs.at(-1) ?? ""
+  )
 
   return new NextResponse(mdx, {
     headers: {

@@ -164,12 +164,12 @@ npx shadcn@latest add @magicui/example-component
 
 ## Props
 
-<PropsTable name="example-component.ExampleComponent" />
+<PropsTable />
 ````
 
-Use `file-name.ExportName` for each exported component or type. Use `file-name.default` for a default export. Put each tag on its own line with blank lines around it.
+Use `<PropsTable />` when the page name matches the component or the file has a default export. For multiple tables, name each export, for example `<PropsTable name="bento-grid.BentoCard" />`. Put each tag on its own line with blank lines around it.
 
-Write the description above each prop in JSDoc. The build reads types, required flags and destructured defaults from TypeScript. Use `@default` for a fallback inside the component body. Run `pnpm --filter www build:props` to refresh the tables during development.
+Describe each prop in JSDoc. For inherited props, add `@param props.width - Width of the pattern tile.` above the component. The build reads types and destructured defaults from TypeScript. Use `@default` for a fallback inside the component body. Run `pnpm dev` from the repo root to refresh tables as you edit.
 
 ### 5. Update Registry
 

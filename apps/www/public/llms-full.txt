@@ -5092,8 +5092,8 @@ Description: A client-side version of the tweet card that displays a tweet with 
 | `fallback` | `ReactNode` | `<TweetSkeleton />` | Content to show while the tweet loads. |
 | `components` | `TwitterComponents` | - | Custom components for rendering the tweet. |
 | `fetchOptions` | `RequestInit` | - | Request options for loading the tweet. |
-| `id` | `string` | - | ID of the tweet to display. |
-| `apiUrl` | `string` | - | Endpoint used to fetch the tweet. |
+| `id` | `string` | - | Tweet ID. Provide this or `apiUrl`. |
+| `apiUrl` | `string` | - | Endpoint to fetch the tweet. Required when `id` is omitted. |
 | `className` | `string` | - | Additional CSS classes for the container. |
 | `logo` | `"x" \| "twitter"` | `"twitter"` | The logo shown in the top right corner. |
 
@@ -5109,6 +5109,14 @@ import {
   type TweetLogo,
 } from "@/components/ui/tweet-card"
 
+/**
+ * @param props.id - Tweet ID. Provide this or `apiUrl`.
+ * @param props.apiUrl - Endpoint to fetch the tweet. Required when `id` is omitted.
+ * @param props.fetchOptions - Request options for loading the tweet.
+ * @param props.fallback - Content to show while the tweet loads.
+ * @param props.components - Custom components for rendering the tweet.
+ * @param props.onError - Called if the tweet cannot be loaded.
+ */
 export const ClientTweetCard = ({
   id,
   apiUrl,
@@ -5561,6 +5569,9 @@ Description: Confetti animations are best used to delight your users when someth
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `ReactNode` | - | Content rendered inside the component. |
 | `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
+| `variant` | `"link" \| "outline" \| "default" \| "destructive" \| "secondary" \| "ghost" \| "rainbow" \| "rainbow-outline" \| null` | - | Visual variant of the button. |
+| `size` | `"default" \| "sm" \| "lg" \| "icon" \| null` | - | Size of the button. |
+| `asChild` | `boolean` | - | Render the child element as the button. |
 | `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
 
 ### ConfettiRef props
@@ -5688,6 +5699,11 @@ export interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<
     ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }
 }
 
+/**
+ * @param props.variant - Visual variant of the button.
+ * @param props.size - Size of the button.
+ * @param props.asChild - Render the child element as the button.
+ */
 export const ConfettiButton = forwardRef<
   HTMLButtonElement,
   ConfettiButtonProps
@@ -10321,7 +10337,7 @@ Description: A component used to showcase the folder and file structure of a dir
 | `isSelect` | `boolean` | - | Whether the folder is currently selected. |
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `React.ReactNode` | - | Content rendered inside the component. |
-| `value` | `string` | Required | Identifier of the item. |
+| `value` | `string` | Required | Unique identifier for this folder. |
 | `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
 
 ### Tree props
@@ -10336,7 +10352,7 @@ Description: A component used to showcase the folder and file structure of a dir
 | `closeIcon` | `React.ReactNode` | - | Custom icon for closed folders. |
 | `sort` | `TreeSortMode` | `"default"` | Sorting mode used for data-driven trees rendered from `elements`. |
 | `className` | `string` | - | Additional CSS classes for the component. |
-| `dir` | `"ltr" \| "rtl"` | - | Reading direction. |
+| `dir` | `"ltr" \| "rtl"` | - | Reading direction of the tree. |
 | `children` | `React.ReactNode` | - | Content rendered inside the component. |
 | `ref` | `React.Ref<HTMLDivElement>` | - | Ref forwarded to the component. |
 
@@ -10527,6 +10543,7 @@ type TreeViewProps = {
   "defaultValue" | "onValueChange" | "type" | "value"
 >
 
+/** @param props.dir - Reading direction of the tree. */
 const Tree = forwardRef<HTMLDivElement, TreeViewProps>(
   (
     {
@@ -10680,6 +10697,7 @@ type FolderProps = {
   isSelect?: boolean
 } & React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 
+/** @param props.value - Unique identifier for this folder. */
 const Folder = forwardRef<
   HTMLDivElement,
   FolderProps & React.HTMLAttributes<HTMLDivElement>
@@ -15649,6 +15667,11 @@ function isOrbMode(props: MagicCardProps): props is MagicCardOrbProps {
   return props.mode === "orb"
 }
 
+/**
+ * @param props.onPointerMove - Called when the pointer moves across the card.
+ * @param props.onPointerEnter - Called when the pointer enters the card.
+ * @param props.onPointerLeave - Called when the pointer leaves the card.
+ */
 export function MagicCard(props: MagicCardProps) {
   const {
     children,
@@ -18918,6 +18941,10 @@ interface RainbowButtonProps
   children?: React.ReactNode
 }
 
+/**
+ * @param props.variant - Visual variant of the button.
+ * @param props.size - Size of the button.
+ */
 const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
@@ -21975,6 +22002,10 @@ interface StripedPatternProps extends React.SVGProps<SVGSVGElement> {
   direction?: "left" | "right"
 }
 
+/**
+ * @param props.width - Width of the pattern tile.
+ * @param props.height - Height of the pattern tile.
+ */
 export function StripedPattern({
   direction = "left",
   className,
@@ -22170,6 +22201,7 @@ interface AnimatedSpanProps extends MotionProps {
   startOnView?: boolean
 }
 
+/** @param props.onAnimationComplete - Called when the animation finishes. */
 export const AnimatedSpan = ({
   children,
   delay = 0,
@@ -23629,7 +23661,7 @@ Description: A card that displays a tweet with the author's name, handle, and pr
 | `onError` | `((error: any) => any)` | - | Called if the tweet cannot be loaded. |
 | `fallback` | `ReactNode` | `<TweetSkeleton />` | Content to show while the tweet loads. |
 | `components` | `TwitterComponents` | - | Custom components for rendering the tweet. |
-| `id` | `string` | - | ID of the tweet to display. |
+| `id` | `string` | - | Tweet ID. The server component shows the missing tweet fallback without it. |
 | `className` | `string` | - | Additional CSS classes for the container. |
 | `logo` | `"x" \| "twitter"` | `"twitter"` | The logo shown in the top right corner. |
 
@@ -23938,6 +23970,10 @@ export const MagicTweet = ({
 
 /**
  * TweetCard (Server Side Only)
+ * @param props.id - Tweet ID. The server component shows the missing tweet fallback without it.
+ * @param props.fallback - Content to show while the tweet loads.
+ * @param props.components - Custom components for rendering the tweet.
+ * @param props.onError - Called if the tweet cannot be loaded.
  */
 export const TweetCard = async ({
   id,

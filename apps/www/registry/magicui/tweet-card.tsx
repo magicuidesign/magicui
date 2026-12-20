@@ -302,6 +302,10 @@ export const MagicTweet = ({
 
 /**
  * TweetCard (Server Side Only)
+ * @param props.id - Tweet ID. The server component shows the missing tweet fallback without it.
+ * @param props.fallback - Content to show while the tweet loads.
+ * @param props.components - Custom components for rendering the tweet.
+ * @param props.onError - Called if the tweet cannot be loaded.
  */
 export const TweetCard = async ({
   id,

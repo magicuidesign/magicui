@@ -78,43 +78,29 @@ function tagText(symbol: ts.Symbol, name: string, checker: ts.TypeChecker) {
   return compact(ts.displayPartsToString(tag?.text)).replace(backticks, "$1")
 }
 
-const inheritedDescriptions = new Map([
+const commonDescriptions = new Map([
   ["className", "Additional CSS classes for the component."],
   ["children", "Content rendered inside the component."],
   ["style", "Inline styles for the component."],
   ["ref", "Ref forwarded to the component."],
   ["onClick", "Called when the element is clicked."],
-  ["width", "Width of the pattern tile."],
-  ["height", "Height of the pattern tile."],
-  ["value", "Identifier of the item."],
-  ["id", "ID of the tweet to display."],
-  ["dir", "Reading direction."],
-  ["variant", "Visual variant of the button."],
-  ["size", "Size of the button."],
-  ["apiUrl", "Endpoint used to fetch the tweet."],
-  ["fetchOptions", "Request options for loading the tweet."],
-  ["fallback", "Content to show while the tweet loads."],
-  ["components", "Custom components for rendering the tweet."],
-  ["onError", "Called if the tweet cannot be loaded."],
-  ["onPointerMove", "Called when the pointer moves across the card."],
-  ["onPointerEnter", "Called when the pointer enters the card."],
-  ["onPointerLeave", "Called when the pointer leaves the card."],
-  ["onAnimationComplete", "Called when the animation finishes."],
 ])
 
-function describe(
-  symbol: ts.Symbol,
-  checker: ts.TypeChecker,
-  inherited: boolean
-) {
-  const fallback = inheritedDescriptions.get(symbol.name)
-  if (inherited && fallback) return fallback
-  return (
-    compact(ts.displayPartsToString(symbol.getDocumentationComment(checker))) ||
-    tagText(symbol, "description", checker) ||
-    fallback ||
-    ""
-  )
+const propParam = /^props\.(\w+)\s+(?:-\s+)?(.+)$/
+
+function parameterDocs(symbol: ts.Symbol, checker: ts.TypeChecker) {
+  const descriptions = new Map<string, string>()
+  for (const tag of symbol.getJsDocTags(checker)) {
+    if (tag.name !== "param") continue
+    const match = propParam.exec(compact(ts.displayPartsToString(tag.text)))
+    if (!match) continue
+    const [, name, description] = match
+    if (descriptions.has(name)) {
+      throw new Error(`Duplicate @param for ${symbol.name}.${name}`)
+    }
+    descriptions.set(name, description)
+  }
+  return descriptions
 }
 
 function propType(
@@ -147,25 +133,6 @@ function propType(
     : value
 }
 
-function resolveExport(
-  checker: ts.TypeChecker,
-  file: ts.SourceFile,
-  exportName: string
-) {
-  const moduleSymbol = checker.getSymbolAtLocation(file)
-  const entry =
-    moduleSymbol &&
-    checker
-      .getExportsOfModule(moduleSymbol)
-      .find((item) => item.name === exportName)
-  if (!entry) {
-    throw new Error(`Unknown export ${exportName} in ${file.fileName}`)
-  }
-  return entry.flags & ts.SymbolFlags.Alias
-    ? checker.getAliasedSymbol(entry)
-    : entry
-}
-
 function bindingsFor(checker: ts.TypeChecker, symbol: ts.Symbol) {
   const bindings = new Map<string, ts.Expression | undefined>()
   const fn = implementation(checker, symbol.valueDeclaration)
@@ -180,14 +147,63 @@ function bindingsFor(checker: ts.TypeChecker, symbol: ts.Symbol) {
   return bindings
 }
 
+function publicProperties(props: ts.Type) {
+  const properties = new Map<string, ts.Symbol[]>()
+  for (const prop of props.getProperties()) properties.set(prop.name, [prop])
+  if (props.isUnion()) {
+    for (const variant of props.types) {
+      for (const prop of variant.getProperties()) {
+        if (props.getProperty(prop.name)) continue
+        const group = properties.get(prop.name) ?? []
+        group.push(prop)
+        properties.set(prop.name, group)
+      }
+    }
+  }
+  return properties
+}
+
+function variantNote(
+  checker: ts.TypeChecker,
+  props: ts.Type,
+  name: string,
+  file: ts.SourceFile
+) {
+  if (!props.isUnion() || props.getProperty(name)) return ""
+  for (const key of props.getProperties()) {
+    const values = props.types.map((variant) => {
+      const tag = variant.getProperty(key.name)
+      if (!tag) return
+      const type = checker.getTypeOfSymbolAtLocation(tag, file)
+      if (type.isLiteral() || type.flags & ts.TypeFlags.BooleanLiteral) {
+        return checker.typeToString(type, file)
+      }
+    })
+    if (values.includes(undefined) || new Set(values).size !== values.length) {
+      continue
+    }
+    return props.types
+      .flatMap((variant, index) => {
+        const member = variant.getProperty(name)
+        if (!member) return []
+        const label =
+          member.flags & ts.SymbolFlags.Optional ? "Optional" : "Required"
+        return [`${label} when \`${key.name}\` is \`${values[index]}\`.`]
+      })
+      .join(" ")
+  }
+  return ""
+}
+
 export function extractProps(
   program: ts.Program,
   file: ts.SourceFile,
-  exportName: string,
+  entry: ts.Symbol,
   field?: string
 ): PropInfo[] {
   const checker = program.getTypeChecker()
-  const symbol = resolveExport(checker, file, exportName)
+  const symbol =
+    entry.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(entry) : entry
   const signature = checker
     .getTypeOfSymbolAtLocation(symbol, file)
     .getCallSignatures()
@@ -198,7 +214,7 @@ export function extractProps(
     : checker.getDeclaredTypeOfSymbol(symbol)
   if (field) {
     const property = props.getProperty(field)
-    if (!property) throw new Error(`Unknown field ${exportName}.${field}`)
+    if (!property) throw new Error(`Unknown field ${entry.name}.${field}`)
     props = checker.getNonNullableType(
       checker.getTypeOfSymbolAtLocation(property, file)
     )
@@ -206,30 +222,53 @@ export function extractProps(
 
   const bindings =
     parameter && !field ? bindingsFor(checker, symbol) : undefined
+  const docs = parameterDocs(symbol, checker)
   const rows: PropInfo[] = []
-  for (const prop of props.getProperties()) {
-    const local = prop.declarations?.some(
-      (declaration) => declaration.getSourceFile() === file
+  for (const [name, members] of publicProperties(props)) {
+    const [prop] = members
+    const local = members.some((member) =>
+      member.declarations?.some(
+        (declaration) =>
+          !program.isSourceFileFromExternalLibrary(declaration.getSourceFile())
+      )
     )
     const inherited = !field && !local
-    const common = prop.name === "ref" || prop.name === "className"
-    if (inherited && !common && !bindings?.has(prop.name)) continue
-    const initial = bindings?.get(prop.name)
+    if (
+      inherited &&
+      name !== "ref" &&
+      name !== "className" &&
+      !bindings?.has(name) &&
+      !docs.has(name)
+    ) {
+      continue
+    }
+    const initial = bindings?.get(name)
     const value = initial
       ? defaultText(checker, initial)
       : tagText(prop, "default", checker) ||
         tagText(prop, "defaultValue", checker)
-    const required = !(prop.flags & ts.SymbolFlags.Optional)
+    const required =
+      props.getProperty(name) !== undefined &&
+      !(prop.flags & ts.SymbolFlags.Optional)
+    const description =
+      docs.get(name) ||
+      (inherited && commonDescriptions.get(name)) ||
+      compact(ts.displayPartsToString(prop.getDocumentationComment(checker))) ||
+      tagText(prop, "description", checker) ||
+      ""
+    const note = variantNote(checker, props, name, file)
     rows.push({
-      name: prop.name,
-      type: propType(checker, prop, file),
+      name,
+      type: [
+        ...new Set(members.map((member) => propType(checker, member, file))),
+      ].join(" | "),
       required,
-      description: describe(prop, checker, inherited),
+      description: description && note ? `${description} ${note}` : description,
       ...(!required && value ? { default: value } : {}),
     })
   }
   if (!rows.length) {
-    throw new Error(`No public props for ${file.fileName}.${exportName}`)
+    throw new Error(`No public props for ${file.fileName}.${entry.name}`)
   }
   return rows
 }

@@ -1,6 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
+  "futureFlags": { "watchUsingTaskInputs": true },
   "envMode": "strict",
   "globalEnv": [
     "NODE_ENV",
@@ -26,7 +27,18 @@
     "format:check": { "cache": false, "outputs": [] },
     "format:fix": { "cache": false, "outputs": [] },
     "typecheck": {},
-    "dev": { "cache": false },
+    "dev": { "cache": false, "persistent": true, "dependsOn": ["build:props"] },
+    "build:props": {
+      "cache": false,
+      "inputs": [
+        "registry/magicui/**/*.{ts,tsx}",
+        "components/ui/**/*.{ts,tsx}",
+        "lib/**/*.ts",
+        "content/docs/components/*.mdx",
+        "scripts/*props.*",
+        "tsconfig.json"
+      ]
+    },
     "check": { "cache": false },
     "test": { "cache": false, "outputs": [] },
     "build:registry": {

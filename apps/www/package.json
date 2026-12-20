@@ -6,7 +6,6 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "postinstall": "fumadocs-mdx",
-    "predev": "pnpm build:props",
     "build:props": "tsx scripts/props.mts",
     "dev": "next dev",
     "registry-deps:check": "tsx ./scripts/sync-example-registry-dependencies.mts --check",

@@ -349,7 +349,6 @@ export const mdxComponents = {
   CodeTabs,
   ComponentPreview,
   ComponentSource,
-  PropsTable,
   CodeCollapsibleWrapper,
   ComponentsList,
   Link: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
@@ -373,4 +372,13 @@ export const mdxComponents = {
   Tweet: ({ id, className }: { id: string; className?: string }) => (
     <TweetCard id={id} className={cn("mx-auto", className)} />
   ),
+}
+
+export function getDocComponents(slug: string) {
+  return {
+    ...mdxComponents,
+    PropsTable: ({ name = slug }: { name?: string }) => (
+      <PropsTable name={name} />
+    ),
+  }
 }

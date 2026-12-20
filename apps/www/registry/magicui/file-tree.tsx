@@ -174,6 +174,7 @@ type TreeViewProps = {
   "defaultValue" | "onValueChange" | "type" | "value"
 >
 
+/** @param props.dir - Reading direction of the tree. */
 const Tree = forwardRef<HTMLDivElement, TreeViewProps>(
   (
     {
@@ -327,6 +328,7 @@ type FolderProps = {
   isSelect?: boolean
 } & React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 
+/** @param props.value - Unique identifier for this folder. */
 const Folder = forwardRef<
   HTMLDivElement,
   FolderProps & React.HTMLAttributes<HTMLDivElement>

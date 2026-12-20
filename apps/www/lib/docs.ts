@@ -3,8 +3,8 @@ import catalog from "@/public/component-props.json"
 import { expandPropTables } from "@/lib/prop-reference"
 import { getRegistryItem } from "@/lib/registry"
 
-export const getDocsMarkdown = async (markdown: string) => {
-  const content = expandPropTables(markdown, catalog)
+export const getDocsMarkdown = async (markdown: string, slug: string) => {
+  const content = expandPropTables(markdown, catalog, slug)
   const componentSourceMatches = [
     ...content.matchAll(/<ComponentSource\s+name="([^"]+)"[^>]*>/g),
   ]

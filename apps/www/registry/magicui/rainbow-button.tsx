@@ -45,6 +45,10 @@ interface RainbowButtonProps
   children?: React.ReactNode
 }
 
+/**
+ * @param props.variant - Visual variant of the button.
+ * @param props.size - Size of the button.
+ */
 const RainbowButton = React.forwardRef<HTMLButtonElement, RainbowButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"

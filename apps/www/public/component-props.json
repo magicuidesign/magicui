@@ -717,13 +717,13 @@
       "name": "id",
       "type": "string",
       "required": false,
-      "description": "ID of the tweet to display."
+      "description": "Tweet ID. Provide this or `apiUrl`."
     },
     {
       "name": "apiUrl",
       "type": "string",
       "required": false,
-      "description": "Endpoint used to fetch the tweet."
+      "description": "Endpoint to fetch the tweet. Required when `id` is omitted."
     },
     {
       "name": "className",
@@ -980,6 +980,24 @@
       "type": "React.MouseEventHandler<HTMLButtonElement>",
       "required": false,
       "description": "Called when the element is clicked."
+    },
+    {
+      "name": "variant",
+      "type": "\"link\" | \"outline\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | \"rainbow\" | \"rainbow-outline\" | null",
+      "required": false,
+      "description": "Visual variant of the button."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
+      "required": false,
+      "description": "Size of the button."
+    },
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "required": false,
+      "description": "Render the child element as the button."
     },
     {
       "name": "ref",
@@ -1610,7 +1628,7 @@
       "name": "value",
       "type": "string",
       "required": true,
-      "description": "Identifier of the item."
+      "description": "Unique identifier for this folder."
     },
     {
       "name": "ref",
@@ -1674,7 +1692,7 @@
       "name": "dir",
       "type": "\"ltr\" | \"rtl\"",
       "required": false,
-      "description": "Reading direction."
+      "description": "Reading direction of the tree."
     },
     {
       "name": "children",
@@ -3973,7 +3991,7 @@
       "name": "id",
       "type": "string",
       "required": false,
-      "description": "ID of the tweet to display."
+      "description": "Tweet ID. The server component shows the missing tweet fallback without it."
     },
     {
       "name": "className",

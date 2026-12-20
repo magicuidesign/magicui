@@ -88,6 +88,11 @@ function isOrbMode(props: MagicCardProps): props is MagicCardOrbProps {
   return props.mode === "orb"
 }
 
+/**
+ * @param props.onPointerMove - Called when the pointer moves across the card.
+ * @param props.onPointerEnter - Called when the pointer enters the card.
+ * @param props.onPointerLeave - Called when the pointer leaves the card.
+ */
 export function MagicCard(props: MagicCardProps) {
   const {
     children,

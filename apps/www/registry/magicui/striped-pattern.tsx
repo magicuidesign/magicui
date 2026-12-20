@@ -7,6 +7,10 @@ interface StripedPatternProps extends React.SVGProps<SVGSVGElement> {
   direction?: "left" | "right"
 }
 
+/**
+ * @param props.width - Width of the pattern tile.
+ * @param props.height - Height of the pattern tile.
+ */
 export function StripedPattern({
   direction = "left",
   className,

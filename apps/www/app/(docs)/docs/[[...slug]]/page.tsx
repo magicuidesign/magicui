@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { mdxComponents } from "@/mdx-components"
+import { getDocComponents } from "@/mdx-components"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 import type { BreadcrumbItem } from "fumadocs-core/breadcrumb"
 import { getBreadcrumbItems } from "fumadocs-core/breadcrumb"
@@ -87,6 +87,7 @@ export async function generateMetadata({
 export default async function DocPage({ params }: DocPageProps) {
   const { doc, page } = await getDocFromParams({ params })
   const MDX = doc.body
+  const slug = page.slugs.at(-1) ?? ""
   const content = await doc.getText("raw")
   const configNeighbours = getNeighboursFromConfig(page.url)
   const treeNeighbours = findNeighbour(source.pageTree, page.url)
@@ -233,7 +234,7 @@ export default async function DocPage({ params }: DocPageProps) {
                   </h1>
                   <div className="docs-nav bg-background/80 border-border/50 fixed inset-x-0 bottom-0 isolate z-50 flex items-center gap-2 border-t px-6 py-4 backdrop-blur-sm sm:static sm:z-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-1.5 sm:backdrop-blur-none">
                     <DocsCopyPage
-                      page={await getDocsMarkdown(content)}
+                      page={await getDocsMarkdown(content, slug)}
                       url={absoluteUrl(page.url)}
                     />
                     {neighbours.previous && (
@@ -272,7 +273,7 @@ export default async function DocPage({ params }: DocPageProps) {
               </div>
             </div>
             <div className="w-full flex-1 *:data-[slot=alert]:first:mt-0">
-              <MDX components={mdxComponents} />
+              <MDX components={getDocComponents(slug)} />
             </div>
           </div>
           <div

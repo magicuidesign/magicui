@@ -68,6 +68,7 @@ interface AnimatedSpanProps extends MotionProps {
   startOnView?: boolean
 }
 
+/** @param props.onAnimationComplete - Called when the animation finishes. */
 export const AnimatedSpan = ({
   children,
   delay = 0,

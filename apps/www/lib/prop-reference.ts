@@ -11,24 +11,43 @@ export interface PropInfo {
 export type PropCatalog = Record<string, PropInfo[]>
 
 const parser = remark()
-const tableTag = /^<PropsTable\s+name=["']([\w-]+\.\w+(?:\.\w+)?)["']\s*\/>$/
+const tableTag =
+  /^<PropsTable(?:\s+name=["']([\w-]+\.\w+(?:\.\w+)?)["'])?\s*\/>$/
 
-export function propTableReferences(markdown: string) {
+export function propTableReferences(markdown: string, slug: string) {
   if (!markdown.includes("<PropsTable")) return []
   return parser.parse(markdown).children.flatMap((node) => {
     if (node.type !== "html" || !node.value.startsWith("<PropsTable")) return []
-    const name = tableTag.exec(node.value.trim())?.at(1)
+    const match = tableTag.exec(node.value.trim())
     const start = node.position?.start.offset
     const end = node.position?.end.offset
-    if (!name || start === undefined || end === undefined) {
-      throw new Error(`Invalid PropsTable at line ${node.position?.start.line}`)
+    if (!match || start === undefined || end === undefined) {
+      throw new Error(
+        `Invalid PropsTable in ${slug} at line ${node.position?.start.line}`
+      )
     }
-    return [{ name, start, end }]
+    return [{ name: match[1] ?? slug, start, end }]
   })
 }
 
+export function primaryExport(slug: string, names: string[]) {
+  const normalized = slug.replaceAll("-", "").toLowerCase()
+  const matches = names.filter((name) => name.toLowerCase() === normalized)
+  if (matches.length === 1) return matches[0]
+  if (!matches.length && names.includes("default")) return "default"
+  throw new Error(`Use an explicit PropsTable name for ${slug}.`)
+}
+
+function tableKey(catalog: PropCatalog, name: string) {
+  if (name.includes(".")) return name
+  const exports = Object.keys(catalog)
+    .filter((key) => key.startsWith(`${name}.`))
+    .map((key) => key.slice(name.length + 1))
+  return `${name}.${primaryExport(name, exports)}`
+}
+
 export function getProps(catalog: PropCatalog, name: string) {
-  const rows = catalog[name]
+  const rows = catalog[tableKey(catalog, name)]
   if (!rows?.length) {
     throw new Error(
       `Missing props for ${name}. Run pnpm --filter www build:props.`
@@ -54,10 +73,14 @@ export function propsMarkdown(rows: PropInfo[]) {
   ].join("\n")
 }
 
-export function expandPropTables(markdown: string, catalog: PropCatalog) {
+export function expandPropTables(
+  markdown: string,
+  catalog: PropCatalog,
+  slug: string
+) {
   let output = ""
   let offset = 0
-  for (const { name, start, end } of propTableReferences(markdown)) {
+  for (const { name, start, end } of propTableReferences(markdown, slug)) {
     output +=
       markdown.slice(offset, start) + propsMarkdown(getProps(catalog, name))
     offset = end

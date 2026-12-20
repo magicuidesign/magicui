@@ -116,6 +116,11 @@ export interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<
     ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }
 }
 
+/**
+ * @param props.variant - Visual variant of the button.
+ * @param props.size - Size of the button.
+ * @param props.asChild - Render the child element as the button.
+ */
 export const ConfettiButton = forwardRef<
   HTMLButtonElement,
   ConfettiButtonProps
