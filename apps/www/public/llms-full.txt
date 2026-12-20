@@ -2,7 +2,7 @@
 Title: Android
 Description: A mockup of an Android device.
 
---- file: magicui/android.tsx ---
+--- file: components/ui/android.tsx ---
 import { type SVGProps } from "react"
 
 export interface AndroidProps extends SVGProps<SVGSVGElement> {
@@ -110,8 +110,8 @@ export function Android({
 ===== EXAMPLE: android-demo =====
 Title: Android Demo
 
---- file: example/android-demo.tsx ---
-import { Android } from "@/registry/magicui/android"
+--- file: components/android-demo.tsx ---
+import { Android } from "@/components/ui/android"
 
 export default function AndroidDemo() {
   return (
@@ -125,8 +125,8 @@ export default function AndroidDemo() {
 ===== EXAMPLE: android-demo-2 =====
 Title: Android Demo 2
 
---- file: example/android-demo-2.tsx ---
-import { Android } from "@/registry/magicui/android"
+--- file: components/android-demo-2.tsx ---
+import { Android } from "@/components/ui/android"
 
 export default function AndroidDemo() {
   return (
@@ -143,8 +143,8 @@ export default function AndroidDemo() {
 ===== EXAMPLE: android-demo-3 =====
 Title: Android Demo 3
 
---- file: example/android-demo-3.tsx ---
-import { Android } from "@/registry/magicui/android"
+--- file: components/android-demo-3.tsx ---
+import { Android } from "@/components/ui/android"
 
 export default function AndroidDemo() {
   return (
@@ -163,7 +163,7 @@ export default function AndroidDemo() {
 Title: Animated Beam
 Description: An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
 
---- file: magicui/animated-beam.tsx ---
+--- file: components/ui/animated-beam.tsx ---
 "use client"
 
 import { useEffect, useId, useState, type RefObject } from "react"
@@ -382,16 +382,16 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
 
---- file: example/bento-demo.tsx ---
+--- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
 import { BellIcon, Share2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar } from "@/components/ui/calendar"
-import AnimatedBeamMultipleOutputDemo from "@/registry/example/animated-beam-multiple-outputs"
-import AnimatedListDemo from "@/registry/example/animated-list-demo"
-import { BentoCard, BentoGrid } from "@/registry/magicui/bento-grid"
-import { Marquee } from "@/registry/magicui/marquee"
+import AnimatedBeamMultipleOutputDemo from "@/components/animated-beam-multiple-outputs"
+import AnimatedListDemo from "@/components/animated-list-demo"
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
+import { Marquee } from "@/components/ui/marquee"
 
 const files = [
   {
@@ -505,13 +505,13 @@ export default function BentoDemo() {
 ===== EXAMPLE: animated-beam-demo =====
 Title: Animated Beam Demo
 
---- file: example/animated-beam-demo.tsx ---
+--- file: components/animated-beam-demo.tsx ---
 "use client"
 
 import React, { forwardRef, useRef } from "react"
 
 import { cn } from "@/lib/utils"
-import { AnimatedBeam } from "@/registry/magicui/animated-beam"
+import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const Circle = forwardRef<
   HTMLDivElement,
@@ -1008,13 +1008,13 @@ const Icons = {
 ===== EXAMPLE: animated-beam-unidirectional =====
 Title: Animated Beam Unidirectional
 
---- file: example/animated-beam-unidirectional.tsx ---
+--- file: components/animated-beam-unidirectional.tsx ---
 "use client"
 
 import React, { forwardRef, useRef } from "react"
 
 import { cn } from "@/lib/utils"
-import { AnimatedBeam } from "@/registry/magicui/animated-beam"
+import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const Circle = forwardRef<
   HTMLDivElement,
@@ -1097,13 +1097,13 @@ const Icons = {
 ===== EXAMPLE: animated-beam-bidirectional =====
 Title: Animated Beam Bidirectional
 
---- file: example/animated-beam-bidirectional.tsx ---
+--- file: components/animated-beam-bidirectional.tsx ---
 "use client"
 
 import React, { forwardRef, useRef } from "react"
 
 import { cn } from "@/lib/utils"
-import { AnimatedBeam } from "@/registry/magicui/animated-beam"
+import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const Circle = forwardRef<
   HTMLDivElement,
@@ -1197,13 +1197,13 @@ const Icons = {
 ===== EXAMPLE: animated-beam-multiple-inputs =====
 Title: Animated Beam Multiple Inputs
 
---- file: example/animated-beam-multiple-inputs.tsx ---
+--- file: components/animated-beam-multiple-inputs.tsx ---
 "use client"
 
 import React, { forwardRef, useRef } from "react"
 
 import { cn } from "@/lib/utils"
-import { AnimatedBeam } from "@/registry/magicui/animated-beam"
+import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const Circle = forwardRef<
   HTMLDivElement,
@@ -1710,13 +1710,13 @@ const Icons = {
 ===== EXAMPLE: animated-beam-multiple-outputs =====
 Title: Animated Beam Multiple Outputs
 
---- file: example/animated-beam-multiple-outputs.tsx ---
+--- file: components/animated-beam-multiple-outputs.tsx ---
 "use client"
 
 import React, { forwardRef, useRef } from "react"
 
 import { cn } from "@/lib/utils"
-import { AnimatedBeam } from "@/registry/magicui/animated-beam"
+import { AnimatedBeam } from "@/components/ui/animated-beam"
 
 const Circle = forwardRef<
   HTMLDivElement,
@@ -2232,7 +2232,7 @@ const Icons = {
 Title: Animated Circular Progress Bar
 Description: Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
 
---- file: magicui/animated-circular-progress-bar.tsx ---
+--- file: components/ui/animated-circular-progress-bar.tsx ---
 import { cn } from "@/lib/utils"
 
 interface AnimatedCircularProgressBarProps {
@@ -2346,12 +2346,12 @@ export function AnimatedCircularProgressBar({
 ===== EXAMPLE: animated-circular-progress-bar-demo =====
 Title: Animated Circular Progress Bar Demo
 
---- file: example/animated-circular-progress-bar-demo.tsx ---
+--- file: components/animated-circular-progress-bar-demo.tsx ---
 "use client"
 
 import { useEffect, useState } from "react"
 
-import { AnimatedCircularProgressBar } from "@/registry/magicui/animated-circular-progress-bar"
+import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar"
 
 export default function AnimatedCircularProgressBarDemo() {
   const [value, setValue] = useState(0)
@@ -2383,7 +2383,7 @@ export default function AnimatedCircularProgressBarDemo() {
 Title: Animated Gradient Text
 Description: An animated gradient background which transitions between colors for text.
 
---- file: magicui/animated-gradient-text.tsx ---
+--- file: components/ui/animated-gradient-text.tsx ---
 import { type ComponentPropsWithoutRef } from "react"
 
 import { cn } from "@/lib/utils"
@@ -2426,11 +2426,11 @@ export function AnimatedGradientText({
 ===== EXAMPLE: animated-gradient-text-demo =====
 Title: Animated Gradient Text Demo
 
---- file: example/animated-gradient-text-demo.tsx ---
+--- file: components/animated-gradient-text-demo.tsx ---
 import { ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { AnimatedGradientText } from "@/registry/magicui/animated-gradient-text"
+import { AnimatedGradientText } from "@/components/ui/animated-gradient-text"
 
 export default function AnimatedGradientTextDemo() {
   return (
@@ -2461,8 +2461,8 @@ export default function AnimatedGradientTextDemo() {
 ===== EXAMPLE: animated-gradient-text-demo-2 =====
 Title: Animated Gradient Text Demo 2
 
---- file: example/animated-gradient-text-demo-2.tsx ---
-import { AnimatedGradientText } from "@/registry/magicui/animated-gradient-text"
+--- file: components/animated-gradient-text-demo-2.tsx ---
+import { AnimatedGradientText } from "@/components/ui/animated-gradient-text"
 
 export default function AnimatedGradientTextDemo() {
   return (
@@ -2483,7 +2483,7 @@ export default function AnimatedGradientTextDemo() {
 Title: Animated Grid Pattern
 Description: A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/animated-grid-pattern.tsx ---
+--- file: components/ui/animated-grid-pattern.tsx ---
 "use client"
 
 import {
@@ -2666,9 +2666,9 @@ export function AnimatedGridPattern({
 ===== EXAMPLE: animated-grid-pattern-demo =====
 Title: Animated Grid Pattern Demo
 
---- file: example/animated-grid-pattern-demo.tsx ---
+--- file: components/animated-grid-pattern-demo.tsx ---
 import { cn } from "@/lib/utils"
-import { AnimatedGridPattern } from "@/registry/magicui/animated-grid-pattern"
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern"
 
 export default function AnimatedGridPatternDemo() {
   return (
@@ -2693,7 +2693,7 @@ export default function AnimatedGridPatternDemo() {
 Title: Animated List
 Description: A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.
 
---- file: magicui/animated-list.tsx ---
+--- file: components/ui/animated-list.tsx ---
 "use client"
 
 import React, {
@@ -2778,16 +2778,16 @@ AnimatedList.displayName = "AnimatedList"
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
 
---- file: example/bento-demo.tsx ---
+--- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
 import { BellIcon, Share2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar } from "@/components/ui/calendar"
-import AnimatedBeamMultipleOutputDemo from "@/registry/example/animated-beam-multiple-outputs"
-import AnimatedListDemo from "@/registry/example/animated-list-demo"
-import { BentoCard, BentoGrid } from "@/registry/magicui/bento-grid"
-import { Marquee } from "@/registry/magicui/marquee"
+import AnimatedBeamMultipleOutputDemo from "@/components/animated-beam-multiple-outputs"
+import AnimatedListDemo from "@/components/animated-list-demo"
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
+import { Marquee } from "@/components/ui/marquee"
 
 const files = [
   {
@@ -2901,11 +2901,11 @@ export default function BentoDemo() {
 ===== EXAMPLE: animated-list-demo =====
 Title: Animated List Demo
 
---- file: example/animated-list-demo.tsx ---
+--- file: components/animated-list-demo.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { AnimatedList } from "@/registry/magicui/animated-list"
+import { AnimatedList } from "@/components/ui/animated-list"
 
 interface Item {
   name: string
@@ -3015,7 +3015,7 @@ export default function AnimatedListDemo({
 Title: Animated Shiny Text
 Description: A light glare effect which pans across text making it appear as if it is shimmering.
 
---- file: magicui/animated-shiny-text.tsx ---
+--- file: components/ui/animated-shiny-text.tsx ---
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
@@ -3063,11 +3063,11 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
 ===== EXAMPLE: animated-shiny-text-demo =====
 Title: Animated Shiny Text Demo
 
---- file: example/animated-shiny-text-demo.tsx ---
+--- file: components/animated-shiny-text-demo.tsx ---
 import { ArrowRightIcon } from "@radix-ui/react-icons"
 
 import { cn } from "@/lib/utils"
-import { AnimatedShinyText } from "@/registry/magicui/animated-shiny-text"
+import { AnimatedShinyText } from "@/components/ui/animated-shiny-text"
 
 export default function AnimatedShinyTextDemo() {
   return (
@@ -3092,7 +3092,7 @@ export default function AnimatedShinyTextDemo() {
 Title: Theme Toggler
 Description: Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.
 
---- file: magicui/animated-theme-toggler.tsx ---
+--- file: components/ui/animated-theme-toggler.tsx ---
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
@@ -3466,8 +3466,8 @@ export const AnimatedThemeToggler = ({
 ===== EXAMPLE: animated-theme-toggler-demo =====
 Title: Animated Theme Toggler Demo
 
---- file: example/animated-theme-toggler-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerDemo() {
   return (
@@ -3481,8 +3481,8 @@ export default function AnimatedThemeTogglerDemo() {
 ===== EXAMPLE: animated-theme-toggler-square-demo =====
 Title: Animated Theme Toggler — Square
 
---- file: example/animated-theme-toggler-square-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-square-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerSquareDemo() {
   return (
@@ -3496,8 +3496,8 @@ export default function AnimatedThemeTogglerSquareDemo() {
 ===== EXAMPLE: animated-theme-toggler-diamond-demo =====
 Title: Animated Theme Toggler — Diamond
 
---- file: example/animated-theme-toggler-diamond-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-diamond-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerDiamondDemo() {
   return (
@@ -3511,8 +3511,8 @@ export default function AnimatedThemeTogglerDiamondDemo() {
 ===== EXAMPLE: animated-theme-toggler-rectangle-demo =====
 Title: Animated Theme Toggler — Rectangle
 
---- file: example/animated-theme-toggler-rectangle-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-rectangle-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerRectangleDemo() {
   return (
@@ -3526,8 +3526,8 @@ export default function AnimatedThemeTogglerRectangleDemo() {
 ===== EXAMPLE: animated-theme-toggler-hexagon-demo =====
 Title: Animated Theme Toggler — Hexagon
 
---- file: example/animated-theme-toggler-hexagon-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-hexagon-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerHexagonDemo() {
   return (
@@ -3541,8 +3541,8 @@ export default function AnimatedThemeTogglerHexagonDemo() {
 ===== EXAMPLE: animated-theme-toggler-triangle-demo =====
 Title: Animated Theme Toggler — Triangle
 
---- file: example/animated-theme-toggler-triangle-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-triangle-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerTriangleDemo() {
   return (
@@ -3556,8 +3556,8 @@ export default function AnimatedThemeTogglerTriangleDemo() {
 ===== EXAMPLE: animated-theme-toggler-star-demo =====
 Title: Animated Theme Toggler — Star
 
---- file: example/animated-theme-toggler-star-demo.tsx ---
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+--- file: components/animated-theme-toggler-star-demo.tsx ---
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerStarDemo() {
   return (
@@ -3571,12 +3571,12 @@ export default function AnimatedThemeTogglerStarDemo() {
 ===== EXAMPLE: animated-theme-toggler-next-themes-demo =====
 Title: Animated Theme Toggler — next-themes
 
---- file: example/animated-theme-toggler-next-themes-demo.tsx ---
+--- file: components/animated-theme-toggler-next-themes-demo.tsx ---
 "use client"
 
 import { useTheme } from "next-themes"
 
-import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 export default function AnimatedThemeTogglerNextThemesDemo() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -3597,7 +3597,7 @@ export default function AnimatedThemeTogglerNextThemesDemo() {
 Title: Aurora Text
 Description: A beautiful aurora text effect
 
---- file: magicui/aurora-text.tsx ---
+--- file: components/ui/aurora-text.tsx ---
 "use client"
 
 import React, { memo } from "react"
@@ -3646,8 +3646,8 @@ AuroraText.displayName = "AuroraText"
 ===== EXAMPLE: aurora-text-demo =====
 Title: Aurora Text Demo
 
---- file: example/aurora-text-demo.tsx ---
-import { AuroraText } from "@/registry/magicui/aurora-text"
+--- file: components/aurora-text-demo.tsx ---
+import { AuroraText } from "@/components/ui/aurora-text"
 
 export default function AuroraTextDemo() {
   return (
@@ -3663,7 +3663,7 @@ export default function AuroraTextDemo() {
 Title: Avatar Circles
 Description: Overlapping circles of avatars.
 
---- file: magicui/avatar-circles.tsx ---
+--- file: components/ui/avatar-circles.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -3716,7 +3716,7 @@ export const AvatarCircles = ({
 ===== EXAMPLE: magic-card-demo-2 =====
 Title: Magic Card Demo 2
 
---- file: example/magic-card-demo2.tsx ---
+--- file: components/magic-card-demo2.tsx ---
 "use client"
 
 import { useEffect, useState } from "react"
@@ -3732,8 +3732,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { AvatarCircles } from "@/registry/magicui/avatar-circles"
-import { MagicCard } from "@/registry/magicui/magic-card"
+import { AvatarCircles } from "@/components/ui/avatar-circles"
+import { MagicCard } from "@/components/ui/magic-card"
 
 export default function MagicCardDemo() {
   const { theme, systemTheme } = useTheme()
@@ -3814,8 +3814,8 @@ export default function MagicCardDemo() {
 ===== EXAMPLE: avatar-circles-demo =====
 Title: Avatar Circles Demo
 
---- file: example/avatar-circles-demo.tsx ---
-import { AvatarCircles } from "@/registry/magicui/avatar-circles"
+--- file: components/avatar-circles-demo.tsx ---
+import { AvatarCircles } from "@/components/ui/avatar-circles"
 
 const avatars = [
   {
@@ -3854,7 +3854,7 @@ export default function AvatarCirclesDemo() {
 Title: Backlight
 Description: A backlight glow effect for videos, images, and SVGs.
 
---- file: magicui/backlight.tsx ---
+--- file: components/ui/backlight.tsx ---
 import { useId, type ReactElement } from "react"
 
 type BacklightProps = {
@@ -3893,8 +3893,8 @@ export function Backlight({ blur = 20, children, className }: BacklightProps) {
 ===== EXAMPLE: backlight-video-demo =====
 Title: backlight-video-demo
 
---- file: example/backlight-video-demo.tsx ---
-import { Backlight } from "@/registry/magicui/backlight"
+--- file: components/backlight-video-demo.tsx ---
+import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightVideoDemo() {
   return (
@@ -3915,8 +3915,8 @@ export default function BacklightVideoDemo() {
 ===== EXAMPLE: backlight-image-demo =====
 Title: backlight-image-demo
 
---- file: example/backlight-image-demo.tsx ---
-import { Backlight } from "@/registry/magicui/backlight"
+--- file: components/backlight-image-demo.tsx ---
+import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightImageDemo() {
   return (
@@ -3936,8 +3936,8 @@ export default function BacklightImageDemo() {
 ===== EXAMPLE: backlight-svg-demo =====
 Title: backlight-svg-demo
 
---- file: example/backlight-svg-demo.tsx ---
-import { Backlight } from "@/registry/magicui/backlight"
+--- file: components/backlight-svg-demo.tsx ---
+import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightSVGDemo() {
   return (
@@ -4034,7 +4034,7 @@ export default function BacklightSVGDemo() {
 Title: Bento Grid
 Description: Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
 
---- file: magicui/bento-grid.tsx ---
+--- file: components/ui/bento-grid.tsx ---
 import { type ComponentPropsWithoutRef, type ReactNode } from "react"
 import { ArrowRightIcon } from "@radix-ui/react-icons"
 
@@ -4136,16 +4136,16 @@ export { BentoCard, BentoGrid }
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
 
---- file: example/bento-demo.tsx ---
+--- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
 import { BellIcon, Share2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar } from "@/components/ui/calendar"
-import AnimatedBeamMultipleOutputDemo from "@/registry/example/animated-beam-multiple-outputs"
-import AnimatedListDemo from "@/registry/example/animated-list-demo"
-import { BentoCard, BentoGrid } from "@/registry/magicui/bento-grid"
-import { Marquee } from "@/registry/magicui/marquee"
+import AnimatedBeamMultipleOutputDemo from "@/components/animated-beam-multiple-outputs"
+import AnimatedListDemo from "@/components/animated-list-demo"
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
+import { Marquee } from "@/components/ui/marquee"
 
 const files = [
   {
@@ -4259,7 +4259,7 @@ export default function BentoDemo() {
 ===== EXAMPLE: bento-demo-vertical =====
 Title: Bento Vertical Demo
 
---- file: example/bento-demo-vertical.tsx ---
+--- file: components/bento-demo-vertical.tsx ---
 import {
   BellIcon,
   CalendarIcon,
@@ -4268,7 +4268,7 @@ import {
   InputIcon,
 } from "@radix-ui/react-icons"
 
-import { BentoCard, BentoGrid } from "@/registry/magicui/bento-grid"
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
 
 const features = [
   {
@@ -4345,7 +4345,7 @@ export default function BentoDemo() {
 Title: Blur Fade
 Description: Blur fade in and out animation. Used to smoothly fade in and out content.
 
---- file: magicui/blur-fade.tsx ---
+--- file: components/ui/blur-fade.tsx ---
 "use client"
 
 import { useRef } from "react"
@@ -4445,8 +4445,8 @@ export function BlurFade({
 ===== EXAMPLE: blur-fade-demo =====
 Title: Blur Fade Demo
 
---- file: example/blur-fade-demo.tsx ---
-import { BlurFade } from "@/registry/magicui/blur-fade"
+--- file: components/blur-fade-demo.tsx ---
+import { BlurFade } from "@/components/ui/blur-fade"
 
 const images = Array.from({ length: 9 }, (_, i) => {
   const isLandscape = i % 2 === 0
@@ -4477,8 +4477,8 @@ export default function BlurFadeDemo() {
 ===== EXAMPLE: blur-fade-text-demo =====
 Title: Blur Fade Text Demo
 
---- file: example/blur-fade-text-demo.tsx ---
-import { BlurFade } from "@/registry/magicui/blur-fade"
+--- file: components/blur-fade-text-demo.tsx ---
+import { BlurFade } from "@/components/ui/blur-fade"
 
 export default function BlurFadeTextDemo() {
   return (
@@ -4503,7 +4503,7 @@ export default function BlurFadeTextDemo() {
 Title: Border Beam
 Description: An animated beam of light which travels along the border of its container.
 
---- file: magicui/border-beam.tsx ---
+--- file: components/ui/border-beam.tsx ---
 "use client"
 
 import { motion, type MotionStyle, type Transition } from "motion/react"
@@ -4616,7 +4616,7 @@ export const BorderBeam = ({
 ===== EXAMPLE: border-beam-demo =====
 Title: Border Beam Demo
 
---- file: example/border-beam-demo.tsx ---
+--- file: components/border-beam-demo.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -4628,7 +4628,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { BorderBeam } from "@/registry/magicui/border-beam"
+import { BorderBeam } from "@/components/ui/border-beam"
 
 export default function Component() {
   return (
@@ -4670,7 +4670,7 @@ export default function Component() {
 ===== EXAMPLE: border-beam-demo-2 =====
 Title: Border Beam Demo
 
---- file: example/border-beam-demo-2.tsx ---
+--- file: components/border-beam-demo-2.tsx ---
 import { Play, SkipBack, SkipForward } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -4682,7 +4682,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { BorderBeam } from "@/registry/magicui/border-beam"
+import { BorderBeam } from "@/components/ui/border-beam"
 
 export default function MusicPlayer() {
   return (
@@ -4734,7 +4734,7 @@ export default function MusicPlayer() {
 ===== EXAMPLE: border-beam-demo-3 =====
 Title: Border Beam Demo 3
 
---- file: example/border-beam-demo-3.tsx ---
+--- file: components/border-beam-demo-3.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -4746,7 +4746,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { BorderBeam } from "@/registry/magicui/border-beam"
+import { BorderBeam } from "@/components/ui/border-beam"
 
 export default function LoginForm() {
   return (
@@ -4793,9 +4793,9 @@ export default function LoginForm() {
 ===== EXAMPLE: border-beam-demo-4 =====
 Title: Border Beam Demo 4
 
---- file: example/border-beam-demo-4.tsx ---
+--- file: components/border-beam-demo-4.tsx ---
 import { Button } from "@/components/ui/button"
-import { BorderBeam } from "@/registry/magicui/border-beam"
+import { BorderBeam } from "@/components/ui/border-beam"
 
 export default function Component() {
   return (
@@ -4821,7 +4821,7 @@ export default function Component() {
 Title: Client Tweet Card
 Description: A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.
 
---- file: magicui/client-tweet-card.tsx ---
+--- file: components/ui/client-tweet-card.tsx ---
 "use client"
 
 import { useTweet, type TweetProps } from "react-tweet"
@@ -4831,7 +4831,7 @@ import {
   TweetNotFound,
   TweetSkeleton,
   type TweetLogo,
-} from "@/registry/magicui/tweet-card"
+} from "@/components/ui/tweet-card"
 
 export const ClientTweetCard = ({
   id,
@@ -4857,8 +4857,8 @@ export const ClientTweetCard = ({
 ===== EXAMPLE: tweet-card-demo =====
 Title: Tweet Card Demo
 
---- file: example/tweet-card-demo.tsx ---
-import { ClientTweetCard } from "@/registry/magicui/client-tweet-card"
+--- file: components/tweet-card-demo.tsx ---
+import { ClientTweetCard } from "@/components/ui/client-tweet-card"
 
 /**
  * <TweetCard /> (Server Side Only)
@@ -4872,8 +4872,8 @@ export default function TweetDemo() {
 ===== EXAMPLE: tweet-card-images =====
 Title: Tweet Card Images
 
---- file: example/tweet-card-images.tsx ---
-import { ClientTweetCard } from "@/registry/magicui/client-tweet-card"
+--- file: components/tweet-card-images.tsx ---
+import { ClientTweetCard } from "@/components/ui/client-tweet-card"
 
 export default function TweetImages() {
   return <ClientTweetCard id="1678577280489234432" className="shadow-2xl" />
@@ -4883,8 +4883,8 @@ export default function TweetImages() {
 ===== EXAMPLE: tweet-card-meta-preview =====
 Title: Tweet Card Meta Preview
 
---- file: example/tweet-card-meta-preview.tsx ---
-import { ClientTweetCard } from "@/registry/magicui/client-tweet-card"
+--- file: components/tweet-card-meta-preview.tsx ---
+import { ClientTweetCard } from "@/components/ui/client-tweet-card"
 
 export default function TweetMetaPreview() {
   return <ClientTweetCard id="1675849118445436929" className="shadow-2xl" />
@@ -4896,7 +4896,7 @@ export default function TweetMetaPreview() {
 Title: Code Comparison
 Description: A component which compares two code snippets.
 
---- file: magicui/code-comparison.tsx ---
+--- file: components/ui/code-comparison.tsx ---
 "use client"
 
 import { useEffect, useState } from "react"
@@ -5046,8 +5046,8 @@ export function CodeComparison({
 ===== EXAMPLE: code-comparison-demo =====
 Title: Code Comparison Demo
 
---- file: example/code-comparison-demo.tsx ---
-import { CodeComparison } from "@/registry/magicui/code-comparison"
+--- file: components/code-comparison-demo.tsx ---
+import { CodeComparison } from "@/components/ui/code-comparison"
 
 const beforeCode = `import { NextRequest } from 'next/server';
 
@@ -5122,7 +5122,7 @@ export default function CodeComparisonDemo() {
 Title: Comic Text
 Description: Comic text animation
 
---- file: magicui/comic-text.tsx ---
+--- file: components/ui/comic-text.tsx ---
 "use client"
 
 import { type CSSProperties } from "react"
@@ -5189,8 +5189,8 @@ export function ComicText({
 ===== EXAMPLE: comic-text-demo =====
 Title: Comic Text Demo
 
---- file: example/comic-text-demo.tsx ---
-import { ComicText } from "@/registry/magicui/comic-text"
+--- file: components/comic-text-demo.tsx ---
+import { ComicText } from "@/components/ui/comic-text"
 
 export default function ComicTextDemo() {
   return (
@@ -5206,7 +5206,7 @@ export default function ComicTextDemo() {
 Title: Confetti
 Description: Confetti animations are best used to delight your users when something special happens
 
---- file: magicui/confetti.tsx ---
+--- file: components/ui/confetti.tsx ---
 "use client"
 
 import type { ReactNode } from "react"
@@ -5360,12 +5360,12 @@ ConfettiButton.displayName = "ConfettiButton"
 ===== EXAMPLE: confetti-demo =====
 Title: Confetti Demo
 
---- file: example/confetti-demo.tsx ---
+--- file: components/confetti-demo.tsx ---
 "use client"
 
 import { useRef } from "react"
 
-import { Confetti, type ConfettiRef } from "@/registry/magicui/confetti"
+import { Confetti, type ConfettiRef } from "@/components/ui/confetti"
 
 export default function ConfettiDemo() {
   const confettiRef = useRef<ConfettiRef>(null)
@@ -5391,8 +5391,8 @@ export default function ConfettiDemo() {
 ===== EXAMPLE: confetti-basic-cannon =====
 Title: Confetti Basic Cannon
 
---- file: example/confetti-basic-cannon.tsx ---
-import { ConfettiButton } from "@/registry/magicui/confetti"
+--- file: components/confetti-basic-cannon.tsx ---
+import { ConfettiButton } from "@/components/ui/confetti"
 
 export default function ConfettiButtonDemo() {
   return (
@@ -5406,8 +5406,8 @@ export default function ConfettiButtonDemo() {
 ===== EXAMPLE: confetti-random-direction =====
 Title: Confetti Random Direction
 
---- file: example/confetti-random-direction.tsx ---
-import { ConfettiButton } from "@/registry/magicui/confetti"
+--- file: components/confetti-random-direction.tsx ---
+import { ConfettiButton } from "@/components/ui/confetti"
 
 export default function ConfettiButtonDemo() {
   return (
@@ -5429,7 +5429,7 @@ export default function ConfettiButtonDemo() {
 ===== EXAMPLE: confetti-fireworks =====
 Title: Confetti Fireworks
 
---- file: example/confetti-fireworks.tsx ---
+--- file: components/confetti-fireworks.tsx ---
 "use client"
 
 import confetti from "canvas-confetti"
@@ -5477,7 +5477,7 @@ export default function ConfettiFireworks() {
 ===== EXAMPLE: confetti-stars =====
 Title: Confetti Stars
 
---- file: example/confetti-stars.tsx ---
+--- file: components/confetti-stars.tsx ---
 "use client"
 
 import confetti from "canvas-confetti"
@@ -5527,7 +5527,7 @@ export default function ConfettiStars() {
 ===== EXAMPLE: confetti-side-cannons =====
 Title: Confetti Side Cannons
 
---- file: example/confetti-side-cannons.tsx ---
+--- file: components/confetti-side-cannons.tsx ---
 "use client"
 
 import confetti from "canvas-confetti"
@@ -5576,7 +5576,7 @@ export default function ConfettiSideCannons() {
 ===== EXAMPLE: confetti-custom-shapes =====
 Title: Confetti Custom Shapes
 
---- file: example/confetti-custom-shapes.tsx ---
+--- file: components/confetti-custom-shapes.tsx ---
 "use client"
 
 import confetti from "canvas-confetti"
@@ -5644,7 +5644,7 @@ export default function ConfettiCustomShapes() {
 ===== EXAMPLE: confetti-emoji =====
 Title: Confetti Emoji
 
---- file: example/confetti-emoji.tsx ---
+--- file: components/confetti-emoji.tsx ---
 "use client"
 
 import confetti from "canvas-confetti"
@@ -5703,7 +5703,7 @@ export default function ConfettiEmoji() {
 Title: Cool Mode
 Description: Cool mode effect for buttons, links, and other DOMs
 
---- file: magicui/cool-mode.tsx ---
+--- file: components/ui/cool-mode.tsx ---
 "use client"
 
 import React, { useEffect, useRef, type ReactNode } from "react"
@@ -6007,9 +6007,9 @@ export const CoolMode: React.FC<CoolModeProps> = ({ children, options }) => {
 ===== EXAMPLE: cool-mode-demo =====
 Title: Cool Mode Demo
 
---- file: example/cool-mode-demo.tsx ---
+--- file: components/cool-mode-demo.tsx ---
 import { Button } from "@/components/ui/button"
-import { CoolMode } from "@/registry/magicui/cool-mode"
+import { CoolMode } from "@/components/ui/cool-mode"
 
 export default function CoolModeDemo() {
   return (
@@ -6025,9 +6025,9 @@ export default function CoolModeDemo() {
 ===== EXAMPLE: cool-mode-custom =====
 Title: Cool Mode Custom
 
---- file: example/cool-mode-custom.tsx ---
+--- file: components/cool-mode-custom.tsx ---
 import { Button } from "@/components/ui/button"
-import { CoolMode } from "@/registry/magicui/cool-mode"
+import { CoolMode } from "@/components/ui/cool-mode"
 
 export default function CoolModeCustom() {
   return (
@@ -6049,7 +6049,7 @@ export default function CoolModeCustom() {
 Title: Dia Text Reveal
 Description: A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.
 
---- file: magicui/dia-text-reveal.tsx ---
+--- file: components/ui/dia-text-reveal.tsx ---
 "use client"
 
 import { useEffect, useRef, useState } from "react"
@@ -6304,8 +6304,8 @@ export function DiaTextReveal({
 ===== EXAMPLE: dia-text-reveal-demo =====
 Title: Dia Text Reveal Demo
 
---- file: example/dia-text-reveal-demo.tsx ---
-import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal"
+--- file: components/dia-text-reveal-demo.tsx ---
+import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
 
 export default function DiaTextRevealDemo() {
   return (
@@ -6323,8 +6323,8 @@ export default function DiaTextRevealDemo() {
 ===== EXAMPLE: dia-text-reveal-demo-2 =====
 Title: Dia Text Reveal Demo 2
 
---- file: example/dia-text-reveal-demo-2.tsx ---
-import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal"
+--- file: components/dia-text-reveal-demo-2.tsx ---
+import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
 
 export default function DiaTextRevealDemo2() {
   return (
@@ -6342,8 +6342,8 @@ export default function DiaTextRevealDemo2() {
 ===== EXAMPLE: dia-text-reveal-demo-3 =====
 Title: Dia Text Reveal Demo 3
 
---- file: example/dia-text-reveal-demo-3.tsx ---
-import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal"
+--- file: components/dia-text-reveal-demo-3.tsx ---
+import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
 
 export default function DiaTextRevealDemo3() {
   return (
@@ -6364,8 +6364,8 @@ export default function DiaTextRevealDemo3() {
 ===== EXAMPLE: dia-text-reveal-demo-4 =====
 Title: Dia Text Reveal Demo 4
 
---- file: example/dia-text-reveal-demo-4.tsx ---
-import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal"
+--- file: components/dia-text-reveal-demo-4.tsx ---
+import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
 
 export default function DiaTextRevealDemo4() {
   return (
@@ -6387,7 +6387,7 @@ export default function DiaTextRevealDemo4() {
 Title: Dither
 Description: An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.
 
---- file: magicui/dither.tsx ---
+--- file: components/ui/dither.tsx ---
 "use client"
 
 import {
@@ -8290,8 +8290,8 @@ export function Dither({
 ===== EXAMPLE: dither-demo =====
 Title: Dither Demo
 
---- file: example/dither-demo.tsx ---
-import { Dither } from "@/registry/magicui/dither"
+--- file: components/dither-demo.tsx ---
+import { Dither } from "@/components/ui/dither"
 
 export default function DitherDemo() {
   return (
@@ -8333,9 +8333,9 @@ export default function DitherDemo() {
 ===== EXAMPLE: dither-card-demo =====
 Title: Dither Card Demo
 
---- file: example/dither-card-demo.tsx ---
+--- file: components/dither-card-demo.tsx ---
 import { cn } from "@/lib/utils"
-import { Dither } from "@/registry/magicui/dither"
+import { Dither } from "@/components/ui/dither"
 
 const cards = [
   {
@@ -8391,8 +8391,8 @@ export default function DitherCardDemo() {
 ===== EXAMPLE: dither-text-demo =====
 Title: Dither Text Demo
 
---- file: example/dither-text-demo.tsx ---
-import { Dither } from "@/registry/magicui/dither"
+--- file: components/dither-text-demo.tsx ---
+import { Dither } from "@/components/ui/dither"
 
 export default function DitherTextDemo() {
   return (
@@ -8421,8 +8421,8 @@ export default function DitherTextDemo() {
 ===== EXAMPLE: dither-image-demo =====
 Title: Dither Image Demo
 
---- file: example/dither-image-demo.tsx ---
-import { Dither } from "@/registry/magicui/dither"
+--- file: components/dither-image-demo.tsx ---
+import { Dither } from "@/components/ui/dither"
 
 export default function DitherImageDemo() {
   return (
@@ -8441,13 +8441,13 @@ export default function DitherImageDemo() {
 ===== EXAMPLE: dither-pointer-demo =====
 Title: Dither Pointer Demo
 
---- file: example/dither-pointer-demo.tsx ---
+--- file: components/dither-pointer-demo.tsx ---
 "use client"
 
 import { useState } from "react"
 
 import { cn } from "@/lib/utils"
-import { Dither } from "@/registry/magicui/dither"
+import { Dither } from "@/components/ui/dither"
 
 export default function DitherPointerDemo() {
   const [interactive, setInteractive] = useState(true)
@@ -8483,10 +8483,10 @@ export default function DitherPointerDemo() {
 ===== EXAMPLE: dither-patterns-demo =====
 Title: Dither Patterns Demo
 
---- file: example/dither-patterns-demo.tsx ---
+--- file: components/dither-patterns-demo.tsx ---
 "use client"
 
-import { Dither, DITHER_PATTERNS } from "@/registry/magicui/dither"
+import { Dither, DITHER_PATTERNS } from "@/components/ui/dither"
 
 export default function DitherPatternsDemo() {
   return (
@@ -8510,8 +8510,8 @@ export default function DitherPatternsDemo() {
 ===== EXAMPLE: dither-shader-demo =====
 Title: Dither Shader Demo
 
---- file: example/dither-shader-demo.tsx ---
-import { Dither } from "@/registry/magicui/dither"
+--- file: components/dither-shader-demo.tsx ---
+import { Dither } from "@/components/ui/dither"
 
 const ribbons = `
 float field(vec2 uv, float t) {
@@ -8535,7 +8535,7 @@ export default function DitherShaderDemo() {
 Title: Dock
 Description: An implementation of the MacOS dock using react + tailwindcss + motion
 
---- file: magicui/dock.tsx ---
+--- file: components/ui/dock.tsx ---
 "use client"
 
 import React, { useRef, type PropsWithChildren } from "react"
@@ -8696,7 +8696,7 @@ export { Dock, DockIcon, dockVariants }
 ===== EXAMPLE: dock-demo =====
 Title: Dock Demo
 
---- file: example/dock-demo.tsx ---
+--- file: components/dock-demo.tsx ---
 "use client"
 
 import React from "react"
@@ -8712,7 +8712,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { Dock, DockIcon } from "@/registry/magicui/dock"
+import { Dock, DockIcon } from "@/components/ui/dock"
 
 export type IconProps = React.HTMLAttributes<SVGElement>
 
@@ -8852,12 +8852,12 @@ export default function DockDemo() {
 ===== EXAMPLE: dock-demo-2 =====
 Title: Dock Demo 2
 
---- file: example/dock-demo-2.tsx ---
+--- file: components/dock-demo-2.tsx ---
 "use client"
 
 import React from "react"
 
-import { Dock, DockIcon } from "@/registry/magicui/dock"
+import { Dock, DockIcon } from "@/components/ui/dock"
 
 export type IconProps = React.HTMLAttributes<SVGElement>
 
@@ -8999,12 +8999,12 @@ const Icons = {
 ===== EXAMPLE: dock-demo-3 =====
 Title: Dock Demo 3
 
---- file: example/dock-demo-3.tsx ---
+--- file: components/dock-demo-3.tsx ---
 "use client"
 
 import React from "react"
 
-import { Dock, DockIcon } from "@/registry/magicui/dock"
+import { Dock, DockIcon } from "@/components/ui/dock"
 
 export type IconProps = React.HTMLAttributes<SVGElement>
 
@@ -9148,7 +9148,7 @@ const Icons = {
 Title: Dot Pattern
 Description: A background dot pattern made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/dot-pattern.tsx ---
+--- file: components/ui/dot-pattern.tsx ---
 "use client"
 
 import React, { useEffect, useId, useRef, useState } from "react"
@@ -9344,11 +9344,11 @@ export function DotPattern({
 ===== EXAMPLE: dot-pattern-demo =====
 Title: Dot Pattern Demo
 
---- file: example/dot-pattern-demo.tsx ---
+--- file: components/dot-pattern-demo.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { DotPattern } from "@/registry/magicui/dot-pattern"
+import { DotPattern } from "@/components/ui/dot-pattern"
 
 export default function DotPatternDemo() {
   return (
@@ -9366,11 +9366,11 @@ export default function DotPatternDemo() {
 ===== EXAMPLE: dot-pattern-linear-gradient =====
 Title: Dot Pattern Linear Gradient
 
---- file: example/dot-pattern-linear-gradient.tsx ---
+--- file: components/dot-pattern-linear-gradient.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { DotPattern } from "@/registry/magicui/dot-pattern"
+import { DotPattern } from "@/components/ui/dot-pattern"
 
 export default function DotPatternLinearGradient() {
   return (
@@ -9393,11 +9393,11 @@ export default function DotPatternLinearGradient() {
 ===== EXAMPLE: dot-pattern-with-glow-effect =====
 Title: Dot Pattern with glow effect
 
---- file: example/dot-pattern-with-glow-effect.tsx ---
+--- file: components/dot-pattern-with-glow-effect.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { DotPattern } from "@/registry/magicui/dot-pattern"
+import { DotPattern } from "@/components/ui/dot-pattern"
 
 export default function DotPatternWithGlowEffectDemo() {
   return (
@@ -9418,7 +9418,7 @@ export default function DotPatternWithGlowEffectDemo() {
 Title: Dotted Map
 Description: A component with a dotted map.
 
---- file: magicui/dotted-map.tsx ---
+--- file: components/ui/dotted-map.tsx ---
 import * as React from "react"
 import { createMap } from "svg-dotted-map"
 
@@ -9611,12 +9611,12 @@ export function DottedMap<M extends Marker = Marker>({
 ===== EXAMPLE: dotted-map-demo =====
 Title: Dotted Map Demo
 
---- file: example/dotted-map-demo.tsx ---
+--- file: components/dotted-map-demo.tsx ---
 import * as React from "react"
 import type { TCountryCode } from "countries-list"
 
-import { DottedMap } from "@/registry/magicui/dotted-map"
-import type { Marker } from "@/registry/magicui/dotted-map"
+import { DottedMap } from "@/components/ui/dotted-map"
+import type { Marker } from "@/components/ui/dotted-map"
 
 type CountryCode = Lowercase<TCountryCode>
 
@@ -9706,8 +9706,8 @@ export default function Component() {
 ===== EXAMPLE: dotted-map-demo-2 =====
 Title: Dotted Map Demo 2
 
---- file: example/dotted-map-demo-2.tsx ---
-import { DottedMap } from "@/registry/magicui/dotted-map"
+--- file: components/dotted-map-demo-2.tsx ---
+import { DottedMap } from "@/components/ui/dotted-map"
 
 export default function Component() {
   return (
@@ -9721,9 +9721,9 @@ export default function Component() {
 ===== EXAMPLE: dotted-map-demo-3 =====
 Title: Dotted Map Demo 3
 
---- file: example/dotted-map-demo-3.tsx ---
-import { DottedMap } from "@/registry/magicui/dotted-map"
-import type { Marker } from "@/registry/magicui/dotted-map"
+--- file: components/dotted-map-demo-3.tsx ---
+import { DottedMap } from "@/components/ui/dotted-map"
+import type { Marker } from "@/components/ui/dotted-map"
 
 const markers: Marker[] = [
   {
@@ -9754,7 +9754,7 @@ export default function Component() {
 Title: File Tree
 Description: A component used to showcase the folder and file structure of a directory.
 
---- file: magicui/file-tree.tsx ---
+--- file: components/ui/file-tree.tsx ---
 "use client"
 
 import React, {
@@ -10261,9 +10261,9 @@ export type { TreeSortMode }
 ===== EXAMPLE: file-tree-demo =====
 Title: File Tree Demo
 
---- file: example/file-tree-demo.tsx ---
-import { Tree } from "@/registry/magicui/file-tree"
-import type { TreeViewElement } from "@/registry/magicui/file-tree"
+--- file: components/file-tree-demo.tsx ---
+import { Tree } from "@/components/ui/file-tree"
+import type { TreeViewElement } from "@/components/ui/file-tree"
 
 export default function FileTreeDemo() {
   return (
@@ -10357,7 +10357,7 @@ const ELEMENTS: TreeViewElement[] = [
 Title: Flickering Grid
 Description: A flickering grid background made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/flickering-grid.tsx ---
+--- file: components/ui/flickering-grid.tsx ---
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
@@ -10561,8 +10561,8 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 ===== EXAMPLE: flickering-grid-demo =====
 Title: Flickering Grid Demo
 
---- file: example/flickering-grid-demo.tsx ---
-import { FlickeringGrid } from "@/registry/magicui/flickering-grid"
+--- file: components/flickering-grid-demo.tsx ---
+import { FlickeringGrid } from "@/components/ui/flickering-grid"
 
 export default function FlickeringGridDemo() {
   return (
@@ -10585,8 +10585,8 @@ export default function FlickeringGridDemo() {
 ===== EXAMPLE: flickering-grid-rounded-demo =====
 Title: Flickering Grid Rounded Demo
 
---- file: example/flickering-grid-rounded-demo.tsx ---
-import { FlickeringGrid } from "@/registry/magicui/flickering-grid"
+--- file: components/flickering-grid-rounded-demo.tsx ---
+import { FlickeringGrid } from "@/components/ui/flickering-grid"
 
 export default function FlickeringGridRoundedDemo() {
   return (
@@ -10611,7 +10611,7 @@ export default function FlickeringGridRoundedDemo() {
 Title: Floating 3D Particles
 Description: A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.
 
---- file: magicui/floating-3d-particles.tsx ---
+--- file: components/ui/floating-3d-particles.tsx ---
 "use client"
 
 import * as React from "react"
@@ -10964,13 +10964,13 @@ export function Floating3DParticles({
 ===== EXAMPLE: floating-3d-particles-demo =====
 Title: Floating 3D Particles Demo
 
---- file: example/floating-3d-particles-demo.tsx ---
+--- file: components/floating-3d-particles-demo.tsx ---
 "use client"
 
 import { ArrowRight } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import { Floating3DParticles } from "@/registry/magicui/floating-3d-particles"
+import { Floating3DParticles } from "@/components/ui/floating-3d-particles"
 
 export default function Component() {
   const { resolvedTheme } = useTheme()
@@ -11004,12 +11004,12 @@ export default function Component() {
 ===== EXAMPLE: floating-3d-particles-demo-2 =====
 Title: Floating 3D Particles Demo 2
 
---- file: example/floating-3d-particles-demo-2.tsx ---
+--- file: components/floating-3d-particles-demo-2.tsx ---
 "use client"
 
 import { useTheme } from "next-themes"
 
-import { Floating3DParticles } from "@/registry/magicui/floating-3d-particles"
+import { Floating3DParticles } from "@/components/ui/floating-3d-particles"
 
 export default function Component() {
   const { resolvedTheme } = useTheme()
@@ -11033,7 +11033,7 @@ export default function Component() {
 Title: Glare Hover
 Description: A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).
 
---- file: magicui/glare-hover.tsx ---
+--- file: components/ui/glare-hover.tsx ---
 import type { ComponentProps, CSSProperties } from "react"
 import { useMemo } from "react"
 
@@ -11192,7 +11192,7 @@ export { GlareHover }
 ===== EXAMPLE: glare-hover-demo =====
 Title: Glare Hover Demo
 
---- file: example/glare-hover-demo.tsx ---
+--- file: components/glare-hover-demo.tsx ---
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -11203,7 +11203,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { GlareHover } from "@/registry/magicui/glare-hover"
+import { GlareHover } from "@/components/ui/glare-hover"
 
 export default function PricingCard() {
   return (
@@ -11264,7 +11264,7 @@ export default function PricingCard() {
 ===== EXAMPLE: glare-hover-demo-cta =====
 Title: Glare Hover Demo — CTA
 
---- file: example/glare-hover-demo-cta.tsx ---
+--- file: components/glare-hover-demo-cta.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -11273,7 +11273,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { GlareHover } from "@/registry/magicui/glare-hover"
+import { GlareHover } from "@/components/ui/glare-hover"
 
 export default function Cta() {
   return (
@@ -11303,11 +11303,11 @@ export default function Cta() {
 ===== EXAMPLE: glare-hover-demo-alert =====
 Title: Glare Hover Demo — Alerts
 
---- file: example/glare-hover-demo-alert.tsx ---
+--- file: components/glare-hover-demo-alert.tsx ---
 import { CheckCircleIcon, InfoIcon, TriangleAlertIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { GlareHover } from "@/registry/magicui/glare-hover"
+import { GlareHover } from "@/components/ui/glare-hover"
 
 export default function Alerts() {
   return (
@@ -11363,7 +11363,7 @@ export default function Alerts() {
 Title: Globe
 Description: An autorotating, interactive, and highly performant globe made using WebGL.
 
---- file: magicui/globe.tsx ---
+--- file: components/ui/globe.tsx ---
 "use client"
 
 import { useEffect, useRef } from "react"
@@ -11497,8 +11497,8 @@ export function Globe({
 ===== EXAMPLE: globe-demo =====
 Title: Globe Demo
 
---- file: example/globe-demo.tsx ---
-import { Globe } from "@/registry/magicui/globe"
+--- file: components/globe-demo.tsx ---
+import { Globe } from "@/components/ui/globe"
 
 export default function GlobeDemo() {
   return (
@@ -11518,7 +11518,7 @@ export default function GlobeDemo() {
 Title: Glyph Matrix
 Description: An animated grid of subtly shifting glyphs with fade effect and theme support.
 
---- file: magicui/glyph-matrix.tsx ---
+--- file: components/ui/glyph-matrix.tsx ---
 "use client"
 
 import { useEffect, useRef } from "react"
@@ -11685,12 +11685,12 @@ export function GlyphMatrix({
 ===== EXAMPLE: glyph-matrix-demo =====
 Title: Glyph Matrix Demo
 
---- file: example/glyph-matrix-demo.tsx ---
+--- file: components/glyph-matrix-demo.tsx ---
 "use client"
 
 import { useTheme } from "next-themes"
 
-import { GlyphMatrix } from "@/registry/magicui/glyph-matrix"
+import { GlyphMatrix } from "@/components/ui/glyph-matrix"
 
 export default function GlyphMatrixDemo() {
   const { resolvedTheme } = useTheme()
@@ -11719,7 +11719,7 @@ export default function GlyphMatrixDemo() {
 Title: Grid Pattern
 Description: A background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/grid-pattern.tsx ---
+--- file: components/ui/grid-pattern.tsx ---
 import { useId } from "react"
 
 import { cn } from "@/lib/utils"
@@ -11795,11 +11795,11 @@ export function GridPattern({
 ===== EXAMPLE: grid-pattern-demo =====
 Title: Grid Pattern Demo
 
---- file: example/grid-pattern-demo.tsx ---
+--- file: components/grid-pattern-demo.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { GridPattern } from "@/registry/magicui/grid-pattern"
+import { GridPattern } from "@/components/ui/grid-pattern"
 
 export default function GridPatternDemo() {
   return (
@@ -11832,11 +11832,11 @@ export default function GridPatternDemo() {
 ===== EXAMPLE: grid-pattern-linear-gradient =====
 Title: Grid Pattern Linear Gradient
 
---- file: example/grid-pattern-linear-gradient.tsx ---
+--- file: components/grid-pattern-linear-gradient.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { GridPattern } from "@/registry/magicui/grid-pattern"
+import { GridPattern } from "@/components/ui/grid-pattern"
 
 export default function GridPatternLinearGradient() {
   return (
@@ -11858,11 +11858,11 @@ export default function GridPatternLinearGradient() {
 ===== EXAMPLE: grid-pattern-dashed =====
 Title: Grid Pattern Dashed
 
---- file: example/grid-pattern-dashed.tsx ---
+--- file: components/grid-pattern-dashed.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { GridPattern } from "@/registry/magicui/grid-pattern"
+import { GridPattern } from "@/components/ui/grid-pattern"
 
 export default function GridPatternDashed() {
   return (
@@ -11887,7 +11887,7 @@ export default function GridPatternDashed() {
 Title: Hero Video Dialog
 Description: A hero video dialog component.
 
---- file: magicui/hero-video-dialog.tsx ---
+--- file: components/ui/hero-video-dialog.tsx ---
 "use client"
 
 import { useEffect, useRef, useState } from "react"
@@ -12057,8 +12057,8 @@ export function HeroVideoDialog({
 ===== EXAMPLE: hero-video-dialog-demo =====
 Title: Hero Video Dialog Demo
 
---- file: example/hero-video-dialog-demo.tsx ---
-import { HeroVideoDialog } from "@/registry/magicui/hero-video-dialog"
+--- file: components/hero-video-dialog-demo.tsx ---
+import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
 
 export default function HeroVideoDialogDemo() {
   return (
@@ -12085,8 +12085,8 @@ export default function HeroVideoDialogDemo() {
 ===== EXAMPLE: hero-video-dialog-demo-top-in-bottom-out =====
 Title: Hero Video Dialog Top In Bottom Out Demo
 
---- file: example/hero-video-dialog-demo-top-in-bottom-out.tsx ---
-import { HeroVideoDialog } from "@/registry/magicui/hero-video-dialog"
+--- file: components/hero-video-dialog-demo-top-in-bottom-out.tsx ---
+import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
 
 export default function HeroVideoDialogDemoTopInBottomOut() {
   return (
@@ -12115,7 +12115,7 @@ export default function HeroVideoDialogDemoTopInBottomOut() {
 Title: Hexagon Pattern
 Description: A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/hexagon-pattern.tsx ---
+--- file: components/ui/hexagon-pattern.tsx ---
 import { useId } from "react"
 
 import { cn } from "@/lib/utils"
@@ -12423,11 +12423,11 @@ export function HexagonPattern({
 ===== EXAMPLE: hexagon-pattern-demo =====
 Title: Hexagon Pattern Demo
 
---- file: example/hexagon-pattern-demo.tsx ---
+--- file: components/hexagon-pattern-demo.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { HexagonPattern } from "@/registry/magicui/hexagon-pattern"
+import { HexagonPattern } from "@/components/ui/hexagon-pattern"
 
 export default function HexagonPatternDemo() {
   return (
@@ -12457,11 +12457,11 @@ export default function HexagonPatternDemo() {
 ===== EXAMPLE: hexagon-pattern-linear-gradient =====
 Title: Hexagon Pattern Linear Gradient
 
---- file: example/hexagon-pattern-linear-gradient.tsx ---
+--- file: components/hexagon-pattern-linear-gradient.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { HexagonPattern } from "@/registry/magicui/hexagon-pattern"
+import { HexagonPattern } from "@/components/ui/hexagon-pattern"
 
 export default function HexagonPatternLinearGradient() {
   return (
@@ -12482,10 +12482,10 @@ export default function HexagonPatternLinearGradient() {
 ===== EXAMPLE: hexagon-pattern-dashed =====
 Title: Hexagon Pattern Dashed
 
---- file: example/hexagon-pattern-dashed.tsx ---
+--- file: components/hexagon-pattern-dashed.tsx ---
 "use client"
 
-import { HexagonPattern } from "@/registry/magicui/hexagon-pattern"
+import { HexagonPattern } from "@/components/ui/hexagon-pattern"
 
 export default function HexagonPatternDashed() {
   return (
@@ -12499,10 +12499,10 @@ export default function HexagonPatternDashed() {
 ===== EXAMPLE: hexagon-pattern-spacing =====
 Title: Hexagon Pattern Spacing
 
---- file: example/hexagon-pattern-spacing.tsx ---
+--- file: components/hexagon-pattern-spacing.tsx ---
 "use client"
 
-import { HexagonPattern } from "@/registry/magicui/hexagon-pattern"
+import { HexagonPattern } from "@/components/ui/hexagon-pattern"
 
 export default function HexagonPatternSpacing() {
   return (
@@ -12518,7 +12518,7 @@ export default function HexagonPatternSpacing() {
 Title: Highlighter
 Description: A text highlighter that mimics the effect of a human-drawn marker stroke.
 
---- file: magicui/highlighter.tsx ---
+--- file: components/ui/highlighter.tsx ---
 "use client"
 
 import { useLayoutEffect, useRef } from "react"
@@ -12626,8 +12626,8 @@ export function Highlighter({
 ===== EXAMPLE: highlighter-demo =====
 Title: Highlighter Demo
 
---- file: example/highlighter-demo.tsx ---
-import { Highlighter } from "@/registry/magicui/highlighter"
+--- file: components/highlighter-demo.tsx ---
+import { Highlighter } from "@/components/ui/highlighter"
 
 export default function HighlighterDemo() {
   return (
@@ -12647,7 +12647,7 @@ export default function HighlighterDemo() {
   )
 }
 
---- file: magicui/highlighter.tsx ---
+--- file: components/ui/highlighter.tsx ---
 "use client"
 
 import { useLayoutEffect, useRef } from "react"
@@ -12757,7 +12757,7 @@ export function Highlighter({
 Title: Hyper Text
 Description: A text animation that scrambles letters before revealing the final text.
 
---- file: magicui/hyper-text.tsx ---
+--- file: components/ui/hyper-text.tsx ---
 "use client"
 
 import {
@@ -12948,8 +12948,8 @@ export function HyperText({
 ===== EXAMPLE: hyper-text-demo =====
 Title: Hyper Text Demo
 
---- file: example/hyper-text-demo.tsx ---
-import { HyperText } from "@/registry/magicui/hyper-text"
+--- file: components/hyper-text-demo.tsx ---
+import { HyperText } from "@/components/ui/hyper-text"
 
 export default function HyperTextDemo() {
   return <HyperText>Hover Me!</HyperText>
@@ -12961,7 +12961,7 @@ export default function HyperTextDemo() {
 Title: Icon Cloud
 Description: An interactive 3D tag cloud component
 
---- file: magicui/icon-cloud.tsx ---
+--- file: components/ui/icon-cloud.tsx ---
 "use client"
 
 import React, { useEffect, useMemo, useRef, useState } from "react"
@@ -13343,8 +13343,8 @@ export function IconCloud({
 ===== EXAMPLE: icon-cloud-demo =====
 Title: Icon Cloud Demo
 
---- file: example/icon-cloud-demo.tsx ---
-import { IconCloud } from "@/registry/magicui/icon-cloud"
+--- file: components/icon-cloud-demo.tsx ---
+import { IconCloud } from "@/components/ui/icon-cloud"
 
 const slugs = [
   "typescript",
@@ -13395,8 +13395,8 @@ export default function IconCloudDemo() {
 ===== EXAMPLE: icon-cloud-demo-2 =====
 Title: Icon Cloud Demo 2
 
---- file: example/icon-cloud-demo-2.tsx ---
-import { IconCloud } from "@/registry/magicui/icon-cloud"
+--- file: components/icon-cloud-demo-2.tsx ---
+import { IconCloud } from "@/components/ui/icon-cloud"
 
 const images = [
   "https://images.unsplash.com/photo-1720048171230-c60d162f93a0?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -13428,8 +13428,8 @@ export default function IconCloudDemo() {
 ===== EXAMPLE: icon-cloud-demo-3 =====
 Title: Icon Cloud Demo 3
 
---- file: example/icon-cloud-demo-3.tsx ---
-import { IconCloud } from "@/registry/magicui/icon-cloud"
+--- file: components/icon-cloud-demo-3.tsx ---
+import { IconCloud } from "@/components/ui/icon-cloud"
 
 const Icons = {
   gitHub: () => (
@@ -13601,7 +13601,7 @@ export default function IconCloudDemo() {
 Title: Interactive Grid Pattern
 Description: A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/interactive-grid-pattern.tsx ---
+--- file: components/ui/interactive-grid-pattern.tsx ---
 "use client"
 
 import React, { useState } from "react"
@@ -13680,11 +13680,11 @@ export function InteractiveGridPattern({
 ===== EXAMPLE: interactive-grid-pattern-demo =====
 Title: Interactive Grid Pattern Demo
 
---- file: example/interactive-grid-pattern-demo.tsx ---
+--- file: components/interactive-grid-pattern-demo.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { InteractiveGridPattern } from "@/registry/magicui/interactive-grid-pattern"
+import { InteractiveGridPattern } from "@/components/ui/interactive-grid-pattern"
 
 export default function InteractiveGridPatternDemo() {
   return (
@@ -13703,11 +13703,11 @@ export default function InteractiveGridPatternDemo() {
 ===== EXAMPLE: interactive-grid-pattern-demo-2 =====
 Title: Interactive Grid Pattern Demo 2
 
---- file: example/interactive-grid-pattern-demo-2.tsx ---
+--- file: components/interactive-grid-pattern-demo-2.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { InteractiveGridPattern } from "@/registry/magicui/interactive-grid-pattern"
+import { InteractiveGridPattern } from "@/components/ui/interactive-grid-pattern"
 
 export default function InteractiveGridPatternDemo() {
   return (
@@ -13731,7 +13731,7 @@ export default function InteractiveGridPatternDemo() {
 Title: interactive-hover-button
 Description: The interactive-hover-button component.
 
---- file: magicui/interactive-hover-button.tsx ---
+--- file: components/ui/interactive-hover-button.tsx ---
 import { ArrowRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -13770,8 +13770,8 @@ export function InteractiveHoverButton({
 ===== EXAMPLE: interactive-hover-button-demo =====
 Title: Interactive Hover Button Demo
 
---- file: example/interactive-hover-button-demo.tsx ---
-import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button"
+--- file: components/interactive-hover-button-demo.tsx ---
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button"
 
 export default function InteractiveHoverButtonDemo() {
   return <InteractiveHoverButton>Hover Me</InteractiveHoverButton>
@@ -13783,7 +13783,7 @@ export default function InteractiveHoverButtonDemo() {
 Title: iPhone
 Description: A mockup of the iPhone
 
---- file: magicui/iphone.tsx ---
+--- file: components/ui/iphone.tsx ---
 import type { HTMLAttributes } from "react"
 
 const PHONE_WIDTH = 433
@@ -13966,8 +13966,8 @@ export function Iphone({
 ===== EXAMPLE: iphone-demo =====
 Title: iPhone Demo
 
---- file: example/iphone-demo.tsx ---
-import { Iphone } from "@/registry/magicui/iphone"
+--- file: components/iphone-demo.tsx ---
+import { Iphone } from "@/components/ui/iphone"
 
 export default function Demo() {
   return (
@@ -13981,8 +13981,8 @@ export default function Demo() {
 ===== EXAMPLE: iphone-demo-2 =====
 Title: iPhone Demo 2
 
---- file: example/iphone-demo-2.tsx ---
-import { Iphone } from "@/registry/magicui/iphone"
+--- file: components/iphone-demo-2.tsx ---
+import { Iphone } from "@/components/ui/iphone"
 
 export default function Demo() {
   return (
@@ -13996,8 +13996,8 @@ export default function Demo() {
 ===== EXAMPLE: iphone-demo-3 =====
 Title: iPhone Demo 3
 
---- file: example/iphone-demo-3.tsx ---
-import { Iphone } from "@/registry/magicui/iphone"
+--- file: components/iphone-demo-3.tsx ---
+import { Iphone } from "@/components/ui/iphone"
 
 export default function Demo() {
   return (
@@ -14013,7 +14013,7 @@ export default function Demo() {
 Title: Kinetic Text
 Description: A text component that animates font weight of characters on hover.
 
---- file: magicui/kinetic-text.tsx ---
+--- file: components/ui/kinetic-text.tsx ---
 import React from "react"
 
 import { cn } from "@/lib/utils"
@@ -14062,8 +14062,8 @@ export function KineticText({
 ===== EXAMPLE: kinetic-text-demo =====
 Title: kinetic-text-demo
 
---- file: example/kinetic-text-demo.tsx ---
-import { KineticText } from "@/registry/magicui/kinetic-text"
+--- file: components/kinetic-text-demo.tsx ---
+import { KineticText } from "@/components/ui/kinetic-text"
 
 export default function KineticTextDemo() {
   return (
@@ -14082,7 +14082,7 @@ export default function KineticTextDemo() {
 Title: Lens
 Description: A interactive component that enables zooming into images, videos and other elements.
 
---- file: magicui/lens.tsx ---
+--- file: components/ui/lens.tsx ---
 "use client"
 
 import React, { useCallback, useMemo, useRef, useState } from "react"
@@ -14220,7 +14220,7 @@ export function Lens({
 ===== EXAMPLE: lens-demo =====
 Title: Lens Demo
 
---- file: example/lens-demo.tsx ---
+--- file: components/lens-demo.tsx ---
 "use client"
 
 import { Button } from "@/components/ui/button"
@@ -14232,7 +14232,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Lens } from "@/registry/magicui/lens"
+import { Lens } from "@/components/ui/lens"
 
 export default function LensDemo() {
   return (
@@ -14271,7 +14271,7 @@ export default function LensDemo() {
 ===== EXAMPLE: lens-demo-2 =====
 Title: Lens Demo 2
 
---- file: example/lens-demo-2.tsx ---
+--- file: components/lens-demo-2.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -14281,7 +14281,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Lens } from "@/registry/magicui/lens"
+import { Lens } from "@/components/ui/lens"
 
 export default function LensDemo() {
   return (
@@ -14315,7 +14315,7 @@ export default function LensDemo() {
 ===== EXAMPLE: lens-demo-3 =====
 Title: Lens Demo 3
 
---- file: example/lens-demo-3.tsx ---
+--- file: components/lens-demo-3.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -14325,7 +14325,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Lens } from "@/registry/magicui/lens"
+import { Lens } from "@/components/ui/lens"
 
 export default function LensDemo() {
   return (
@@ -14361,7 +14361,7 @@ export default function LensDemo() {
 Title: Light Rays
 Description: A component with animated light rays which shine down from above.
 
---- file: magicui/light-rays.tsx ---
+--- file: components/ui/light-rays.tsx ---
 "use client"
 
 import { useEffect, useState, type CSSProperties } from "react"
@@ -14516,8 +14516,8 @@ export function LightRays({
 ===== EXAMPLE: light-rays-demo =====
 Title: light-rays-demo
 
---- file: example/light-rays-demo.tsx ---
-import { LightRays } from "@/registry/magicui/light-rays"
+--- file: components/light-rays-demo.tsx ---
+import { LightRays } from "@/components/ui/light-rays"
 
 export default function Component() {
   return (
@@ -14545,7 +14545,7 @@ export default function Component() {
 Title: Line Shadow Text
 Description: A text component with a moving line shadow.
 
---- file: magicui/line-shadow-text.tsx ---
+--- file: components/ui/line-shadow-text.tsx ---
 "use client"
 
 import { type CSSProperties, type HTMLAttributes } from "react"
@@ -14616,12 +14616,12 @@ export function LineShadowText({
 ===== EXAMPLE: line-shadow-text-demo =====
 Title: Line Shadow Text Demo
 
---- file: example/line-shadow-text-demo.tsx ---
+--- file: components/line-shadow-text-demo.tsx ---
 "use client"
 
 import { useTheme } from "next-themes"
 
-import { LineShadowText } from "@/registry/magicui/line-shadow-text"
+import { LineShadowText } from "@/components/ui/line-shadow-text"
 
 export default function LineShadowTextDemo() {
   const theme = useTheme()
@@ -14642,7 +14642,7 @@ export default function LineShadowTextDemo() {
 Title: Magic Card
 Description: A spotlight effect that follows your mouse cursor and highlights borders on hover.
 
---- file: magicui/magic-card.tsx ---
+--- file: components/ui/magic-card.tsx ---
 "use client"
 
 import React, { useCallback, useEffect, useRef } from "react"
@@ -14939,7 +14939,7 @@ export function MagicCard(props: MagicCardProps) {
 ===== EXAMPLE: magic-card-demo =====
 Title: Magic Card Demo
 
---- file: example/magic-card-demo.tsx ---
+--- file: components/magic-card-demo.tsx ---
 "use client"
 
 import { useSyncExternalStore } from "react"
@@ -14956,7 +14956,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MagicCard } from "@/registry/magicui/magic-card"
+import { MagicCard } from "@/components/ui/magic-card"
 
 const emptySubscribe = () => () => {}
 
@@ -15010,7 +15010,7 @@ export default function MagicCardDemo() {
 ===== EXAMPLE: magic-card-demo-2 =====
 Title: Magic Card Demo 2
 
---- file: example/magic-card-demo2.tsx ---
+--- file: components/magic-card-demo2.tsx ---
 "use client"
 
 import { useEffect, useState } from "react"
@@ -15026,8 +15026,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { AvatarCircles } from "@/registry/magicui/avatar-circles"
-import { MagicCard } from "@/registry/magicui/magic-card"
+import { AvatarCircles } from "@/components/ui/avatar-circles"
+import { MagicCard } from "@/components/ui/magic-card"
 
 export default function MagicCardDemo() {
   const { theme, systemTheme } = useTheme()
@@ -15110,7 +15110,7 @@ export default function MagicCardDemo() {
 Title: Marquee
 Description: An infinite scrolling component that can be used to display text, images, or videos.
 
---- file: magicui/marquee.tsx ---
+--- file: components/ui/marquee.tsx ---
 import { type ComponentPropsWithoutRef } from "react"
 
 import { cn } from "@/lib/utils"
@@ -15195,9 +15195,9 @@ export function Marquee({
 ===== EXAMPLE: marquee-demo =====
 Title: Marquee Demo
 
---- file: example/marquee-demo.tsx ---
+--- file: components/marquee-demo.tsx ---
 import { cn } from "@/lib/utils"
-import { Marquee } from "@/registry/magicui/marquee"
+import { Marquee } from "@/components/ui/marquee"
 
 const reviews = [
   {
@@ -15299,9 +15299,9 @@ export default function MarqueeDemo() {
 ===== EXAMPLE: marquee-demo-vertical =====
 Title: Marquee Vertical Demo
 
---- file: example/marquee-demo-vertical.tsx ---
+--- file: components/marquee-demo-vertical.tsx ---
 import { cn } from "@/lib/utils"
-import { Marquee } from "@/registry/magicui/marquee"
+import { Marquee } from "@/components/ui/marquee"
 
 const reviews = [
   {
@@ -15385,9 +15385,9 @@ export default function MarqueeDemoVertical() {
 ===== EXAMPLE: marquee-logos =====
 Title: Marquee Logos
 
---- file: example/marquee-logos.tsx ---
+--- file: components/marquee-logos.tsx ---
 import { cn } from "@/lib/utils"
-import { Marquee } from "@/registry/magicui/marquee"
+import { Marquee } from "@/components/ui/marquee"
 
 const logos = [
   {
@@ -15442,9 +15442,9 @@ export default function MarqueeLogos() {
 ===== EXAMPLE: marquee-3d =====
 Title: Marquee 3D
 
---- file: example/marquee-3d.tsx ---
+--- file: components/marquee-3d.tsx ---
 import { cn } from "@/lib/utils"
-import { Marquee } from "@/registry/magicui/marquee"
+import { Marquee } from "@/components/ui/marquee"
 
 const reviews = [
   {
@@ -15551,16 +15551,16 @@ export default function Marquee3D() {
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
 
---- file: example/bento-demo.tsx ---
+--- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
 import { BellIcon, Share2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar } from "@/components/ui/calendar"
-import AnimatedBeamMultipleOutputDemo from "@/registry/example/animated-beam-multiple-outputs"
-import AnimatedListDemo from "@/registry/example/animated-list-demo"
-import { BentoCard, BentoGrid } from "@/registry/magicui/bento-grid"
-import { Marquee } from "@/registry/magicui/marquee"
+import AnimatedBeamMultipleOutputDemo from "@/components/animated-beam-multiple-outputs"
+import AnimatedListDemo from "@/components/animated-list-demo"
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
+import { Marquee } from "@/components/ui/marquee"
 
 const files = [
   {
@@ -15676,7 +15676,7 @@ export default function BentoDemo() {
 Title: Meteors
 Description: A meteor shower effect.
 
---- file: magicui/meteors.tsx ---
+--- file: components/ui/meteors.tsx ---
 "use client"
 
 import React, { useEffect, useState } from "react"
@@ -15743,8 +15743,8 @@ export const Meteors = ({
 ===== EXAMPLE: meteors-demo =====
 Title: Meteors Demo
 
---- file: example/meteors-demo.tsx ---
-import { Meteors } from "@/registry/magicui/meteors"
+--- file: components/meteors-demo.tsx ---
+import { Meteors } from "@/components/ui/meteors"
 
 export default function MeteorDemo() {
   return (
@@ -15763,7 +15763,7 @@ export default function MeteorDemo() {
 Title: Morphing Text
 Description: A dynamic text morphing component for Magic UI.
 
---- file: magicui/morphing-text.tsx ---
+--- file: components/ui/morphing-text.tsx ---
 "use client"
 
 import { useCallback, useEffect, useRef } from "react"
@@ -15918,8 +15918,8 @@ export const MorphingText: React.FC<MorphingTextProps> = ({
 ===== EXAMPLE: morphing-text-demo =====
 Title: Morphing Text Demo
 
---- file: example/morphing-text-demo.tsx ---
-import { MorphingText } from "@/registry/magicui/morphing-text"
+--- file: components/morphing-text-demo.tsx ---
+import { MorphingText } from "@/components/ui/morphing-text"
 
 const texts = [
   "Hello",
@@ -15943,7 +15943,7 @@ export default function MorphingTextDemo() {
 Title: Neon Gradient Card
 Description: A beautiful neon card effect
 
---- file: magicui/neon-gradient-card.tsx ---
+--- file: components/ui/neon-gradient-card.tsx ---
 "use client"
 
 import {
@@ -16097,8 +16097,8 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
 ===== EXAMPLE: neon-gradient-card-demo =====
 Title: Neon Gradient Card Demo
 
---- file: example/neon-gradient-card-demo.tsx ---
-import { NeonGradientCard } from "@/registry/magicui/neon-gradient-card"
+--- file: components/neon-gradient-card-demo.tsx ---
+import { NeonGradientCard } from "@/components/ui/neon-gradient-card"
 
 export default function NeonGradientCardDemo() {
   return (
@@ -16116,7 +16116,7 @@ export default function NeonGradientCardDemo() {
 Title: Noise Texture
 Description: An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.
 
---- file: magicui/noise-texture.tsx ---
+--- file: components/ui/noise-texture.tsx ---
 "use client"
 
 import { useId, type ComponentProps } from "react"
@@ -16195,11 +16195,11 @@ export const NoiseTexture = ({
 ===== EXAMPLE: noise-texture-demo =====
 Title: Noise Texture Demo
 
---- file: example/noise-texture-demo.tsx ---
+--- file: components/noise-texture-demo.tsx ---
 "use client"
 
 import { cn } from "@/lib/utils"
-import { NoiseTexture } from "@/registry/magicui/noise-texture"
+import { NoiseTexture } from "@/components/ui/noise-texture"
 
 export default function NoiseTextureDemo() {
   return (
@@ -16218,7 +16218,7 @@ export default function NoiseTextureDemo() {
 ===== EXAMPLE: noise-texture-demo-2 =====
 Title: Noise Texture Demo (newsletter card)
 
---- file: example/noise-texture-demo-2.tsx ---
+--- file: components/noise-texture-demo-2.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -16229,7 +16229,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { NoiseTexture } from "@/registry/magicui/noise-texture"
+import { NoiseTexture } from "@/components/ui/noise-texture"
 
 export default function NoiseTextureDemo2() {
   return (
@@ -16266,9 +16266,9 @@ export default function NoiseTextureDemo2() {
 ===== EXAMPLE: noise-texture-demo-3 =====
 Title: Noise Texture Demo (button)
 
---- file: example/noise-texture-demo-3.tsx ---
+--- file: components/noise-texture-demo-3.tsx ---
 import { Button } from "@/components/ui/button"
-import { NoiseTexture } from "@/registry/magicui/noise-texture"
+import { NoiseTexture } from "@/components/ui/noise-texture"
 
 export default function NoiseTextureDemo3() {
   return (
@@ -16292,10 +16292,10 @@ export default function NoiseTextureDemo3() {
 ===== EXAMPLE: noise-texture-demo-4 =====
 Title: Noise Texture Demo (input)
 
---- file: example/noise-texture-demo-4.tsx ---
+--- file: components/noise-texture-demo-4.tsx ---
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { NoiseTexture } from "@/registry/magicui/noise-texture"
+import { NoiseTexture } from "@/components/ui/noise-texture"
 
 export default function NoiseTextureDemo4() {
   return (
@@ -16322,7 +16322,7 @@ export default function NoiseTextureDemo4() {
 Title: Number Ticker
 Description: Animate numbers to count up or down to a target number
 
---- file: magicui/number-ticker.tsx ---
+--- file: components/ui/number-ticker.tsx ---
 "use client"
 
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react"
@@ -16407,8 +16407,8 @@ export function NumberTicker({
 ===== EXAMPLE: number-ticker-demo =====
 Title: Number Ticker Demo
 
---- file: example/number-ticker-demo.tsx ---
-import { NumberTicker } from "@/registry/magicui/number-ticker"
+--- file: components/number-ticker-demo.tsx ---
+import { NumberTicker } from "@/components/ui/number-ticker"
 
 export default function NumberTickerDemo() {
   return (
@@ -16423,8 +16423,8 @@ export default function NumberTickerDemo() {
 ===== EXAMPLE: number-ticker-demo-2 =====
 Title: Number Ticker Demo 2
 
---- file: example/number-ticker-demo-2.tsx ---
-import { NumberTicker } from "@/registry/magicui/number-ticker"
+--- file: components/number-ticker-demo-2.tsx ---
+import { NumberTicker } from "@/components/ui/number-ticker"
 
 export default function NumberTickerDemo() {
   return (
@@ -16440,8 +16440,8 @@ export default function NumberTickerDemo() {
 ===== EXAMPLE: number-ticker-decimal-demo =====
 Title: Number Ticker Decimal Demo
 
---- file: example/number-ticker-decimal-demo.tsx ---
-import { NumberTicker } from "@/registry/magicui/number-ticker"
+--- file: components/number-ticker-decimal-demo.tsx ---
+import { NumberTicker } from "@/components/ui/number-ticker"
 
 export default function NumberTickerDemo() {
   return (
@@ -16459,7 +16459,7 @@ export default function NumberTickerDemo() {
 Title: Orbiting Circles
 Description: A collection of circles which move in orbit along a circular path
 
---- file: magicui/orbiting-circles.tsx ---
+--- file: components/ui/orbiting-circles.tsx ---
 import React from "react"
 
 import { cn } from "@/lib/utils"
@@ -16536,8 +16536,8 @@ export function OrbitingCircles({
 ===== EXAMPLE: orbiting-circles-demo =====
 Title: Orbiting Circles Demo
 
---- file: example/orbiting-circles-demo.tsx ---
-import { OrbitingCircles } from "@/registry/magicui/orbiting-circles"
+--- file: components/orbiting-circles-demo.tsx ---
+import { OrbitingCircles } from "@/components/ui/orbiting-circles"
 
 export default function OrbitingCirclesDemo() {
   return (
@@ -16694,7 +16694,7 @@ const Icons = {
 Title: Particles
 Description: Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.
 
---- file: magicui/particles.tsx ---
+--- file: components/ui/particles.tsx ---
 "use client"
 
 import React, {
@@ -17025,12 +17025,12 @@ export const Particles: React.FC<ParticlesProps> = ({
 ===== EXAMPLE: particles-demo =====
 Title: Particles Demo
 
---- file: example/particles-demo.tsx ---
+--- file: components/particles-demo.tsx ---
 "use client"
 
 import { useTheme } from "next-themes"
 
-import { Particles } from "@/registry/magicui/particles"
+import { Particles } from "@/components/ui/particles"
 
 export default function ParticlesDemo() {
   const { resolvedTheme } = useTheme()
@@ -17058,7 +17058,7 @@ export default function ParticlesDemo() {
 Title: Pixel Image
 Description: A component that displays an image with a pixelated effect, creating a retro aesthetic.
 
---- file: magicui/pixel-image.tsx ---
+--- file: components/ui/pixel-image.tsx ---
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
@@ -17194,8 +17194,8 @@ export const PixelImage = ({
 ===== EXAMPLE: pixel-image-demo =====
 Title: Pixel Image Demo
 
---- file: example/pixel-image-demo.tsx ---
-import { PixelImage } from "@/registry/magicui/pixel-image"
+--- file: components/pixel-image-demo.tsx ---
+import { PixelImage } from "@/components/ui/pixel-image"
 
 export default function Home() {
   return (
@@ -17213,7 +17213,7 @@ export default function Home() {
 Title: Pointer
 Description: A component that displays a pointer when hovering over an element
 
---- file: magicui/pointer.tsx ---
+--- file: components/ui/pointer.tsx ---
 "use client"
 
 import { useEffect, useRef, useState } from "react"
@@ -17338,12 +17338,12 @@ export function Pointer({
 ===== EXAMPLE: pointer-demo-1 =====
 Title: Pointer Demo 1
 
---- file: example/pointer-demo-1.tsx ---
+--- file: components/pointer-demo-1.tsx ---
 "use client"
 
 import { motion } from "motion/react"
 
-import { Pointer } from "@/registry/magicui/pointer"
+import { Pointer } from "@/components/ui/pointer"
 
 export default function PointerDemo1() {
   return (
@@ -17440,7 +17440,7 @@ export default function PointerDemo1() {
 Title: Progressive Blur
 Description: The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.
 
---- file: magicui/progressive-blur.tsx ---
+--- file: components/ui/progressive-blur.tsx ---
 "use client"
 
 import React from "react"
@@ -17559,11 +17559,11 @@ export function ProgressiveBlur({
 ===== EXAMPLE: progressive-blur-demo =====
 Title: Progressive Blur Demo
 
---- file: example/progressive-blur-demo.tsx ---
+--- file: components/progressive-blur-demo.tsx ---
 "use client"
 
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { ProgressiveBlur } from "@/registry/magicui/progressive-blur"
+import { ProgressiveBlur } from "@/components/ui/progressive-blur"
 
 export default function ProgressiveBlurDemo() {
   return (
@@ -17591,7 +17591,7 @@ export default function ProgressiveBlurDemo() {
 Title: Pulsating Button
 Description: An animated pulsating button useful for capturing attention of users.
 
---- file: magicui/pulsating-button.tsx ---
+--- file: components/ui/pulsating-button.tsx ---
 "use client"
 
 import React, { useImperativeHandle, useLayoutEffect, useRef } from "react"
@@ -17724,8 +17724,8 @@ PulsatingButton.displayName = "PulsatingButton"
 ===== EXAMPLE: pulsating-button-demo =====
 Title: Pulsating Button Demo
 
---- file: example/pulsating-button-demo.tsx ---
-import { PulsatingButton } from "@/registry/magicui/pulsating-button"
+--- file: components/pulsating-button-demo.tsx ---
+import { PulsatingButton } from "@/components/ui/pulsating-button"
 
 export default function PulsatingButtonDemo() {
   return <PulsatingButton>Join Affiliate Program</PulsatingButton>
@@ -17735,8 +17735,8 @@ export default function PulsatingButtonDemo() {
 ===== EXAMPLE: pulsating-button-demo-2 =====
 Title: Pulsating Button Demo 2
 
---- file: example/pulsating-button-demo-2.tsx ---
-import { PulsatingButton } from "@/registry/magicui/pulsating-button"
+--- file: components/pulsating-button-demo-2.tsx ---
+import { PulsatingButton } from "@/components/ui/pulsating-button"
 
 export default function PulsatingButtonDemo2() {
   return (
@@ -17756,7 +17756,7 @@ export default function PulsatingButtonDemo2() {
 Title: Rainbow Button
 Description: An animated button with a rainbow effect.
 
---- file: magicui/rainbow-button.tsx ---
+--- file: components/ui/rainbow-button.tsx ---
 import React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -17823,8 +17823,8 @@ export { RainbowButton, rainbowButtonVariants, type RainbowButtonProps }
 ===== EXAMPLE: rainbow-button-demo =====
 Title: Rainbow Button Demo
 
---- file: example/rainbow-button-demo.tsx ---
-import { RainbowButton } from "@/registry/magicui/rainbow-button"
+--- file: components/rainbow-button-demo.tsx ---
+import { RainbowButton } from "@/components/ui/rainbow-button"
 
 export default function RainbowButtonDemo() {
   return <RainbowButton>Get Unlimited Access</RainbowButton>
@@ -17834,8 +17834,8 @@ export default function RainbowButtonDemo() {
 ===== EXAMPLE: rainbow-button-demo-2 =====
 Title: Rainbow Button Demo 2
 
---- file: example/rainbow-button-demo-2.tsx ---
-import { RainbowButton } from "@/registry/magicui/rainbow-button"
+--- file: components/rainbow-button-demo-2.tsx ---
+import { RainbowButton } from "@/components/ui/rainbow-button"
 
 export default function RainbowButtonDemo() {
   return <RainbowButton variant="outline">Get Unlimited Access</RainbowButton>
@@ -17847,7 +17847,7 @@ export default function RainbowButtonDemo() {
 Title: Retro Grid
 Description: An animated scrolling retro grid effect
 
---- file: magicui/retro-grid.tsx ---
+--- file: components/ui/retro-grid.tsx ---
 "use client"
 
 import { useEffect, useRef, useState } from "react"
@@ -18719,10 +18719,10 @@ export function RetroGrid({
 ===== EXAMPLE: retro-grid-demo =====
 Title: Retro Grid Demo
 
---- file: example/retro-grid-demo.tsx ---
+--- file: components/retro-grid-demo.tsx ---
 "use client"
 
-import { RetroGrid } from "@/registry/magicui/retro-grid"
+import { RetroGrid } from "@/components/ui/retro-grid"
 
 export default function RetroGridDemo() {
   return (
@@ -18742,7 +18742,7 @@ export default function RetroGridDemo() {
 Title: Ripple
 Description: An animated ripple effect typically used behind elements to emphasize them.
 
---- file: magicui/ripple.tsx ---
+--- file: components/ui/ripple.tsx ---
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
@@ -18806,8 +18806,8 @@ Ripple.displayName = "Ripple"
 ===== EXAMPLE: ripple-demo =====
 Title: Ripple Demo
 
---- file: example/ripple-demo.tsx ---
-import { Ripple } from "@/registry/magicui/ripple"
+--- file: components/ripple-demo.tsx ---
+import { Ripple } from "@/components/ui/ripple"
 
 export default function RippleDemo() {
   return (
@@ -18826,7 +18826,7 @@ export default function RippleDemo() {
 Title: Ripple Button
 Description: An animated button with ripple useful for user engagement.
 
---- file: magicui/ripple-button.tsx ---
+--- file: components/ui/ripple-button.tsx ---
 "use client"
 
 import React, {
@@ -18967,8 +18967,8 @@ RippleButton.displayName = "RippleButton"
 ===== EXAMPLE: ripple-button-demo =====
 Title: Ripple Button Demo
 
---- file: example/ripple-button-demo.tsx ---
-import { RippleButton } from "@/registry/magicui/ripple-button"
+--- file: components/ripple-button-demo.tsx ---
+import { RippleButton } from "@/components/ui/ripple-button"
 
 export default function RippleButtonDemo() {
   return <RippleButton rippleColor="#ADD8E6">Click me</RippleButton>
@@ -18980,7 +18980,7 @@ export default function RippleButtonDemo() {
 Title: Safari
 Description: A safari browser mockup to showcase your website.
 
---- file: magicui/safari.tsx ---
+--- file: components/ui/safari.tsx ---
 import type { HTMLAttributes } from "react"
 
 const SAFARI_WIDTH = 1203
@@ -19224,8 +19224,8 @@ export function Safari({
 ===== EXAMPLE: safari-demo =====
 Title: Safari Demo
 
---- file: example/safari-demo.tsx ---
-import { Safari } from "@/registry/magicui/safari"
+--- file: components/safari-demo.tsx ---
+import { Safari } from "@/components/ui/safari"
 
 export default function SafariDemo() {
   return (
@@ -19239,8 +19239,8 @@ export default function SafariDemo() {
 ===== EXAMPLE: safari-demo-2 =====
 Title: Safari Demo 2
 
---- file: example/safari-demo-2.tsx ---
-import { Safari } from "@/registry/magicui/safari"
+--- file: components/safari-demo-2.tsx ---
+import { Safari } from "@/components/ui/safari"
 
 export default function SafariDemo() {
   return (
@@ -19257,8 +19257,8 @@ export default function SafariDemo() {
 ===== EXAMPLE: safari-demo-3 =====
 Title: Safari Demo 3
 
---- file: example/safari-demo-3.tsx ---
-import { Safari } from "@/registry/magicui/safari"
+--- file: components/safari-demo-3.tsx ---
+import { Safari } from "@/components/ui/safari"
 
 export default function SafariDemo() {
   return (
@@ -19275,8 +19275,8 @@ export default function SafariDemo() {
 ===== EXAMPLE: safari-demo-4 =====
 Title: Safari Demo 4
 
---- file: example/safari-demo-4.tsx ---
-import { Safari } from "@/registry/magicui/safari"
+--- file: components/safari-demo-4.tsx ---
+import { Safari } from "@/components/ui/safari"
 
 export default function SafariDemo() {
   return (
@@ -19292,7 +19292,7 @@ export default function SafariDemo() {
 Title: Scroll Based Velocity
 Description: Scrolling text whose speed changes based on scroll speed
 
---- file: magicui/scroll-based-velocity.tsx ---
+--- file: components/ui/scroll-based-velocity.tsx ---
 "use client"
 
 import React, { useContext, useEffect, useRef, useState } from "react"
@@ -19518,11 +19518,11 @@ function ScrollVelocityRowLocal(props: ScrollVelocityRowProps) {
 ===== EXAMPLE: scroll-based-velocity-demo =====
 Title: Scroll Based Velocity Demo
 
---- file: example/scroll-based-velocity-demo.tsx ---
+--- file: components/scroll-based-velocity-demo.tsx ---
 import {
   ScrollVelocityContainer,
   ScrollVelocityRow,
-} from "@/registry/magicui/scroll-based-velocity"
+} from "@/components/ui/scroll-based-velocity"
 
 export default function ScrollBasedVelocityDemo() {
   return (
@@ -19545,11 +19545,11 @@ export default function ScrollBasedVelocityDemo() {
 ===== EXAMPLE: scroll-based-velocity-images-demo =====
 Title: Scroll Based Velocity Images
 
---- file: example/scroll-based-velocity-images-demo.tsx ---
+--- file: components/scroll-based-velocity-images-demo.tsx ---
 import {
   ScrollVelocityContainer,
   ScrollVelocityRow,
-} from "@/registry/magicui/scroll-based-velocity"
+} from "@/components/ui/scroll-based-velocity"
 
 const IMAGES_ROW_A = [
   "https://images.unsplash.com/photo-1749738456487-2af715ab65ea?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -19607,7 +19607,7 @@ export default function ScrollBasedVelocityImagesDemo() {
 Title: Scroll Progress
 Description: Animated Scroll Progress for your pages
 
---- file: magicui/scroll-progress.tsx ---
+--- file: components/ui/scroll-progress.tsx ---
 "use client"
 
 import { motion, useScroll, type MotionProps } from "motion/react"
@@ -19647,8 +19647,8 @@ export function ScrollProgress({
 ===== EXAMPLE: scroll-progress-demo =====
 Title: Scroll Progress Demo
 
---- file: example/scroll-progress-demo.tsx ---
-import { ScrollProgress } from "@/registry/magicui/scroll-progress"
+--- file: components/scroll-progress-demo.tsx ---
+import { ScrollProgress } from "@/components/ui/scroll-progress"
 
 export default function ScrollProgressDemo() {
   return (
@@ -19667,7 +19667,7 @@ export default function ScrollProgressDemo() {
 Title: Shimmer Button
 Description: A button with a shimmering light which travels around the perimeter.
 
---- file: magicui/shimmer-button.tsx ---
+--- file: components/ui/shimmer-button.tsx ---
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
@@ -19769,8 +19769,8 @@ ShimmerButton.displayName = "ShimmerButton"
 ===== EXAMPLE: shimmer-button-demo =====
 Title: Shimmer Button Demo
 
---- file: example/shimmer-button-demo.tsx ---
-import { ShimmerButton } from "@/registry/magicui/shimmer-button"
+--- file: components/shimmer-button-demo.tsx ---
+import { ShimmerButton } from "@/components/ui/shimmer-button"
 
 export default function ShimmerButtonDemo() {
   return (
@@ -19788,7 +19788,7 @@ export default function ShimmerButtonDemo() {
 Title: Shine Border
 Description: Shine border is an animated background border effect.
 
---- file: magicui/shine-border.tsx ---
+--- file: components/ui/shine-border.tsx ---
 "use client"
 
 import * as React from "react"
@@ -19857,7 +19857,7 @@ export function ShineBorder({
 ===== EXAMPLE: shine-border-demo =====
 Title: Shine Border Demo
 
---- file: example/shine-border-demo.tsx ---
+--- file: components/shine-border-demo.tsx ---
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -19869,7 +19869,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ShineBorder } from "@/registry/magicui/shine-border"
+import { ShineBorder } from "@/components/ui/shine-border"
 
 export default function ShineBorderDemo() {
   return (
@@ -19906,7 +19906,7 @@ export default function ShineBorderDemo() {
 ===== EXAMPLE: shine-border-demo-2 =====
 Title: Shine Border Demo 2
 
---- file: example/shine-border-demo-2.tsx ---
+--- file: components/shine-border-demo-2.tsx ---
 "use client"
 
 import { useTheme } from "next-themes"
@@ -19922,7 +19922,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ShineBorder } from "@/registry/magicui/shine-border"
+import { ShineBorder } from "@/components/ui/shine-border"
 
 export default function ShineBorderDemo2() {
   const theme = useTheme()
@@ -19962,7 +19962,7 @@ export default function ShineBorderDemo2() {
 Title: Shiny Button
 Description: A shiny button component with dynamic styles in the dark mode or light mode.
 
---- file: magicui/shiny-button.tsx ---
+--- file: components/ui/shiny-button.tsx ---
 "use client"
 
 import React from "react"
@@ -20052,8 +20052,8 @@ ShinyButton.displayName = "ShinyButton"
 ===== EXAMPLE: shiny-button-demo =====
 Title: Shiny Button Demo
 
---- file: example/shiny-button-demo.tsx ---
-import { ShinyButton } from "@/registry/magicui/shiny-button"
+--- file: components/shiny-button-demo.tsx ---
+import { ShinyButton } from "@/components/ui/shiny-button"
 
 export default function ShinyButtonDemo() {
   return <ShinyButton>Shiny Button</ShinyButton>
@@ -20065,7 +20065,7 @@ export default function ShinyButtonDemo() {
 Title: smooth-cursor
 Description: A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
 
---- file: magicui/smooth-cursor.tsx ---
+--- file: components/ui/smooth-cursor.tsx ---
 "use client"
 
 import { useEffect, useRef, useState, type FC } from "react"
@@ -20334,8 +20334,8 @@ export function SmoothCursor({
 ===== EXAMPLE: smooth-cursor-demo =====
 Title: smooth-cursor-demo
 
---- file: example/smooth-cursor-demo.tsx ---
-import { SmoothCursor } from "@/registry/magicui/smooth-cursor"
+--- file: components/smooth-cursor-demo.tsx ---
+import { SmoothCursor } from "@/components/ui/smooth-cursor"
 
 export default function SmoothCursorDemo() {
   return (
@@ -20355,7 +20355,7 @@ export default function SmoothCursorDemo() {
 Title: Sparkles Text
 Description: A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
 
---- file: magicui/sparkles-text.tsx ---
+--- file: components/ui/sparkles-text.tsx ---
 "use client"
 
 import {
@@ -20529,8 +20529,8 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
 ===== EXAMPLE: sparkles-text-demo =====
 Title: Sparkles Text Demo
 
---- file: example/sparkles-text-demo.tsx ---
-import { SparklesText } from "@/registry/magicui/sparkles-text"
+--- file: components/sparkles-text-demo.tsx ---
+import { SparklesText } from "@/components/ui/sparkles-text"
 
 export default function SparklesTextDemo() {
   return <SparklesText>Magic UI</SparklesText>
@@ -20542,7 +20542,7 @@ export default function SparklesTextDemo() {
 Title: Spinning Text
 Description: The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
 
---- file: magicui/spinning-text.tsx ---
+--- file: components/ui/spinning-text.tsx ---
 "use client"
 
 import React, { type ComponentPropsWithoutRef } from "react"
@@ -20667,8 +20667,8 @@ export function SpinningText({
 ===== EXAMPLE: spinning-text-demo =====
 Title: Spinning Text Demo
 
---- file: example/spinning-text-demo.tsx ---
-import { SpinningText } from "@/registry/magicui/spinning-text"
+--- file: components/spinning-text-demo.tsx ---
+import { SpinningText } from "@/components/ui/spinning-text"
 
 export default function SpinningTextBasic() {
   return <SpinningText>learn more • earn more • grow more •</SpinningText>
@@ -20678,8 +20678,8 @@ export default function SpinningTextBasic() {
 ===== EXAMPLE: spinning-text-demo-2 =====
 Title: Spinning Text Demo 2
 
---- file: example/spinning-text-demo-2.tsx ---
-import { SpinningText } from "@/registry/magicui/spinning-text"
+--- file: components/spinning-text-demo-2.tsx ---
+import { SpinningText } from "@/components/ui/spinning-text"
 
 export default function SpinningTextBasic() {
   return (
@@ -20695,7 +20695,7 @@ export default function SpinningTextBasic() {
 Title: Striped Pattern
 Description: A background striped pattern made with SVGs, fully customizable using Tailwind CSS.
 
---- file: magicui/striped-pattern.tsx ---
+--- file: components/magicui/striped-pattern.tsx ---
 import React, { useId } from "react"
 
 import { cn } from "@/lib/utils"
@@ -20751,8 +20751,8 @@ export function StripedPattern({
 ===== EXAMPLE: striped-pattern-demo =====
 Title: Striped Pattern Demo
 
---- file: example/striped-pattern-demo.tsx ---
-import { StripedPattern } from "@/registry/magicui/striped-pattern"
+--- file: components/striped-pattern-demo.tsx ---
+import { StripedPattern } from "@/components/magicui/striped-pattern"
 
 export default function StripedPatternDemo() {
   return (
@@ -20766,8 +20766,8 @@ export default function StripedPatternDemo() {
 ===== EXAMPLE: striped-pattern-dashed =====
 Title: Striped Pattern (Dashed)
 
---- file: example/striped-pattern-dashed.tsx ---
-import { StripedPattern } from "@/registry/magicui/striped-pattern"
+--- file: components/striped-pattern-dashed.tsx ---
+import { StripedPattern } from "@/components/magicui/striped-pattern"
 
 export default function Component() {
   return (
@@ -20781,8 +20781,8 @@ export default function Component() {
 ===== EXAMPLE: striped-pattern-right =====
 Title: Striped Pattern (Right)
 
---- file: example/striped-pattern-right.tsx ---
-import { StripedPattern } from "@/registry/magicui/striped-pattern"
+--- file: components/striped-pattern-right.tsx ---
+import { StripedPattern } from "@/components/magicui/striped-pattern"
 
 export default function StripedPatternRight() {
   return (
@@ -20798,7 +20798,7 @@ export default function StripedPatternRight() {
 Title: Terminal
 Description: A terminal component
 
---- file: magicui/terminal.tsx ---
+--- file: components/ui/terminal.tsx ---
 "use client"
 
 import {
@@ -21106,12 +21106,12 @@ export const Terminal = ({
 ===== EXAMPLE: terminal-demo =====
 Title: Terminal Demo
 
---- file: example/terminal-demo.tsx ---
+--- file: components/terminal-demo.tsx ---
 import {
   AnimatedSpan,
   Terminal,
   TypingAnimation,
-} from "@/registry/magicui/terminal"
+} from "@/components/ui/terminal"
 
 export default function TerminalDemo() {
   return (
@@ -21174,12 +21174,12 @@ export default function TerminalDemo() {
 ===== EXAMPLE: terminal-demo-2 =====
 Title: Terminal Demo
 
---- file: example/terminal-demo-2.tsx ---
+--- file: components/terminal-demo-2.tsx ---
 import {
   AnimatedSpan,
   Terminal,
   TypingAnimation,
-} from "@/registry/magicui/terminal"
+} from "@/components/ui/terminal"
 
 export default function TerminalDemo2() {
   return (
@@ -21207,7 +21207,7 @@ export default function TerminalDemo2() {
 Title: Text 3D Flip
 Description: A text effect that flips each letter in 3D with a staggered animation on hover.
 
---- file: magicui/text-3d-flip.tsx ---
+--- file: components/ui/text-3d-flip.tsx ---
 "use client"
 
 import React, {
@@ -21482,8 +21482,8 @@ export default Text3DFlip
 ===== EXAMPLE: text-3d-flip-demo =====
 Title: Text 3D Flip Demo
 
---- file: example/text-3d-flip-demo.tsx ---
-import Text3DFlip from "@/registry/magicui/text-3d-flip"
+--- file: components/text-3d-flip-demo.tsx ---
+import Text3DFlip from "@/components/ui/text-3d-flip"
 
 export default function Text3DFlipDemo() {
   return (
@@ -21505,8 +21505,8 @@ export default function Text3DFlipDemo() {
 ===== EXAMPLE: text-3d-flip-demo-2 =====
 Title: Text 3D Flip Demo 2
 
---- file: example/text-3d-flip-demo-2.tsx ---
-import Text3DFlip from "@/registry/magicui/text-3d-flip"
+--- file: components/text-3d-flip-demo-2.tsx ---
+import Text3DFlip from "@/components/ui/text-3d-flip"
 
 export default function Text3DFlipDemo2() {
   return (
@@ -21529,7 +21529,7 @@ export default function Text3DFlipDemo2() {
 Title: Text Animate
 Description: A text animation component that animates text using a variety of different animations.
 
---- file: magicui/text-animate.tsx ---
+--- file: components/ui/text-animate.tsx ---
 "use client"
 
 import { memo } from "react"
@@ -21980,8 +21980,8 @@ export const TextAnimate = memo(TextAnimateBase)
 ===== EXAMPLE: text-animate-demo =====
 Title: Text Animate Demo
 
---- file: example/text-animate-demo.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo() {
   return (
@@ -21995,8 +21995,8 @@ export default function TextAnimateDemo() {
 ===== EXAMPLE: text-animate-demo-2 =====
 Title: Text Animate Demo 2
 
---- file: example/text-animate-demo-2.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-2.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo2() {
   return (
@@ -22010,8 +22010,8 @@ export default function TextAnimateDemo2() {
 ===== EXAMPLE: text-animate-demo-3 =====
 Title: Text Animate Demo 3
 
---- file: example/text-animate-demo-3.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-3.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo3() {
   return (
@@ -22025,8 +22025,8 @@ export default function TextAnimateDemo3() {
 ===== EXAMPLE: text-animate-demo-4 =====
 Title: Text Animate Demo 4
 
---- file: example/text-animate-demo-4.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-4.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo4() {
   return (
@@ -22040,8 +22040,8 @@ export default function TextAnimateDemo4() {
 ===== EXAMPLE: text-animate-demo-5 =====
 Title: Text Animate Demo 5
 
---- file: example/text-animate-demo-5.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-5.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo5() {
   return (
@@ -22055,8 +22055,8 @@ export default function TextAnimateDemo5() {
 ===== EXAMPLE: text-animate-demo-6 =====
 Title: Text Animate Demo 6
 
---- file: example/text-animate-demo-6.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-6.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo6() {
   return (
@@ -22070,8 +22070,8 @@ export default function TextAnimateDemo6() {
 ===== EXAMPLE: text-animate-demo-7 =====
 Title: Text Animate Demo 7
 
---- file: example/text-animate-demo-7.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-7.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo7() {
   return (
@@ -22085,8 +22085,8 @@ export default function TextAnimateDemo7() {
 ===== EXAMPLE: text-animate-demo-8 =====
 Title: Text Animate Demo 8
 
---- file: example/text-animate-demo-8.tsx ---
-import { TextAnimate } from "@/registry/magicui/text-animate"
+--- file: components/text-animate-demo-8.tsx ---
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo8() {
   return (
@@ -22100,10 +22100,10 @@ export default function TextAnimateDemo8() {
 ===== EXAMPLE: text-animate-demo-9 =====
 Title: Text Animate Demo 9
 
---- file: example/text-animate-demo-9.tsx ---
+--- file: components/text-animate-demo-9.tsx ---
 "use client"
 
-import { TextAnimate } from "@/registry/magicui/text-animate"
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export default function TextAnimateDemo9() {
   return (
@@ -22165,7 +22165,7 @@ export default function TextAnimateDemo9() {
 Title: Text Reveal
 Description: Fade in text as you scroll down the page.
 
---- file: magicui/text-reveal.tsx ---
+--- file: components/ui/text-reveal.tsx ---
 "use client"
 
 import {
@@ -22246,8 +22246,8 @@ const Word: FC<WordProps> = ({ children, progress, range }) => {
 ===== EXAMPLE: text-reveal-demo =====
 Title: Text Reveal Demo
 
---- file: example/text-reveal-demo.tsx ---
-import { TextReveal } from "@/registry/magicui/text-reveal"
+--- file: components/text-reveal-demo.tsx ---
+import { TextReveal } from "@/components/ui/text-reveal"
 
 export default function TextRevealDemo() {
   return <TextReveal>Magic UI will change the way you design.</TextReveal>
@@ -22259,7 +22259,7 @@ export default function TextRevealDemo() {
 Title: Tweet Card
 Description: A card that displays a tweet with the author's name, handle, and profile picture.
 
---- file: magicui/tweet-card.tsx ---
+--- file: components/ui/tweet-card.tsx ---
 import { Suspense } from "react"
 import { enrichTweet, type EnrichedTweet, type TweetProps } from "react-tweet"
 import { getTweet, type Tweet } from "react-tweet/api"
@@ -22602,8 +22602,8 @@ export const TweetCard = async ({
 ===== EXAMPLE: tweet-card-demo =====
 Title: Tweet Card Demo
 
---- file: example/tweet-card-demo.tsx ---
-import { ClientTweetCard } from "@/registry/magicui/client-tweet-card"
+--- file: components/tweet-card-demo.tsx ---
+import { ClientTweetCard } from "@/components/ui/client-tweet-card"
 
 /**
  * <TweetCard /> (Server Side Only)
@@ -22617,8 +22617,8 @@ export default function TweetDemo() {
 ===== EXAMPLE: tweet-card-images =====
 Title: Tweet Card Images
 
---- file: example/tweet-card-images.tsx ---
-import { ClientTweetCard } from "@/registry/magicui/client-tweet-card"
+--- file: components/tweet-card-images.tsx ---
+import { ClientTweetCard } from "@/components/ui/client-tweet-card"
 
 export default function TweetImages() {
   return <ClientTweetCard id="1678577280489234432" className="shadow-2xl" />
@@ -22628,8 +22628,8 @@ export default function TweetImages() {
 ===== EXAMPLE: tweet-card-meta-preview =====
 Title: Tweet Card Meta Preview
 
---- file: example/tweet-card-meta-preview.tsx ---
-import { ClientTweetCard } from "@/registry/magicui/client-tweet-card"
+--- file: components/tweet-card-meta-preview.tsx ---
+import { ClientTweetCard } from "@/components/ui/client-tweet-card"
 
 export default function TweetMetaPreview() {
   return <ClientTweetCard id="1675849118445436929" className="shadow-2xl" />
@@ -22641,7 +22641,7 @@ export default function TweetMetaPreview() {
 Title: Typing Animation
 Description: Characters appearing in typed animation
 
---- file: magicui/typing-animation.tsx ---
+--- file: components/ui/typing-animation.tsx ---
 "use client"
 
 import {
@@ -22885,8 +22885,8 @@ export function TypingAnimation({
 ===== EXAMPLE: typing-animation-demo =====
 Title: Typing Animation Demo
 
---- file: example/typing-animation-demo.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return <TypingAnimation>Hello World! 👋</TypingAnimation>
@@ -22896,8 +22896,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-2 =====
 Title: Typing Animation Multiple Words
 
---- file: example/typing-animation-demo-2.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-2.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return <TypingAnimation words={["Design 🎨", "Build 🔨", "Ship 🚀"]} loop />
@@ -22907,8 +22907,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-3 =====
 Title: Typing Animation Custom Speed
 
---- file: example/typing-animation-demo-3.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-3.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return (
@@ -22926,8 +22926,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-4 =====
 Title: Typing Animation Start on View
 
---- file: example/typing-animation-demo-4.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-4.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return (
@@ -22939,8 +22939,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-5 =====
 Title: Typing Animation Without Cursor
 
---- file: example/typing-animation-demo-5.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-5.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return <TypingAnimation showCursor={false}>No cursor shown</TypingAnimation>
@@ -22950,8 +22950,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-6 =====
 Title: Typing Animation Single Play
 
---- file: example/typing-animation-demo-6.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-6.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return <TypingAnimation words={["First", "Second", "Final"]} loop={false} />
@@ -22961,8 +22961,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-7 =====
 Title: Typing Animation Cursor Blinking
 
---- file: example/typing-animation-demo-7.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-7.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return (
@@ -23003,8 +23003,8 @@ export default function Component() {
 ===== EXAMPLE: typing-animation-demo-8 =====
 Title: Typing Animation Cursor Styles
 
---- file: example/typing-animation-demo-8.tsx ---
-import { TypingAnimation } from "@/registry/magicui/typing-animation"
+--- file: components/typing-animation-demo-8.tsx ---
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 export default function Component() {
   return (
@@ -23050,7 +23050,7 @@ export default function Component() {
 Title: Video Text
 Description: A component that displays text with a video playing in the background.
 
---- file: magicui/video-text.tsx ---
+--- file: components/ui/video-text.tsx ---
 "use client"
 
 import React, {
@@ -23195,8 +23195,8 @@ export function VideoText({
 ===== EXAMPLE: video-text-demo =====
 Title: Video Text Demo
 
---- file: example/video-text-demo.tsx ---
-import { VideoText } from "@/registry/magicui/video-text"
+--- file: components/video-text-demo.tsx ---
+import { VideoText } from "@/components/ui/video-text"
 
 export default function VideoTextDemo() {
   return (
@@ -23214,7 +23214,7 @@ export default function VideoTextDemo() {
 Title: Warp Background
 Description: A card with a time warping background effect.
 
---- file: magicui/warp-background.tsx ---
+--- file: components/ui/warp-background.tsx ---
 "use client"
 
 import React, {
@@ -23377,14 +23377,14 @@ export const WarpBackground: React.FC<WarpBackgroundProps> = ({
 ===== EXAMPLE: warp-background-demo =====
 Title: Warp Background Demo
 
---- file: example/warp-background-demo.tsx ---
+--- file: components/warp-background-demo.tsx ---
 import {
   Card,
   CardContent,
   CardDescription,
   CardTitle,
 } from "@/components/ui/card"
-import { WarpBackground } from "@/registry/magicui/warp-background"
+import { WarpBackground } from "@/components/ui/warp-background"
 
 export default function ExampleComponentDemo() {
   return (
@@ -23409,7 +23409,7 @@ export default function ExampleComponentDemo() {
 Title: Word Rotate
 Description: A vertical rotation of words
 
---- file: magicui/word-rotate.tsx ---
+--- file: components/ui/word-rotate.tsx ---
 "use client"
 
 import { useEffect, useState } from "react"
@@ -23472,8 +23472,8 @@ export function WordRotate({
 ===== EXAMPLE: word-rotate-demo =====
 Title: Word Rotate Demo
 
---- file: example/word-rotate-demo.tsx ---
-import { WordRotate } from "@/registry/magicui/word-rotate"
+--- file: components/word-rotate-demo.tsx ---
+import { WordRotate } from "@/components/ui/word-rotate"
 
 export default function WordRotateDemo() {
   return (
