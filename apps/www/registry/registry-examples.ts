@@ -959,10 +959,9 @@ export const examples: Registry["items"] = [
   {
     name: "animated-beam-demo",
     type: "registry:example",
-    title: "Animated Beam Demo",
-    description: "Example showing an animated beam of light effect.",
+    title: "Animated Beam Playground",
+    description: "Adjust the bend, duration and direction of a beam.",
     registryDependencies: ["@magicui/animated-beam"],
-    dependencies: ["@radix-ui/react-icons"],
     files: [
       {
         path: "example/animated-beam-demo.tsx",
@@ -973,8 +972,8 @@ export const examples: Registry["items"] = [
   {
     name: "animated-beam-unidirectional",
     type: "registry:example",
-    title: "Animated Beam Unidirectional",
-    description: "Example showing a unidirectional animated beam effect.",
+    title: "Unidirectional Animated Beam",
+    description: "Connect two elements inside a relative container.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -986,8 +985,8 @@ export const examples: Registry["items"] = [
   {
     name: "animated-beam-bidirectional",
     type: "registry:example",
-    title: "Animated Beam Bidirectional",
-    description: "Example showing a bidirectional animated beam effect.",
+    title: "Bidirectional Animated Beam",
+    description: "Use two beams with opposite values of curvature.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1000,7 +999,7 @@ export const examples: Registry["items"] = [
     name: "animated-beam-multiple-inputs",
     type: "registry:example",
     title: "Animated Beam Multiple Inputs",
-    description: "Example showing animated beams with multiple input points.",
+    description: "Share one toRef across three beams.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1013,7 +1012,7 @@ export const examples: Registry["items"] = [
     name: "animated-beam-multiple-outputs",
     type: "registry:example",
     title: "Animated Beam Multiple Outputs",
-    description: "Example showing animated beams with multiple output points.",
+    description: "Share one fromRef and give each beam its own destination.",
     registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
@@ -1026,12 +1025,78 @@ export const examples: Registry["items"] = [
     name: "animated-beam-routing",
     type: "registry:example",
     title: "Animated Beam Routing",
-    description: "Route an alert to the selected notification channel.",
-    registryDependencies: ["@magicui/animated-beam", "@magicui/grid-pattern"],
-    dependencies: ["lucide-react"],
+    description: "Switch the destination of a beam between three buttons.",
+    registryDependencies: ["@magicui/animated-beam"],
     files: [
       {
         path: "example/animated-beam-routing.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-beam-pulse",
+    type: "registry:example",
+    title: "Animated Beam Pulse on Demand",
+    description: "Send one pulse or a burst of three.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-pulse.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-beam-relay",
+    type: "registry:example",
+    title: "Animated Beam Relay",
+    description:
+      "Give each segment its own container so the gradient travels its full width.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-relay.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-beam-offsets",
+    type: "registry:example",
+    title: "Animated Beam Offset Lanes",
+    description:
+      "Move both ends to the edges with startXOffset and endXOffset.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-offsets.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-beam-glow",
+    type: "registry:example",
+    title: "Animated Beam Glow and Track",
+    description: "Layer a wide, blurred beam under a thin one.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-glow.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-beam-responsive",
+    type: "registry:example",
+    title: "Responsive Animated Beam",
+    description: "Drag the slider to resize the container.",
+    registryDependencies: ["@magicui/animated-beam"],
+    files: [
+      {
+        path: "example/animated-beam-responsive.tsx",
         type: "registry:example",
       },
     ],

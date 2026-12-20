@@ -1,13 +1,15 @@
 ---
 title: Animated Beam
 date: 2024-02-11
-description: An animated beam of light which travels along a path. Useful for showcasing the "integration" features of a website.
+description: Connect elements with animated beams of light. Adjust the curve, speed and direction.
 author: dillionverma
 published: true
 video: https://cdn.magicui.design/animated-beam.mp4
 ---
 
-<ComponentPreview name="animated-beam-demo" />
+<ComponentPreview name="animated-beam-demo" compact />
+
+Change the curvature to bend the path above or below the endpoints. A shorter duration makes the pulse faster. With reduced motion enabled, beams show a static gradient.
 
 ## Installation
 
@@ -43,31 +45,69 @@ npx shadcn@latest add @magicui/animated-beam
 
 ## Examples
 
-### Animated Beam Uni-Directional
+### One-way beam
 
-<ComponentPreview name="animated-beam-unidirectional" />
+Connect two elements inside a relatively positioned container. The beam measures the center of each element.
 
-### Animated Beam Bi-Directional
+<ComponentPreview name="animated-beam-unidirectional" compact />
 
-<ComponentPreview name="animated-beam-bidirectional" />
+### Two-way beam
 
-### Animated Beam Multiple Inputs
+Use two beams with opposite values of `curvature`. Set `reverse` on one to send light back along the lower arc.
 
-<ComponentPreview name="animated-beam-multiple-inputs" />
+<ComponentPreview name="animated-beam-bidirectional" compact />
 
-### Animated Beam Multiple Outputs
+### Multiple inputs
 
-<ComponentPreview name="animated-beam-multiple-outputs" />
+Share one `toRef` across three beams. Each `delay` shifts the first pulse so the inputs arrive in sequence.
 
-### Interactive routing
+<ComponentPreview name="animated-beam-multiple-inputs" compact />
 
-Select a channel to redirect the beam. The example moves `toRef` to the selected icon and changes the beam's `key` so it measures the new path.
+### Multiple outputs
 
-To use this example, install [Grid Pattern](/docs/components/grid-pattern) with Animated Beam. Update both imports to match your component directory.
+Share one `fromRef` and give each beam its own destination. Matching durations keep the pulses together.
 
-<ComponentPreview name="animated-beam-routing" />
+<ComponentPreview name="animated-beam-multiple-outputs" compact />
+
+### Change the destination
+
+Select A, B or C. Moving `toRef` and changing the beam’s `key` makes it measure the selected button.
+
+<ComponentPreview name="animated-beam-routing" compact />
+
+### Pulse on demand
+
+Send one pulse or a burst of three. Changing the `key` restarts the beam. Set `repeat` to `0` for one pass or `2` for three. `repeatDelay` sets the pause between passes.
+
+<ComponentPreview name="animated-beam-pulse" compact />
+
+### Relay
+
+Give each segment its own container so the gradient travels its full width. Stagger the starts with `delay` or turn it off to run all three together.
+
+<ComponentPreview name="animated-beam-relay" compact />
+
+### Offset lanes
+
+Move both ends to the edges with `startXOffset` and `endXOffset`. Set `startYOffset` and `endYOffset` to the same value for parallel lanes. Flip the end offset to cross them.
+
+<ComponentPreview name="animated-beam-offsets" compact />
+
+### Glow and track
+
+Layer a wide, blurred beam under a thin one. The two beams share `gradientStartColor` and `gradientStopColor`. Toggle the glow or hide the track with `pathOpacity`.
+
+<ComponentPreview name="animated-beam-glow" compact />
+
+### Responsive width
+
+Drag the slider to resize the container. The beam measures both endpoints again when the container changes size.
+
+<ComponentPreview name="animated-beam-responsive" compact />
 
 ## Usage
+
+Place both endpoints inside the same positioned container. Pass a ref for each element. The light moves horizontally across the container, so give the endpoints different horizontal positions.
 
 ```tsx showLineNumbers
 import { AnimatedBeam } from "@/components/ui/animated-beam"

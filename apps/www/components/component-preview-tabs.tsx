@@ -13,6 +13,7 @@ export function ComponentPreviewTabs({
   name,
   align = "center",
   hideCode = false,
+  compact = false,
   component,
   source,
   ...props
@@ -20,6 +21,7 @@ export function ComponentPreviewTabs({
   name: string
   align?: "center" | "start" | "end"
   hideCode?: boolean
+  compact?: boolean
   component: React.ReactNode
   source: React.ReactNode
 }) {
@@ -78,7 +80,8 @@ export function ComponentPreviewTabs({
             key={key}
             data-align={align}
             className={cn(
-              "preview flex min-h-[450px] w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start"
+              "preview flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start",
+              compact ? "min-h-64 px-5 py-8 sm:px-10" : "min-h-[450px] p-10"
             )}
           >
             {component}

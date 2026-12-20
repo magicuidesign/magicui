@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-offsets",
+  "title": "Animated Beam Offset Lanes",
+  "description": "Move both ends to the edges with startXOffset and endXOffset.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-offsets.tsx",
+      "content": "\"use client\"\n\nimport { useRef, useState } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 h-24 w-10 rounded-full border bg-background shadow-sm flex flex-col items-center justify-around\"\n\nconst lanes = [\n  { offset: -32, color: \"#0284c7\" },\n  { offset: 0, color: \"#8b5cf6\" },\n  { offset: 32, color: \"#f97316\" },\n]\n\nexport default function AnimatedBeamOffsets() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const [crossed, setCrossed] = useState(true)\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-6\">\n      <div\n        className=\"relative flex h-32 w-full max-w-md items-center justify-between\"\n        ref={containerRef}\n      >\n        <div className={node} ref={fromRef}>\n          {lanes.map(({ offset, color }) => (\n            <span\n              key={offset}\n              style={{ backgroundColor: color }}\n              className=\"size-2 rounded-full\"\n            />\n          ))}\n        </div>\n        <div className={node} ref={toRef}>\n          {(crossed ? lanes.toReversed() : lanes).map(({ offset, color }) => (\n            <span\n              key={offset}\n              style={{ backgroundColor: color }}\n              className=\"size-2 rounded-full\"\n            />\n          ))}\n        </div>\n        {lanes.map(({ offset, color }) => (\n          <AnimatedBeam\n            containerRef={containerRef}\n            fromRef={fromRef}\n            toRef={toRef}\n            key={offset}\n            startXOffset={20}\n            endXOffset={-20}\n            startYOffset={offset}\n            endYOffset={crossed ? -offset : offset}\n            gradientStartColor={color}\n            gradientStopColor={color}\n            duration={2.5}\n          />\n        ))}\n      </div>\n      <button\n        type=\"button\"\n        className=\"bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2\"\n        aria-pressed={crossed}\n        onClick={() => setCrossed(!crossed)}\n      >\n        Cross lanes\n      </button>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

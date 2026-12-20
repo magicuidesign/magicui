@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-glow",
+  "title": "Animated Beam Glow and Track",
+  "description": "Layer a wide, blurred beam under a thin one.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-glow.tsx",
+      "content": "\"use client\"\n\nimport { useRef, useState } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamGlow() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const [glow, setGlow] = useState(true)\n  const [track, setTrack] = useState(true)\n  const beam = {\n    containerRef,\n    fromRef,\n    toRef,\n    curvature: 60,\n    duration: 2.5,\n    gradientStartColor: \"#22d3ee\",\n    gradientStopColor: \"#8b5cf6\",\n  }\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-6\">\n      <div\n        className=\"relative flex h-28 w-full max-w-md items-center justify-between\"\n        ref={containerRef}\n      >\n        <div className={node} ref={fromRef} />\n        <div className={node} ref={toRef} />\n        <AnimatedBeam\n          {...beam}\n          className={glow ? \"blur-sm\" : \"hidden\"}\n          pathWidth={10}\n          pathOpacity={0}\n        />\n        <AnimatedBeam\n          {...beam}\n          pathWidth={2}\n          pathColor=\"currentColor\"\n          pathOpacity={track ? 0.2 : 0}\n        />\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <button\n          type=\"button\"\n          className=\"bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2\"\n          aria-pressed={glow}\n          onClick={() => setGlow(!glow)}\n        >\n          Glow\n        </button>\n        <button\n          type=\"button\"\n          className=\"bg-background hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background rounded-full border px-4 py-2 text-sm font-medium shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2\"\n          aria-pressed={track}\n          onClick={() => setTrack(!track)}\n        >\n          Track\n        </button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
