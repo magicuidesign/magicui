@@ -13,11 +13,7 @@
   "semanticCommitType": "build",
   "semanticCommitScope": "deps",
   "separateMajorMinor": true,
-  "platformAutomerge": false,
   "automerge": false,
-  "automergeType": "pr",
-  "automergeStrategy": "squash",
-  "ignoreTests": false,
   "vulnerabilityAlerts": {
     "enabled": true,
     "schedule": ["at any time"],
@@ -109,23 +105,16 @@
       "groupName": "commitlint"
     },
     {
-      "description": "Merge non-major updates after reported checks pass",
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true
-    },
-    {
-      "description": "Keep major updates on separate branches and require human review",
+      "description": "Keep major updates on separate branches",
       "matchUpdateTypes": ["major"],
       "additionalBranchPrefix": "major-",
-      "commitMessageSuffix": "(major)",
-      "automerge": false
+      "commitMessageSuffix": "(major)"
     },
     {
-      "description": "Keep packageManager updates standalone without automerge so CI pnpm version pins stay in sync",
+      "description": "Keep packageManager updates separate so CI pnpm version pins stay in sync",
       "matchManagers": ["npm"],
       "matchDepTypes": ["packageManager"],
-      "groupName": null,
-      "automerge": false
+      "groupName": null
     }
   ],
   "enabledManagers": ["npm", "github-actions"]
