@@ -2,7 +2,10 @@ import * as React from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
+import type { Tweet } from "react-tweet/api"
 
+import docsTweetsData from "@/config/docs-tweets.json" with { type: "json" }
+import testimonialsTweetsData from "@/config/testimonials-tweets.json" with { type: "json" }
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -25,9 +28,19 @@ import { getIconForLanguageExtension } from "@/components/icons"
 import { TechStack } from "@/components/tech-stack"
 import { TemplateOpen } from "@/components/template-open"
 import { TemplatePreview } from "@/components/template-preview"
+import { MagicTweet } from "@/registry/magicui/tweet-card"
 
 const TweetCard = dynamic(() =>
   import("@/registry/magicui/tweet-card").then((module) => module.TweetCard)
+)
+
+// Static snapshots refreshed via `pnpm --filter=www exec tsx ./scripts/refresh-testimonials.mts`;
+// X's syndication API rejects the build-time fetch TweetCard relies on.
+const tweetSnapshots = new Map(
+  [
+    ...(testimonialsTweetsData as unknown as Tweet[]),
+    ...(docsTweetsData as unknown as Tweet[]),
+  ].map((tweet) => [tweet.id_str, tweet])
 )
 
 export const mdxComponents = {
@@ -368,7 +381,13 @@ export const mdxComponents = {
   TemplateOpen,
   TemplatePreview,
   TechStack,
-  Tweet: ({ id, className }: { id: string; className?: string }) => (
-    <TweetCard id={id} className={cn("mx-auto", className)} />
-  ),
+  Tweet: ({ id, className }: { id: string; className?: string }) => {
+    const snapshot = tweetSnapshots.get(id)
+    if (snapshot) {
+      return (
+        <MagicTweet tweet={snapshot} className={cn("mx-auto", className)} />
+      )
+    }
+    return <TweetCard id={id} className={cn("mx-auto", className)} />
+  },
 }
