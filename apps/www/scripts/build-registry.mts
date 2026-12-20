@@ -10,6 +10,18 @@ import {
   syncExampleRegistryDependencies,
 } from "./sync-example-registry-dependencies.mts"
 
+// llms-full.txt is read by LLMs writing code for a consumer project, so it shows install paths, not repo paths.
+const installDirBySourceDir: Record<string, string> = {
+  magicui: "components/ui",
+  example: "components",
+}
+const sourceDirs = Object.keys(installDirBySourceDir).join("|")
+const registryImportRegex = new RegExp(
+  `(?<=["'])@/registry/(${sourceDirs})/`,
+  "g"
+)
+const registryFilePathRegex = new RegExp(`^(${sourceDirs})/`)
+
 async function loadRegistry(): Promise<Registry> {
   const { registry } = await import("../registry/index.ts")
   return registry
@@ -137,11 +149,19 @@ async function readRegistryFilesContents(item: RegistryItem): Promise<string> {
   const contents = await Promise.all(
     paths.map(async (filePath) => {
       try {
-        const content = await fs.readFile(
+        const source = await fs.readFile(
           path.join(process.cwd(), "registry", filePath),
           "utf8"
         )
-        return `--- file: ${filePath} ---\n${content.endsWith("\n") ? content : content + "\n"}`
+        const content = source.replace(
+          registryImportRegex,
+          (_match, dir: string) => `@/${installDirBySourceDir[dir]}/`
+        )
+        const installPath = filePath.replace(
+          registryFilePathRegex,
+          (_match, dir: string) => `${installDirBySourceDir[dir]}/`
+        )
+        return `--- file: ${installPath} ---\n${content.endsWith("\n") ? content : content + "\n"}`
       } catch {
         return null // Skip missing files
       }
