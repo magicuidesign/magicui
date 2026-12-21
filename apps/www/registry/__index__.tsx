@@ -4078,6 +4078,108 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "rainbow-button-opal": {
+    name: "rainbow-button-opal",
+    description: "Split a beam of light through a glass prism inside a rainbow border.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [{
+      path: "registry/example/rainbow-button-opal.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/rainbow-button-opal.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "rainbow-button-pearl": {
+    name: "rainbow-button-pearl",
+    description: "Release iridescent bubbles from a pearl button.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [{
+      path: "registry/example/rainbow-button-pearl.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/rainbow-button-pearl.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "rainbow-button-arcade": {
+    name: "rainbow-button-arcade",
+    description: "Press the pixel heart to cycle through four power levels.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [{
+      path: "registry/example/rainbow-button-arcade.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/rainbow-button-arcade.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "rainbow-button-ticket": {
+    name: "rainbow-button-ticket",
+    description: "Stamp a foil ticket and press again to reveal its barcode.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [{
+      path: "registry/example/rainbow-button-ticket.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/rainbow-button-ticket.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "rainbow-button-projection": {
+    name: "rainbow-button-projection",
+    description: "Widen the rainbow glow under a beveled light switch.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [{
+      path: "registry/example/rainbow-button-projection.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/rainbow-button-projection.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "rainbow-button-vinyl": {
+    name: "rainbow-button-vinyl",
+    description: "Spin the record to switch between sides A and B.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [{
+      path: "registry/example/rainbow-button-vinyl.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/rainbow-button-vinyl.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "interactive-hover-button-demo": {
     name: "interactive-hover-button-demo",
     description: "Example showing an interactive button with hover effects.",

@@ -3889,6 +3889,99 @@
       "type": "registry:example"
     },
     {
+      "name": "rainbow-button-opal",
+      "title": "Opal Prism Rainbow Button",
+      "description": "Split a beam of light through a glass prism inside a rainbow border.",
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-opal.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-pearl",
+      "title": "Satin Pearl Rainbow Button",
+      "description": "Release iridescent bubbles from a pearl button.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-pearl.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-arcade",
+      "title": "Pixel Arcade Rainbow Button",
+      "description": "Press the pixel heart to cycle through four power levels.",
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-arcade.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-ticket",
+      "title": "Holographic Ticket Rainbow Button",
+      "description": "Stamp a foil ticket and press again to reveal its barcode.",
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-ticket.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-projection",
+      "title": "Projection Rainbow Button",
+      "description": "Widen the rainbow glow under a beveled light switch.",
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-projection.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-vinyl",
+      "title": "Vinyl Record Rainbow Button",
+      "description": "Spin the record to switch between sides A and B.",
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-vinyl.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "interactive-hover-button-demo",
       "title": "Interactive Hover Button Demo",
       "description": "Example showing an interactive button with hover effects.",

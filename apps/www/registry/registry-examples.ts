@@ -2142,6 +2142,71 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "rainbow-button-opal",
+    type: "registry:example",
+    title: "Opal Prism Rainbow Button",
+    description:
+      "Split a beam of light through a glass prism inside a rainbow border.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [
+      { path: "example/rainbow-button-opal.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-pearl",
+    type: "registry:example",
+    title: "Satin Pearl Rainbow Button",
+    description: "Release iridescent bubbles from a pearl button.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/rainbow-button-pearl.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-arcade",
+    type: "registry:example",
+    title: "Pixel Arcade Rainbow Button",
+    description: "Press the pixel heart to cycle through four power levels.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [
+      { path: "example/rainbow-button-arcade.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-ticket",
+    type: "registry:example",
+    title: "Holographic Ticket Rainbow Button",
+    description: "Stamp a foil ticket and press again to reveal its barcode.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [
+      { path: "example/rainbow-button-ticket.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-projection",
+    type: "registry:example",
+    title: "Projection Rainbow Button",
+    description: "Widen the rainbow glow under a beveled light switch.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [
+      {
+        path: "example/rainbow-button-projection.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-vinyl",
+    type: "registry:example",
+    title: "Vinyl Record Rainbow Button",
+    description: "Spin the record to switch between sides A and B.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [
+      { path: "example/rainbow-button-vinyl.tsx", type: "registry:example" },
+    ],
+  },
+  {
     name: "interactive-hover-button-demo",
     type: "registry:example",
     title: "Interactive Hover Button Demo",

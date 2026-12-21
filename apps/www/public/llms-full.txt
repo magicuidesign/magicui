@@ -18017,6 +18017,411 @@ export default function RainbowButtonDemo() {
 }
 
 
+===== EXAMPLE: rainbow-button-opal =====
+Title: Opal Prism Rainbow Button
+
+--- file: components/rainbow-button-opal.tsx ---
+"use client"
+
+import { useState } from "react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+const spectrum = [
+  "#ff6487",
+  "#ffae77",
+  "#ffef8a",
+  "#6bffca",
+  "#54c5ff",
+  "#b084ff",
+]
+
+export default function RainbowButtonOpal() {
+  const [split, setSplit] = useState(false)
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      aria-pressed={split}
+      onClick={() => setSplit((value) => !value)}
+      className="h-14 w-48 max-w-full rounded-2xl border-0 p-[1.5px] text-white shadow-[0_3px_6px_#18153440,0_12px_26px_-12px_#6354ff99] transition-transform [--speed:5s] before:bottom-0 hover:brightness-110 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none"
+      style={{
+        backgroundImage:
+          "linear-gradient(110deg,#97faff,#b79bff,#ffaacc,#ffe8a5,#7dffbf,#97faff)",
+      }}
+    >
+      <span className="relative isolate flex size-full items-center justify-center gap-3 overflow-hidden rounded-[14.5px] bg-[radial-gradient(ellipse_at_20%_120%,#423468,#151528_45%,#080812_85%)] pr-3 text-[15px] font-semibold tracking-tight shadow-[inset_0_1px_3px_#ffffff42]">
+        <span aria-hidden="true" className="absolute inset-0 -z-10">
+          <span className="absolute top-1/2 left-0 h-px w-[26%] bg-linear-to-r from-white/10 to-white shadow-[0_0_5px_#b5dcff]" />
+          {spectrum.map((color, index) => (
+            <span
+              key={color}
+              className="absolute top-1/2 left-1/4 h-[1.5px] w-full origin-left [mask-image:linear-gradient(to_right,black,transparent_15%,transparent_53%,black_72%)] opacity-90 transition-transform duration-500 group-hover:brightness-150 motion-reduce:transition-none"
+              style={{
+                backgroundColor: color,
+                boxShadow: `0 0 5px ${color}`,
+                transform: `rotate(${(index - 2.5) * (split ? 4.2 : 1.5)}deg)`,
+              }}
+            />
+          ))}
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 30"
+          className="size-8 drop-shadow-[0_0_7px_#a2d7ff88] motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"
+          strokeLinejoin="round"
+        >
+          <title>Glass prism</title>
+          <path
+            d="M16 2 30 27H2Z"
+            fill="#b9f6ff"
+            fillOpacity=".24"
+            stroke="#efffff"
+            strokeWidth="1.5"
+          />
+          <path d="m16 2 3 17-17 8Z" fill="#c8f4ff" fillOpacity=".52" />
+          <path d="m19 19 11 8H2Z" fill="#c3a4ff" />
+          <path d="m16 2 3 17 11 8M19 19 2 27" stroke="white" fill="none" />
+        </svg>
+        Split light
+      </span>
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-pearl =====
+Title: Satin Pearl Rainbow Button
+
+--- file: components/rainbow-button-pearl.tsx ---
+"use client"
+
+import { useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+function Bubble() {
+  return (
+    <span className="block size-full rounded-full bg-[radial-gradient(circle_at_30%_23%,white_6%,transparent_15%),radial-gradient(circle_at_68%_80%,#fff9af,transparent_28%),radial-gradient(circle_at_40%_40%,#fff4_20%,#87dfff_48%,#ed97ec_69%,#fff_77%)] shadow-[inset_0_0_0_1px_#806bb04d,0_2px_4px_#52498140]" />
+  )
+}
+
+export default function RainbowButtonPearl() {
+  const [burst, setBurst] = useState(0)
+  const reduced = useReducedMotion()
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      onClick={() => setBurst((value) => value + 1)}
+      className="h-14 w-52 max-w-full gap-3 rounded-full border-0 text-[15px] font-semibold tracking-tight text-[#3d335e] shadow-[0_0_0_1px_#9385bf80,0_3px_4px_#6960b22e,0_12px_24px_-10px_#a377e6a1,inset_0_2px_2px_white,inset_0_-4px_5px_#9277cb66,inset_0_-7px_8px_white] transition-transform [--speed:8s] before:opacity-40 hover:saturate-150 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none"
+      style={{
+        backgroundImage:
+          "linear-gradient(165deg,#ffffffb3,transparent 45%,#fff9 55%,transparent),linear-gradient(115deg,#ffc8e9,#d2c0ff,#aaf7ff,#fff2bb,#ffc0fa,#b8caff,#ffc8e9)",
+      }}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-1 rounded-full border border-white/75 bg-linear-to-b from-white/45 via-transparent to-white/20"
+      />
+      <span
+        aria-hidden="true"
+        className="relative size-7 motion-safe:transition-transform motion-safe:group-hover:scale-110"
+      >
+        <span className="absolute bottom-0 left-0 size-5">
+          <Bubble />
+        </span>
+        <span className="absolute top-0 right-0 size-3">
+          <Bubble />
+        </span>
+        <span className="absolute right-0 bottom-0 size-1.5">
+          <Bubble />
+        </span>
+      </span>
+      <span className="relative text-shadow-[0_1px_white]">Blow bubbles</span>
+      {burst > 0 && (
+        <span
+          key={burst}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2"
+        >
+          {[-62, -27, 0, 38, 58].map((x, index) => (
+            <motion.span
+              key={x}
+              className="absolute -translate-x-1/2"
+              style={{ width: 12 + (index % 3) * 6, aspectRatio: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: [0, 1, 1, 0],
+                x: reduced ? x : [x / 2, x],
+                y: reduced ? -30 : [0, -65 - (index % 2) * 20],
+              }}
+              transition={{ duration: 1.2, delay: index * 0.08 }}
+            >
+              <Bubble />
+            </motion.span>
+          ))}
+        </span>
+      )}
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-arcade =====
+Title: Pixel Arcade Rainbow Button
+
+--- file: components/rainbow-button-arcade.tsx ---
+"use client"
+
+import { useState } from "react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+const corners =
+  "linear-gradient(black 0 0) center / calc(100% - 16px) 100% no-repeat, linear-gradient(black 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat, linear-gradient(black 0 0) center / 100% calc(100% - 16px) no-repeat"
+
+export default function RainbowButtonArcade() {
+  const [level, setLevel] = useState(2)
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      onClick={() => setLevel((value) => (value % 4) + 1)}
+      className="h-14 w-52 max-w-full rounded-none border-0 bg-none p-0 text-white transition-transform [--speed:6s] before:opacity-50 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-fuchsia-500 focus-visible:outline-solid motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-1 motion-reduce:transition-none dark:bg-none"
+    >
+      <span
+        className="absolute inset-x-0 top-0 -bottom-1.5 bg-[#27134f] motion-safe:transition-transform motion-safe:group-active:-translate-y-1"
+        style={{ mask: corners }}
+      />
+      <span
+        className="relative size-full bg-[length:200%] [background-position:inherit] p-1"
+        style={{
+          mask: corners,
+          backgroundImage:
+            "linear-gradient(90deg,#ff6198 12%,#ffbc5d 12% 24%,#fff47a 24% 36%,#61fcb7 36% 48%,#54d7ff 48% 60%,#8774ff 60% 72%,#ec7aff 72% 84%,#ff6198 84%)",
+        }}
+      >
+        <span
+          className="flex size-full items-center justify-center gap-3 bg-[repeating-linear-gradient(#160f33_0_2px,#241944_2px_4px)] font-mono text-base font-extrabold tracking-wide uppercase text-shadow-[2px_2px_#9835ae] group-hover:brightness-125"
+          style={{ mask: corners }}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 11 10"
+            className="size-7 motion-safe:transition-transform motion-safe:group-hover:scale-110"
+            shapeRendering="crispEdges"
+          >
+            <title>Pixel heart</title>
+            <path
+              fill="#fd417a"
+              d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"
+            />
+            <path fill="#ffe7f4" d="M2 2h2v1H3v1H2Z" />
+            <path
+              fill="#c32664"
+              d="M10 3h1v2h-1v1H9v1H8v1H7v1H6v1H5V8h1V7h1V6h1V5h1V4h1Z"
+            />
+          </svg>
+          Power up
+          <span aria-hidden="true" className="flex gap-0.5">
+            {["#57eaff", "#67ffa5", "#ffe66b", "#ff6383"].map(
+              (color, index) => (
+                <span
+                  key={color}
+                  className="h-4 w-1.5"
+                  style={{ backgroundColor: index < level ? color : "#524670" }}
+                />
+              )
+            )}
+          </span>
+          <span role="status" className="sr-only">
+            Level {level} of 4
+          </span>
+        </span>
+      </span>
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-ticket =====
+Title: Holographic Ticket Rainbow Button
+
+--- file: components/rainbow-button-ticket.tsx ---
+"use client"
+
+import { useState } from "react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+export default function RainbowButtonTicket() {
+  const [punched, setPunched] = useState(false)
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      aria-pressed={punched}
+      onClick={() => setPunched((value) => !value)}
+      className="h-16 w-56 max-w-full rounded-lg border-0 bg-none p-0 text-[#242142] drop-shadow-[0_5px_5px_#40337038] transition-transform [--speed:6s] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 focus-visible:outline-solid motion-safe:hover:-rotate-2 motion-safe:active:scale-95 motion-reduce:transition-none dark:bg-none"
+    >
+      <span
+        className="flex size-full rounded-lg [mask-image:radial-gradient(circle_at_75%_0,transparent_5px,black_5.5px),radial-gradient(circle_at_75%_100%,transparent_5px,black_5.5px)] bg-[length:200%] [background-position:inherit] [mask-composite:intersect] shadow-[inset_0_0_0_1px_#4a386a70,inset_0_2px_3px_white] group-hover:saturate-150"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(120deg,#ffffff55 0 1px,transparent 1px 4px),linear-gradient(112deg,#c1b5ff,#ffcef5 12%,#fff6bd 18%,#b0f5ff 26%,#b8b5fa 34%,#ffe7fc 43%,#bbcfff 52%,#c4ffed 65%,#ffdcab 78%,#ffc3f8 90%,#c1b5ff)",
+        }}
+      >
+        <span className="flex w-3/4 items-center justify-center gap-2 border-r border-dashed border-current/60">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 32 32"
+            className="size-8 fill-current motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-90"
+          >
+            <title>Starburst</title>
+            <path d="M16 0 18 10 24 2 21 12 30 8 22 14 32 16 22 18 30 24 21 20 24 30 18 22 16 32 14 22 8 30 11 20 2 24 10 18 0 16 10 14 2 8 11 12 8 2 14 10Z" />
+          </svg>
+          <span className="flex flex-col items-start leading-none">
+            <span className="text-lg font-black tracking-tight uppercase">
+              Admit one
+            </span>
+            <span
+              aria-hidden="true"
+              className="font-mono text-[10px] tracking-[0.18em] uppercase"
+            >
+              Row A · 001
+            </span>
+          </span>
+        </span>
+        <span aria-hidden="true" className="grid w-1/4 place-items-center">
+          <span className="col-start-1 row-start-1 h-9 w-8 bg-[repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_3px,currentColor_3px_6px,transparent_6px_7px,currentColor_7px_9px,transparent_9px_12px)] group-aria-pressed:opacity-0" />
+          <span className="col-start-1 row-start-1 grid size-9 scale-0 -rotate-12 place-items-center rounded-full bg-[#242142] text-white ring-2 ring-white group-aria-pressed:scale-100 motion-safe:transition-transform">
+            <svg
+              viewBox="0 0 24 24"
+              className="size-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+            >
+              <title>Punched</title>
+              <path d="m5 12 5 5L20 7" />
+            </svg>
+          </span>
+        </span>
+      </span>
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-projection =====
+Title: Projection Rainbow Button
+
+--- file: components/rainbow-button-projection.tsx ---
+"use client"
+
+import { useState } from "react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+export default function RainbowButtonProjection() {
+  const [wide, setWide] = useState(false)
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      aria-pressed={wide}
+      onClick={() => setWide((value) => !value)}
+      className="isolate h-[54px] w-48 max-w-full rounded-[18px] border-0 p-0.5 text-white shadow-[0_3px_5px_#04041250] [--speed:4s] before:bottom-0 before:h-1/3 before:w-4/5 before:blur-lg hover:brightness-110 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none"
+      style={{
+        backgroundImage:
+          "linear-gradient(90deg,#43ebff,#6981ff,#ff62df,#ffad70,#fff884,#56ffae,#43ebff)",
+      }}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-[8%] top-[98%] -z-10 h-16 origin-top [transform:perspective(110px)_rotateX(32deg)] [mask-image:linear-gradient(black,transparent_95%),linear-gradient(to_right,transparent,black_15%_85%,transparent)] [mask-composite:intersect] opacity-80 [background:inherit] group-hover:opacity-100 group-aria-pressed:h-[72px] group-aria-pressed:scale-x-110 motion-safe:transition-[height,scale,opacity] motion-safe:duration-500"
+      >
+        <span className="absolute inset-0 bg-[repeating-conic-gradient(from_90deg_at_50%_-80%,transparent_0deg,#ffffff59_1deg,transparent_3deg_6deg)]" />
+      </span>
+      <span className="relative flex size-full items-center justify-center gap-2.5 rounded-2xl bg-linear-to-b from-[#535564] via-[#22232b] to-[#080912] text-[15px] font-semibold tracking-tight shadow-[inset_0_1px_1px_#fffa,inset_0_-3px_4px_#000,0_-2px_0_#15151a]">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="size-5 fill-none stroke-current drop-shadow-[0_0_4px_#bddeff] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-aria-pressed:rotate-180"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <title>Light rays</title>
+          <circle cx="12" cy="12" r="4" fill="white" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.5 2.5m11 11L20 20M4 20l2.5-2.5m11-11L20 4" />
+        </svg>
+        High beam
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-[14%] bottom-0 h-[3px] rounded-full shadow-[inset_0_1px_1px_#fffc,0_1px_4px_#fff9] [background:inherit]"
+      />
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-vinyl =====
+Title: Vinyl Record Rainbow Button
+
+--- file: components/rainbow-button-vinyl.tsx ---
+"use client"
+
+import { useState } from "react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+export default function RainbowButtonVinyl() {
+  const [flips, setFlips] = useState(0)
+  const side = flips % 2 === 0 ? "A" : "B"
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      onClick={() => setFlips((value) => value + 1)}
+      className="h-14 w-52 max-w-full justify-start gap-3 rounded-full border-2 border-solid border-[#311e27] bg-[#fff2ce] p-0 text-[#311e27] shadow-[0_3px_0_#311e27,0_8px_12px_#451c3929] transition-transform [--speed:5s] before:opacity-40 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-orange-500 focus-visible:outline-solid motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 motion-reduce:transition-none"
+      style={{
+        backgroundImage:
+          "linear-gradient(90deg,#ff5461,#ff9e35,#ffe64c,#66dfaa,#5293fd,#cd80ff,#ff5461)",
+      }}
+    >
+      <span className="absolute inset-0 rounded-full bg-[#fff2ce] [mask-image:linear-gradient(black_68%,transparent_68%_85%,black_85%)]" />
+      <span
+        aria-hidden="true"
+        className="relative -ml-1 grid size-16 place-items-center rounded-full bg-[conic-gradient(from_30deg,#181322,#ffffff38,transparent_25%,#181322_50%,#ffffff38,transparent_75%,#181322),repeating-radial-gradient(#100b13_0_1px,#34313a_1px_2px)] shadow-[0_2px_4px_#27142bad,inset_0_0_0_2px_#17101c] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:rotate-12"
+        style={{ transform: `rotate(${flips * 360}deg)` }}
+      >
+        <span
+          className="grid size-8 place-items-center rounded-full bg-[#ff5b35] text-xs font-black text-black shadow-[inset_0_0_0_2px_#0002,inset_0_0_0_3px_#fff5] ring-1 ring-[#ffefc2] data-[side=B]:bg-[#66dfaa]"
+          data-side={side}
+        >
+          {side}
+        </span>
+      </span>
+      <span className="relative mb-3 text-xl font-black tracking-tighter italic">
+        Flip record
+      </span>
+      <span role="status" className="sr-only">
+        Side {side}
+      </span>
+    </RainbowButton>
+  )
+}
+
+
 
 ===== COMPONENT: retro-grid =====
 Title: Retro Grid

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rainbow-button-opal",
+  "title": "Opal Prism Rainbow Button",
+  "description": "Split a beam of light through a glass prism inside a rainbow border.",
+  "registryDependencies": [
+    "@magicui/rainbow-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/rainbow-button-opal.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { RainbowButton } from \"@/registry/magicui/rainbow-button\"\n\nconst spectrum = [\n  \"#ff6487\",\n  \"#ffae77\",\n  \"#ffef8a\",\n  \"#6bffca\",\n  \"#54c5ff\",\n  \"#b084ff\",\n]\n\nexport default function RainbowButtonOpal() {\n  const [split, setSplit] = useState(false)\n\n  return (\n    <RainbowButton\n      type=\"button\"\n      variant=\"outline\"\n      aria-pressed={split}\n      onClick={() => setSplit((value) => !value)}\n      className=\"h-14 w-48 max-w-full rounded-2xl border-0 p-[1.5px] text-white shadow-[0_3px_6px_#18153440,0_12px_26px_-12px_#6354ff99] transition-transform [--speed:5s] before:bottom-0 hover:brightness-110 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none\"\n      style={{\n        backgroundImage:\n          \"linear-gradient(110deg,#97faff,#b79bff,#ffaacc,#ffe8a5,#7dffbf,#97faff)\",\n      }}\n    >\n      <span className=\"relative isolate flex size-full items-center justify-center gap-3 overflow-hidden rounded-[14.5px] bg-[radial-gradient(ellipse_at_20%_120%,#423468,#151528_45%,#080812_85%)] pr-3 text-[15px] font-semibold tracking-tight shadow-[inset_0_1px_3px_#ffffff42]\">\n        <span aria-hidden=\"true\" className=\"absolute inset-0 -z-10\">\n          <span className=\"absolute top-1/2 left-0 h-px w-[26%] bg-linear-to-r from-white/10 to-white shadow-[0_0_5px_#b5dcff]\" />\n          {spectrum.map((color, index) => (\n            <span\n              key={color}\n              className=\"absolute top-1/2 left-1/4 h-[1.5px] w-full origin-left [mask-image:linear-gradient(to_right,black,transparent_15%,transparent_53%,black_72%)] opacity-90 transition-transform duration-500 group-hover:brightness-150 motion-reduce:transition-none\"\n              style={{\n                backgroundColor: color,\n                boxShadow: `0 0 5px ${color}`,\n                transform: `rotate(${(index - 2.5) * (split ? 4.2 : 1.5)}deg)`,\n              }}\n            />\n          ))}\n        </span>\n        <svg\n          aria-hidden=\"true\"\n          viewBox=\"0 0 32 30\"\n          className=\"size-8 drop-shadow-[0_0_7px_#a2d7ff88] motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5\"\n          strokeLinejoin=\"round\"\n        >\n          <title>Glass prism</title>\n          <path\n            d=\"M16 2 30 27H2Z\"\n            fill=\"#b9f6ff\"\n            fillOpacity=\".24\"\n            stroke=\"#efffff\"\n            strokeWidth=\"1.5\"\n          />\n          <path d=\"m16 2 3 17-17 8Z\" fill=\"#c8f4ff\" fillOpacity=\".52\" />\n          <path d=\"m19 19 11 8H2Z\" fill=\"#c3a4ff\" />\n          <path d=\"m16 2 3 17 11 8M19 19 2 27\" stroke=\"white\" fill=\"none\" />\n        </svg>\n        Split light\n      </span>\n    </RainbowButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
