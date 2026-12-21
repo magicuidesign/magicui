@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "android-demo-3",
-  "title": "Android Demo 3",
-  "description": "Third example showing a mockup of an Android device.",
+  "title": "Android Video",
+  "description": "A muted video inside the Android frame.",
   "registryDependencies": [
     "@magicui/android"
   ],
   "files": [
     {
       "path": "registry/example/android-demo-3.tsx",
-      "content": "import { Android } from \"@/registry/magicui/android\"\n\nexport default function AndroidDemo() {\n  return (\n    <div className=\"relative\">\n      <Android\n        className=\"size-full\"\n        videoSrc=\"https://videos.pexels.com/video-files/14993748/14993748-uhd_1296_2304_30fps.mp4\"\n      />\n    </div>\n  )\n}\n",
+      "content": "import { Android } from \"@/registry/magicui/android\"\n\nexport default function AndroidVideoDemo() {\n  return (\n    <Android\n      className=\"h-auto w-[260px] max-w-full drop-shadow-xl\"\n      videoSrc=\"https://videos.pexels.com/video-files/14993748/14993748-sd_360_640_30fps.mp4\"\n      aria-label=\"A walk through a misty forest\"\n    />\n  )\n}\n",
       "type": "registry:example"
     }
   ],

@@ -14,7 +14,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 
 ## Components
 
-- [Android](https://magicui.design/docs/components/android): A mockup of an Android device.
+- [Android](https://magicui.design/docs/components/android): A responsive Android frame for screenshots, videos and live React content.
 - [Animated Beam](https://magicui.design/docs/components/animated-beam): An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
 - [Animated Circular Progress Bar](https://magicui.design/docs/components/animated-circular-progress-bar): Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
 - [Animated Gradient Text](https://magicui.design/docs/components/animated-gradient-text): An animated gradient background which transitions between colors for text.
@@ -99,9 +99,9 @@ This file provides LLM-friendly entry points to documentation and examples.
 
 - [Magic Card Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/magic-card-demo.tsx): Example usage
 - [Magic Card Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/magic-card-demo2.tsx): Example usage
-- [Android Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo.tsx): Example usage
-- [Android Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-2.tsx): Example usage
-- [Android Demo 3](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-3.tsx): Example usage
+- [Android Lock Screen](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo.tsx): Example usage
+- [Android Image](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-2.tsx): Example usage
+- [Android Video](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-3.tsx): Example usage
 - [Warp Background Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/warp-background-demo.tsx): Example usage
 - [Line Shadow Text Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/line-shadow-text-demo.tsx): Example usage
 - [Aurora Text Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/aurora-text-demo.tsx): Example usage

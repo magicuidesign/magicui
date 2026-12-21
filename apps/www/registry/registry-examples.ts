@@ -33,8 +33,9 @@ export const examples: Registry["items"] = [
   {
     name: "android-demo",
     type: "registry:example",
-    title: "Android Demo",
-    description: "Example showing a mockup of an Android device.",
+    title: "Android Lock Screen",
+    description: "A lock screen with React content over a wallpaper.",
+    dependencies: ["lucide-react"],
     registryDependencies: ["@magicui/android"],
     files: [
       {
@@ -46,8 +47,8 @@ export const examples: Registry["items"] = [
   {
     name: "android-demo-2",
     type: "registry:example",
-    title: "Android Demo 2",
-    description: "Second example showing a mockup of an Android device.",
+    title: "Android Image",
+    description: "A photo cropped to the Android screen.",
     registryDependencies: ["@magicui/android"],
     files: [
       {
@@ -59,8 +60,8 @@ export const examples: Registry["items"] = [
   {
     name: "android-demo-3",
     type: "registry:example",
-    title: "Android Demo 3",
-    description: "Third example showing a mockup of an Android device.",
+    title: "Android Video",
+    description: "A muted video inside the Android frame.",
     registryDependencies: ["@magicui/android"],
     files: [
       {

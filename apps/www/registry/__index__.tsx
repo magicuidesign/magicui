@@ -34,7 +34,7 @@ export const Index: Record<string, any> = {
   },
   "android": {
     name: "android",
-    description: "A mockup of an Android device.",
+    description: "A responsive Android frame for screenshots, videos and live React content.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -1411,7 +1411,7 @@ export const Index: Record<string, any> = {
   },
   "android-demo": {
     name: "android-demo",
-    description: "Example showing a mockup of an Android device.",
+    description: "A lock screen with React content over a wallpaper.",
     type: "registry:example",
     registryDependencies: ["@magicui/android"],
     files: [{
@@ -1428,7 +1428,7 @@ export const Index: Record<string, any> = {
   },
   "android-demo-2": {
     name: "android-demo-2",
-    description: "Second example showing a mockup of an Android device.",
+    description: "A photo cropped to the Android screen.",
     type: "registry:example",
     registryDependencies: ["@magicui/android"],
     files: [{
@@ -1445,7 +1445,7 @@ export const Index: Record<string, any> = {
   },
   "android-demo-3": {
     name: "android-demo-3",
-    description: "Third example showing a mockup of an Android device.",
+    description: "A muted video inside the Android frame.",
     type: "registry:example",
     registryDependencies: ["@magicui/android"],
     files: [{

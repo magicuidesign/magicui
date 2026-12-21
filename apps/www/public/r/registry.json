@@ -36,7 +36,7 @@
     {
       "name": "android",
       "title": "Android",
-      "description": "A mockup of an Android device.",
+      "description": "A responsive Android frame for screenshots, videos and live React content.",
       "files": [
         {
           "path": "registry/magicui/android.tsx",
@@ -1448,8 +1448,11 @@
     },
     {
       "name": "android-demo",
-      "title": "Android Demo",
-      "description": "Example showing a mockup of an Android device.",
+      "title": "Android Lock Screen",
+      "description": "A lock screen with React content over a wallpaper.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@magicui/android"
       ],
@@ -1463,8 +1466,8 @@
     },
     {
       "name": "android-demo-2",
-      "title": "Android Demo 2",
-      "description": "Second example showing a mockup of an Android device.",
+      "title": "Android Image",
+      "description": "A photo cropped to the Android screen.",
       "registryDependencies": [
         "@magicui/android"
       ],
@@ -1478,8 +1481,8 @@
     },
     {
       "name": "android-demo-3",
-      "title": "Android Demo 3",
-      "description": "Third example showing a mockup of an Android device.",
+      "title": "Android Video",
+      "description": "A muted video inside the Android frame.",
       "registryDependencies": [
         "@magicui/android"
       ],
