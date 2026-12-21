@@ -20068,6 +20068,607 @@ export default function ShimmerButtonDemo() {
 }
 
 
+===== EXAMPLE: shimmer-button-glossy =====
+Title: Glossy Shimmer Button
+
+--- file: components/shimmer-button-glossy.tsx ---
+import { ArrowRight, Sparkle } from "lucide-react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+export default function ShimmerButtonGlossy() {
+  return (
+    <div className="relative isolate [--orbit:1.8s]">
+      <div
+        aria-hidden="true"
+        className="@container-[size] pointer-events-none absolute inset-0 -z-10 blur-[9px] [--speed:var(--orbit)] motion-reduce:hidden"
+      >
+        <div className="animate-shimmer-slide absolute inset-0 aspect-square h-full">
+          <div className="animate-spin-around size-full bg-[radial-gradient(ellipse_at_0%_30%,#a78bfa_15%,transparent_72%)]" />
+        </div>
+      </div>
+      <ShimmerButton
+        type="button"
+        borderRadius="13px"
+        shimmerDuration="var(--orbit)"
+        shimmerSize="1.5px"
+        background="linear-gradient(#c3a5ff, #8558ec 45%, #4514a2)"
+        className="h-[51px] w-48 max-w-full border-0 p-[1.5px] shadow-[0_2px_3px_#2e106530,0_9px_22px_-7px_#7c3aed99] transition duration-150 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 motion-safe:active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+      >
+        <span className="relative z-10 flex size-full items-center justify-center gap-2 rounded-[11.5px] bg-[linear-gradient(#ffffff4d,#ffffff18_45%,transparent_52%),linear-gradient(#915bf8,#692ae3_54%,#4c18b4)] text-[15px] leading-none font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_1px_#ffffffa8,inset_0_-2px_4px_#2e106566] text-shadow-[0_1px_2px_#2e106580]">
+          <span className="grid size-[30px] place-items-center rounded-full shadow-[inset_0_0_0_1px_#ffffffa6,0_1px_3px_#2e106570]">
+            <span className="grid size-6 place-items-center rounded-full bg-linear-to-b from-white to-violet-100 shadow-[inset_0_0_0_2px_#fff,inset_0_0_0_3px_#c4b5fd] ring-1 ring-white/60">
+              <Sparkle
+                aria-hidden="true"
+                className="size-3.5 fill-violet-600 text-violet-600 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-90"
+              />
+            </span>
+          </span>
+          Launch app
+          <ArrowRight
+            aria-hidden="true"
+            strokeWidth={2.5}
+            className="size-3.5 opacity-90 drop-shadow-sm motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+          />
+        </span>
+      </ShimmerButton>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: shimmer-button-aurora =====
+Title: Aurora Shimmer Button
+
+--- file: components/shimmer-button-aurora.tsx ---
+"use client"
+
+import { useState, type MouseEvent } from "react"
+import { Sparkles } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+const hues = [0, -66, 62, -30]
+
+function Sky({ hue }: { hue: number }) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.span
+      className="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(ellipse_at_50%_115%,#8034cd,#301966_42%,#140d33_76%)] shadow-[inset_0_1px_5px_#c69fff85]"
+      initial={false}
+      animate={{ filter: `hue-rotate(${hue}deg)` }}
+      transition={{ duration: reduceMotion ? 0 : 0.48 }}
+    >
+      <motion.span
+        className="absolute -inset-x-[30%] -top-[30%] -bottom-[10%] blur-[2px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 35% 22% at 33% 85%,#8cfafa,#4789ffb3 42%,transparent 84%), radial-gradient(ellipse 37% 41% at 69% 115%,#fff 24%,#fb8dff 41%,#ab41ff80 66%,transparent 91%), radial-gradient(ellipse 20% 60% at 83% 33%,#fd8bff73,transparent 85%)",
+        }}
+        animate={
+          reduceMotion ? undefined : { x: ["-12%", "11%"], rotate: [7, -6] }
+        }
+        transition={{
+          duration: 4.8,
+          repeat: Infinity,
+          repeatType: "reverse",
+          ease: "easeInOut",
+        }}
+      />
+    </motion.span>
+  )
+}
+
+export default function ShimmerButtonAurora() {
+  const reduceMotion = useReducedMotion()
+  const [{ index, origin }, setSky] = useState({
+    index: 0,
+    origin: { x: "50%", y: "50%" },
+  })
+
+  function generate(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const point =
+      event.detail === 0
+        ? { x: "50%", y: "50%" }
+        : {
+            x: `${(100 * (event.clientX - left)) / width}%`,
+            y: `${(100 * (event.clientY - top)) / height}%`,
+          }
+    setSky((previous) => ({ index: previous.index + 1, origin: point }))
+  }
+  return (
+    <ShimmerButton
+      type="button"
+      shimmerColor="#dcffff"
+      background="linear-gradient(105deg,#90deff,#7255ed 35%,#ffbfe5 75%,#7947ef)"
+      shimmerDuration="2.4s"
+      shimmerSize="2px"
+      className="isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_2px_3px_#0a09303b,0_9px_25px_-9px_#8755ffd9,0_-5px_20px_-10px_#73cfff] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+      onClick={generate}
+    >
+      <span className="relative isolate z-10 flex size-full items-center justify-center gap-2 overflow-hidden rounded-[calc(var(--radius)-var(--cut))] font-semibold tracking-tight text-white text-shadow-[0_1px_4px_#000a]">
+        <span aria-hidden="true" className="absolute inset-0 -z-10">
+          <Sky hue={hues[index % hues.length]} />
+          {index > 0 && !reduceMotion && (
+            <motion.span
+              key={index}
+              className="absolute size-[360px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,transparent_70%,#93eaff55_92%,#ffffff99_99%,transparent)]"
+              style={{ left: origin.x, top: origin.y }}
+              initial={{ scale: 0.02, opacity: 0.9 }}
+              animate={{ scale: 1, opacity: 0 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+            />
+          )}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute top-0 left-1/2 size-[1.5px] rounded-full shadow-[-68px_18px_1px_#fff,-54px_9px_#b7edff,-26px_40px_1px_#fff,-13px_6px_#fffb,5px_35px_#e7bcff,20px_11px_#fff9,43px_39px_1px_#fff,54px_16px_1px_#fff,64px_30px_#b1ffff,30px_5px_1px_white] motion-safe:animate-pulse"
+        />
+        <motion.span
+          key={index}
+          initial={
+            reduceMotion || !index ? false : { scale: 0.72, rotate: -32 }
+          }
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 400, damping: 12 }}
+        >
+          <Sparkles
+            aria-hidden="true"
+            size={19}
+            strokeWidth={1.8}
+            fill="#d1efff"
+          />
+        </motion.span>
+        Generate
+      </span>
+    </ShimmerButton>
+  )
+}
+
+
+===== EXAMPLE: shimmer-button-titanium =====
+Title: Titanium Shimmer Button
+
+--- file: components/shimmer-button-titanium.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Bookmark, Check } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+export default function ShimmerButtonTitanium() {
+  const [saved, setSaved] = useState(false)
+  const reduceMotion = useReducedMotion()
+  return (
+    <ShimmerButton
+      type="button"
+      shimmerColor="white"
+      background="linear-gradient(120deg,#696e74,#fcfdff 26%,#8f9399 58%,#fff 76%,#676a70 98%)"
+      shimmerDuration="1.9s"
+      borderRadius="15px"
+      shimmerSize="2px"
+      className="isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_0_0_1px_#42495070,0_2px_0_#787d85,0_4px_4px_#080f2030,0_10px_15px_-8px_#171c2580] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+      aria-pressed={saved}
+      aria-label="Bookmark"
+      onClick={() => setSaved((value) => !value)}
+    >
+      <span
+        className="relative isolate z-10 flex size-full items-center justify-center gap-2 overflow-hidden rounded-[calc(var(--radius)-var(--cut))] font-semibold tracking-tight text-[#21242a] text-shadow-[0_1px_#fff] group-aria-pressed:text-white group-aria-pressed:text-shadow-[0_1px_#17171d]"
+        style={{
+          background: saved
+            ? "linear-gradient(#1c1f26,#474b53)"
+            : "repeating-linear-gradient(0deg,#14244509 0 1px,transparent 1px 2px),linear-gradient(175deg,#f8fbff,#cdd1d8 47%,#babec6 53%,#eceef2 90%)",
+          boxShadow: saved
+            ? "inset 0 2px 7px #0009"
+            : "inset 0 1px 1px #fff,inset 0 0 0 1px #fff9,inset 0 -2px 4px #666a7559",
+        }}
+      >
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 motion-reduce:hidden"
+          initial={{ x: "-100%" }}
+          animate={reduceMotion ? undefined : { x: "100%" }}
+          transition={{
+            duration: 1.7,
+            repeat: Infinity,
+            repeatDelay: 1.8,
+            ease: "easeInOut",
+          }}
+          style={{
+            background:
+              "linear-gradient(112deg,transparent 25%,#fff9 45%,transparent 48%,#fffc 52%,#fff2 65%,transparent 68%)",
+            opacity: saved ? 0.21 : 1,
+          }}
+        />
+        {saved ? (
+          <>
+            <Check aria-hidden="true" size={19} strokeWidth={2.5} />
+            Saved
+          </>
+        ) : (
+          <>
+            <Bookmark aria-hidden="true" size={18} strokeWidth={2.2} />
+            Bookmark
+          </>
+        )}
+      </span>
+    </ShimmerButton>
+  )
+}
+
+
+===== EXAMPLE: shimmer-button-afterburner =====
+Title: Afterburner Shimmer Button
+
+--- file: components/shimmer-button-afterburner.tsx ---
+"use client"
+
+import { useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+export default function ShimmerButtonAfterburner() {
+  const [boost, setBoost] = useState(0)
+  const reduceMotion = useReducedMotion()
+  return (
+    <ShimmerButton
+      type="button"
+      shimmerColor="#ffffc9"
+      background="linear-gradient(160deg,#ffba57,#ff6a0a 55%,#ec3700)"
+      shimmerDuration="1.25s"
+      borderRadius="14px"
+      shimmerSize="2px"
+      className="isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_3px_0_#b03006,0_4px_4px_#671a004d,0_11px_21px_-8px_#ff5900cf] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+      onClick={() => setBoost((count) => count + 1)}
+    >
+      <span className="relative isolate z-10 flex size-full items-center justify-center overflow-hidden rounded-[calc(var(--radius)-var(--cut))] bg-[linear-gradient(#ff9031,#ff5205_50%,#db3100_51%,#ff6815)] text-lg font-bold tracking-tight text-white italic shadow-[inset_0_1px_1px_#ffea9a,inset_0_-2px_4px_#ffb64b] text-shadow-[0_1px_2px_#962606c9]">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-[5px] inset-y-1.5 rounded-lg bg-[repeating-linear-gradient(112deg,#83100040_0_3px,#ffde8c55_3px_4px,transparent_4px_7px)] [mask-image:linear-gradient(90deg,black,transparent_23%,transparent_77%,black)]"
+        />
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 motion-reduce:hidden"
+          initial={{ x: "-100%" }}
+          animate={reduceMotion ? undefined : { x: "100%" }}
+          transition={{
+            duration: 1.7,
+            repeat: Infinity,
+            repeatDelay: 1.8,
+            ease: "easeInOut",
+          }}
+          style={{
+            background:
+              "linear-gradient(112deg,transparent 25%,#fff5 45%,transparent 48%,#fff5 52%,transparent 68%)",
+          }}
+        />
+        <motion.span
+          key={boost}
+          className="flex items-center gap-2"
+          animate={
+            boost && !reduceMotion ? { x: [0, -8, 150, -150, 0] } : undefined
+          }
+          transition={{
+            duration: 0.55,
+            times: [0, 0.1, 0.42, 0.43, 1],
+            ease: "easeOut",
+          }}
+        >
+          Boost
+          <span aria-hidden="true" className="flex -skew-x-[9deg] -space-x-0.5">
+            {[0, 0.12, 0.24].map((delay) => (
+              <motion.span
+                key={delay}
+                className="h-[15px] w-[11px] bg-white [clip-path:polygon(0_0,48%_0,100%_50%,48%_100%,0_100%,52%_50%)]"
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : { opacity: [0.52, 1, 0.52], x: [0, 2, 0] }
+                }
+                transition={{
+                  duration: 1,
+                  delay,
+                  repeat: Infinity,
+                  repeatDelay: 0.45,
+                }}
+              />
+            ))}
+          </span>
+        </motion.span>
+      </span>
+    </ShimmerButton>
+  )
+}
+
+
+===== EXAMPLE: shimmer-button-sonar =====
+Title: Sonar Shimmer Button
+
+--- file: components/shimmer-button-sonar.tsx ---
+"use client"
+
+import { useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+export default function ShimmerButtonSonar() {
+  const [connected, setConnected] = useState(false)
+  const reduceMotion = useReducedMotion()
+  return (
+    <ShimmerButton
+      type="button"
+      shimmerColor="#bcffdb"
+      shimmerDuration="2.2s"
+      background="linear-gradient(150deg,#00c58c,#0c3429 35%,#0e563a 72%,#55ffc4)"
+      borderRadius="14px"
+      shimmerSize="1.5px"
+      className="isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_1px_2px_#011e1f57,0_8px_17px_-8px_#0074528a,0_0_15px_-5px_#30ffa28a] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+      aria-pressed={connected}
+      aria-label="Connect"
+      onClick={() => setConnected((value) => !value)}
+    >
+      <span className="relative isolate z-10 flex size-full items-center justify-center overflow-hidden rounded-[calc(var(--radius)-var(--cut))] bg-[linear-gradient(#0d3028,#001611_75%,#07352b)] text-[15px] font-semibold tracking-tight text-[#d6ffe7] shadow-[inset_0_0_6px_#45ff9c33] group-aria-pressed:bg-[linear-gradient(#095038,#002518_65%,#0d5337)]">
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(#67ffbd14_1px,transparent_1px),linear-gradient(90deg,#67ffbd14_1px,transparent_1px)] [mask-image:linear-gradient(to_right,black,transparent_75%,#0006)] [background-size:9px_9px]"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute left-[21px] grid size-[66px] -translate-x-1/2 place-items-center rounded-full bg-[repeating-radial-gradient(circle,#55ffae38_0_1px,transparent_1px_9px),radial-gradient(#34ff983d,transparent_67%)] [mask-image:radial-gradient(black_53%,transparent_72%)]"
+        >
+          <span className="absolute inset-0 rounded-full bg-[conic-gradient(transparent_63%,#09f79f38_89%,#41ffa89c_99%,#ceffdf_100%)] [animation-duration:2.8s] group-aria-pressed:[animation-duration:1.35s] motion-safe:animate-spin" />
+          <span className="size-[5px] rounded-full bg-[#daffed] shadow-[0_0_6px_1px_#0eff8a,12px_-14px_0_-1px_#77ffbc,13px_10px_0_-1px_#77ffbc,-12px_5px_0_-1px_#77ffbc]" />
+        </span>
+        <span className="relative ml-4">
+          {connected ? "Connected" : "Connect"}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute right-3 flex items-end gap-[1.5px]"
+        >
+          {[4, 7, 10, 13].map((height) => (
+            <span
+              key={height}
+              className="w-0.5 rounded-full bg-[#57ffa6] shadow-[0_0_4px_#43ffb073]"
+              style={{ height, opacity: connected || height < 10 ? 1 : 0.26 }}
+            />
+          ))}
+        </span>
+        {connected && !reduceMotion && (
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,transparent_15%,#4dffae66_47%,#abffcd_49%,transparent_50%)]"
+            initial={{ x: "-90%" }}
+            animate={{ x: "100%" }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+          />
+        )}
+      </span>
+    </ShimmerButton>
+  )
+}
+
+
+===== EXAMPLE: shimmer-button-bubblegum =====
+Title: Bubblegum Shimmer Button
+
+--- file: components/shimmer-button-bubblegum.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Heart } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+const hearts = [
+  { x: -36, y: -32, size: 12, rotate: -28 },
+  { x: 0, y: -40, size: 17, rotate: 19 },
+  { x: 25, y: -29, size: 10, rotate: -25 },
+  { x: 56, y: -36, size: 13, rotate: 35 },
+  { x: -17, y: -21, size: 9, rotate: 22 },
+]
+export default function ShimmerButtonBubblegum() {
+  const [liked, setLiked] = useState(false)
+  const reduceMotion = useReducedMotion()
+  return (
+    <div className="relative">
+      <ShimmerButton
+        type="button"
+        shimmerColor="#fff9fc"
+        shimmerDuration="2.1s"
+        background="linear-gradient(#ffc5eb,#ff54aa,#ff80c4)"
+        shimmerSize="2px"
+        className="isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_1px_0_#c90e65,0_3px_1px_#d51170,0_5px_6px_#b400552b,0_10px_22px_-6px_#ff4ca497] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-600 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+        aria-label="Like"
+        aria-pressed={liked}
+        onClick={() => setLiked((value) => !value)}
+      >
+        <span className="relative isolate z-10 flex size-full items-center justify-center gap-2 overflow-hidden rounded-[calc(var(--radius)-var(--cut))] bg-[radial-gradient(ellipse_at_50%_125%,#ffd4ea,transparent_35%),radial-gradient(ellipse_at_50%_28%,#ff95d4,#ff3a95_45%,#ef0066_72%,#ff88c4_91%)] text-lg font-bold tracking-tight text-white shadow-[inset_0_1px_3px_#fff8,inset_0_-3px_6px_#ffbcdfa8,inset_0_0_1px_1px_#fffc] text-shadow-[0_2px_3px_#9a0041a6]">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-[9px] top-0.5 bottom-[47%] -z-10 rounded-[20px_20px_50%_50%/18px_18px_7px_7px] bg-[radial-gradient(ellipse_at_18%_10%,#fffe,transparent_19%),linear-gradient(#fff9,#ffcce732_95%)]"
+          />
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 motion-reduce:hidden"
+            initial={{ x: "-100%" }}
+            animate={reduceMotion ? undefined : { x: "100%" }}
+            transition={{
+              duration: 1.7,
+              repeat: Infinity,
+              repeatDelay: 1.8,
+              ease: "easeInOut",
+            }}
+            style={{
+              background:
+                "linear-gradient(110deg,transparent 28%,#ffffffa1 42%,#fff2 45%,#fff8 47%,transparent 56%)",
+            }}
+          />
+          <motion.span
+            animate={
+              liked && !reduceMotion
+                ? { scale: [1, 1.48, 0.86, 1.14, 1], rotate: [0, -15, 7, 0, 0] }
+                : { scale: 1, rotate: 0 }
+            }
+            transition={{ duration: 0.55 }}
+          >
+            <Heart
+              aria-hidden="true"
+              size={22}
+              fill="currentColor"
+              className="drop-shadow-[0_2px_2px_#b700508c]"
+            />
+          </motion.span>
+          {liked ? "Liked" : "Like"}
+        </span>
+      </ShimmerButton>
+      {liked &&
+        !reduceMotion &&
+        hearts.map(({ x, y, size, rotate }, index) => (
+          <motion.span
+            key={x}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/4 left-[35%]"
+            initial={{ opacity: 0, scale: 0.2 }}
+            animate={{
+              x,
+              y,
+              rotate,
+              opacity: [0, 1, 1, 0],
+              scale: [0.2, 1, 1, 0.5],
+            }}
+            transition={{
+              duration: 0.85,
+              delay: index * 0.04,
+              ease: "easeOut",
+            }}
+          >
+            <Heart size={size} fill="#ff4599" stroke="#ff90c5" />
+          </motion.span>
+        ))}
+    </div>
+  )
+}
+
+
+===== EXAMPLE: shimmer-button-jackpot =====
+Title: Jackpot Shimmer Button
+
+--- file: components/shimmer-button-jackpot.tsx ---
+"use client"
+
+import { useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+
+const digits = [7, 3, 8, 5]
+const reels = ["5816", "2397", "4529"]
+export default function ShimmerButtonJackpot() {
+  const [spin, setSpin] = useState(0)
+  const reduceMotion = useReducedMotion()
+  const result = digits[spin % digits.length]
+  const previous = digits[(spin + digits.length - 1) % digits.length]
+  return (
+    <div className="relative">
+      <ShimmerButton
+        type="button"
+        background="linear-gradient(130deg,#fff6ae,#cb7813 22%,#fff7af 45%,#e9991a 82%,#ffed7c)"
+        shimmerColor="#ffffee"
+        shimmerDuration="1.5s"
+        borderRadius="13px"
+        shimmerSize="2px"
+        className="isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_0_0_1px_#a76410,0_3px_0_#9a4b04,0_5px_3px_#6f350540,0_10px_20px_-7px_#ed9900ad] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+        onClick={() => setSpin((count) => count + 1)}
+      >
+        <span className="relative isolate z-10 flex size-full items-center justify-center gap-3 overflow-hidden rounded-[calc(var(--radius)-var(--cut))] bg-[linear-gradient(108deg,transparent_10%,#fffabea8_30%,transparent_41%,#ae500021_70%,#fffccb8c_91%),linear-gradient(#ffeb8a,#f9c043_48%,#e49615_49%,#ffd958)] text-lg font-extrabold tracking-tight text-[#512401] shadow-[inset_0_0_0_1px_#a95708,inset_0_0_0_2px_#fffbbe,inset_0_-5px_9px_#e89213] text-shadow-[0_1px_#fff5ab]">
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 motion-reduce:hidden"
+            initial={{ x: "-100%" }}
+            animate={reduceMotion ? undefined : { x: "100%" }}
+            transition={{
+              duration: 1.7,
+              repeat: Infinity,
+              repeatDelay: 1.8,
+              ease: "easeInOut",
+            }}
+            style={{
+              background:
+                "linear-gradient(115deg,transparent 32%,#fffbd8 49%,transparent 52%,#fff8d8 55%,transparent 62%)",
+              opacity: 0.72,
+            }}
+          />
+          Spin
+          <span
+            key={spin}
+            aria-hidden="true"
+            className="relative flex gap-px overflow-hidden rounded-md border-2 border-[#5d2a02] bg-[#441706] shadow-[0_1px_#ffffbc,0_-1px_#a56003] after:absolute after:inset-0 after:bg-[linear-gradient(#57371180,transparent_32%,transparent_69%,#57371170)]"
+          >
+            {reels.map((reel, index) => (
+              <span
+                key={reel}
+                className="h-[26px] w-[19px] overflow-hidden bg-[#fffbe7]"
+              >
+                <motion.span
+                  className="block text-center font-[Arial] text-[21px] leading-[26px] font-black whitespace-pre text-[#cc2711] italic text-shadow-[0_1px_#7d1003]"
+                  initial={spin && !reduceMotion ? { y: 0 } : false}
+                  animate={{ y: -130 }}
+                  transition={{
+                    duration: 0.76 + 0.18 * index,
+                    ease: [0.33, 0.02, 0.1, 1.1],
+                  }}
+                >
+                  {[previous, ...reel, result].join("\n")}
+                </motion.span>
+              </span>
+            ))}
+          </span>
+        </span>
+      </ShimmerButton>
+      <span className="sr-only" role="status">
+        {spin > 0 && `Result: ${String(result).repeat(3)}`}
+      </span>
+      {spin > 0 && !reduceMotion && (
+        <span
+          key={spin}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
+          {[-76, -54, -30, -8, 12, 38, 51, 82].map((x, index) => (
+            <motion.span
+              key={x}
+              className="absolute top-[44%] left-1/2 h-2 w-[5px] rounded-[1px] bg-amber-400 even:bg-orange-600"
+              initial={{ opacity: 0 }}
+              animate={{
+                x,
+                y: -33 - (index % 3) * 9,
+                rotate: x * 4,
+                opacity: [0, 1, 1, 0],
+                scale: [0.2, 1, 1, 0.5],
+              }}
+              transition={{
+                duration: 0.75,
+                delay: 1 + (index % 2) * 0.09,
+                ease: "easeOut",
+              }}
+            />
+          ))}
+        </span>
+      )}
+    </div>
+  )
+}
+
+
 
 ===== COMPONENT: shine-border =====
 Title: Shine Border

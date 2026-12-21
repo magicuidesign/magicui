@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-button-sonar",
+  "title": "Sonar Shimmer Button",
+  "description": "Toggle the connection to change the sweep speed and signal strength. The indicator simulates a connection locally.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/shimmer-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/shimmer-button-sonar.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { ShimmerButton } from \"@/registry/magicui/shimmer-button\"\n\nexport default function ShimmerButtonSonar() {\n  const [connected, setConnected] = useState(false)\n  const reduceMotion = useReducedMotion()\n  return (\n    <ShimmerButton\n      type=\"button\"\n      shimmerColor=\"#bcffdb\"\n      shimmerDuration=\"2.2s\"\n      background=\"linear-gradient(150deg,#00c58c,#0c3429 35%,#0e563a 72%,#55ffc4)\"\n      borderRadius=\"14px\"\n      shimmerSize=\"1.5px\"\n      className=\"isolate h-[52px] w-[180px] max-w-full border-0 p-(--cut) shadow-[0_1px_2px_#011e1f57,0_8px_17px_-8px_#0074528a,0_0_15px_-5px_#30ffa28a] transition-[scale,translate] duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500 motion-safe:hover:-translate-y-px motion-safe:active:scale-[.96] motion-reduce:transition-none motion-reduce:active:translate-y-0\"\n      aria-pressed={connected}\n      aria-label=\"Connect\"\n      onClick={() => setConnected((value) => !value)}\n    >\n      <span className=\"relative isolate z-10 flex size-full items-center justify-center overflow-hidden rounded-[calc(var(--radius)-var(--cut))] bg-[linear-gradient(#0d3028,#001611_75%,#07352b)] text-[15px] font-semibold tracking-tight text-[#d6ffe7] shadow-[inset_0_0_6px_#45ff9c33] group-aria-pressed:bg-[linear-gradient(#095038,#002518_65%,#0d5337)]\">\n        <span\n          aria-hidden=\"true\"\n          className=\"absolute inset-0 bg-[linear-gradient(#67ffbd14_1px,transparent_1px),linear-gradient(90deg,#67ffbd14_1px,transparent_1px)] [mask-image:linear-gradient(to_right,black,transparent_75%,#0006)] [background-size:9px_9px]\"\n        />\n        <span\n          aria-hidden=\"true\"\n          className=\"absolute left-[21px] grid size-[66px] -translate-x-1/2 place-items-center rounded-full bg-[repeating-radial-gradient(circle,#55ffae38_0_1px,transparent_1px_9px),radial-gradient(#34ff983d,transparent_67%)] [mask-image:radial-gradient(black_53%,transparent_72%)]\"\n        >\n          <span className=\"absolute inset-0 rounded-full bg-[conic-gradient(transparent_63%,#09f79f38_89%,#41ffa89c_99%,#ceffdf_100%)] [animation-duration:2.8s] group-aria-pressed:[animation-duration:1.35s] motion-safe:animate-spin\" />\n          <span className=\"size-[5px] rounded-full bg-[#daffed] shadow-[0_0_6px_1px_#0eff8a,12px_-14px_0_-1px_#77ffbc,13px_10px_0_-1px_#77ffbc,-12px_5px_0_-1px_#77ffbc]\" />\n        </span>\n        <span className=\"relative ml-4\">\n          {connected ? \"Connected\" : \"Connect\"}\n        </span>\n        <span\n          aria-hidden=\"true\"\n          className=\"absolute right-3 flex items-end gap-[1.5px]\"\n        >\n          {[4, 7, 10, 13].map((height) => (\n            <span\n              key={height}\n              className=\"w-0.5 rounded-full bg-[#57ffa6] shadow-[0_0_4px_#43ffb073]\"\n              style={{ height, opacity: connected || height < 10 ? 1 : 0.26 }}\n            />\n          ))}\n        </span>\n        {connected && !reduceMotion && (\n          <motion.span\n            aria-hidden=\"true\"\n            className=\"absolute inset-0 -z-10 bg-[linear-gradient(90deg,transparent_15%,#4dffae66_47%,#abffcd_49%,transparent_50%)]\"\n            initial={{ x: \"-90%\" }}\n            animate={{ x: \"100%\" }}\n            transition={{ duration: 0.65, ease: \"easeOut\" }}\n          />\n        )}\n      </span>\n    </ShimmerButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
