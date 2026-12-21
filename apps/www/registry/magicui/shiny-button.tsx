@@ -38,7 +38,9 @@ interface ShinyButtonProps
   extends
     Omit<React.HTMLAttributes<HTMLElement>, keyof MotionProps>,
     MotionProps {
+  /** The content to be displayed inside the button. */
   children: React.ReactNode
+  /** The class name to be applied to the component. */
   className?: string
 }
 

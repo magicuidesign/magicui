@@ -43,6 +43,7 @@ interface HexagonPatternProps extends React.SVGProps<SVGSVGElement> {
    * GridPattern.
    */
   hexagons?: Array<[col: number, row: number]>
+  /** Additional classes on the root SVG (for example Tailwind color utilities). */
   className?: string
   [key: string]: unknown
 }

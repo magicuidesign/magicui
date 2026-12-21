@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-gradient",
+  "title": "Animated Beam Gradients",
+  "description": "Compare three gradient color pairs.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-gradient.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nfunction GradientLane({ start, stop }: { start: string; stop: string }) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-12 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        duration={2.5}\n        gradientStartColor={start}\n        gradientStopColor={stop}\n      />\n    </div>\n  )\n}\n\nexport default function AnimatedBeamGradient() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5\">\n      <GradientLane start=\"#22d3ee\" stop=\"#2563eb\" />\n      <GradientLane start=\"#a78bfa\" stop=\"#db2777\" />\n      <GradientLane start=\"#fbbf24\" stop=\"#ea580c\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

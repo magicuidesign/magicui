@@ -14,10 +14,15 @@ import { cn } from "@/lib/utils"
  * @param squaresClassName - The class name of the squares.
  */
 interface InteractiveGridPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Width of each square in the grid. */
   width?: number
+  /** Height of each square in the grid. */
   height?: number
+  /** Number of squares in the grid. First number is horizontal squares, second is vertical squares. */
   squares?: [number, number] // [horizontal, vertical]
+  /** Class name applied to the grid container. */
   className?: string
+  /** Class name applied to individual squares in the grid. */
   squaresClassName?: string
 }
 

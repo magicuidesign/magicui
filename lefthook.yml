@@ -9,7 +9,7 @@ pre-commit:
       run: >
         pnpm --filter=www build:registry &&
         git add registry.json apps/www/registry.json apps/www/registry/__index__.tsx
-        apps/www/public/registry.json apps/www/public/r
+        apps/www/public/registry.json apps/www/public/r apps/www/public/component-props.json
         apps/www/public/llms.txt apps/www/public/llms-full.txt
     lint:fix:
       root: "apps/www/"
@@ -19,6 +19,7 @@ pre-commit:
     format:fix:
       root: "apps/www/"
       glob: "*.{js,ts,cjs,mjs,jsx,tsx,json,jsonc,mdx}"
+      exclude: '(^|/)public/(r/|component-props\.json$)'
       run: pnpm exec prettier --log-level silent --write --cache {staged_files}
       stage_fixed: true
 

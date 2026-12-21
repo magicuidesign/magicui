@@ -9,7 +9,9 @@ interface Position {
 }
 
 export interface SmoothCursorProps {
+  /** Custom cursor component to replace the default cursor. */
   cursor?: React.ReactNode
+  /** Configuration object for the spring animation behavior. */
   springConfig?: {
     damping: number
     stiffness: number

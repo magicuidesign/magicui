@@ -19,14 +19,23 @@ import { cn } from "@/lib/utils"
  * @param {boolean} [glow=false] - Whether dots should have a glowing animation effect
  */
 interface DotPatternProps extends React.SVGProps<SVGSVGElement> {
+  /** Width of the dot pattern. */
   width?: number
+  /** Height of the dot pattern. */
   height?: number
+  /** X position of the dot. */
   x?: number
+  /** Y position of the dot. */
   y?: number
+  /** X position of the circle. */
   cx?: number
+  /** Y position of the circle. */
   cy?: number
+  /** Radius of the circle. */
   cr?: number
+  /** Class name of the dot pattern. */
   className?: string
+  /** Activates the glow effect in the dot pattern. */
   glow?: boolean
   [key: string]: unknown
 }

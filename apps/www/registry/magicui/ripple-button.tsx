@@ -11,7 +11,9 @@ import React, {
 import { cn } from "@/lib/utils"
 
 interface RippleButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** The color of the rippling waves. */
   rippleColor?: string
+  /** The time span of one ripple. */
   duration?: string
 }
 

@@ -3,9 +3,13 @@
 import React, { memo } from "react"
 
 interface AuroraTextProps {
+  /** Children elements. */
   children: React.ReactNode
+  /** The class name to be applied to the component. */
   className?: string
+  /** Array of colors used for the aurora effect. */
   colors?: string[]
+  /** Animation speed multiplier (1 is default, 2 is twice as fast). */
   speed?: number
 }
 

@@ -10,7 +10,12 @@ import { AnimatePresence, motion, type MotionProps } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
-export function AnimatedListItem({ children }: { children: React.ReactNode }) {
+export function AnimatedListItem({
+  children,
+}: {
+  /** Content to animate when the item enters or leaves the list. */
+  children: React.ReactNode
+}) {
   const animations: MotionProps = {
     initial: { scale: 0, opacity: 0 },
     animate: { scale: 1, opacity: 1, originY: 0 },
@@ -26,7 +31,9 @@ export function AnimatedListItem({ children }: { children: React.ReactNode }) {
 }
 
 export interface AnimatedListProps extends ComponentPropsWithoutRef<"div"> {
+  /** Items to reveal in sequence. */
   children: React.ReactNode
+  /** The delay between each item in ms. */
   delay?: number
 }
 

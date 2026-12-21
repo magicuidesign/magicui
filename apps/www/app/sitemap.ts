@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { siteConfig } from "@/config/site"
-import { blogSource, source } from "@/lib/source"
+import { blogSource, showcaseSource, source } from "@/lib/source"
 
 export const revalidate = false
 export const dynamic = "force-static"
@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const domain = siteConfig.url
   const allDocs = source.getPages()
   const allBlogs = blogSource.getPages()
+  const allShowcases = showcaseSource.getPages()
 
   return [
     {
@@ -20,9 +21,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${domain}${post.url}`,
       lastModified: post.data.date,
     })),
+    { url: `${domain}/blog` },
     ...allBlogs.map((post) => ({
       url: `${domain}${post.url}`,
       lastModified: post.data.publishedOn,
+    })),
+    { url: `${domain}/showcase` },
+    ...allShowcases.map((showcase) => ({
+      url: `${domain}${showcase.url}`,
     })),
   ]
 }

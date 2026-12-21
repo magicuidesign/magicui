@@ -77,6 +77,17 @@ const TESTIMONIAL_TWEET_URLS = [
   "https://x.com/namyakhann/status/1793412434121949344",
 ] as const
 
+// Tweets embedded in docs MDX that are not landing-page testimonials.
+const DOCS_TWEET_URLS = [
+  "https://x.com/dillionverma/status/1668408059125702661",
+  "https://x.com/kanishkkhurana/status/1684613797984800768",
+] as const
+
+const SNAPSHOTS = [
+  { fileName: "testimonials-tweets.json", tweetUrls: TESTIMONIAL_TWEET_URLS },
+  { fileName: "docs-tweets.json", tweetUrls: DOCS_TWEET_URLS },
+] as const
+
 const FXTWITTER_API_BASE = "https://api.fxtwitter.com/status"
 const CONCURRENCY = 5
 const MAX_RETRIES = 3
@@ -84,7 +95,6 @@ const EXISTING_HTML_ENTITY_PREFIX = /^(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);/i
 
 const scriptPath = fileURLToPath(import.meta.url)
 const appRoot = path.resolve(path.dirname(scriptPath), "..")
-const outputPath = path.join(appRoot, "config", "testimonials-tweets.json")
 
 interface FxFacet {
   type: string
@@ -714,9 +724,12 @@ async function mapWithConcurrency<T, R>(
   return results
 }
 
-async function main() {
-  const enrichTweet = await loadEnrichTweet()
-  const tweetIds = TESTIMONIAL_TWEET_URLS.map(extractTweetId)
+async function refreshSnapshot(
+  { fileName, tweetUrls }: (typeof SNAPSHOTS)[number],
+  enrichTweet: (tweet: Tweet) => EnrichedTweet
+) {
+  const outputPath = path.join(appRoot, "config", fileName)
+  const tweetIds = tweetUrls.map(extractTweetId)
 
   const tweets = await mapWithConcurrency(tweetIds, CONCURRENCY, async (id) => {
     const fxTweet = await fetchFxTweet(id)
@@ -733,8 +746,15 @@ async function main() {
   const videoCount = tweets.filter((tweet) => Boolean(tweet.video)).length
 
   console.log(
-    `Refreshed and validated ${tweets.length}/${tweetIds.length} testimonial tweets (${photoCount} with photos, ${videoCount} with video) -> ${path.relative(appRoot, outputPath)}`
+    `Refreshed and validated ${tweets.length}/${tweetIds.length} tweets (${photoCount} with photos, ${videoCount} with video) -> ${path.relative(appRoot, outputPath)}`
   )
+}
+
+async function main() {
+  const enrichTweet = await loadEnrichTweet()
+  for (const snapshot of SNAPSHOTS) {
+    await refreshSnapshot(snapshot, enrichTweet)
+  }
 }
 
 if (isMainModule()) {

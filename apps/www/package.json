@@ -6,6 +6,7 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "postinstall": "fumadocs-mdx",
+    "build:props": "tsx scripts/props.mts",
     "dev": "next dev",
     "registry-deps:check": "tsx ./scripts/sync-example-registry-dependencies.mts --check",
     "registry-deps:fix": "tsx ./scripts/sync-example-registry-dependencies.mts --fix",
@@ -46,6 +47,7 @@
     "countries-list": "^3.2.2",
     "fumadocs-core": "^16.20.4",
     "fumadocs-mdx": "^15.6.5",
+    "fumadocs-ui": "16.20.4",
     "geist": "^1.10.0",
     "jotai": "^3.1.0",
     "lucide-react": "^0.544.0",

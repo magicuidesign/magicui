@@ -1,8 +1,10 @@
 import * as React from "react"
-import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
+import type { Tweet } from "react-tweet/api"
 
+import docsTweetsData from "@/config/docs-tweets.json" with { type: "json" }
+import testimonialsTweetsData from "@/config/testimonials-tweets.json" with { type: "json" }
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -22,12 +24,19 @@ import { ComponentSource } from "@/components/component-source"
 import { ComponentsList } from "@/components/components-list"
 import { CopyButton } from "@/components/copy-button"
 import { getIconForLanguageExtension } from "@/components/icons"
+import { PropsTable } from "@/components/props-table"
 import { TechStack } from "@/components/tech-stack"
 import { TemplateOpen } from "@/components/template-open"
 import { TemplatePreview } from "@/components/template-preview"
+import { MagicTweet } from "@/registry/magicui/tweet-card"
 
-const TweetCard = dynamic(() =>
-  import("@/registry/magicui/tweet-card").then((module) => module.TweetCard)
+// Static snapshots refreshed via `pnpm --filter=www exec tsx ./scripts/refresh-testimonials.mts`;
+// X's syndication API rejects a build-time fetch, so every embedded tweet must be in a snapshot.
+const tweetSnapshots = new Map(
+  [
+    ...(testimonialsTweetsData as unknown as Tweet[]),
+    ...(docsTweetsData as unknown as Tweet[]),
+  ].map((tweet) => [tweet.id_str, tweet])
 )
 
 export const mdxComponents = {
@@ -368,7 +377,22 @@ export const mdxComponents = {
   TemplateOpen,
   TemplatePreview,
   TechStack,
-  Tweet: ({ id, className }: { id: string; className?: string }) => (
-    <TweetCard id={id} className={cn("mx-auto", className)} />
-  ),
+  Tweet: ({ id, className }: { id: string; className?: string }) => {
+    const snapshot = tweetSnapshots.get(id)
+    if (!snapshot) {
+      throw new Error(
+        `Tweet ${id} is not in a snapshot. Add it to scripts/refresh-testimonials.mts and rerun the script.`
+      )
+    }
+    return <MagicTweet tweet={snapshot} className={cn("mx-auto", className)} />
+  },
+}
+
+export function getDocComponents(slug: string) {
+  return {
+    ...mdxComponents,
+    PropsTable: ({ name = slug }: { name?: string }) => (
+      <PropsTable name={name} />
+    ),
+  }
 }

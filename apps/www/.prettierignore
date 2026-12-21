@@ -1,4 +1,5 @@
 registry/__index__.tsx
 registry.json
 public/registry.json
+public/component-props.json
 public/r/

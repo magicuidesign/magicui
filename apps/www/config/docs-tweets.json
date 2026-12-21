@@ -1,0 +1,242 @@
+[
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-06-13T00:00:53.000Z",
+    "display_text_range": [0, 276],
+    "entities": {
+      "hashtags": [
+        {
+          "indices": [250, 264],
+          "text": "buildinpublic"
+        }
+      ],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "1083130198042656768",
+          "indices": [81, 88],
+          "name": "linear",
+          "screen_name": "linear"
+        },
+        {
+          "id_str": "1181722511043629058",
+          "indices": [90, 97],
+          "name": "wopehq",
+          "screen_name": "wopehq"
+        },
+        {
+          "id_str": "1330733819788365824",
+          "indices": [103, 116],
+          "name": "reflectnotes",
+          "screen_name": "reflectnotes"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [128, 136],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [139, 151],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        },
+        {
+          "id_str": "47510807",
+          "indices": [265, 276],
+          "name": "buildspace",
+          "screen_name": "buildspace"
+        }
+      ],
+      "symbols": [],
+      "media": [
+        {
+          "indices": [277, 300],
+          "url": "https://t.co/kqz9c723ci",
+          "expanded_url": "https://x.com/dillionverma/status/1668408059125702661/video/1",
+          "display_url": "pic.x.com/kqz9c723ci"
+        }
+      ]
+    },
+    "id_str": "1668408059125702661",
+    "text": "Companies spend $30,000+ and several weeks to build beautiful landing pages like @linear, @wopehq  and @reflectnotes \n\n✨I built @reactjs + @tailwindcss components for you to do the same in hours, starting at just $29 \n\nPre-order link + demo below 👇\n\n#buildinpublic @buildspace https://t.co/kqz9c723ci",
+    "user": {
+      "id_str": "3519187576",
+      "name": "Dillion",
+      "screen_name": "dillionverma",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1902402394475880448/w8lUXnEe_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": true
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1668408059125702661"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 510,
+    "conversation_count": 41,
+    "news_action_type": "conversation",
+    "possibly_sensitive": false,
+    "video": {
+      "aspectRatio": [16, 9],
+      "contentType": "media_entity",
+      "durationMs": 15749,
+      "mediaAvailability": {
+        "status": "available"
+      },
+      "poster": "https://pbs.twimg.com/ext_tw_video_thumb/1668388166598787079/pu/img/mA7mfmJyXKLcGmo_.jpg",
+      "variants": [
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/vid/640x360/nYFKhWYN3GwKzWL1.mp4?tag=12"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/vid/1280x720/cgF7yrTZB8KcydKN.mp4?tag=12"
+        },
+        {
+          "type": "video/mp4",
+          "src": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/vid/480x270/rWVkbpQFowBCt-vE.mp4?tag=12"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "src": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/pl/jH_-zF5KwTei1htv.m3u8?tag=12"
+        }
+      ],
+      "videoId": {
+        "type": "tweet",
+        "id": "1668408059125702661"
+      },
+      "viewCount": 132707
+    },
+    "mediaDetails": [
+      {
+        "type": "video",
+        "display_url": "pic.x.com/kqz9c723ci",
+        "expanded_url": "https://x.com/dillionverma/status/1668408059125702661/video/1",
+        "ext_media_availability": {
+          "status": "Available"
+        },
+        "ext_media_color": {
+          "palette": []
+        },
+        "indices": [277, 300],
+        "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/1668388166598787079/pu/img/mA7mfmJyXKLcGmo_.jpg",
+        "original_info": {
+          "height": 1080,
+          "width": 1920,
+          "focus_rects": []
+        },
+        "sizes": {
+          "large": {
+            "w": 1920,
+            "h": 1080,
+            "resize": "fit"
+          },
+          "medium": {
+            "w": 1920,
+            "h": 1080,
+            "resize": "fit"
+          },
+          "small": {
+            "w": 1920,
+            "h": 1080,
+            "resize": "fit"
+          },
+          "thumb": {
+            "w": 150,
+            "h": 150,
+            "resize": "fit"
+          }
+        },
+        "url": "https://t.co/kqz9c723ci",
+        "video_info": {
+          "aspect_ratio": [16, 9],
+          "variants": [
+            {
+              "bitrate": 0,
+              "content_type": "application/x-mpegURL",
+              "url": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/pl/jH_-zF5KwTei1htv.m3u8?tag=12"
+            },
+            {
+              "bitrate": 256000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/vid/480x270/rWVkbpQFowBCt-vE.mp4?tag=12"
+            },
+            {
+              "bitrate": 832000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/vid/640x360/nYFKhWYN3GwKzWL1.mp4?tag=12"
+            },
+            {
+              "bitrate": 2176000,
+              "content_type": "video/mp4",
+              "url": "https://video.twimg.com/ext_tw_video/1668388166598787079/pu/vid/1280x720/cgF7yrTZB8KcydKN.mp4?tag=12"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "__typename": "Tweet",
+    "lang": "en",
+    "created_at": "2023-07-27T17:16:42.000Z",
+    "display_text_range": [36, 90],
+    "entities": {
+      "hashtags": [],
+      "urls": [],
+      "user_mentions": [
+        {
+          "id_str": "3519187576",
+          "indices": [0, 13],
+          "name": "dillionverma",
+          "screen_name": "dillionverma"
+        },
+        {
+          "id_str": "1566463268",
+          "indices": [14, 22],
+          "name": "reactjs",
+          "screen_name": "reactjs"
+        },
+        {
+          "id_str": "895273477711769600",
+          "indices": [23, 35],
+          "name": "tailwindcss",
+          "screen_name": "tailwindcss"
+        }
+      ],
+      "symbols": []
+    },
+    "id_str": "1684613797984800768",
+    "text": "@dillionverma @reactjs @tailwindcss Thank fucking god someone made this. \nYou're the best💯",
+    "user": {
+      "id_str": "1242635734575546371",
+      "name": "Kanishk",
+      "screen_name": "kanishkkhurana",
+      "profile_image_url_https": "https://pbs.twimg.com/profile_images/1467923681905053696/PnQseNnx_200x200.jpg",
+      "profile_image_shape": "Circle",
+      "verified": false,
+      "is_blue_verified": false
+    },
+    "edit_control": {
+      "edit_tweet_ids": ["1684613797984800768"],
+      "editable_until_msecs": "0",
+      "is_edit_eligible": false,
+      "edits_remaining": "0"
+    },
+    "isEdited": false,
+    "isStaleEdit": false,
+    "favorite_count": 2,
+    "conversation_count": 1,
+    "news_action_type": "conversation",
+    "in_reply_to_screen_name": "dillionverma",
+    "in_reply_to_status_id_str": "1684558554353782784"
+  }
+]

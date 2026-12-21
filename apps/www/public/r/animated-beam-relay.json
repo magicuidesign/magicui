@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-relay",
+  "title": "Animated Beam Relay",
+  "description": "Stagger three beams to form a relay.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-relay.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nfunction Segment({ delay }: { delay: number }) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-24 flex-1 items-center justify-between\"\n    >\n      <div\n        ref={fromRef}\n        className=\"bg-background after:bg-foreground z-10 -ml-4 grid size-8 place-items-center rounded-full border shadow-sm after:size-2 after:rounded-full\"\n      />\n      <div ref={toRef} className=\"absolute right-0 size-0\" />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        delay={delay}\n        duration={1.6}\n        repeatDelay={1.1}\n      />\n    </div>\n  )\n}\n\nexport default function AnimatedBeamRelay() {\n  return (\n    <div className=\"flex w-full max-w-md items-center px-4\">\n      <Segment delay={0} />\n      <Segment delay={0.75} />\n      <Segment delay={1.5} />\n      <span className=\"bg-foreground ring-foreground/5 z-10 -mx-4 size-8 shrink-0 rounded-full border ring-4\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

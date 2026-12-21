@@ -3,12 +3,19 @@ import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 
 export interface ShimmerButtonProps extends ComponentPropsWithoutRef<"button"> {
+  /** The color of the shimmer. */
   shimmerColor?: string
+  /** The size of the shimmer. */
   shimmerSize?: string
+  /** The border radius of the button. */
   borderRadius?: string
+  /** The duration of the spark animation. */
   shimmerDuration?: string
+  /** The background of the button. */
   background?: string
+  /** The class name of the button. */
   className?: string
+  /** The children of the button. */
   children?: React.ReactNode
 }
 

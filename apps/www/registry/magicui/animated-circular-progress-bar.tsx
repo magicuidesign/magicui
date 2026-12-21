@@ -1,11 +1,17 @@
 import { cn } from "@/lib/utils"
 
 interface AnimatedCircularProgressBarProps {
+  /** The maximum value of the gauge. */
   max?: number
+  /** The minimum value of the gauge. */
   min?: number
+  /** The current value of the gauge. */
   value?: number
+  /** The primary color of the gauge. */
   gaugePrimaryColor: string
+  /** The secondary color of the gauge. */
   gaugeSecondaryColor: string
+  /** The class name to be applied to the component. */
   className?: string
 }
 

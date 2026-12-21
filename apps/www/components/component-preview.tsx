@@ -9,6 +9,7 @@ interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
   align?: "center" | "start" | "end"
   preview?: boolean
   hideCode?: boolean
+  compact?: boolean
 }
 
 export function ComponentPreview({

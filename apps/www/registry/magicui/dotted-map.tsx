@@ -19,16 +19,26 @@ type MapMarker<M extends Marker> = Omit<M, "lat" | "lng"> & {
 export interface DottedMapProps<
   M extends Marker = Marker,
 > extends React.SVGProps<SVGSVGElement> {
+  /** Width of the SVG map. */
   width?: number
+  /** Height of the SVG map. */
   height?: number
+  /** Number of sample points for map generation. */
   mapSamples?: number
+  /** Array of markers to display on the map. */
   markers?: M[]
+  /** Color of the map dots (uses currentColor if not set). */
   dotColor?: string
+  /** Color of the markers. */
   markerColor?: string
+  /** Radius of the map dots. */
   dotRadius?: number
+  /** Whether to stagger dots in alternating rows for visual effect. */
   stagger?: boolean
+  /** Enables built-in pulse animation for markers. */
   pulse?: boolean
 
+  /** Custom render function for marker overlays. */
   renderMarkerOverlay?: (args: {
     marker: MapMarker<M>
     index: number
