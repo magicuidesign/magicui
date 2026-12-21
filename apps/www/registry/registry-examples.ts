@@ -731,6 +731,84 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "shimmer-button-aurora",
+    type: "registry:example",
+    title: "Aurora Shimmer Button",
+    description:
+      "Tap anywhere to reveal a new sky from that point. Keyboard activation starts the reveal in the center.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      { path: "example/shimmer-button-aurora.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "shimmer-button-titanium",
+    type: "registry:example",
+    title: "Titanium Shimmer Button",
+    description:
+      "Toggle the bookmark to switch between brushed silver and dark steel.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      { path: "example/shimmer-button-titanium.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "shimmer-button-afterburner",
+    type: "registry:example",
+    title: "Afterburner Shimmer Button",
+    description:
+      "Press Boost to send the label across the button. The chevrons light up in sequence.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/shimmer-button-afterburner.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shimmer-button-sonar",
+    type: "registry:example",
+    title: "Sonar Shimmer Button",
+    description:
+      "Toggle the connection to change the sweep speed and signal strength. The indicator simulates a connection locally.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/shimmer-button-sonar.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "shimmer-button-bubblegum",
+    type: "registry:example",
+    title: "Bubblegum Shimmer Button",
+    description:
+      "Tap Like to send a burst of hearts above the button. Tap again to undo it.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        path: "example/shimmer-button-bubblegum.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shimmer-button-jackpot",
+    type: "registry:example",
+    title: "Jackpot Shimmer Button",
+    description:
+      "Spin the reels to see staggered stops and a burst of confetti. The results follow a fixed sequence.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/shimmer-button-jackpot.tsx", type: "registry:example" },
+    ],
+  },
+  {
     name: "bento-demo",
     type: "registry:example",
     title: "Bento Demo",

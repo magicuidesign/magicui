@@ -2276,6 +2276,108 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "shimmer-button-aurora": {
+    name: "shimmer-button-aurora",
+    description: "Tap anywhere to reveal a new sky from that point. Keyboard activation starts the reveal in the center.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-aurora.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-aurora.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "shimmer-button-titanium": {
+    name: "shimmer-button-titanium",
+    description: "Toggle the bookmark to switch between brushed silver and dark steel.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-titanium.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-titanium.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "shimmer-button-afterburner": {
+    name: "shimmer-button-afterburner",
+    description: "Press Boost to send the label across the button. The chevrons light up in sequence.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-afterburner.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-afterburner.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "shimmer-button-sonar": {
+    name: "shimmer-button-sonar",
+    description: "Toggle the connection to change the sweep speed and signal strength. The indicator simulates a connection locally.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-sonar.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-sonar.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "shimmer-button-bubblegum": {
+    name: "shimmer-button-bubblegum",
+    description: "Tap Like to send a burst of hearts above the button. Tap again to undo it.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-bubblegum.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-bubblegum.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "shimmer-button-jackpot": {
+    name: "shimmer-button-jackpot",
+    description: "Spin the reels to see staggered stops and a burst of confetti. The results follow a fixed sequence.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-jackpot.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-jackpot.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "bento-demo": {
     name: "bento-demo",
     description: "Example showing a bento grid layout for showcasing features.",
