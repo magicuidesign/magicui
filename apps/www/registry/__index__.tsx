@@ -2259,6 +2259,23 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "shimmer-button-glossy": {
+    name: "shimmer-button-glossy",
+    description: "A glossy violet button with a rotating highlight and a soft outer glow.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/shimmer-button"],
+    files: [{
+      path: "registry/example/shimmer-button-glossy.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/shimmer-button-glossy.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "bento-demo": {
     name: "bento-demo",
     description: "Example showing a bento grid layout for showcasing features.",

@@ -716,6 +716,21 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "shimmer-button-glossy",
+    type: "registry:example",
+    title: "Glossy Shimmer Button",
+    description:
+      "A glossy violet button with a rotating highlight and a soft outer glow.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/shimmer-button-glossy.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "bento-demo",
     type: "registry:example",
     title: "Bento Demo",

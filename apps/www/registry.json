@@ -2218,6 +2218,24 @@
       "type": "registry:example"
     },
     {
+      "name": "shimmer-button-glossy",
+      "title": "Glossy Shimmer Button",
+      "description": "A glossy violet button with a rotating highlight and a soft outer glow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/shimmer-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/shimmer-button-glossy.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "bento-demo",
       "title": "Bento Demo",
       "description": "Example showing a bento grid layout for showcasing features.",
