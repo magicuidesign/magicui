@@ -19089,7 +19089,7 @@ function ButtonRipple({
 
   return (
     <span
-      className="animate-rippling bg-background absolute rounded-full opacity-30"
+      className="animate-rippling bg-background absolute rounded-full opacity-30 motion-reduce:animate-none"
       style={
         {
           width: `${ripple.size}px`,
@@ -19138,8 +19138,15 @@ export const RippleButton = React.forwardRef<
       const button = event.currentTarget
       const rect = button.getBoundingClientRect()
       const size = Math.max(rect.width, rect.height)
-      const x = event.clientX - rect.left - size / 2
-      const y = event.clientY - rect.top - size / 2
+      const center = event.detail === 0
+      const x =
+        (center ? rect.width / 2 : event.clientX - rect.left) -
+        button.clientLeft -
+        size / 2
+      const y =
+        (center ? rect.height / 2 : event.clientY - rect.top) -
+        button.clientTop -
+        size / 2
 
       nextKeyRef.current += 1
       const newRipple = { x, y, size, key: nextKeyRef.current }
@@ -19184,6 +19191,379 @@ import { RippleButton } from "@/components/ui/ripple-button"
 
 export default function RippleButtonDemo() {
   return <RippleButton rippleColor="#ADD8E6">Click me</RippleButton>
+}
+
+
+===== EXAMPLE: ripple-button-tidal =====
+Title: Tidal Ripple Button
+
+--- file: components/ripple-button-tidal.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Waves } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+const droplets = [
+  { x: -23, y: -32, size: 6 },
+  { x: -6, y: -47, size: 9 },
+  { x: 12, y: -35, size: 5 },
+]
+
+export default function RippleButtonTidal() {
+  const [splash, setSplash] = useState(0)
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <div className="relative">
+      <RippleButton
+        type="button"
+        rippleColor="transparent"
+        duration="950ms"
+        onClick={() => setSplash((count) => count + 1)}
+        className="h-14 w-48 rounded-full border-0 bg-cyan-500 text-lg font-semibold tracking-tight text-white shadow-[inset_0_2px_3px_#fff9,inset_0_-3px_4px_#00579e88,0_2px_0_#036ca8,0_8px_22px_-6px_#0099deaa] text-shadow-[0_1px_4px_#005097] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 motion-safe:active:translate-y-px [&_.animate-rippling]:bg-[repeating-radial-gradient(closest-side,#b7ffff33_0%,#ceffffaa_16%,#fff_18%,#007ca055_20%,transparent_23%,transparent_33%)]"
+        style={{
+          backgroundImage: [
+            "radial-gradient(ellipse 54% 30% at 30% 4%, transparent 70%, #eaffff80 82%, transparent 89%)",
+            "radial-gradient(ellipse 55% 38% at 86% 94%, transparent 62%, #bdffff80 74%, transparent 83%)",
+            "radial-gradient(ellipse at 24% 0%, #fff9, transparent 26%)",
+            "radial-gradient(ellipse at 63% 127%, #a4ffff 5%, #1eecff99 32%, transparent 52%)",
+            "radial-gradient(ellipse at 106% 20%, #80fff7, transparent 35%)",
+            "linear-gradient(165deg,#52fff4,#008acc 30%,#005db5 58%,#00ccf8)",
+          ].join(","),
+        }}
+      >
+        <span className="flex items-center gap-2">
+          <motion.span
+            key={splash}
+            animate={
+              splash > 0 && !reduceMotion
+                ? { y: [0, 4, -6, 0], rotate: [0, 12, -10, 0] }
+                : undefined
+            }
+            transition={{ duration: 0.55 }}
+          >
+            <Waves aria-hidden="true" />
+          </motion.span>
+          Make waves
+        </span>
+      </RippleButton>
+      {splash > 0 &&
+        !reduceMotion &&
+        droplets.map(({ x, y, size }) => (
+          <motion.span
+            key={`${splash}-${x}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/4 left-1/4 rounded-full bg-[radial-gradient(circle_at_35%_30%,white,#36e4fc_34%,#0284c7)]"
+            style={{ width: size, height: size }}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{
+              x,
+              y: [0, y, 2],
+              opacity: [0, 1, 0],
+              scale: [0, 1, 0.5],
+            }}
+            transition={{ duration: 0.65 }}
+          />
+        ))}
+    </div>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-shutter =====
+Title: Shutter Ripple Button
+
+--- file: components/ripple-button-shutter.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Aperture } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export default function RippleButtonShutter() {
+  const [frame, setFrame] = useState(0)
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <RippleButton
+      type="button"
+      duration="420ms"
+      rippleColor="#fff9"
+      onClick={() => setFrame((value) => value + 1)}
+      className="h-[60px] w-52 rounded-2xl border-2 border-zinc-800 bg-[linear-gradient(#454545,#212121_48%,#171717)] px-3 text-white shadow-[inset_0_1px_1px_#fff6,0_3px_0_#0a0a0a,0_8px_13px_-4px_#0006] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 motion-safe:active:translate-y-0.5 [&>div]:w-full"
+    >
+      <span className="flex items-center gap-2.5">
+        <span className="grid size-10 place-items-center rounded-full bg-[linear-gradient(#0a0a0a,#626262)] shadow-[0_1px_0_#fff3]">
+          <motion.span
+            animate={reduceMotion ? undefined : { rotate: frame * 60 }}
+            className="grid size-8 place-items-center rounded-full bg-[linear-gradient(#ff7542,#f2340a_65%,#bf2303)] shadow-[inset_0_1px_2px_#ffceab,0_2px_3px_#000]"
+          >
+            <Aperture aria-hidden="true" size={21} />
+          </motion.span>
+        </span>
+        <span className="text-lg font-semibold tracking-tight">Snap</span>
+        <span
+          aria-hidden="true"
+          className="mx-auto h-6 w-4 bg-[repeating-linear-gradient(90deg,#0009_0_1px,#fff2_1px_2px,transparent_2px_4px)]"
+        />
+        <span
+          aria-live="polite"
+          className="rounded-md bg-black px-2 py-1 font-mono text-base tracking-widest text-orange-400 shadow-[inset_0_1px_3px_#000,0_1px_0_#fff3] text-shadow-[0_0_7px_#ff7400]"
+        >
+          <span className="sr-only">Frame </span>
+          {String(frame % 100).padStart(2, "0")}
+        </span>
+      </span>
+    </RippleButton>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-airmail =====
+Title: Airmail Ripple Button
+
+--- file: components/ripple-button-airmail.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Plane, Star } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export default function RippleButtonAirmail() {
+  const [stamped, setStamped] = useState(false)
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <div className="relative rounded-md bg-[repeating-linear-gradient(-55deg,#d44638_0_9px,#fff8e5_9px_16px,#234791_16px_25px,#fff8e5_25px_32px)] p-1 shadow-[0_1px_2px_#55290050,0_6px_14px_-5px_#42250966]">
+      <RippleButton
+        type="button"
+        aria-pressed={stamped}
+        rippleColor="#bc291d50"
+        onClick={() => setStamped((value) => !value)}
+        className="h-12 w-48 rounded-xs border-0 bg-[#fff9ea] font-mono text-sm font-bold tracking-[0.15em] text-[#224184] uppercase shadow-[inset_0_0_8px_#be94633d] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-blue-500 [&_.animate-rippling]:border-4 [&_.animate-rippling]:border-double [&_.animate-rippling]:border-red-800"
+      >
+        <span className="flex items-center gap-3">
+          <Plane
+            aria-hidden="true"
+            className={stamped ? "invisible" : undefined}
+            size={21}
+            fill="currentColor"
+            strokeWidth={1.5}
+          />
+          Postmark
+        </span>
+      </RippleButton>
+      {stamped && (
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-2 left-0 grid size-16 place-content-center justify-items-center rounded-full border-4 border-double border-current bg-[#fff9ea] font-mono text-[10px] font-bold tracking-widest text-[#b82b22] shadow-sm"
+          initial={reduceMotion ? false : { scale: 1.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1, rotate: -16 }}
+          transition={{ type: "spring", stiffness: 560, damping: 18 }}
+        >
+          AIR
+          <Star size={15} fill="currentColor" />
+          MAIL
+        </motion.span>
+      )}
+    </div>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-ink =====
+Title: Ink Ripple Button
+
+--- file: components/ripple-button-ink.tsx ---
+"use client"
+
+import { useState } from "react"
+import { PenTool } from "lucide-react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+const inks = [
+  { name: "Iris", base: "#3a1c84", wash: "#9a71ff" },
+  { name: "Rose", base: "#881337", wash: "#ff6799" },
+  { name: "Jade", base: "#04524c", wash: "#31d6ac" },
+  { name: "Cobalt", base: "#163491", wash: "#549aff" },
+]
+
+export default function RippleButtonInk() {
+  const [index, setIndex] = useState(0)
+  const ink = inks[index]
+
+  return (
+    <div className="relative" style={{ color: ink.base }}>
+      <span
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 size-1 rounded-full bg-current shadow-[-97px_8px_0_3px,-103px_17px,-84px_-16px_0_2px,-92px_-10px,77px_18px_0_1px,85px_14px,94px_-16px_0_4px,101px_-23px,106px_-12px] motion-safe:transition-colors motion-safe:duration-700"
+      />
+      <RippleButton
+        type="button"
+        duration="1100ms"
+        rippleColor={ink.wash}
+        onClick={() => setIndex((value) => (value + 1) % inks.length)}
+        className="h-14 w-48 rounded-[23%_36%_30%_20%/62%_39%_58%_41%] border-0 font-serif text-[22px] text-white italic shadow-md text-shadow-sm hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 motion-safe:transition-colors motion-safe:duration-700 [&_.animate-rippling]:blur-[5px]"
+        style={{
+          backgroundColor: ink.base,
+          backgroundImage: [
+            `radial-gradient(ellipse 19% 42% at 88% 4%, ${ink.wash}66 68%, transparent 78%)`,
+            `radial-gradient(ellipse 17% 62% at 5% 90%, ${ink.wash}80 65%, transparent 77%)`,
+            `radial-gradient(ellipse at 10% 15%, ${ink.wash}, transparent 45%)`,
+            `radial-gradient(ellipse at 90% 94%, ${ink.wash}, transparent 50%)`,
+            "radial-gradient(ellipse at center, #0003, transparent)",
+          ].join(","),
+        }}
+      >
+        <span className="flex items-center gap-2">
+          <PenTool
+            aria-hidden="true"
+            size={20}
+            strokeWidth={1.6}
+            className="motion-safe:transition-transform motion-safe:duration-500"
+            style={{ transform: `rotate(${index * 90}deg)` }}
+          />
+          Mix ink
+          <span aria-live="polite" className="sr-only">
+            {ink.name}
+          </span>
+        </span>
+      </RippleButton>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-vinyl =====
+Title: Vinyl Ripple Button
+
+--- file: components/ripple-button-vinyl.tsx ---
+"use client"
+
+import { useState } from "react"
+import { Repeat2 } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export default function RippleButtonVinyl() {
+  const [flips, setFlips] = useState(0)
+  const sideA = flips % 2 === 0
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <RippleButton
+      type="button"
+      aria-label={sideA ? "Side A, flip record" : "Side B, flip record"}
+      rippleColor={sideA ? "#ff5a29" : "#52d9cd"}
+      duration="850ms"
+      onClick={() => setFlips((count) => count + 1)}
+      className="h-16 w-48 justify-start rounded-full border border-[#d1c6b8] bg-[linear-gradient(#fffdf6,#ede6d8)] p-1 text-[#231e1c] shadow-[inset_0_2px_white,0_2px_0_#b2a591,0_6px_12px_-4px_#29180055] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-500 motion-safe:active:translate-y-px [&_.animate-rippling]:bg-[repeating-radial-gradient(circle_closest-side,#13131344_0_1px,transparent_1px_8px)]"
+    >
+      <span className="flex items-center gap-4">
+        <motion.span
+          aria-hidden="true"
+          className="grid size-[54px] place-items-center rounded-full border-2 border-black shadow-md"
+          style={{
+            background:
+              "repeating-radial-gradient(circle closest-side,#0006 0 1px,transparent 1px 2px), conic-gradient(#111,#616161 12%,#121212 23%,#191919 50%,#737373 62%,#111 73%)",
+          }}
+          animate={
+            reduceMotion
+              ? undefined
+              : { rotate: flips * 360, rotateY: flips * 180 }
+          }
+          transition={{ duration: 0.65, ease: "easeInOut" }}
+        >
+          <span
+            className="grid size-5 place-items-center rounded-full ring-1 ring-black"
+            style={{ backgroundColor: sideA ? "#ff5a29" : "#52d9cd" }}
+          >
+            <span className="size-1 rounded-full bg-black" />
+          </span>
+        </motion.span>
+        <span aria-live="polite" className="text-lg font-bold tracking-tight">
+          Side {sideA ? "A" : "B"}
+        </span>
+        <Repeat2 aria-hidden="true" size={20} />
+      </span>
+    </RippleButton>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-arcade =====
+Title: Arcade Ripple Button
+
+--- file: components/ripple-button-arcade.tsx ---
+"use client"
+
+import { useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export default function RippleButtonArcade() {
+  const [coins, setCoins] = useState(0)
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <div className="relative">
+      <RippleButton
+        type="button"
+        rippleColor="#fff599"
+        duration="650ms"
+        onClick={() => setCoins((count) => count + 1)}
+        className="h-14 w-48 rounded-lg border-[3px] border-[#391443] bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_0_-4px_#ff8c22,0_4px_0_#c14a28,0_7px_0_#391443,0_10px_10px_-3px_#39144344] hover:bg-[#ffc52f] focus-visible:outline-2 focus-visible:outline-offset-[10px] focus-visible:outline-amber-500 motion-safe:active:translate-y-1 motion-safe:active:shadow-[inset_0_3px_#ff8c22,0_3px_0_#391443] [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none"
+      >
+        <span className="flex items-center gap-2">
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="size-7"
+            shapeRendering="crispEdges"
+            animate={reduceMotion ? undefined : { rotateY: coins * 360 }}
+            transition={{ duration: 0.45 }}
+          >
+            <title>Coin</title>
+            <path
+              fill="currentColor"
+              d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z"
+            />
+            <path
+              fill="#ffef58"
+              d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"
+            />
+            <path fill="#f77b13" d="M7 4h2v8H7zM3 11h2v2H3zM5 13h6v1H5z" />
+            <path fill="white" d="M4 4h2v2H4zM6 3h4v1H6z" />
+          </motion.svg>
+          <span aria-live="polite">
+            {coins ? `Coins ×${coins}` : "Coin up"}
+          </span>
+        </span>
+      </RippleButton>
+      {coins > 0 && !reduceMotion && (
+        <motion.span
+          key={coins}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [-webkit-text-stroke:1px_#391443] [text-shadow:1px_2px_#391443]"
+          initial={{ opacity: 0 }}
+          animate={{ y: [0, -38, -32], opacity: [0, 1, 1, 0] }}
+          transition={{ duration: 0.75 }}
+        >
+          +1
+        </motion.span>
+      )}
+    </div>
+  )
 }
 
 

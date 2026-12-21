@@ -50,7 +50,7 @@ function ButtonRipple({
 
   return (
     <span
-      className="animate-rippling bg-background absolute rounded-full opacity-30"
+      className="animate-rippling bg-background absolute rounded-full opacity-30 motion-reduce:animate-none"
       style={
         {
           width: `${ripple.size}px`,
@@ -99,8 +99,15 @@ export const RippleButton = React.forwardRef<
       const button = event.currentTarget
       const rect = button.getBoundingClientRect()
       const size = Math.max(rect.width, rect.height)
-      const x = event.clientX - rect.left - size / 2
-      const y = event.clientY - rect.top - size / 2
+      const center = event.detail === 0
+      const x =
+        (center ? rect.width / 2 : event.clientX - rect.left) -
+        button.clientLeft -
+        size / 2
+      const y =
+        (center ? rect.height / 2 : event.clientY - rect.top) -
+        button.clientTop -
+        size / 2
 
       nextKeyRef.current += 1
       const newRipple = { x, y, size, key: nextKeyRef.current }

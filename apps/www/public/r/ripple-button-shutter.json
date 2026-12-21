@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button-shutter",
+  "title": "Shutter Ripple Button",
+  "description": "Press Snap to turn the aperture and advance the frame counter.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/ripple-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/ripple-button-shutter.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Aperture } from \"lucide-react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { RippleButton } from \"@/registry/magicui/ripple-button\"\n\nexport default function RippleButtonShutter() {\n  const [frame, setFrame] = useState(0)\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <RippleButton\n      type=\"button\"\n      duration=\"420ms\"\n      rippleColor=\"#fff9\"\n      onClick={() => setFrame((value) => value + 1)}\n      className=\"h-[60px] w-52 rounded-2xl border-2 border-zinc-800 bg-[linear-gradient(#454545,#212121_48%,#171717)] px-3 text-white shadow-[inset_0_1px_1px_#fff6,0_3px_0_#0a0a0a,0_8px_13px_-4px_#0006] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 motion-safe:active:translate-y-0.5 [&>div]:w-full\"\n    >\n      <span className=\"flex items-center gap-2.5\">\n        <span className=\"grid size-10 place-items-center rounded-full bg-[linear-gradient(#0a0a0a,#626262)] shadow-[0_1px_0_#fff3]\">\n          <motion.span\n            animate={reduceMotion ? undefined : { rotate: frame * 60 }}\n            className=\"grid size-8 place-items-center rounded-full bg-[linear-gradient(#ff7542,#f2340a_65%,#bf2303)] shadow-[inset_0_1px_2px_#ffceab,0_2px_3px_#000]\"\n          >\n            <Aperture aria-hidden=\"true\" size={21} />\n          </motion.span>\n        </span>\n        <span className=\"text-lg font-semibold tracking-tight\">Snap</span>\n        <span\n          aria-hidden=\"true\"\n          className=\"mx-auto h-6 w-4 bg-[repeating-linear-gradient(90deg,#0009_0_1px,#fff2_1px_2px,transparent_2px_4px)]\"\n        />\n        <span\n          aria-live=\"polite\"\n          className=\"rounded-md bg-black px-2 py-1 font-mono text-base tracking-widest text-orange-400 shadow-[inset_0_1px_3px_#000,0_1px_0_#fff3] text-shadow-[0_0_7px_#ff7400]\"\n        >\n          <span className=\"sr-only\">Frame </span>\n          {String(frame % 100).padStart(2, \"0\")}\n        </span>\n      </span>\n    </RippleButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

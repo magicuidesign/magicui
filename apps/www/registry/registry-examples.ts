@@ -1985,6 +1985,95 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "ripple-button-tidal",
+    type: "registry:example",
+    title: "Tidal Ripple Button",
+    description:
+      "Tap the water to send rings across the surface and splash droplets above the button.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        path: "example/ripple-button-tidal.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shutter",
+    type: "registry:example",
+    title: "Shutter Ripple Button",
+    description:
+      "Press Snap to turn the aperture and advance the frame counter.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        path: "example/ripple-button-shutter.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-airmail",
+    type: "registry:example",
+    title: "Airmail Ripple Button",
+    description:
+      "Press Postmark to stamp the envelope. Press again to lift the stamp.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        path: "example/ripple-button-airmail.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-ink",
+    type: "registry:example",
+    title: "Ink Ripple Button",
+    description: "Mix the ink to cycle through iris, rose, jade, and cobalt.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-ink.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-vinyl",
+    type: "registry:example",
+    title: "Vinyl Ripple Button",
+    description:
+      "Flip the record to switch sides. The ripple picks up the color of the new label.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        path: "example/ripple-button-vinyl.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-arcade",
+    type: "registry:example",
+    title: "Arcade Ripple Button",
+    description:
+      "Collect a coin with each press. A diamond ripple spreads behind the score.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/ripple-button-arcade.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "file-tree-demo",
     type: "registry:example",
     title: "File Tree Demo",

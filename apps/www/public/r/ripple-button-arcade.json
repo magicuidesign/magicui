@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button-arcade",
+  "title": "Arcade Ripple Button",
+  "description": "Collect a coin with each press. A diamond ripple spreads behind the score.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/ripple-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/ripple-button-arcade.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { RippleButton } from \"@/registry/magicui/ripple-button\"\n\nexport default function RippleButtonArcade() {\n  const [coins, setCoins] = useState(0)\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <div className=\"relative\">\n      <RippleButton\n        type=\"button\"\n        rippleColor=\"#fff599\"\n        duration=\"650ms\"\n        onClick={() => setCoins((count) => count + 1)}\n        className=\"h-14 w-48 rounded-lg border-[3px] border-[#391443] bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_0_-4px_#ff8c22,0_4px_0_#c14a28,0_7px_0_#391443,0_10px_10px_-3px_#39144344] hover:bg-[#ffc52f] focus-visible:outline-2 focus-visible:outline-offset-[10px] focus-visible:outline-amber-500 motion-safe:active:translate-y-1 motion-safe:active:shadow-[inset_0_3px_#ff8c22,0_3px_0_#391443] [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none\"\n      >\n        <span className=\"flex items-center gap-2\">\n          <motion.svg\n            aria-hidden=\"true\"\n            viewBox=\"0 0 16 16\"\n            className=\"size-7\"\n            shapeRendering=\"crispEdges\"\n            animate={reduceMotion ? undefined : { rotateY: coins * 360 }}\n            transition={{ duration: 0.45 }}\n          >\n            <title>Coin</title>\n            <path\n              fill=\"currentColor\"\n              d=\"M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z\"\n            />\n            <path\n              fill=\"#ffef58\"\n              d=\"M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z\"\n            />\n            <path fill=\"#f77b13\" d=\"M7 4h2v8H7zM3 11h2v2H3zM5 13h6v1H5z\" />\n            <path fill=\"white\" d=\"M4 4h2v2H4zM6 3h4v1H6z\" />\n          </motion.svg>\n          <span aria-live=\"polite\">\n            {coins ? `Coins ×${coins}` : \"Coin up\"}\n          </span>\n        </span>\n      </RippleButton>\n      {coins > 0 && !reduceMotion && (\n        <motion.span\n          key={coins}\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [-webkit-text-stroke:1px_#391443] [text-shadow:1px_2px_#391443]\"\n          initial={{ opacity: 0 }}\n          animate={{ y: [0, -38, -32], opacity: [0, 1, 1, 0] }}\n          transition={{ duration: 0.75 }}\n        >\n          +1\n        </motion.span>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

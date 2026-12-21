@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button-airmail",
+  "title": "Airmail Ripple Button",
+  "description": "Press Postmark to stamp the envelope. Press again to lift the stamp.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/ripple-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/ripple-button-airmail.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Plane, Star } from \"lucide-react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { RippleButton } from \"@/registry/magicui/ripple-button\"\n\nexport default function RippleButtonAirmail() {\n  const [stamped, setStamped] = useState(false)\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <div className=\"relative rounded-md bg-[repeating-linear-gradient(-55deg,#d44638_0_9px,#fff8e5_9px_16px,#234791_16px_25px,#fff8e5_25px_32px)] p-1 shadow-[0_1px_2px_#55290050,0_6px_14px_-5px_#42250966]\">\n      <RippleButton\n        type=\"button\"\n        aria-pressed={stamped}\n        rippleColor=\"#bc291d50\"\n        onClick={() => setStamped((value) => !value)}\n        className=\"h-12 w-48 rounded-xs border-0 bg-[#fff9ea] font-mono text-sm font-bold tracking-[0.15em] text-[#224184] uppercase shadow-[inset_0_0_8px_#be94633d] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-blue-500 [&_.animate-rippling]:border-4 [&_.animate-rippling]:border-double [&_.animate-rippling]:border-red-800\"\n      >\n        <span className=\"flex items-center gap-3\">\n          <Plane\n            aria-hidden=\"true\"\n            className={stamped ? \"invisible\" : undefined}\n            size={21}\n            fill=\"currentColor\"\n            strokeWidth={1.5}\n          />\n          Postmark\n        </span>\n      </RippleButton>\n      {stamped && (\n        <motion.span\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute -top-2 left-0 grid size-16 place-content-center justify-items-center rounded-full border-4 border-double border-current bg-[#fff9ea] font-mono text-[10px] font-bold tracking-widest text-[#b82b22] shadow-sm\"\n          initial={reduceMotion ? false : { scale: 1.8, opacity: 0 }}\n          animate={{ scale: 1, opacity: 1, rotate: -16 }}\n          transition={{ type: \"spring\", stiffness: 560, damping: 18 }}\n        >\n          AIR\n          <Star size={15} fill=\"currentColor\" />\n          MAIL\n        </motion.span>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
