@@ -3874,86 +3874,103 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "ripple-button-tidal": {
-    name: "ripple-button-tidal",
-    description: "Tap the water to send rings across the surface and splash droplets above the button.",
+  "ripple-button-prism": {
+    name: "ripple-button-prism",
+    description: "Press black glass to send out a ring of light that splits into color at its edge.",
     type: "registry:example",
     registryDependencies: ["@magicui/ripple-button"],
     files: [{
-      path: "registry/example/ripple-button-tidal.tsx",
+      path: "registry/example/ripple-button-prism.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/ripple-button-tidal.tsx")
+      const mod = await import("@/registry/example/ripple-button-prism.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "ripple-button-shutter": {
-    name: "ripple-button-shutter",
-    description: "Press Snap to turn the aperture and advance the frame counter.",
+  "ripple-button-mercury": {
+    name: "ripple-button-mercury",
+    description: "Press liquid metal to roll waves through its reflections.",
     type: "registry:example",
     registryDependencies: ["@magicui/ripple-button"],
     files: [{
-      path: "registry/example/ripple-button-shutter.tsx",
+      path: "registry/example/ripple-button-mercury.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/ripple-button-shutter.tsx")
+      const mod = await import("@/registry/example/ripple-button-mercury.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "ripple-button-airmail": {
-    name: "ripple-button-airmail",
-    description: "Press Postmark to stamp the envelope. Press again to lift the stamp.",
+  "ripple-button-ember": {
+    name: "ripple-button-ember",
+    description: "Press to send a heat front across glowing embers.",
     type: "registry:example",
     registryDependencies: ["@magicui/ripple-button"],
     files: [{
-      path: "registry/example/ripple-button-airmail.tsx",
+      path: "registry/example/ripple-button-ember.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/ripple-button-airmail.tsx")
+      const mod = await import("@/registry/example/ripple-button-ember.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "ripple-button-ink": {
-    name: "ripple-button-ink",
-    description: "Mix the ink to cycle through iris, rose, jade, and cobalt.",
+  "ripple-button-contour": {
+    name: "ripple-button-contour",
+    description: "Press to bend the engraved lines as a wave passes under them.",
     type: "registry:example",
     registryDependencies: ["@magicui/ripple-button"],
     files: [{
-      path: "registry/example/ripple-button-ink.tsx",
+      path: "registry/example/ripple-button-contour.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/ripple-button-ink.tsx")
+      const mod = await import("@/registry/example/ripple-button-contour.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "ripple-button-vinyl": {
-    name: "ripple-button-vinyl",
-    description: "Flip the record to switch sides. The ripple picks up the color of the new label.",
+  "ripple-button-liquid": {
+    name: "ripple-button-liquid",
+    description: "Press blue glass to spread damped waves across its surface.",
     type: "registry:example",
     registryDependencies: ["@magicui/ripple-button"],
     files: [{
-      path: "registry/example/ripple-button-vinyl.tsx",
+      path: "registry/example/ripple-button-liquid.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/ripple-button-vinyl.tsx")
+      const mod = await import("@/registry/example/ripple-button-liquid.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "ripple-button-matrix": {
+    name: "ripple-button-matrix",
+    description: "Press to light and swell a grid of LEDs in an expanding ring.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/ripple-button"],
+    files: [{
+      path: "registry/example/ripple-button-matrix.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/ripple-button-matrix.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),

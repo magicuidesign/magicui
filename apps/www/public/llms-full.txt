@@ -19194,306 +19194,1075 @@ export default function RippleButtonDemo() {
 }
 
 
-===== EXAMPLE: ripple-button-tidal =====
-Title: Tidal Ripple Button
+===== EXAMPLE: ripple-button-prism =====
+Title: Prism Ripple Button
 
---- file: components/ripple-button-tidal.tsx ---
+--- file: components/ripple-button-prism.tsx ---
 "use client"
 
-import { useState } from "react"
-import { Waves } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { useEffect, useRef, type MouseEvent } from "react"
+import { ArrowUpRight } from "lucide-react"
 
 import { RippleButton } from "@/components/ui/ripple-button"
 
-const droplets = [
-  { x: -23, y: -32, size: 6 },
-  { x: -6, y: -47, size: 9 },
-  { x: 12, y: -35, size: 5 },
-]
+const LIFETIME = 1.6
 
-export default function RippleButtonTidal() {
-  const [splash, setSplash] = useState(0)
-  const reduceMotion = useReducedMotion()
+const VERTEX = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1);
+}`
 
-  return (
-    <div className="relative">
-      <RippleButton
-        type="button"
-        rippleColor="transparent"
-        duration="950ms"
-        onClick={() => setSplash((count) => count + 1)}
-        className="h-14 w-48 rounded-full border-0 bg-cyan-500 text-lg font-semibold tracking-tight text-white shadow-[inset_0_2px_3px_#fff9,inset_0_-3px_4px_#00579e88,0_2px_0_#036ca8,0_8px_22px_-6px_#0099deaa] text-shadow-[0_1px_4px_#005097] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 motion-safe:active:translate-y-px [&_.animate-rippling]:bg-[repeating-radial-gradient(closest-side,#b7ffff33_0%,#ceffffaa_16%,#fff_18%,#007ca055_20%,transparent_23%,transparent_33%)]"
-        style={{
-          backgroundImage: [
-            "radial-gradient(ellipse 54% 30% at 30% 4%, transparent 70%, #eaffff80 82%, transparent 89%)",
-            "radial-gradient(ellipse 55% 38% at 86% 94%, transparent 62%, #bdffff80 74%, transparent 83%)",
-            "radial-gradient(ellipse at 24% 0%, #fff9, transparent 26%)",
-            "radial-gradient(ellipse at 63% 127%, #a4ffff 5%, #1eecff99 32%, transparent 52%)",
-            "radial-gradient(ellipse at 106% 20%, #80fff7, transparent 35%)",
-            "linear-gradient(165deg,#52fff4,#008acc 30%,#005db5 58%,#00ccf8)",
-          ].join(","),
-        }}
-      >
-        <span className="flex items-center gap-2">
-          <motion.span
-            key={splash}
-            animate={
-              splash > 0 && !reduceMotion
-                ? { y: [0, 4, -6, 0], rotate: [0, 12, -10, 0] }
-                : undefined
-            }
-            transition={{ duration: 0.55 }}
-          >
-            <Waves aria-hidden="true" />
-          </motion.span>
-          Make waves
-        </span>
-      </RippleButton>
-      {splash > 0 &&
-        !reduceMotion &&
-        droplets.map(({ x, y, size }) => (
-          <motion.span
-            key={`${splash}-${x}`}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/4 left-1/4 rounded-full bg-[radial-gradient(circle_at_35%_30%,white,#36e4fc_34%,#0284c7)]"
-            style={{ width: size, height: size }}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{
-              x,
-              y: [0, y, 2],
-              opacity: [0, 1, 0],
-              scale: [0, 1, 0.5],
-            }}
-            transition={{ duration: 0.65 }}
-          />
-        ))}
-    </div>
-  )
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float density;
+uniform vec3 taps[6];
+out vec4 color;
+
+float box(vec2 p, float r) {
+  vec2 q = abs(p - size / 2.) - size / 2. + r;
+  return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r;
 }
 
+// 0 behind the label, 1 away from it.
+float calm(vec2 p) {
+  return smoothstep(0., 14., length(max(abs(p - size / 2.) - vec2(31, 8), 0.)));
+}
 
-===== EXAMPLE: ripple-button-shutter =====
-Title: Shutter Ripple Button
+// Caps brightness behind the label so the text keeps its contrast.
+vec3 legible(vec3 c, vec2 p) {
+  c = clamp(c, 0., 1.);
+  float light = dot(pow(c, vec3(2.2)), vec3(.21, .72, .07));
+  return mix(c * min(1., pow(.13 / max(light, .001), .4545)), c, calm(p));
+}
 
---- file: components/ripple-button-shutter.tsx ---
-"use client"
+vec3 spectrum(float x) {
+  return exp(-pow((x - vec3(.76, .5, .24)) * 3.6, vec3(2)));
+}
 
-import { useState } from "react"
-import { Aperture } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  vec3 rings = vec3(0);
+  float lens = 0.;
+  for (int i = 0; i < 6; i++) {
+    float t = taps[i].z;
+    if (t < 0.) continue;
+    float radius = 300. * (1. - exp(-1.5 * t));
+    float d = distance(p, taps[i].xy * size) - radius;
+    float fade = exp(-1.3 * t);
+    float spread = 5. + 14. * t;
+    rings += spectrum(d / spread / 2. + .5) * exp(-d * d / spread / spread) * fade;
+    rings += .75 * exp(-d * d / 3.) * fade;
+    rings += vec3(.3, .22, .7) * (d < 0. ? exp(d / 26.) : 0.) * fade * .7;
+    lens += sin(clamp(d / 16., -1., 1.) * 3.14) * fade;
+  }
+  vec2 q = p + vec2(0, lens * 9.);
+  float edge = -box(p, size.y / 2.);
+  float y = q.y / size.y;
+  vec3 glass = mix(vec3(.17, .17, .2), vec3(.035, .035, .05), smoothstep(0., .5, y));
+  glass *= y < .46 ? 1. : .55;
+  float x = clamp(p.x / size.x + lens * .06, 0., 1.);
+  vec3 light = .28 + spectrum(x);
+  glass += light * exp(-edge * .8) * smoothstep(.45, 1., p.y / size.y) * 1.3;
+  glass += light * exp(-edge / 7.) * smoothstep(.4, 1., p.y / size.y) * .5;
+  glass += exp(-abs(edge - .8) * 1.6) * smoothstep(.55, 0., p.y / size.y) * .6;
+  color = vec4(legible(glass + rings * mix(.5, 1., calm(p)), p), 1);
+}`
 
-import { RippleButton } from "@/components/ui/ripple-button"
+function createSurface(host: HTMLElement) {
+  const canvas = document.createElement("canvas")
+  const gl = canvas.getContext("webgl2")
+  if (!gl) return
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  canvas.className = "size-full"
+  host.append(canvas)
 
-export default function RippleButtonShutter() {
-  const [frame, setFrame] = useState(0)
-  const reduceMotion = useReducedMotion()
+  let taps: { x: number; y: number; start: number }[] = []
+  let frame = 0
+
+  function draw() {
+    if (!gl) return
+    const now = performance.now()
+    taps = taps.filter((tap) => now - tap.start < LIFETIME * 1000)
+    const data = new Float32Array(18).fill(-1)
+    for (const [i, tap] of taps.entries()) {
+      data.set([tap.x, tap.y, (now - tap.start) / 1000], i * 3)
+    }
+    gl.uniform3fv(gl.getUniformLocation(program, "taps"), data)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = taps.length ? requestAnimationFrame(draw) : 0
+  }
+
+  const observer = new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = host
+    const density = Math.max(2, devicePixelRatio)
+    canvas.width = width * density
+    canvas.height = height * density
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, "size"), width, height)
+    gl.uniform1f(gl.getUniformLocation(program, "density"), density)
+    cancelAnimationFrame(frame)
+    draw()
+  })
+  observer.observe(host)
+
+  return {
+    tap(x: number, y: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        host.animate({ opacity: [0.35, 1] }, 400)
+        return
+      }
+      taps = [...taps.slice(-5), { x, y, start: performance.now() }]
+      if (!frame) frame = requestAnimationFrame(draw)
+    },
+    destroy() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    },
+  }
+}
+
+export default function RippleButtonPrism() {
+  const host = useRef<HTMLSpanElement>(null)
+  const surface = useRef<ReturnType<typeof createSurface>>(undefined)
+
+  useEffect(() => {
+    if (!host.current) return
+    surface.current = createSurface(host.current)
+    return () => surface.current?.destroy()
+  }, [])
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    surface.current?.tap(
+      keyboard ? 0.5 : (event.clientX - left) / width,
+      keyboard ? 0.5 : (event.clientY - top) / height
+    )
+  }
 
   return (
     <RippleButton
       type="button"
-      duration="420ms"
-      rippleColor="#fff9"
-      onClick={() => setFrame((value) => value + 1)}
-      className="h-[60px] w-52 rounded-2xl border-2 border-zinc-800 bg-[linear-gradient(#454545,#212121_48%,#171717)] px-3 text-white shadow-[inset_0_1px_1px_#fff6,0_3px_0_#0a0a0a,0_8px_13px_-4px_#0006] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 motion-safe:active:translate-y-0.5 [&>div]:w-full"
+      rippleColor="transparent"
+      onClick={ripple}
+      className="group isolate h-[52px] w-[172px] max-w-full rounded-full border-0 bg-[#0b0b0f] p-0 shadow-[0_1px_1px_#0005,0_14px_26px_-12px_#7a4dff99,-26px_12px_24px_-18px_#19d3ff80,26px_12px_24px_-18px_#ff4d8d80] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] [&>div]:size-full"
     >
-      <span className="flex items-center gap-2.5">
-        <span className="grid size-10 place-items-center rounded-full bg-[linear-gradient(#0a0a0a,#626262)] shadow-[0_1px_0_#fff3]">
-          <motion.span
-            animate={reduceMotion ? undefined : { rotate: frame * 60 }}
-            className="grid size-8 place-items-center rounded-full bg-[linear-gradient(#ff7542,#f2340a_65%,#bf2303)] shadow-[inset_0_1px_2px_#ffceab,0_2px_3px_#000]"
-          >
-            <Aperture aria-hidden="true" size={21} />
-          </motion.span>
-        </span>
-        <span className="text-lg font-semibold tracking-tight">Snap</span>
-        <span
+      <span ref={host} aria-hidden="true" className="absolute inset-0" />
+      <span className="relative flex size-full items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-white text-shadow-[0_1px_3px_#000a]">
+        Send
+        <ArrowUpRight
           aria-hidden="true"
-          className="mx-auto h-6 w-4 bg-[repeating-linear-gradient(90deg,#0009_0_1px,#fff2_1px_2px,transparent_2px_4px)]"
+          size={17}
+          strokeWidth={2.4}
+          className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
         />
-        <span
-          aria-live="polite"
-          className="rounded-md bg-black px-2 py-1 font-mono text-base tracking-widest text-orange-400 shadow-[inset_0_1px_3px_#000,0_1px_0_#fff3] text-shadow-[0_0_7px_#ff7400]"
-        >
-          <span className="sr-only">Frame </span>
-          {String(frame % 100).padStart(2, "0")}
-        </span>
       </span>
     </RippleButton>
   )
 }
 
 
-===== EXAMPLE: ripple-button-airmail =====
-Title: Airmail Ripple Button
+===== EXAMPLE: ripple-button-mercury =====
+Title: Mercury Ripple Button
 
---- file: components/ripple-button-airmail.tsx ---
+--- file: components/ripple-button-mercury.tsx ---
 "use client"
 
-import { useState } from "react"
-import { Plane, Star } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { useEffect, useRef, type MouseEvent } from "react"
 
 import { RippleButton } from "@/components/ui/ripple-button"
 
-export default function RippleButtonAirmail() {
-  const [stamped, setStamped] = useState(false)
-  const reduceMotion = useReducedMotion()
+const LIFETIME = 1.6
 
-  return (
-    <div className="relative rounded-md bg-[repeating-linear-gradient(-55deg,#d44638_0_9px,#fff8e5_9px_16px,#234791_16px_25px,#fff8e5_25px_32px)] p-1 shadow-[0_1px_2px_#55290050,0_6px_14px_-5px_#42250966]">
-      <RippleButton
-        type="button"
-        aria-pressed={stamped}
-        rippleColor="#bc291d50"
-        onClick={() => setStamped((value) => !value)}
-        className="h-12 w-48 rounded-xs border-0 bg-[#fff9ea] font-mono text-sm font-bold tracking-[0.15em] text-[#224184] uppercase shadow-[inset_0_0_8px_#be94633d] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-blue-500 [&_.animate-rippling]:border-4 [&_.animate-rippling]:border-double [&_.animate-rippling]:border-red-800"
-      >
-        <span className="flex items-center gap-3">
-          <Plane
-            aria-hidden="true"
-            className={stamped ? "invisible" : undefined}
-            size={21}
-            fill="currentColor"
-            strokeWidth={1.5}
-          />
-          Postmark
-        </span>
-      </RippleButton>
-      {stamped && (
-        <motion.span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-2 left-0 grid size-16 place-content-center justify-items-center rounded-full border-4 border-double border-current bg-[#fff9ea] font-mono text-[10px] font-bold tracking-widest text-[#b82b22] shadow-sm"
-          initial={reduceMotion ? false : { scale: 1.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1, rotate: -16 }}
-          transition={{ type: "spring", stiffness: 560, damping: 18 }}
-        >
-          AIR
-          <Star size={15} fill="currentColor" />
-          MAIL
-        </motion.span>
-      )}
-    </div>
-  )
+const VERTEX = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1);
+}`
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float density;
+uniform vec3 taps[6];
+out vec4 color;
+
+float box(vec2 p, float r) {
+  vec2 q = abs(p - size / 2.) - size / 2. + r;
+  return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r;
 }
 
-
-===== EXAMPLE: ripple-button-ink =====
-Title: Ink Ripple Button
-
---- file: components/ripple-button-ink.tsx ---
-"use client"
-
-import { useState } from "react"
-import { PenTool } from "lucide-react"
-
-import { RippleButton } from "@/components/ui/ripple-button"
-
-const inks = [
-  { name: "Iris", base: "#3a1c84", wash: "#9a71ff" },
-  { name: "Rose", base: "#881337", wash: "#ff6799" },
-  { name: "Jade", base: "#04524c", wash: "#31d6ac" },
-  { name: "Cobalt", base: "#163491", wash: "#549aff" },
-]
-
-export default function RippleButtonInk() {
-  const [index, setIndex] = useState(0)
-  const ink = inks[index]
-
-  return (
-    <div className="relative" style={{ color: ink.base }}>
-      <span
-        aria-hidden="true"
-        className="absolute top-1/2 left-1/2 size-1 rounded-full bg-current shadow-[-97px_8px_0_3px,-103px_17px,-84px_-16px_0_2px,-92px_-10px,77px_18px_0_1px,85px_14px,94px_-16px_0_4px,101px_-23px,106px_-12px] motion-safe:transition-colors motion-safe:duration-700"
-      />
-      <RippleButton
-        type="button"
-        duration="1100ms"
-        rippleColor={ink.wash}
-        onClick={() => setIndex((value) => (value + 1) % inks.length)}
-        className="h-14 w-48 rounded-[23%_36%_30%_20%/62%_39%_58%_41%] border-0 font-serif text-[22px] text-white italic shadow-md text-shadow-sm hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 motion-safe:transition-colors motion-safe:duration-700 [&_.animate-rippling]:blur-[5px]"
-        style={{
-          backgroundColor: ink.base,
-          backgroundImage: [
-            `radial-gradient(ellipse 19% 42% at 88% 4%, ${ink.wash}66 68%, transparent 78%)`,
-            `radial-gradient(ellipse 17% 62% at 5% 90%, ${ink.wash}80 65%, transparent 77%)`,
-            `radial-gradient(ellipse at 10% 15%, ${ink.wash}, transparent 45%)`,
-            `radial-gradient(ellipse at 90% 94%, ${ink.wash}, transparent 50%)`,
-            "radial-gradient(ellipse at center, #0003, transparent)",
-          ].join(","),
-        }}
-      >
-        <span className="flex items-center gap-2">
-          <PenTool
-            aria-hidden="true"
-            size={20}
-            strokeWidth={1.6}
-            className="motion-safe:transition-transform motion-safe:duration-500"
-            style={{ transform: `rotate(${index * 90}deg)` }}
-          />
-          Mix ink
-          <span aria-live="polite" className="sr-only">
-            {ink.name}
-          </span>
-        </span>
-      </RippleButton>
-    </div>
-  )
+float waves(vec2 p) {
+  float h = 0.;
+  for (int i = 0; i < 6; i++) {
+    float t = taps[i].z;
+    if (t < 0.) continue;
+    float d = distance(p, taps[i].xy * size) - 300. * (1. - exp(-1.5 * t));
+    h += cos(d * .3) * exp(d > 0. ? -d * d / 60. : d / 32.) * exp(-1.2 * t);
+  }
+  return h;
 }
 
+// 0 behind the label, 1 away from it.
+float calm(vec2 p) {
+  return smoothstep(0., 14., length(max(abs(p - size / 2.) - vec2(41, 8), 0.)));
+}
 
-===== EXAMPLE: ripple-button-vinyl =====
-Title: Vinyl Ripple Button
+float height(vec2 p) {
+  float edge = clamp(-box(p, size.y / 2.) / 13., 0., 1.);
+  float pool = sin(p.x * .045 + p.y * .07) + sin(p.x * .03 - p.y * .11 + .6);
+  return 10. * sqrt(1. - (1. - edge) * (1. - edge)) + .8 * pool + 3.4 * waves(p) * mix(.4, 1., calm(p));
+}
 
---- file: components/ripple-button-vinyl.tsx ---
-"use client"
+vec3 studio(float up) {
+  float tone = mix(.1, .82, smoothstep(-.75, -.1, up));
+  tone = mix(tone, .98, smoothstep(-.05, .2, up));
+  tone = mix(tone, .5, smoothstep(.35, .62, up));
+  tone = mix(tone, 1.06, smoothstep(.7, .8, up));
+  tone = mix(tone, .72, smoothstep(.9, 1., up));
+  return tone * mix(vec3(1.02, 1., .97), vec3(.93, .98, 1.06), smoothstep(-.5, .5, up));
+}
 
-import { useState } from "react"
-import { Repeat2 } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  vec2 slope = vec2(height(p + vec2(.5, 0)) - height(p - vec2(.5, 0)), height(p + vec2(0, .5)) - height(p - vec2(0, .5)));
+  vec3 n = normalize(vec3(-slope, 1));
+  float up = -2. * n.z * n.y - .5 * n.x;
+  vec3 c = vec3(studio(up).r, studio(up + .02).g, studio(up + .045).b);
+  color = vec4(max(c, .56 * (1. - calm(p))), 1);
+}`
 
-import { RippleButton } from "@/components/ui/ripple-button"
+function createSurface(host: HTMLElement) {
+  const canvas = document.createElement("canvas")
+  const gl = canvas.getContext("webgl2")
+  if (!gl) return
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  canvas.className = "size-full"
+  host.append(canvas)
 
-export default function RippleButtonVinyl() {
-  const [flips, setFlips] = useState(0)
-  const sideA = flips % 2 === 0
-  const reduceMotion = useReducedMotion()
+  let taps: { x: number; y: number; start: number }[] = []
+  let frame = 0
+
+  function draw() {
+    if (!gl) return
+    const now = performance.now()
+    taps = taps.filter((tap) => now - tap.start < LIFETIME * 1000)
+    const data = new Float32Array(18).fill(-1)
+    for (const [i, tap] of taps.entries()) {
+      data.set([tap.x, tap.y, (now - tap.start) / 1000], i * 3)
+    }
+    gl.uniform3fv(gl.getUniformLocation(program, "taps"), data)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = taps.length ? requestAnimationFrame(draw) : 0
+  }
+
+  const observer = new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = host
+    const density = Math.max(2, devicePixelRatio)
+    canvas.width = width * density
+    canvas.height = height * density
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, "size"), width, height)
+    gl.uniform1f(gl.getUniformLocation(program, "density"), density)
+    cancelAnimationFrame(frame)
+    draw()
+  })
+  observer.observe(host)
+
+  return {
+    tap(x: number, y: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        host.animate({ opacity: [0.35, 1] }, 400)
+        return
+      }
+      taps = [...taps.slice(-5), { x, y, start: performance.now() }]
+      if (!frame) frame = requestAnimationFrame(draw)
+    },
+    destroy() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    },
+  }
+}
+
+export default function RippleButtonMercury() {
+  const host = useRef<HTMLSpanElement>(null)
+  const surface = useRef<ReturnType<typeof createSurface>>(undefined)
+
+  useEffect(() => {
+    if (!host.current) return
+    surface.current = createSurface(host.current)
+    return () => surface.current?.destroy()
+  }, [])
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    surface.current?.tap(
+      keyboard ? 0.5 : (event.clientX - left) / width,
+      keyboard ? 0.5 : (event.clientY - top) / height
+    )
+  }
 
   return (
     <RippleButton
       type="button"
-      aria-label={sideA ? "Side A, flip record" : "Side B, flip record"}
-      rippleColor={sideA ? "#ff5a29" : "#52d9cd"}
-      duration="850ms"
-      onClick={() => setFlips((count) => count + 1)}
-      className="h-16 w-48 justify-start rounded-full border border-[#d1c6b8] bg-[linear-gradient(#fffdf6,#ede6d8)] p-1 text-[#231e1c] shadow-[inset_0_2px_white,0_2px_0_#b2a591,0_6px_12px_-4px_#29180055] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-500 motion-safe:active:translate-y-px [&_.animate-rippling]:bg-[repeating-radial-gradient(circle_closest-side,#13131344_0_1px,transparent_1px_8px)]"
+      rippleColor="transparent"
+      onClick={ripple}
+      className="group isolate h-[54px] w-[180px] max-w-full rounded-full border-0 bg-linear-to-b from-white to-[#aab0bb] p-0 shadow-[0_0_0_1px_#2b303b59,0_2px_3px_#0f172a40,0_14px_22px_-10px_#0f172a73] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] [&>div]:size-full"
     >
-      <span className="flex items-center gap-4">
-        <motion.span
+      <span ref={host} aria-hidden="true" className="absolute inset-0" />
+      <span className="relative flex size-full items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-[#0c0f16]">
+        Get started
+      </span>
+    </RippleButton>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-ember =====
+Title: Ember Ripple Button
+
+--- file: components/ripple-button-ember.tsx ---
+"use client"
+
+import { useEffect, useRef, type MouseEvent } from "react"
+import { Zap } from "lucide-react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+const LIFETIME = 1.6
+
+const VERTEX = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1);
+}`
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float density;
+uniform vec3 taps[6];
+out vec4 color;
+
+float box(vec2 p, float r) {
+  vec2 q = abs(p - size / 2.) - size / 2. + r;
+  return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r;
+}
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+// 0 behind the label, 1 away from it.
+float calm(vec2 p) {
+  return smoothstep(0., 14., length(max(abs(p - size / 2.) - vec2(49, 8), 0.)));
+}
+
+// Caps brightness behind the label so the text keeps its contrast.
+vec3 legible(vec3 c, vec2 p) {
+  c = clamp(c, 0., 1.);
+  float light = dot(pow(c, vec3(2.2)), vec3(.21, .72, .07));
+  return mix(c * min(1., pow(.13 / max(light, .001), .4545)), c, calm(p));
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p), f = smoothstep(0., 1., fract(p));
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  float grain = .6 * noise(p * .06) + .3 * noise(p * .14) + .1 * noise(p * .35);
+  vec2 core = (p - size * vec2(.5, 1.15)) / size;
+  float heat = 1.05 * exp(-dot(core * vec2(1.5, 1.6), core * vec2(1.5, 1.6)) * 2.) * (.55 + .75 * grain);
+  for (int i = 0; i < 6; i++) {
+    float t = taps[i].z;
+    if (t < 0.) continue;
+    float d = distance(p, taps[i].xy * size) + 9. * (grain - .5) - 300. * (1. - exp(-1.5 * t));
+    float fade = exp(-1.3 * t);
+    fade *= mix(.38, 1., calm(p));
+    heat += (exp(-d * d / 14.) * .75 + (d < 0. ? exp(d / 30.) * (.3 + .6 * grain) : 0.)) * fade;
+  }
+  float edge = -box(p, 16.);
+  heat += .4 * exp(-edge / 1.2) * smoothstep(.2, 1., p.y / size.y);
+  heat = 1.4 * (1. - exp(-heat * 1.05));
+  vec3 c = vec3(.075, .04, .035) + vec3(1.25, .3, .05) * smoothstep(0., .75, heat) * heat + vec3(.3, .62, .3) * smoothstep(.55, 1.3, heat);
+  c += vec3(1., .8, .65) * .35 * exp(-abs(edge - .7) * 1.8) * smoothstep(.5, 0., p.y / size.y);
+  color = vec4(legible(c, p), 1);
+}`
+
+function createSurface(host: HTMLElement) {
+  const canvas = document.createElement("canvas")
+  const gl = canvas.getContext("webgl2")
+  if (!gl) return
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  canvas.className = "size-full"
+  host.append(canvas)
+
+  let taps: { x: number; y: number; start: number }[] = []
+  let frame = 0
+
+  function draw() {
+    if (!gl) return
+    const now = performance.now()
+    taps = taps.filter((tap) => now - tap.start < LIFETIME * 1000)
+    const data = new Float32Array(18).fill(-1)
+    for (const [i, tap] of taps.entries()) {
+      data.set([tap.x, tap.y, (now - tap.start) / 1000], i * 3)
+    }
+    gl.uniform3fv(gl.getUniformLocation(program, "taps"), data)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = taps.length ? requestAnimationFrame(draw) : 0
+  }
+
+  const observer = new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = host
+    const density = Math.max(2, devicePixelRatio)
+    canvas.width = width * density
+    canvas.height = height * density
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, "size"), width, height)
+    gl.uniform1f(gl.getUniformLocation(program, "density"), density)
+    cancelAnimationFrame(frame)
+    draw()
+  })
+  observer.observe(host)
+
+  return {
+    tap(x: number, y: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        host.animate({ opacity: [0.35, 1] }, 400)
+        return
+      }
+      taps = [...taps.slice(-5), { x, y, start: performance.now() }]
+      if (!frame) frame = requestAnimationFrame(draw)
+    },
+    destroy() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    },
+  }
+}
+
+export default function RippleButtonEmber() {
+  const host = useRef<HTMLSpanElement>(null)
+  const surface = useRef<ReturnType<typeof createSurface>>(undefined)
+
+  useEffect(() => {
+    if (!host.current) return
+    surface.current = createSurface(host.current)
+    return () => surface.current?.destroy()
+  }, [])
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    surface.current?.tap(
+      keyboard ? 0.5 : (event.clientX - left) / width,
+      keyboard ? 0.5 : (event.clientY - top) / height
+    )
+  }
+
+  return (
+    <RippleButton
+      type="button"
+      rippleColor="transparent"
+      onClick={ripple}
+      className="group isolate h-[52px] w-[176px] max-w-full rounded-[16px] border-0 bg-[linear-gradient(#1c0f0c,#3a0f04)] p-0 shadow-[0_1px_2px_#2a0a0088,0_14px_26px_-10px_#ff5a1fa6] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] [&>div]:size-full"
+    >
+      <span ref={host} aria-hidden="true" className="absolute inset-0" />
+      <span className="relative flex size-full items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-[#fff4e8] text-shadow-[0_0_3px_#1a0500,0_1px_4px_#1a0500]">
+        <Zap aria-hidden="true" size={16} fill="currentColor" />
+        Run agent
+      </span>
+    </RippleButton>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-contour =====
+Title: Contour Ripple Button
+
+--- file: components/ripple-button-contour.tsx ---
+"use client"
+
+import { useEffect, useRef, type MouseEvent } from "react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+const LIFETIME = 1.6
+
+const VERTEX = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1);
+}`
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float density;
+uniform vec3 taps[6];
+out vec4 color;
+
+float box(vec2 p, float r) {
+  vec2 q = abs(p - size / 2.) - size / 2. + r;
+  return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r;
+}
+
+float waves(vec2 p) {
+  float h = 0.;
+  for (int i = 0; i < 6; i++) {
+    float t = taps[i].z;
+    if (t < 0.) continue;
+    float d = distance(p, taps[i].xy * size) - 300. * (1. - exp(-1.5 * t));
+    h += cos(d * .2) * exp(d > 0. ? -d * d / 60. : d / 34.) * exp(-1.3 * t);
+  }
+  return h;
+}
+
+// 0 behind the label, 1 away from it.
+float calm(vec2 p) {
+  return smoothstep(0., 14., length(max(abs(p - size / 2.) - vec2(42, 8), 0.)));
+}
+
+// Caps brightness behind the label so the text keeps its contrast.
+vec3 legible(vec3 c, vec2 p) {
+  c = clamp(c, 0., 1.);
+  float light = dot(pow(c, vec3(2.2)), vec3(.21, .72, .07));
+  return mix(c * min(1., pow(.13 / max(light, .001), .4545)), c, calm(p));
+}
+
+float line(float phase) {
+  float width = fwidth(phase);
+  return smoothstep(.1 + width, .1, abs(fract(phase) - .5));
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  float w = waves(p);
+  float edge = -box(p, 16.);
+  vec2 q = max(abs(p - size / 2.) - vec2(size.x - size.y, 0) / 2., 0.);
+  float depth = size.y / 2. - pow(pow(q.x, 3.) + pow(q.y, 3.), 1. / 3.);
+  float lines = line(depth / 3.25 + 1.2 * w);
+  float angle = atan(p.y - size.y * .5, (p.x - size.x * .5) * .3);
+  lines *= .55 + .45 * cos(angle * 4. + 1.2);
+  vec3 c = mix(vec3(.05, .4, .29), vec3(.02, .2, .15), p.y / size.y);
+  float label = mix(.16, 1., calm(p));
+  c += vec3(.35, .95, .7) * lines * (.5 + .9 * max(w, 0.)) * label;
+  c += vec3(.3, .9, .65) * max(w, 0.) * .22;
+  c += vec3(.75, 1., .9) * .55 * exp(-abs(edge - .7) * 1.8) * smoothstep(.7, 0., p.y / size.y);
+  color = vec4(legible(c, p), 1);
+}`
+
+function createSurface(host: HTMLElement) {
+  const canvas = document.createElement("canvas")
+  const gl = canvas.getContext("webgl2")
+  if (!gl) return
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  canvas.className = "size-full"
+  host.append(canvas)
+
+  let taps: { x: number; y: number; start: number }[] = []
+  let frame = 0
+
+  function draw() {
+    if (!gl) return
+    const now = performance.now()
+    taps = taps.filter((tap) => now - tap.start < LIFETIME * 1000)
+    const data = new Float32Array(18).fill(-1)
+    for (const [i, tap] of taps.entries()) {
+      data.set([tap.x, tap.y, (now - tap.start) / 1000], i * 3)
+    }
+    gl.uniform3fv(gl.getUniformLocation(program, "taps"), data)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = taps.length ? requestAnimationFrame(draw) : 0
+  }
+
+  const observer = new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = host
+    const density = Math.max(2, devicePixelRatio)
+    canvas.width = width * density
+    canvas.height = height * density
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, "size"), width, height)
+    gl.uniform1f(gl.getUniformLocation(program, "density"), density)
+    cancelAnimationFrame(frame)
+    draw()
+  })
+  observer.observe(host)
+
+  return {
+    tap(x: number, y: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        host.animate({ opacity: [0.35, 1] }, 400)
+        return
+      }
+      taps = [...taps.slice(-5), { x, y, start: performance.now() }]
+      if (!frame) frame = requestAnimationFrame(draw)
+    },
+    destroy() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    },
+  }
+}
+
+export default function RippleButtonContour() {
+  const host = useRef<HTMLSpanElement>(null)
+  const surface = useRef<ReturnType<typeof createSurface>>(undefined)
+
+  useEffect(() => {
+    if (!host.current) return
+    surface.current = createSurface(host.current)
+    return () => surface.current?.destroy()
+  }, [])
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    surface.current?.tap(
+      keyboard ? 0.5 : (event.clientX - left) / width,
+      keyboard ? 0.5 : (event.clientY - top) / height
+    )
+  }
+
+  return (
+    <RippleButton
+      type="button"
+      rippleColor="transparent"
+      onClick={ripple}
+      className="group isolate h-[52px] w-[200px] max-w-full rounded-[16px] border-0 bg-[#0b4a37] p-0 shadow-[0_1px_2px_#04271c66,0_14px_24px_-10px_#0b7a5599] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] [&>div]:size-full"
+    >
+      <span ref={host} aria-hidden="true" className="absolute inset-0" />
+      <span className="relative flex size-full items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-[#f3fff9] text-shadow-[0_0_4px_#063a2a,0_0_8px_#063a2a]">
+        Pay $49.00
+      </span>
+    </RippleButton>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-liquid =====
+Title: Liquid Ripple Button
+
+--- file: components/ripple-button-liquid.tsx ---
+"use client"
+
+import { useEffect, useRef, type MouseEvent } from "react"
+import { ArrowRight } from "lucide-react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+const LIFETIME = 1.6
+
+const VERTEX = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1);
+}`
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float density;
+uniform vec3 taps[6];
+out vec4 color;
+
+float box(vec2 p, float r) {
+  vec2 q = abs(p - size / 2.) - size / 2. + r;
+  return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r;
+}
+
+float waves(vec2 p) {
+  float h = 0.;
+  for (int i = 0; i < 6; i++) {
+    float t = taps[i].z;
+    if (t < 0.) continue;
+    float d = distance(p, taps[i].xy * size) - 300. * (1. - exp(-1.5 * t));
+    h += cos(d * .34) * exp(d > 0. ? -d * d / 60. : d / 30.) * exp(-1.3 * t);
+  }
+  return h;
+}
+
+// 0 behind the label, 1 away from it.
+float calm(vec2 p) {
+  return smoothstep(0., 14., length(max(abs(p - size / 2.) - vec2(44, 8), 0.)));
+}
+
+// Caps brightness behind the label so the text keeps its contrast.
+vec3 legible(vec3 c, vec2 p) {
+  c = clamp(c, 0., 1.);
+  float light = dot(pow(c, vec3(2.2)), vec3(.21, .72, .07));
+  return mix(c * min(1., pow(.13 / max(light, .001), .4545)), c, calm(p));
+}
+
+float height(vec2 p) {
+  float edge = clamp(-box(p, size.y / 2.) / 15., 0., 1.);
+  return 10. * sqrt(1. - (1. - edge) * (1. - edge)) + 4.2 * waves(p) * mix(.5, 1., calm(p));
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  vec2 slope = vec2(height(p + vec2(.5, 0)) - height(p - vec2(.5, 0)), height(p + vec2(0, .5)) - height(p - vec2(0, .5)));
+  vec3 n = normalize(vec3(-slope, 1));
+  vec2 q = (p + n.xy * 18.) / size;
+  float edge = -box(p, size.y / 2.);
+
+  vec3 c = mix(vec3(.2, .36, 1.), vec3(.03, .07, .72), smoothstep(.1, .6, q.y));
+  c = mix(c, vec3(.2, .66, 1.), smoothstep(.62, 1.25, q.y + .12 * sin(q.x * 5.)));
+  c += vec3(.2, .55, 1.) * max(waves(p), 0.) * mix(.12, .6, calm(p));
+  float sky = max(dot(n, normalize(vec3(-.25, -.8, .55))), 0.);
+  c += vec3(.8, .92, 1.) * smoothstep(.8, .99, sky) * smoothstep(1.5, 3.5, edge) * .9 * mix(.25, 1., calm(p));
+  c += vec3(.55, .75, 1.) * exp(-abs(edge - .7) * 1.6) * (1. - p.y / size.y) * .8;
+  c += vec3(.4, .8, 1.) * pow(max(dot(n, normalize(vec3(.2, .8, .5))), 0.), 6.) * .5;
+  color = vec4(legible(c, p), 1);
+}`
+
+function createSurface(host: HTMLElement) {
+  const canvas = document.createElement("canvas")
+  const gl = canvas.getContext("webgl2")
+  if (!gl) return
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  canvas.className = "size-full"
+  host.append(canvas)
+
+  let taps: { x: number; y: number; start: number }[] = []
+  let frame = 0
+
+  function draw() {
+    if (!gl) return
+    const now = performance.now()
+    taps = taps.filter((tap) => now - tap.start < LIFETIME * 1000)
+    const data = new Float32Array(18).fill(-1)
+    for (const [i, tap] of taps.entries()) {
+      data.set([tap.x, tap.y, (now - tap.start) / 1000], i * 3)
+    }
+    gl.uniform3fv(gl.getUniformLocation(program, "taps"), data)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = taps.length ? requestAnimationFrame(draw) : 0
+  }
+
+  const observer = new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = host
+    const density = Math.max(2, devicePixelRatio)
+    canvas.width = width * density
+    canvas.height = height * density
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, "size"), width, height)
+    gl.uniform1f(gl.getUniformLocation(program, "density"), density)
+    cancelAnimationFrame(frame)
+    draw()
+  })
+  observer.observe(host)
+
+  return {
+    tap(x: number, y: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        host.animate({ opacity: [0.35, 1] }, 400)
+        return
+      }
+      taps = [...taps.slice(-5), { x, y, start: performance.now() }]
+      if (!frame) frame = requestAnimationFrame(draw)
+    },
+    destroy() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    },
+  }
+}
+
+export default function RippleButtonLiquid() {
+  const host = useRef<HTMLSpanElement>(null)
+  const surface = useRef<ReturnType<typeof createSurface>>(undefined)
+
+  useEffect(() => {
+    if (!host.current) return
+    surface.current = createSurface(host.current)
+    return () => surface.current?.destroy()
+  }, [])
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    surface.current?.tap(
+      keyboard ? 0.5 : (event.clientX - left) / width,
+      keyboard ? 0.5 : (event.clientY - top) / height
+    )
+  }
+
+  return (
+    <RippleButton
+      type="button"
+      rippleColor="transparent"
+      onClick={ripple}
+      className="group isolate h-[54px] w-[188px] max-w-full rounded-full border-0 bg-linear-to-b from-[#3b66ff] to-[#0a1fc4] p-0 shadow-[0_1px_2px_#0a1a8066,0_14px_26px_-10px_#1d4bffb3] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] [&>div]:size-full"
+    >
+      <span ref={host} aria-hidden="true" className="absolute inset-0" />
+      <span className="relative flex size-full items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-white text-shadow-[0_1px_2px_#04127a99]">
+        Continue
+        <ArrowRight
           aria-hidden="true"
-          className="grid size-[54px] place-items-center rounded-full border-2 border-black shadow-md"
-          style={{
-            background:
-              "repeating-radial-gradient(circle closest-side,#0006 0 1px,transparent 1px 2px), conic-gradient(#111,#616161 12%,#121212 23%,#191919 50%,#737373 62%,#111 73%)",
-          }}
-          animate={
-            reduceMotion
-              ? undefined
-              : { rotate: flips * 360, rotateY: flips * 180 }
-          }
-          transition={{ duration: 0.65, ease: "easeInOut" }}
-        >
-          <span
-            className="grid size-5 place-items-center rounded-full ring-1 ring-black"
-            style={{ backgroundColor: sideA ? "#ff5a29" : "#52d9cd" }}
-          >
-            <span className="size-1 rounded-full bg-black" />
-          </span>
-        </motion.span>
-        <span aria-live="polite" className="text-lg font-bold tracking-tight">
-          Side {sideA ? "A" : "B"}
-        </span>
-        <Repeat2 aria-hidden="true" size={20} />
+          size={17}
+          strokeWidth={2.4}
+          className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+        />
+      </span>
+    </RippleButton>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-matrix =====
+Title: Matrix Ripple Button
+
+--- file: components/ripple-button-matrix.tsx ---
+"use client"
+
+import { useEffect, useRef, type MouseEvent } from "react"
+import { ArrowUp } from "lucide-react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+const LIFETIME = 1.6
+
+const VERTEX = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1, 0, 1);
+}`
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float density;
+uniform vec3 taps[6];
+out vec4 color;
+
+const float PITCH = 5.;
+
+// 0 behind the label, 1 away from it.
+float calm(vec2 p) {
+  return smoothstep(0., 14., length(max(abs(p - size / 2.) - vec2(37, 8), 0.)));
+}
+
+// Caps brightness behind the label so the text keeps its contrast.
+vec3 legible(vec3 c, vec2 p) {
+  c = clamp(c, 0., 1.);
+  float light = dot(pow(c, vec3(2.2)), vec3(.21, .72, .07));
+  return mix(c * min(1., pow(.13 / max(light, .001), .4545)), c, calm(p));
+}
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
+  vec2 grid = p - mod(size, PITCH) / 2.;
+  vec2 cell = floor(grid / PITCH);
+  vec2 led = (cell + .5) * PITCH + mod(size, PITCH) / 2.;
+
+  float ember = pow(led.y / size.y, 1.6) * (.3 + .7 * hash(cell)) * (.45 + .55 * sin(led.x * .035 + .2));
+  float front = 0., wake = 0.;
+  for (int i = 0; i < 6; i++) {
+    float t = taps[i].z;
+    if (t < 0.) continue;
+    float d = distance(led, taps[i].xy * size) - 300. * (1. - exp(-1.5 * t));
+    float fade = exp(-1.2 * t);
+    front += exp(-d * d / 50.) * fade;
+    wake += (d < 0. ? exp(d / 34.) : 0.) * fade * (.5 + .5 * hash(cell + 9.));
+  }
+  float label = mix(.25, 1., calm(led));
+  float glow = min(front + wake * .6, 1.4);
+  float radius = .9 + .5 * ember + 1.25 * min(glow, 1.);
+  float mask = smoothstep(.35, -.35, distance(p, led) - radius);
+  mask *= step(2.4, led.y) * step(led.y, size.y - 2.4) * step(2.4, led.x) * step(led.x, size.x - 2.4);
+  vec3 tint = mix(vec3(.46, .24, 1.), vec3(1., .42, .86), min(wake * 1.4, 1.));
+  tint = mix(tint, vec3(1., .95, 1.), min(front, 1.));
+  float light = .34 + 1.7 * ember + 1.6 * glow;
+  vec3 glass = mix(vec3(.06, .05, .08), vec3(.028, .018, .045), p.y / size.y);
+  glass += .09 * pow(1. - p.y / size.y, 2.);
+  glass += vec3(.24, .06, .55) * (.5 * pow(p.y / size.y, 3.) + .35 * glow * label);
+  color = vec4(legible(glass + tint * mask * min(light, 1.5) * label, p), 1);
+}`
+
+function createSurface(host: HTMLElement) {
+  const canvas = document.createElement("canvas")
+  const gl = canvas.getContext("webgl2")
+  if (!gl) return
+  const program = gl.createProgram()
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  canvas.className = "size-full"
+  host.append(canvas)
+
+  let taps: { x: number; y: number; start: number }[] = []
+  let frame = 0
+
+  function draw() {
+    if (!gl) return
+    const now = performance.now()
+    taps = taps.filter((tap) => now - tap.start < LIFETIME * 1000)
+    const data = new Float32Array(18).fill(-1)
+    for (const [i, tap] of taps.entries()) {
+      data.set([tap.x, tap.y, (now - tap.start) / 1000], i * 3)
+    }
+    gl.uniform3fv(gl.getUniformLocation(program, "taps"), data)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = taps.length ? requestAnimationFrame(draw) : 0
+  }
+
+  const observer = new ResizeObserver(() => {
+    const { offsetWidth: width, offsetHeight: height } = host
+    const density = Math.max(2, devicePixelRatio)
+    canvas.width = width * density
+    canvas.height = height * density
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.uniform2f(gl.getUniformLocation(program, "size"), width, height)
+    gl.uniform1f(gl.getUniformLocation(program, "density"), density)
+    cancelAnimationFrame(frame)
+    draw()
+  })
+  observer.observe(host)
+
+  return {
+    tap(x: number, y: number) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        host.animate({ opacity: [0.35, 1] }, 400)
+        return
+      }
+      taps = [...taps.slice(-5), { x, y, start: performance.now() }]
+      if (!frame) frame = requestAnimationFrame(draw)
+    },
+    destroy() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      canvas.remove()
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+    },
+  }
+}
+
+export default function RippleButtonMatrix() {
+  const host = useRef<HTMLSpanElement>(null)
+  const surface = useRef<ReturnType<typeof createSurface>>(undefined)
+
+  useEffect(() => {
+    if (!host.current) return
+    surface.current = createSurface(host.current)
+    return () => surface.current?.destroy()
+  }, [])
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    surface.current?.tap(
+      keyboard ? 0.5 : (event.clientX - left) / width,
+      keyboard ? 0.5 : (event.clientY - top) / height
+    )
+  }
+
+  return (
+    <RippleButton
+      type="button"
+      rippleColor="transparent"
+      onClick={ripple}
+      className="group isolate h-[52px] w-[184px] max-w-full rounded-[14px] border-0 bg-[#0a0710] p-0 shadow-[inset_0_0_0_1px_#ffffff1f,0_0_0_1px_#05060a,0_1px_2px_#0006,0_12px_24px_-10px_#8b3dff99] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97] [&>div]:size-full"
+    >
+      <span ref={host} aria-hidden="true" className="absolute inset-0" />
+      <span className="relative flex size-full items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-white">
+        Deploy
+        <ArrowUp
+          aria-hidden="true"
+          size={16}
+          strokeWidth={2.5}
+          className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"
+        />
       </span>
     </RippleButton>
   )
@@ -19519,10 +20288,10 @@ export default function RippleButtonArcade() {
     <div className="relative">
       <RippleButton
         type="button"
-        rippleColor="#fff599"
+        rippleColor="transparent"
         duration="650ms"
         onClick={() => setCoins((count) => count + 1)}
-        className="h-14 w-48 rounded-lg border-[3px] border-[#391443] bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_0_-4px_#ff8c22,0_4px_0_#c14a28,0_7px_0_#391443,0_10px_10px_-3px_#39144344] hover:bg-[#ffc52f] focus-visible:outline-2 focus-visible:outline-offset-[10px] focus-visible:outline-amber-500 motion-safe:active:translate-y-1 motion-safe:active:shadow-[inset_0_3px_#ff8c22,0_3px_0_#391443] [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none"
+        className="h-12 w-48 max-w-[calc(100vw-2rem)] rounded-none border-0 bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_4px_0_#ffd34f,inset_-4px_0_#ff9a24,inset_0_-4px_#ff8c22,0_4px_#c14a28,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,-4px_4px_#391443,4px_4px_#391443,0_8px_#391443,0_18px_16px_-4px_#39144459] [-webkit-text-stroke:0.6px] hover:bg-[#ffc940] focus-visible:outline-2 focus-visible:outline-offset-[12px] focus-visible:outline-amber-500 active:shadow-[inset_0_4px_#e07a1c,inset_4px_0_#ffa52e,inset_-4px_0_#ffa52e,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,0_4px_#391443] motion-safe:active:translate-y-1 [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none [&_.animate-rippling]:border-[12px] [&_.animate-rippling]:border-[#fffbd6] [&_.animate-rippling]:shadow-[inset_0_0_0_10px_#ffe066,inset_0_0_0_18px_#ffd23f80] [&_.animate-rippling]:[animation-timing-function:steps(12)]"
       >
         <span className="flex items-center gap-2">
           <motion.svg
@@ -19554,9 +20323,9 @@ export default function RippleButtonArcade() {
         <motion.span
           key={coins}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [-webkit-text-stroke:1px_#391443] [text-shadow:1px_2px_#391443]"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [text-shadow:-2px_0_#391443,2px_0_#391443,0_-2px_#391443,0_2px_#391443,0_4px_#391443]"
           initial={{ opacity: 0 }}
-          animate={{ y: [0, -38, -32], opacity: [0, 1, 1, 0] }}
+          animate={{ y: [0, -40, -36, -36], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 0.75 }}
         >
           +1

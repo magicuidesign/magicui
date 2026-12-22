@@ -1985,75 +1985,86 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "ripple-button-tidal",
+    name: "ripple-button-prism",
     type: "registry:example",
-    title: "Tidal Ripple Button",
+    title: "Prism Ripple Button",
     description:
-      "Tap the water to send rings across the surface and splash droplets above the button.",
-    registryDependencies: ["@magicui/ripple-button"],
-    dependencies: ["lucide-react", "motion"],
-    files: [
-      {
-        path: "example/ripple-button-tidal.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "ripple-button-shutter",
-    type: "registry:example",
-    title: "Shutter Ripple Button",
-    description:
-      "Press Snap to turn the aperture and advance the frame counter.",
-    registryDependencies: ["@magicui/ripple-button"],
-    dependencies: ["lucide-react", "motion"],
-    files: [
-      {
-        path: "example/ripple-button-shutter.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "ripple-button-airmail",
-    type: "registry:example",
-    title: "Airmail Ripple Button",
-    description:
-      "Press Postmark to stamp the envelope. Press again to lift the stamp.",
-    registryDependencies: ["@magicui/ripple-button"],
-    dependencies: ["lucide-react", "motion"],
-    files: [
-      {
-        path: "example/ripple-button-airmail.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "ripple-button-ink",
-    type: "registry:example",
-    title: "Ink Ripple Button",
-    description: "Mix the ink to cycle through iris, rose, jade, and cobalt.",
+      "Press black glass to send out a ring of light that splits into color at its edge.",
     registryDependencies: ["@magicui/ripple-button"],
     dependencies: ["lucide-react"],
     files: [
       {
-        path: "example/ripple-button-ink.tsx",
+        path: "example/ripple-button-prism.tsx",
         type: "registry:example",
       },
     ],
   },
   {
-    name: "ripple-button-vinyl",
+    name: "ripple-button-mercury",
     type: "registry:example",
-    title: "Vinyl Ripple Button",
-    description:
-      "Flip the record to switch sides. The ripple picks up the color of the new label.",
+    title: "Mercury Ripple Button",
+    description: "Press liquid metal to roll waves through its reflections.",
     registryDependencies: ["@magicui/ripple-button"],
-    dependencies: ["lucide-react", "motion"],
     files: [
       {
-        path: "example/ripple-button-vinyl.tsx",
+        path: "example/ripple-button-mercury.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-ember",
+    type: "registry:example",
+    title: "Ember Ripple Button",
+    description: "Press to send a heat front across glowing embers.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-ember.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-contour",
+    type: "registry:example",
+    title: "Contour Ripple Button",
+    description:
+      "Press to bend the engraved lines as a wave passes under them.",
+    registryDependencies: ["@magicui/ripple-button"],
+    files: [
+      {
+        path: "example/ripple-button-contour.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-liquid",
+    type: "registry:example",
+    title: "Liquid Ripple Button",
+    description: "Press blue glass to spread damped waves across its surface.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-liquid.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-matrix",
+    type: "registry:example",
+    title: "Matrix Ripple Button",
+    description:
+      "Press to light and swell a grid of LEDs in an expanding ring.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-matrix.tsx",
         type: "registry:example",
       },
     ],

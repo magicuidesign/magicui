@@ -244,11 +244,12 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Pulsating Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/pulsating-button-demo.tsx): Example usage
 - [Pulsating Button Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/pulsating-button-demo-2.tsx): Example usage
 - [Ripple Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-demo.tsx): Example usage
-- [Tidal Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-tidal.tsx): Example usage
-- [Shutter Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shutter.tsx): Example usage
-- [Airmail Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-airmail.tsx): Example usage
-- [Ink Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-ink.tsx): Example usage
-- [Vinyl Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-vinyl.tsx): Example usage
+- [Prism Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-prism.tsx): Example usage
+- [Mercury Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-mercury.tsx): Example usage
+- [Ember Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-ember.tsx): Example usage
+- [Contour Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-contour.tsx): Example usage
+- [Liquid Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-liquid.tsx): Example usage
+- [Matrix Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-matrix.tsx): Example usage
 - [Arcade Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-arcade.tsx): Example usage
 - [File Tree Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/file-tree-demo.tsx): Example usage
 - [Blur Fade Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/blur-fade-demo.tsx): Example usage

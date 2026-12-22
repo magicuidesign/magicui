@@ -13,10 +13,10 @@ export default function RippleButtonArcade() {
     <div className="relative">
       <RippleButton
         type="button"
-        rippleColor="#fff599"
+        rippleColor="transparent"
         duration="650ms"
         onClick={() => setCoins((count) => count + 1)}
-        className="h-14 w-48 rounded-lg border-[3px] border-[#391443] bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_0_-4px_#ff8c22,0_4px_0_#c14a28,0_7px_0_#391443,0_10px_10px_-3px_#39144344] hover:bg-[#ffc52f] focus-visible:outline-2 focus-visible:outline-offset-[10px] focus-visible:outline-amber-500 motion-safe:active:translate-y-1 motion-safe:active:shadow-[inset_0_3px_#ff8c22,0_3px_0_#391443] [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none"
+        className="h-12 w-48 max-w-[calc(100vw-2rem)] rounded-none border-0 bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_4px_0_#ffd34f,inset_-4px_0_#ff9a24,inset_0_-4px_#ff8c22,0_4px_#c14a28,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,-4px_4px_#391443,4px_4px_#391443,0_8px_#391443,0_18px_16px_-4px_#39144459] [-webkit-text-stroke:0.6px] hover:bg-[#ffc940] focus-visible:outline-2 focus-visible:outline-offset-[12px] focus-visible:outline-amber-500 active:shadow-[inset_0_4px_#e07a1c,inset_4px_0_#ffa52e,inset_-4px_0_#ffa52e,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,0_4px_#391443] motion-safe:active:translate-y-1 [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none [&_.animate-rippling]:border-[12px] [&_.animate-rippling]:border-[#fffbd6] [&_.animate-rippling]:shadow-[inset_0_0_0_10px_#ffe066,inset_0_0_0_18px_#ffd23f80] [&_.animate-rippling]:[animation-timing-function:steps(12)]"
       >
         <span className="flex items-center gap-2">
           <motion.svg
@@ -48,9 +48,9 @@ export default function RippleButtonArcade() {
         <motion.span
           key={coins}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [-webkit-text-stroke:1px_#391443] [text-shadow:1px_2px_#391443]"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [text-shadow:-2px_0_#391443,2px_0_#391443,0_-2px_#391443,0_2px_#391443,0_4px_#391443]"
           initial={{ opacity: 0 }}
-          animate={{ y: [0, -38, -32], opacity: [0, 1, 1, 0] }}
+          animate={{ y: [0, -40, -36, -36], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 0.75 }}
         >
           +1
