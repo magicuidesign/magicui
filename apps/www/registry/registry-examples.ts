@@ -612,6 +612,96 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "globe-horizon",
+    type: "registry:example",
+    title: "Horizon Globe",
+    description:
+      "A landing page hero where pressing deploy breaks a sunrise and sweeps daylight across the planet.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-horizon.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-ascii",
+    type: "registry:example",
+    title: "ASCII Globe",
+    description:
+      "A status terminal that draws the live globe in text and rewrites every character when you switch view.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-ascii.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-daylight",
+    type: "registry:example",
+    title: "Daylight Globe",
+    description:
+      "A team clock with a time slider that moves day, night and city lights across the globe.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/globe-daylight.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-orbits",
+    type: "registry:example",
+    title: "Orbits Globe",
+    description:
+      "Satellite constellations that rearrange around the globe with a live measure of ground coverage.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-orbits.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-halftone",
+    type: "registry:example",
+    title: "Halftone Globe",
+    description:
+      "A conference poster that reprints the globe in two inks with a new halftone screen for each edition.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-halftone.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-network",
+    type: "registry:example",
+    title: "Network Globe",
+    description:
+      "A latency map that recolors the whole globe with contours from the region you select.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-network.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "glyph-matrix-demo",
     type: "registry:example",
     title: "Glyph Matrix Demo",

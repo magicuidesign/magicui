@@ -11414,6 +11414,2168 @@ export default function GlobeDemo() {
 }
 
 
+===== EXAMPLE: globe-horizon =====
+Title: Horizon Globe
+
+--- file: components/globe-horizon.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Globe } from "@/components/ui/globe"
+
+const REGIONS: [number, number][] = [
+  [40.4, -3.7],
+  [48.9, 2.3],
+  [52.4, 4.9],
+  [50.1, 8.7],
+  [45.5, 9.2],
+  [59.3, 18.1],
+  [52.2, 21],
+  [32.1, 34.8],
+  [25.2, 55.3],
+  [19.1, 72.9],
+  [28.6, 77.2],
+  [1.35, 103.8],
+  [22.3, 114.2],
+  [25, 121.5],
+  [35.7, 139.7],
+  [37.6, 127],
+  [34.7, 135.5],
+  [30, 31.2],
+  [6.5, 3.4],
+  [-1.3, 36.8],
+  [39, -77.5],
+  [41.9, -87.6],
+  [33.7, -84.4],
+  [25.8, -80.2],
+  [32.8, -96.8],
+  [39.7, -105],
+  [34, -118.2],
+  [37.8, -122.4],
+  [45.6, -122.6],
+  [43.7, -79.4],
+  [45.5, -73.6],
+  [20.6, -103.3],
+  [4.7, -74.1],
+  [-12, -77],
+]
+
+// The globe is drawn as data: red is land, green is regions. The shader lights it.
+// A 960 x 250 window on a sphere with a radius of 700 px.
+const DATA = {
+  width: 0,
+  height: 0,
+  onRender: () => {},
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: -0.72,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 52000,
+  mapBrightness: 1,
+  mapBaseBrightness: 0.055,
+  baseColor: [1, 0, 0] as [number, number, number],
+  markerColor: [0, 1, 0] as [number, number, number],
+  glowColor: [0, 0, 0] as [number, number, number],
+  markers: REGIONS.map((location) => ({ location, size: 0.034 })),
+  scale: 1.823,
+  offset: [197.5, 2128] as [number, number],
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float ratio[1], dawn[1], dark[1];
+out vec4 color;
+const float R = 700.;
+const vec2 sunrise = vec2(.225, .9744);
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+void main() {
+  vec2 px = gl_FragCoord.xy / ratio[0];
+  vec2 p = vec2(px.x - 570., px.y + 490.) / R;
+  float r = length(p), high = (r - 1.) * R, night = dark[0];
+  float along = acos(clamp(dot(p / r, sunrise), -1., 1.));
+  float up = smoothstep(0., 1., dawn[0]);
+
+  // The sun starts behind the planet, clears the limb, then turns to face us.
+  float turn = mix(.16, 1.32, up * up);
+  vec3 sun = vec3(sunrise * sin(turn), -cos(turn));
+
+  float reach = mix(.2, 1.5, up);
+  float lit = exp(-along * along / (reach * reach));
+  float thin = exp(-max(high, 0.) / mix(5., 9., up));
+  float haze = exp(-max(high, 0.) / mix(26., 62., up));
+  vec3 ember = mix(vec3(1., .36, .1), vec3(1., .74, .48), smoothstep(.0, .7, up));
+  vec3 blue = vec3(.16, .46, 1.);
+  vec3 band = mix(mix(ember, vec3(1., .8, .62), lit * .6), blue, smoothstep(1., mix(26., 9., up), high));
+
+  vec3 air = band * thin * (.10 + 1.25 * lit) + mix(band, blue, .55) * haze * (.045 + .42 * lit);
+  vec2 from = (p - sunrise * (1. + mix(-9., 12., up) / R)) * R;
+  float d = length(from);
+  float flare = exp(-pow(max(high, 0.) / 16., 1.2)) * exp(-along * along * mix(160., 26., up));
+  vec3 glow = mix(ember, vec3(1., .93, .84), .35) * (mix(.95, .8, up) / (1. + d * d / mix(420., 150., up)) + .22 * exp(-d / 90.)) + vec3(1., .82, .66) * flare * .75;
+  glow *= mix(.62, 1., up);
+
+  vec3 space = vec3(.012, .014, .022);
+  vec2 cell = floor(px / 9.), spot = vec2(hash(cell + 3.), hash(cell + 5.)) * .6 + .2;
+  float size = pow(hash(cell + 7.), 6.);
+  float star = step(.9, hash(cell)) * (.25 + size) * smoothstep(.55 + .6 * size, 0., length(fract(px / 9.) - spot) * 9.);
+  vec3 darkSky = space + star * .9 * (1. - up * .8) + air + glow;
+
+  // On paper the air tints the white page instead of adding light to black.
+  vec3 day = mix(vec3(.985, .99, 1.), vec3(1.), smoothstep(0., 260., high));
+  float tint = clamp(haze * (.34 + .5 * lit) + .2 * exp(-high / 170.) * (.4 + up), 0., 1.);
+  vec3 lightSky = mix(day, mix(vec3(.62, .76, 1.), vec3(.38, .64, 1.), up), tint);
+  lightSky = mix(lightSky, mix(vec3(1., .62, .38), vec3(1., .86, .66), up), clamp(thin * lit * .9 + exp(-d / mix(70., 110., up)) * .62, 0., 1.));
+  lightSky = mix(lightSky, vec3(1.), clamp(1.6 / (1. + d * d / 300.) + flare * .6, 0., 1.));
+  vec3 sky = mix(lightSky, darkSky, night);
+  sky += smoothstep(12., 6., d) * up;
+
+  vec3 n = vec3(p, sqrt(max(1. - r * r, 0.)));
+  vec4 data = texture(globe, vec2(px.x / 960., px.y / 250.));
+  float land = clamp((data.r - .1) / .9, 0., 1.) * (1. - data.g), node = data.g;
+  float ndl = dot(n, sun);
+  float sunlit = smoothstep(-.06, .62, ndl), dusk = exp(-pow((ndl - .02) / .1, 2.));
+  float rim = pow(1. - n.z, 3.);
+
+  vec3 sea = mix(mix(vec3(.05, .08, .16), vec3(.014, .02, .038), night), mix(vec3(.07, .30, .76), vec3(.02, .12, .34), night), sunlit);
+  vec3 soil = mix(mix(vec3(.24, .31, .46), vec3(.10, .125, .18), night), vec3(.86, .94, 1.), sunlit);
+  vec3 ground = mix(sea, soil, land * mix(.8, .92, sunlit));
+  ground += ember * dusk * (.16 + .5 * land) * lit;
+  ground += mix(band, vec3(.45, .7, 1.), up * .8) * rim * (.05 + 1.1 * lit) * mix(.8, 1., night) + blue * rim * .12;
+  ground += vec3(1., .85, .7) * exp(-d / 46.) * .55 * mix(1., .6, up);
+  vec3 half3 = normalize(sun + vec3(0, 0, 1));
+  ground += vec3(1., .9, .8) * pow(max(dot(n, half3), 0.), 40.) * .16 * up * (1. - land);
+  ground = mix(ground, mix(vec3(1., .68, .34), vec3(1.), up), node * mix(.75, 1., up));
+
+  vec3 c = mix(ground, sky, smoothstep(-.6, .6, high));
+  color = vec4(c + (hash(gl_FragCoord.xy) - .5) / 128., 1);
+}`
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  still: boolean,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE)
+  }
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 2)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    // With reduced motion the first loaded frame stays, so the globe holds still.
+    if (!still || age < 0.4) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+      gl.generateMipmap(gl.TEXTURE_2D)
+    }
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = { ...frame(delta), ratio: [ratio] }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+export default function GlobeHorizon() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const live = useRef(false)
+  const [deployed, setDeployed] = useState(false)
+  const still = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const surface = canvas.current
+    const globe = stage.current?.querySelector("canvas")
+    if (!surface || !globe) return
+    let [dawn, speed] = [0, 0]
+    return paint(surface, globe, still, (delta) => {
+      const target = Number(live.current)
+      speed += (7 * (target - dawn) - 5.2 * speed) * delta
+      dawn = still ? target : dawn + speed * delta
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return { dawn: [dawn], dark: [Number(dark)] }
+    })
+  }, [still])
+
+  return (
+    <section className="relative isolate h-[436px] w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_1px_#0000000f] dark:bg-[#030406]">
+      <div
+        ref={stage}
+        className="absolute inset-y-0 left-1/2 -z-10 w-[960px] -translate-x-[68%] sm:-translate-x-1/2"
+      >
+        <Globe
+          config={DATA}
+          className="top-auto bottom-0 aspect-auto h-[250px] max-w-none opacity-0"
+        />
+        <canvas
+          ref={canvas}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+        />
+      </div>
+
+      <div className="pointer-events-none relative px-6 pt-9 text-neutral-950 sm:px-10 dark:text-white">
+        <h2 className="max-w-[9ch] text-[34px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[46px]">
+          Deploy to every region
+        </h2>
+        <p className="mt-3 max-w-[30ch] text-[15px] leading-snug text-neutral-600 dark:text-white/65">
+          One push puts your app within 50 ms of everyone awake.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            live.current = !deployed
+            setDeployed(!deployed)
+          }}
+          className="pointer-events-auto mt-5 grid h-10 place-items-center rounded-full bg-neutral-950 px-5 text-sm font-medium text-white transition-[scale,background-color] duration-200 *:col-start-1 *:row-start-1 *:transition-[opacity,filter,translate] *:duration-500 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-500 motion-safe:active:scale-[.97] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+        >
+          <span
+            aria-hidden={deployed}
+            className={cn(
+              deployed && "opacity-0 blur-[3px] motion-safe:-translate-y-2"
+            )}
+          >
+            Deploy now
+          </span>
+          <span
+            aria-hidden={!deployed}
+            className={cn(
+              !deployed && "opacity-0 blur-[3px] motion-safe:translate-y-2"
+            )}
+          >
+            Live in 34 regions
+          </span>
+        </button>
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-ascii =====
+Title: ASCII Globe
+
+--- file: components/globe-ascii.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { Globe } from "@/components/ui/globe"
+
+const VIEWS = [
+  {
+    name: "status",
+    note: "34 of 34 regions up",
+    rows: [
+      ["uptime", "99.998%"],
+      ["requests", "1.28M/s"],
+      ["p50", "18 ms"],
+      ["p99", "142 ms"],
+    ],
+  },
+  {
+    name: "traffic",
+    note: "1.28M requests a second",
+    rows: [
+      ["us-east", "412k/s"],
+      ["eu-west", "338k/s"],
+      ["ap-south", "297k/s"],
+      ["sa-east", "104k/s"],
+    ],
+  },
+  {
+    name: "errors",
+    note: "2 regions over budget",
+    rows: [
+      ["sa-east", "0.41%"],
+      ["af-south", "0.32%"],
+      ["eu-west", "0.02%"],
+      ["us-east", "0.01%"],
+    ],
+  },
+]
+
+// One row of glyphs per view, light to dense. The last row is the scramble.
+const GLYPHS = [" ..:-=+*#%@", " .123456789", " ..:-=!x%X#", "/\\<>[]{}$&?"]
+const CELL = { width: 7, height: 11 }
+
+type Triple = [number, number, number]
+
+// The globe is drawn as data: red is land, green is regions, blue is trouble.
+const DATA = {
+  width: 0,
+  height: 0,
+  onRender: () => {},
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0.25,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 60000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as Triple,
+  markerColor: [0, 1, 0] as Triple,
+  glowColor: [0, 0, 0] as Triple,
+  markers: [
+    { location: [-20, -48], size: 0.75, color: [0, 0, 1] },
+    { location: [-29, 23], size: 0.6, color: [0, 0, 1] },
+    ...[
+      [39, -77.5],
+      [37.8, -122.4],
+      [19.4, -99.1],
+      [-23.5, -46.6],
+      [51.5, -0.1],
+      [50.1, 8.7],
+      [-33.9, 18.4],
+      [6.5, 3.4],
+      [25.2, 55.3],
+      [19.1, 72.9],
+      [1.35, 103.8],
+      [35.7, 139.7],
+      [-33.9, 151.2],
+    ].map((location) => ({ location, size: 0.09 })),
+  ] as { location: [number, number]; size: number; color?: Triple }[],
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe, glyphs;
+uniform float ratio[1], size[2], pitch[2], view[2], wave[3], pointer[3], time[1], dark[1];
+out vec4 color;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+/** How dense each view wants a cell, and how much of the accent it takes. */
+vec2 tone(float id, vec3 data, float light, vec2 cell) {
+  float land = smoothstep(.12, .42, data.r);
+  float sea = .1 + .13 * light;
+  if (id < .5) return vec2(mix(mix(sea, .4 + .58 * light * light, land), 1., step(.3, data.g)), step(.3, data.g));
+  if (id < 1.5) {
+    float flow = .5 + .5 * sin(cell.x * .16 + sin(cell.y * .21 + time[0] * .7) * 1.6 - time[0] * 2.2);
+    float heat = clamp(land * (.2 + .85 * flow * (.35 + .65 * light)) + data.g * .8 + (hash(cell + floor(time[0] * 5.)) - .5) * .14 * land, 0., 1.);
+    return vec2(max(sea * .9, heat), smoothstep(.3, .62, heat));
+  }
+  float bad = smoothstep(.04, .5, data.b);
+  float beat = .82 + .18 * sin(time[0] * 5. - bad * 5.);
+  return vec2(mix(mix(sea * .9, .36 + .22 * light, land), mix(.55, 1., bad) * beat, step(.02, bad)), step(.02, bad));
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x / ratio[0], size[1] - gl_FragCoord.y / ratio[0]);
+  vec2 step2 = vec2(pitch[0], pitch[1]);
+  vec2 cell = floor(px / step2), mid = (cell + .5) * step2;
+
+  // The pointer parts the characters like water.
+  vec2 away = mid - vec2(pointer[0], pointer[1]);
+  float press = exp(-dot(away, away) / 2600.) * pointer[2];
+  vec2 at = mid - away * press * .55;
+
+  vec2 p = (at - vec2(size[0], size[1]) / 2.) / (size[0] * .4);
+  float r2 = dot(p, p);
+  if (r2 > 1.) { color = vec4(0); return; }
+  vec3 n = vec3(p.x, -p.y, sqrt(1. - r2));
+  float light = clamp(dot(n, normalize(vec3(-.45, .5, .75))) * 1.05 + .06, 0., 1.);
+  vec2 uv = vec2(at.x / size[0], 1. - at.y / size[1]);
+  vec3 data = textureLod(globe, uv, 3.2).rgb;
+
+  // A new view spreads from the press. Characters scramble at the front.
+  float jitter = hash(cell) * 46.;
+  float front = wave[2] - distance(mid, vec2(wave[0], wave[1])) - jitter;
+  float id = front > 0. ? view[1] : view[0];
+  float churn = smoothstep(90., 0., abs(front - 45.)) * step(0., front);
+  vec2 t = tone(id, data, light, cell);
+  float dense = clamp(t.x + churn * .5 + press * .25, 0., 1.);
+
+  float noise = hash(cell + floor(time[0] * 22.));
+  bool scramble = noise < churn * .85 + press * .3;
+  float glyph = scramble ? floor(noise * 977.) - 11. * floor(floor(noise * 977.) / 11.) : floor(dense * 10.);
+  float row = scramble ? 3. : id;
+  vec2 g = fract(px / step2);
+  float ink = texture(glyphs, (vec2(glyph, row) + g) / vec2(11, 4)).a;
+
+  vec3 paper = mix(vec3(.09), vec3(.93), dark[0]);
+  vec3 accents[3] = vec3[3](
+    mix(vec3(.02, .52, .27), vec3(.36, .95, .58), dark[0]),
+    mix(vec3(.06, .33, .93), vec3(.42, .72, 1.), dark[0]),
+    mix(vec3(.86, .13, .07), vec3(1., .38, .27), dark[0]));
+  vec3 accent = accents[int(id)];
+  vec3 c = mix(paper, accent, max(t.y, churn));
+  float a = ink * mix(clamp(.2 + dense * 1.15, 0., 1.), 1., max(t.y, churn));
+  color = vec4(c * a, a);
+}`
+
+function drawGlyphs(scale: number, font: string) {
+  const sheet = document.createElement("canvas")
+  sheet.width = Math.round(CELL.width * scale) * 11
+  sheet.height = Math.round(CELL.height * scale) * GLYPHS.length
+  const context = sheet.getContext("2d")
+  if (!context) return sheet
+  context.font = `600 ${CELL.height * scale}px ${font}`
+  context.textAlign = "center"
+  context.textBaseline = "middle"
+  for (const [row, glyphs] of GLYPHS.entries()) {
+    for (const [column, glyph] of [...glyphs].entries()) {
+      context.fillText(
+        glyph,
+        ((column + 0.5) * sheet.width) / 11,
+        ((row + 0.54) * sheet.height) / GLYPHS.length
+      )
+    }
+  }
+  return sheet
+}
+
+/** Runs `fragment` on `canvas`, with the live globe and the glyphs as textures. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  still: boolean,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 2)
+  const upload = (source: HTMLCanvasElement) => {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
+    gl.generateMipmap(gl.TEXTURE_2D)
+  }
+  const textures = [gl.createTexture(), gl.createTexture()]
+  for (const [unit, texture] of textures.entries()) {
+    gl.activeTexture(gl.TEXTURE0 + unit)
+    gl.bindTexture(gl.TEXTURE_2D, texture)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  }
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false)
+  upload(drawGlyphs(ratio, getComputedStyle(canvas).fontFamily))
+  gl.uniform1i(gl.getUniformLocation(program, "glyphs"), 1)
+  gl.activeTexture(gl.TEXTURE0)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    // With reduced motion the first loaded frame stays, so the globe holds still.
+    if (!still || age < 0.4) upload(globe)
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = {
+      ...frame(delta),
+      ratio: [ratio],
+      size: [canvas.clientWidth, canvas.clientHeight],
+      pitch: [CELL.width, CELL.height],
+    }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    for (const texture of textures) gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+export default function GlobeAscii() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const scene = useRef({ view: [0, 0], wave: [0, 0, 2000], over: false })
+  const pointer = useRef([0, 0, 0])
+  const [view, setView] = useState(0)
+  const still = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const surface = canvas.current
+    const globe = stage.current?.querySelector("canvas")
+    if (!surface || !globe) return
+    let time = 0
+    return paint(surface, globe, still, (delta) => {
+      const { view: views, wave, over } = scene.current
+      if (still) wave[2] = 2000
+      else {
+        time += delta
+        wave[2] += delta * 720
+        pointer.current[2] += (Number(over) - pointer.current[2]) * delta * 7
+      }
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return {
+        view: views,
+        wave,
+        pointer: pointer.current,
+        time: [time],
+        dark: [Number(dark)],
+      }
+    })
+  }, [still])
+
+  const locate = (event: { clientX: number; clientY: number }) => {
+    const box = stage.current?.getBoundingClientRect()
+    return box ? [event.clientX - box.left, event.clientY - box.top] : [0, 0]
+  }
+  const send = (from: number[], next: number) => {
+    scene.current.view = [scene.current.view[1], next]
+    scene.current.wave = [from[0], from[1], next === view ? 0 : 90]
+  }
+  const { note, rows } = VIEWS[view]
+
+  return (
+    <section className="relative isolate flex h-[436px] w-full max-w-4xl flex-col justify-between overflow-hidden rounded-xl bg-[#f7f6f3] p-5 font-mono text-[13px] leading-[22px] text-neutral-900 shadow-[inset_0_0_0_1px_#00000012] sm:p-6 dark:bg-[#0c0c0d] dark:text-neutral-100 dark:shadow-[inset_0_0_0_1px_#ffffff14]">
+      <div
+        ref={stage}
+        className="absolute -right-24 -bottom-32 -z-10 size-[400px] sm:top-1/2 sm:right-[min(-16px,100%-752px)] sm:bottom-auto sm:size-[520px] sm:-translate-y-1/2"
+        onPointerMove={(event) => {
+          const [x, y] = locate(event)
+          pointer.current[0] = x
+          pointer.current[1] = y
+          scene.current.over = true
+        }}
+        onPointerLeave={() => {
+          scene.current.over = false
+        }}
+        onPointerDown={(event) => send(locate(event), view)}
+      >
+        <Globe config={DATA} className="max-w-none opacity-0" />
+        <canvas
+          ref={canvas}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full font-mono opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+        />
+      </div>
+
+      <div className="pointer-events-none w-56" aria-live="polite">
+        <motion.dl
+          key={view}
+          initial="hidden"
+          animate="shown"
+          transition={{ staggerChildren: still ? 0 : 0.055 }}
+        >
+          <motion.dt
+            variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+            transition={{ duration: 0 }}
+            className="mb-[22px] font-semibold"
+          >
+            {note}
+          </motion.dt>
+          {rows.map(([label, value]) => (
+            <motion.div
+              key={label}
+              variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+              transition={{ duration: 0 }}
+              className="flex justify-between"
+            >
+              <dt className="text-neutral-500 dark:text-neutral-400">
+                {label}
+              </dt>
+              <dd className="tabular-nums">{value}</dd>
+            </motion.div>
+          ))}
+        </motion.dl>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-2">
+        <span className="text-neutral-500 max-sm:hidden dark:text-neutral-400">
+          $ atlas
+        </span>
+        {VIEWS.map(({ name }, index) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={index === view}
+            onClick={(event) => {
+              if (index === view) return
+              const button = event.currentTarget.getBoundingClientRect()
+              send(
+                locate({
+                  clientX: button.left + button.width / 2,
+                  clientY: button.top,
+                }),
+                index
+              )
+              setView(index)
+            }}
+            className="rounded-[4px] bg-[#f7f6f3]/80 px-2 py-1 outline-offset-2 hover:bg-neutral-900/8 focus-visible:outline-2 focus-visible:outline-current aria-pressed:bg-neutral-900 aria-pressed:text-[#f7f6f3] dark:bg-[#0c0c0d]/80 dark:hover:bg-white/10 dark:aria-pressed:bg-neutral-100 dark:aria-pressed:text-[#0c0c0d]"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-daylight =====
+Title: Daylight Globe
+
+--- file: components/globe-daylight.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Moon, Sun } from "lucide-react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Globe } from "@/components/ui/globe"
+
+type Place = [number, number]
+type Triple = [number, number, number]
+
+// These places do not use daylight saving time, so the offsets hold all year.
+const TEAM = [
+  { name: "Theo", city: "Phoenix", offset: -7, place: [33.4, -112] },
+  { name: "Lia", city: "São Paulo", offset: -3, place: [-23.5, -46.6] },
+  { name: "Ade", city: "Lagos", offset: 1, place: [6.5, 3.4] },
+  { name: "Priya", city: "Bengaluru", offset: 5.5, place: [13, 77.6] },
+  { name: "Ren", city: "Tokyo", offset: 9, place: [35.7, 139.7] },
+]
+
+const CITIES: Place[] = [
+  [40.7, -74],
+  [42.4, -71],
+  [39, -77],
+  [41.9, -87.6],
+  [33.7, -84.4],
+  [25.8, -80.2],
+  [29.8, -95.4],
+  [32.8, -96.8],
+  [39.7, -105],
+  [34, -118.2],
+  [37.8, -122.4],
+  [47.6, -122.3],
+  [19.4, -99.1],
+  [4.7, -74.1],
+  [-12, -77],
+  [-33.4, -70.7],
+  [-34.6, -58.4],
+  [-15.8, -47.9],
+  [51.5, -0.1],
+  [48.9, 2.3],
+  [40.4, -3.7],
+  [50.1, 8.7],
+  [45.5, 9.2],
+  [52.5, 13.4],
+  [59.3, 18.1],
+  [41, 29],
+  [55.8, 37.6],
+  [30, 31.2],
+  [25.2, 55.3],
+  [24.7, 46.7],
+  [5.6, -0.2],
+  [-1.3, 36.8],
+  [-26.2, 28],
+  [-33.9, 18.4],
+  [24.9, 67],
+  [28.6, 77.2],
+  [19.1, 72.9],
+  [22.6, 88.4],
+  [13.8, 100.5],
+  [1.35, 103.8],
+  [-6.2, 106.8],
+  [14.6, 121],
+  [22.3, 114.2],
+  [31.2, 121.5],
+  [39.9, 116.4],
+  [30.6, 104],
+  [37.6, 127],
+  [34.7, 135.5],
+  [-33.9, 151.2],
+  [-37.8, 145],
+]
+
+// The globe is drawn as data: red is land and green is city light. Blue is the
+// team, plus one mark in the Arctic at 0° east that tells the shader which way
+// the globe faces, so night falls on the right countries.
+const DATA = {
+  width: 0,
+  height: 0,
+  onRender: () => {},
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0.42,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 100000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as Triple,
+  markerColor: [0, 1, 0] as Triple,
+  glowColor: [0, 0, 0] as Triple,
+  markers: [
+    ...CITIES.map((location) => ({ location, size: 0.05 })),
+    ...TEAM.map(({ place }) => ({
+      location: place as Place,
+      size: 0.07,
+      color: [0, 0, 1] as Triple,
+    })),
+    { location: [75, 0] as Place, size: 0.16, color: [0, 0, 1] as Triple },
+  ],
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float hour[1];
+flat out vec3 sun;
+const vec2 tilt = vec2(cos(.42), sin(.42));
+
+vec3 onScreen(float lat, float turn) {
+  float y = sin(lat), z = -cos(lat) * sin(turn);
+  return vec3(cos(lat) * cos(turn), tilt.x * y - tilt.y * z, tilt.x * z + tilt.y * y);
+}
+
+void main() {
+  gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1);
+  vec2 heading = vec2(0);
+  for (int i = 0; i < 120; i++) {
+    float turn = float(i) * 6.283185 / 120.;
+    vec2 uv = .5 + .4 * onScreen(1.309, turn).xy;
+    heading += textureLod(globe, uv, 0.).b * vec2(cos(turn), sin(turn));
+  }
+  float phi = atan(heading.y, heading.x);
+  sun = onScreen(0., phi + radians((12. - hour[0]) * 15.));
+}`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float ratio[1], size[2], dark[1];
+flat in vec3 sun;
+out vec4 color;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / ratio[0] / size[0];
+  vec2 p = (uv - .5) / .4;
+  float r = length(p), high = r - 1., edge = 1.5 / (size[0] * .4 * ratio[0]);
+  vec3 n = vec3(p, sqrt(max(1. - r * r, 0.)));
+
+  // Outside: a thin sky that only the sunlit side has.
+  float facing = dot(normalize(vec3(p, .25)), sun);
+  float halo = exp(-max(high, 0.) * 26.) * smoothstep(-.45, .7, facing);
+  vec4 air = vec4(mix(vec3(.45, .68, 1.), vec3(.42, .66, 1.), dark[0]), 1.) * halo * mix(.42, .55, dark[0]);
+
+  float cover = textureLod(globe, uv, 2.6).r + textureLod(globe, uv, 2.6).g * .7;
+  float land = smoothstep(.3, .56, cover);
+  float shelf = smoothstep(.1, .5, textureLod(globe, uv, 4.6).r);
+  float light = dot(n, sun);
+  float day = smoothstep(-.1, .34, light), dusk = exp(-pow((light - .02) / .08, 2.));
+  float lat = asin(clamp(n.y * cos(.42) + n.z * sin(.42), -1., 1.));
+
+  vec3 sea = mix(vec3(.035, .16, .31), vec3(.08, .34, .46), shelf);
+  vec3 soil = mix(vec3(.36, .44, .33), vec3(.75, .69, .55), exp(-pow((abs(lat) - .40) / .17, 2.)));
+  soil = mix(soil, vec3(.93, .95, .97), smoothstep(1.08, 1.25, abs(lat)));
+  vec3 lit = mix(sea, soil * (.88 + .2 * textureLod(globe, uv, .5).r), land);
+  vec3 shine = normalize(sun + vec3(0, 0, 1));
+  lit += vec3(1., .93, .8) * pow(max(dot(n, shine), 0.), 150.) * .24 * (1. - land);
+  lit *= .42 + 1.12 * max(light, 0.);
+  lit += vec3(.32, .56, .95) * pow(1. - n.z, 2.6) * .85;
+
+  vec3 night = mix(vec3(.018, .03, .065), vec3(.042, .054, .095), land);
+  float lamps = textureLod(globe, uv, 1.).g * 1.7 + textureLod(globe, uv, 3.6).g * 1.1 + textureLod(globe, uv, 5.2).g * .8;
+  float specks = land * textureLod(globe, uv, 0.).r * step(.82, hash(floor(uv * 130.))) * .1;
+  night += vec3(1., .66, .27) * (lamps + specks) + vec3(1., .9, .7) * pow(textureLod(globe, uv, 1.).g, 3.);
+  night += vec3(.1, .18, .4) * pow(1. - n.z, 4.) * .5;
+
+  vec3 c = mix(night, lit, day) + vec3(1., .42, .16) * dusk * (.045 + .16 * land);
+  float mate = textureLod(globe, uv, 0.).b * step(lat, 1.2);
+  c = mix(c, vec3(1.), smoothstep(.3, .6, mate));
+  c += (hash(gl_FragCoord.xy) - .5) / 160.;
+
+  float inside = smoothstep(edge, -edge, high);
+  color = mix(air, vec4(c, 1.), inside);
+}`
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  still: boolean,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 2)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    if (canvas.width !== width || canvas.height !== width) {
+      canvas.width = width
+      canvas.height = width
+      gl.viewport(0, 0, width, width)
+    }
+    // With reduced motion the first loaded frame stays, so the globe holds still.
+    if (!still || age < 0.4) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+      gl.generateMipmap(gl.TEXTURE_2D)
+    }
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = {
+      ...frame(delta),
+      ratio: [ratio],
+      size: [canvas.clientWidth, canvas.clientHeight],
+    }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+const localHour = (utc: number, offset: number) => (utc + offset + 24) % 24
+const atWork = (hour: number) => hour >= 9 && hour < 18
+
+function clock(hour: number) {
+  const minutes = Math.round((hour % 1) * 60)
+  return {
+    time: `${Math.floor(hour) % 12 || 12}:${String(minutes).padStart(2, "0")}`,
+    half: hour < 12 ? "AM" : "PM",
+  }
+}
+
+export default function GlobeDaylight() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const target = useRef(8)
+  const [utc, setUtc] = useState(8)
+  const still = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const surface = canvas.current
+    const globe = stage.current?.querySelector("canvas")
+    if (!surface || !globe) return
+    let hour = target.current
+    return paint(surface, globe, still, (delta) => {
+      hour = still
+        ? target.current
+        : hour + (target.current - hour) * (1 - Math.exp(-9 * delta))
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return { hour: [hour], dark: [Number(dark)] }
+    })
+  }, [still])
+
+  const working = TEAM.filter(({ offset }) => atWork(localHour(utc, offset)))
+  const now = clock(utc)
+
+  return (
+    <section className="relative isolate flex h-[436px] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-[28px] bg-[#f3f4f6] p-5 text-neutral-950 sm:justify-center sm:p-9 dark:bg-[#08090c] dark:text-white dark:shadow-[inset_0_0_0_1px_#ffffff14]">
+      <div
+        ref={stage}
+        className="absolute -top-[270px] left-1/2 -z-10 size-[440px] -translate-x-1/2 sm:top-1/2 sm:right-[276px] sm:left-auto sm:size-[520px] sm:translate-x-0 sm:-translate-y-1/2"
+      >
+        <Globe config={DATA} className="max-w-none opacity-0" />
+        <canvas
+          ref={canvas}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+        />
+      </div>
+
+      <div className="w-full sm:ml-auto sm:w-[272px]">
+        <h2 className="text-lg font-semibold tracking-[-0.02em]">
+          {working.length} of {TEAM.length} at work
+        </h2>
+        <ul className="mt-2 sm:mt-4">
+          {TEAM.map(({ name, city, offset }) => {
+            const hour = localHour(utc, offset)
+            const { time, half } = clock(hour)
+            const Icon = hour >= 6 && hour < 18 ? Sun : Moon
+            return (
+              <li
+                key={name}
+                className={cn(
+                  "flex items-center gap-2.5 py-[5px] transition-opacity duration-300 sm:py-2",
+                  !atWork(hour) && "opacity-60"
+                )}
+              >
+                <Icon
+                  aria-hidden="true"
+                  size={16}
+                  className={cn(
+                    "shrink-0",
+                    Icon === Sun
+                      ? "text-amber-600 dark:text-amber-400"
+                      : "text-indigo-600 dark:text-indigo-300"
+                  )}
+                />
+                <span className="text-sm font-medium">{name}</span>
+                <span className="text-sm text-neutral-600 dark:text-neutral-400">
+                  {city}
+                </span>
+                <span className="ml-auto text-[17px] font-medium tracking-[-0.02em] tabular-nums">
+                  {time}
+                  <span className="ml-1 inline-block w-5 text-[11px] font-medium tracking-normal text-neutral-500 dark:text-neutral-400">
+                    {half}
+                  </span>
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="relative mt-3 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-blue-500 sm:mt-5">
+          <div aria-hidden="true" className="flex h-9 items-end gap-[3px]">
+            {Array.from({ length: 48 }, (_, slot) => {
+              const count = TEAM.filter(({ offset }) =>
+                atWork(localHour(slot / 2, offset))
+              ).length
+              return (
+                <span
+                  key={`slot-${slot}`}
+                  className={cn(
+                    "flex-1 rounded-full transition-colors duration-200",
+                    slot / 2 <= utc
+                      ? "bg-neutral-900 dark:bg-white"
+                      : "bg-neutral-300 dark:bg-neutral-700"
+                  )}
+                  style={{ height: `${10 + count * 24}%` }}
+                />
+              )
+            })}
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={23.5}
+            step={0.5}
+            value={utc}
+            aria-label="Meeting time in UTC"
+            aria-valuetext={`${now.time} ${now.half} UTC, ${working.length} of ${TEAM.length} at work`}
+            onChange={(event) => {
+              const next = Number(event.target.value)
+              target.current = next
+              setUtc(next)
+            }}
+            className="absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0"
+          />
+          <div className="mt-2 flex justify-between text-xs text-neutral-500 dark:text-neutral-400">
+            <span>Drag to find an hour</span>
+            <span className="font-medium text-neutral-900 tabular-nums dark:text-white">
+              {now.time} {now.half} UTC
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-orbits =====
+Title: Orbits Globe
+
+--- file: components/globe-orbits.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { useReducedMotion } from "motion/react"
+
+import { Globe } from "@/components/ui/globe"
+
+const SHELLS = [
+  {
+    name: "Polar",
+    satellites: 66,
+    planes: 6,
+    inclination: 86,
+    spread: 180,
+    altitude: 780,
+    ring: 1.17,
+    speed: 0.2,
+  },
+  {
+    name: "Inclined",
+    satellites: 48,
+    planes: 8,
+    inclination: 52,
+    spread: 360,
+    altitude: 1414,
+    ring: 1.36,
+    speed: 0.16,
+  },
+  {
+    name: "Geostationary",
+    satellites: 3,
+    planes: 1,
+    inclination: 0,
+    spread: 360,
+    altitude: 35786,
+    ring: 1.82,
+    speed: 0.05,
+  },
+]
+type Shell = (typeof SHELLS)[number]
+
+const TILT = 0.38
+const TURN = Math.PI * 2
+const MOST = 66
+
+const CONFIG = {
+  width: 0,
+  height: 0,
+  onRender: () => {},
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: TILT,
+  dark: 1,
+  diffuse: 1.4,
+  mapSamples: 18000,
+  mapBrightness: 4.4,
+  baseColor: [0.4, 0.4, 0.4] as [number, number, number],
+  markerColor: [1, 1, 1] as [number, number, number],
+  glowColor: [0.32, 0.32, 0.32] as [number, number, number],
+  markers: [],
+  context: { preserveDrawingBuffer: true },
+}
+
+// Points spread evenly over the ground, used to measure real coverage.
+const GROUND = Array.from({ length: 900 }, (_, index) => {
+  const y = 1 - (2 * index + 1) / 900
+  const turn = index * 2.399963
+  const flat = Math.sqrt(1 - y * y)
+  return [Math.cos(turn) * flat, y, Math.sin(turn) * flat]
+})
+
+/** The angle on the ground that sees a satellite 10° or more above the horizon. */
+function footprint(altitude: number) {
+  const mask = Math.PI / 18
+  return Math.acos((6371 / (6371 + altitude)) * Math.cos(mask)) - mask
+}
+
+function orbit(angle: number, inclination: number, node: number) {
+  const x = Math.cos(angle)
+  const y = Math.sin(angle) * Math.sin(inclination)
+  const z = Math.sin(angle) * Math.cos(inclination)
+  return [
+    x * Math.cos(node) + z * Math.sin(node),
+    y,
+    z * Math.cos(node) - x * Math.sin(node),
+  ]
+}
+
+/** Tilts a point towards the viewer, like the globe itself. */
+function project([x, y, z]: number[]) {
+  return [
+    x,
+    y * Math.cos(TILT) - z * Math.sin(TILT),
+    z * Math.cos(TILT) + y * Math.sin(TILT),
+  ]
+}
+
+function goal(shell: Shell, index: number) {
+  const slot = index % shell.satellites
+  const perPlane = shell.satellites / shell.planes
+  const plane = Math.floor(slot / perPlane)
+  const spread = (shell.spread * Math.PI) / 180
+  return {
+    node: (plane / shell.planes) * spread,
+    angle: ((slot % perPlane) / perPlane + plane / shell.satellites) * TURN,
+    inclination: (shell.inclination * Math.PI) / 180,
+    ring: shell.ring,
+    reach: footprint(shell.altitude),
+    show: Number(index < shell.satellites),
+  }
+}
+
+const nearest = (from: number, to: number) =>
+  from + ((((to - from) % TURN) + TURN * 1.5) % TURN) - Math.PI
+
+/** Moves every satellite to its place in the selected shell. */
+function createConstellation() {
+  const satellites = Array.from({ length: MOST }, (_, index) =>
+    goal(SHELLS[0], index)
+  )
+  let [speed, travel, spin] = [SHELLS[0].speed, 0, 0]
+  return (shell: Shell, delta: number, still: boolean) => {
+    if (!still) {
+      speed += (shell.speed - speed) * delta * 3
+      travel += speed * delta
+      spin += delta * 0.07
+    }
+    return satellites.map((now, index) => {
+      const next = goal(shell, index)
+      const pace = 2.6 + 2.4 * (1 - index / MOST)
+      const ease = still ? 1 : 1 - Math.exp(-pace * delta)
+      now.node += (nearest(now.node, next.node) - now.node) * ease
+      now.angle += (nearest(now.angle, next.angle) - now.angle) * ease
+      now.inclination += (next.inclination - now.inclination) * ease
+      now.ring += (next.ring - now.ring) * ease
+      now.reach += (next.reach - now.reach) * ease
+      now.show += (next.show - now.show) * Math.min(1, ease * 2.4)
+      return { ...now, node: now.node + spin, angle: now.angle + travel }
+    })
+  }
+}
+type Satellite = ReturnType<ReturnType<typeof createConstellation>>[number]
+
+function coverage(satellites: Satellite[]) {
+  const live = satellites
+    .filter(({ show }) => show > 0.5)
+    .map(({ angle, inclination, node, reach }) => ({
+      at: orbit(angle, inclination, node),
+      limit: Math.cos(reach),
+    }))
+  const seen = GROUND.filter(([x, y, z]) =>
+    live.some(({ at, limit }) => at[0] * x + at[1] * y + at[2] * z > limit)
+  )
+  return seen.length / GROUND.length
+}
+
+function draw(
+  context: CanvasRenderingContext2D,
+  globe: HTMLCanvasElement,
+  satellites: Satellite[],
+  shell: Shell,
+  size: { width: number; height: number; stage: number }
+) {
+  const { width, height, stage } = size
+  const radius = stage * 0.4
+  const [ink, accent] = getComputedStyle(context.canvas)
+    .getPropertyValue("--inks")
+    .split("|")
+  context.clearRect(0, 0, width, height)
+  context.save()
+  context.translate(width / 2, height / 2)
+  context.lineCap = "round"
+
+  // Each orbit is one curve in two parts: behind the globe, then in front.
+  const perPlane = shell.satellites / shell.planes
+  const rings = satellites.filter((_, index) => index % perPlane === 0)
+  const trace = (front: boolean) => {
+    context.strokeStyle = ink
+    context.lineWidth = 1
+    for (const { inclination, node, ring, show } of rings) {
+      context.beginPath()
+      // The half that faces us starts where the curve crosses the picture plane.
+      const [, , a] = project(orbit(0, inclination, node))
+      const [, , b] = project(orbit(Math.PI / 2, inclination, node))
+      const start = Math.atan2(b, a) + (front ? -0.5 : 0.5) * Math.PI
+      for (let step = 0; step <= 60; step++) {
+        const at = start + (step / 60) * Math.PI
+        const [x, y] = project(orbit(at, inclination, node))
+        context.lineTo(x * ring * radius, -y * ring * radius)
+      }
+      context.globalAlpha = show * (front ? 0.34 : 0.14)
+      context.stroke()
+    }
+  }
+  const dots = (front: boolean) => {
+    context.fillStyle = accent
+    for (const { angle, inclination, node, ring, show } of satellites) {
+      const [x, y, z] = project(orbit(angle, inclination, node))
+      if (z >= 0 !== front || show < 0.02) continue
+      context.globalAlpha = show * (front ? 1 : 0.4)
+      context.beginPath()
+      const dot = (front ? 2.4 : 1.7) + Math.max(0, ring - 1.4) * 4
+      context.arc(x * ring * radius, -y * ring * radius, dot, 0, TURN)
+      context.fill()
+    }
+  }
+
+  trace(false)
+  dots(false)
+  context.globalAlpha = 1
+  context.drawImage(globe, -stage / 2, -stage / 2, stage, stage)
+
+  // The ground that each satellite serves, cut off at the edge of the globe.
+  context.lineWidth = 0.75
+  context.strokeStyle = accent
+  context.fillStyle = accent
+  for (const { angle, inclination, node, reach, show } of satellites) {
+    if (show < 0.02) continue
+    const up = project(orbit(angle, inclination, node))
+    if (up[2] < -Math.sin(reach)) continue
+    const side = project(orbit(angle + Math.PI / 2, inclination, node))
+    const across = [
+      up[1] * side[2] - up[2] * side[1],
+      up[2] * side[0] - up[0] * side[2],
+      up[0] * side[1] - up[1] * side[0],
+    ]
+    context.beginPath()
+    for (let step = 0; step < 72; step++) {
+      const turn = (step / 72) * TURN
+      const [x, y, z] = up.map(
+        (value, axis) =>
+          value * Math.cos(reach) +
+          Math.sin(reach) *
+            (side[axis] * Math.cos(turn) + across[axis] * Math.sin(turn))
+      )
+      const edge = z < 0 ? 1 / Math.hypot(x, y) : 1
+      context.lineTo(x * edge * radius, -y * edge * radius)
+    }
+    context.closePath()
+    context.globalAlpha = show * 0.075
+    context.fill()
+    context.globalAlpha = show * 0.42
+    context.stroke()
+  }
+  trace(true)
+  dots(true)
+  context.restore()
+}
+
+/** Copies the globe. In light mode it turns the dark globe into a white one. */
+function copy(
+  target: CanvasRenderingContext2D,
+  globe: HTMLCanvasElement,
+  invert: boolean
+) {
+  const { canvas } = target
+  if (canvas.width !== globe.width) {
+    canvas.width = globe.width
+    canvas.height = globe.height
+  }
+  target.globalCompositeOperation = "copy"
+  target.drawImage(globe, 0, 0)
+  if (!invert) return
+  target.globalCompositeOperation = "difference"
+  target.fillStyle = "white"
+  target.fillRect(0, 0, canvas.width, canvas.height)
+  target.globalCompositeOperation = "destination-in"
+  target.drawImage(globe, 0, 0)
+}
+
+export default function GlobeOrbits() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const readout = useRef<HTMLSpanElement>(null)
+  const selected = useRef(0)
+  const [shell, setShell] = useState(0)
+  const still = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const surface = canvas.current
+    const holder = stage.current
+    const globe = holder?.querySelector("canvas")
+    const context = surface?.getContext("2d")
+    const print = document.createElement("canvas").getContext("2d")
+    if (!surface || !holder || !globe || !context || !print) return
+    const advance = createConstellation()
+    const ratio = Math.min(Math.max(devicePixelRatio, 1), 2)
+    let [request, last, age] = [0, 0, 0]
+    let covered = 0.98
+    let printed = 0
+    const tick = (now: number) => {
+      request = requestAnimationFrame(tick)
+      const delta = Math.min(0.032, (now - last) / 1000)
+      last = now
+      age += delta
+      const [width, height] = [surface.clientWidth, surface.clientHeight]
+      if (surface.width !== Math.round(width * ratio)) {
+        surface.width = Math.round(width * ratio)
+        surface.height = Math.round(height * ratio)
+      }
+      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      // With reduced motion the first loaded frame stays, so the globe holds still.
+      if (!still || age < 0.4) copy(print, globe, Number(dark) === 0)
+      if (age > 0.4) surface.style.opacity = "1"
+      const current = SHELLS[selected.current]
+      const satellites = advance(current, delta, still)
+      const size = { width, height, stage: holder.clientWidth }
+      draw(context, print.canvas, satellites, current, size)
+      covered += (coverage(satellites) - covered) * (still ? 1 : delta * 6)
+      if (readout.current && Math.abs(covered - printed) > 0.007) {
+        printed = covered
+        readout.current.textContent = `${Math.round(covered * 100)}%`
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(request)
+      if (entry.isIntersecting) request = requestAnimationFrame(tick)
+    })
+    observer.observe(surface)
+    return () => {
+      cancelAnimationFrame(request)
+      observer.disconnect()
+    }
+  }, [still])
+
+  const { satellites, altitude, inclination } = SHELLS[shell]
+
+  return (
+    <section className="relative isolate flex h-[436px] w-full max-w-4xl flex-col justify-between text-neutral-950 dark:text-white">
+      <div
+        ref={stage}
+        className="absolute top-1/2 left-1/2 -z-10 size-[170px] -translate-x-1/2 -translate-y-1/2 sm:size-[336px]"
+      >
+        <Globe config={CONFIG} className="max-w-none opacity-0" />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-700 [--dark:0] [--inks:#171717|#f04a16] dark:[--dark:1] dark:[--inks:#ffffff|#ff7a45]"
+      />
+
+      <div className="pointer-events-none flex items-start justify-between">
+        <p className="text-sm text-neutral-500 dark:text-neutral-400">
+          <span
+            ref={readout}
+            className="block text-[44px] leading-none font-medium tracking-[-0.05em] text-neutral-950 tabular-nums sm:text-[56px] dark:text-white"
+          >
+            98%
+          </span>
+          <span className="mt-1.5 block">of Earth covered</span>
+        </p>
+        <dl
+          key={shell}
+          className="grid grid-cols-[auto_auto] gap-x-2 gap-y-1 text-right text-xs tabular-nums sm:gap-x-3 sm:text-sm"
+        >
+          <dt className="text-neutral-500 dark:text-neutral-400">Satellites</dt>
+          <dd className="font-medium">{satellites}</dd>
+          <dt className="text-neutral-500 dark:text-neutral-400">Altitude</dt>
+          <dd className="font-medium">{altitude.toLocaleString("en-US")} km</dd>
+          <dt className="text-neutral-500 dark:text-neutral-400">
+            Inclination
+          </dt>
+          <dd className="font-medium">{inclination}°</dd>
+        </dl>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Orbit"
+        className="mx-auto flex rounded-full bg-neutral-100/80 p-1 backdrop-blur-md dark:bg-white/10"
+      >
+        {SHELLS.map(({ name }, index) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={index === shell}
+            onClick={() => {
+              selected.current = index
+              setShell(index)
+            }}
+            className="rounded-full px-3 py-1.5 text-[13px] font-medium text-neutral-600 transition-[background-color,color,box-shadow] duration-200 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 aria-pressed:bg-white aria-pressed:text-neutral-950 aria-pressed:shadow-[0_1px_3px_#0002,0_0_0_0.5px_#0001] sm:px-4 dark:text-neutral-300 dark:hover:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-neutral-950"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-halftone =====
+Title: Halftone Globe
+
+--- file: components/globe-halftone.tsx ---
+"use client"
+
+import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useReducedMotion } from "motion/react"
+
+import { Globe } from "@/components/ui/globe"
+
+// Each edition is two inks and a screen. White stock and black stock need
+// different inks, because ink darkens white paper and glows on black.
+const EDITIONS = [
+  {
+    name: "Red and blue, dots",
+    light: ["#ff5038", "#1d43ff"],
+    dark: ["#ff5c43", "#4f74ff"],
+    screen: [9, 0.26, 1.05, 0],
+  },
+  {
+    name: "Pink and green, lines",
+    light: ["#ff6aa8", "#00845c"],
+    dark: ["#ff5c9e", "#1fd39a"],
+    screen: [8, -0.5, 0.42, 1],
+  },
+  {
+    name: "Yellow and black, large dots",
+    light: ["#ffbf1f", "#1b1a19"],
+    dark: ["#ffb81a", "#f3ede2"],
+    screen: [15, 0.785, 0.26, 0],
+  },
+]
+
+// The globe is drawn as data: red is land. The shader separates it into plates.
+const DATA = {
+  width: 0,
+  height: 0,
+  onRender: () => {},
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0.25,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 90000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as [number, number, number],
+  markerColor: [0, 0, 0] as [number, number, number],
+  glowColor: [0, 0, 0] as [number, number, number],
+  markers: [],
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float ratio[1], size[2], ball[3], pass[1], slip[2], dark[1];
+uniform float before[4], after[4], inkBefore[6], inkAfter[6];
+out vec4 color;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+mat2 turn(float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)); }
+
+/** The tone of each plate: x is the shaded side of the sphere, y is land. */
+vec2 tone(vec2 px) {
+  vec2 p = (px - vec2(ball[0], ball[1])) / (ball[2] * .4);
+  float r2 = dot(p, p);
+  if (r2 > 1.) return vec2(0);
+  vec3 n = vec3(p.x, -p.y, sqrt(1. - r2));
+  float light = dot(n, normalize(vec3(-.62, .55, .56)));
+  float land = smoothstep(.16, .5, textureLod(globe, vec2(.5 + p.x * .4, .5 - p.y * .4), 2.8).r);
+  float shade = smoothstep(1., -.55, light);
+  return vec2(.10 + .86 * shade * shade + .1 * (1. - land), land * (.42 + .5 * shade));
+}
+
+float plate(vec2 px, vec2 shift, float angle, float cell, float lines, int channel, float flood) {
+  mat2 m = turn(angle);
+  vec2 q = m * (px - shift) / cell;
+  float t, gap;
+  if (lines > .5) {
+    vec2 mid = vec2(q.x, floor(q.y) + .5);
+    t = tone(mid * m * cell)[channel];
+    gap = (abs(q.y - mid.y) - mix(t * .5 - step(t, .001), .56, flood)) * cell;
+  } else {
+    gap = 1e3;
+    vec2 home = floor(q);
+    for (int i = 0; i < 9; i++) {
+      vec2 mid = home + vec2(i % 3, i / 3) - .5;
+      t = tone(mid * m * cell)[channel];
+      gap = min(gap, (distance(q, mid) - mix(sqrt(t) * .69 - step(t, .001), .8, flood)) * cell);
+    }
+  }
+  return smoothstep(.5 / ratio[0], -.5 / ratio[0], gap);
+}
+
+vec3 print(vec2 px, float screen[4], float inks[6], float flood) {
+  vec2 slide = vec2(slip[0], slip[1]);
+  float a = plate(px, slide, screen[1] + slip[0] * .004, screen[0], screen[3], 0, flood);
+  float b = plate(px, -slide * .6, screen[2] - slip[0] * .004, screen[0], screen[3], 1, flood);
+  float grain = .94 + .06 * hash(floor(px * 1.5));
+  vec3 first = vec3(inks[0], inks[1], inks[2]), second = vec3(inks[3], inks[4], inks[5]);
+  vec3 white = vec3(.965, .95, .918) * mix(vec3(1), first, a * grain) * mix(vec3(1), second, b * grain);
+  vec3 black = vec3(.067, .065, .062);
+  black = 1. - (1. - black) * (1. - first * a * grain) * (1. - second * b * grain);
+  return mix(white, black, dark[0]);
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x / ratio[0], size[1] - gl_FragCoord.y / ratio[0]);
+  // The squeegee crosses the sheet: a band of solid ink, then the new print.
+  float behind = pass[0] - px.x - (px.y - size[1] / 2.) * .16;
+  float flood = smoothstep(-2., 6., behind) * smoothstep(120., 24., behind);
+  color = vec4(behind > 0. ? print(px, after, inkAfter, flood) : print(px, before, inkBefore, 0.), 1);
+}`
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  still: boolean,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 2)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    // With reduced motion the first loaded frame stays, so the globe holds still.
+    if (!still || age < 0.4) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+      gl.generateMipmap(gl.TEXTURE_2D)
+    }
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = {
+      ...frame(delta),
+      ratio: [ratio],
+      size: [canvas.clientWidth, canvas.clientHeight],
+    }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+const channels = (inks: string[]) =>
+  inks.flatMap((ink) =>
+    [1, 3, 5].map((at) => Number.parseInt(ink.slice(at, at + 2), 16) / 255)
+  )
+
+export default function GlobeHalftone() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const press = useRef({ before: 0, after: 0, pass: 4000 })
+  const [edition, setEdition] = useState(0)
+  const still = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const surface = canvas.current
+    const holder = stage.current
+    const globe = holder?.querySelector("canvas")
+    if (!surface || !holder || !globe) return
+    let [slip, speed] = [0, 0]
+    return paint(surface, globe, still, (delta) => {
+      const job = press.current
+      if (still) job.pass = 4000
+      else if (job.pass < 4000) {
+        // The plates get dragged while the squeegee moves, then spring back.
+        const dragging = job.pass < surface.clientWidth + 100
+        speed += ((dragging ? 1 : 0) * 420 - 130 * slip - 13 * speed) * delta
+        slip += speed * delta
+        job.pass += delta * surface.clientWidth * 1.15
+      }
+      const dark = Number(
+        getComputedStyle(surface).getPropertyValue("--dark") || 0
+      )
+      const from = EDITIONS[job.before]
+      const to = EDITIONS[job.after]
+      return {
+        before: from.screen,
+        after: to.screen,
+        inkBefore: channels(dark ? from.dark : from.light),
+        inkAfter: channels(dark ? to.dark : to.light),
+        pass: [job.pass],
+        slip: [1.4 + slip * 3, -0.9 - slip * 1.2],
+        dark: [dark],
+        ball: [
+          holder.offsetLeft + holder.clientWidth / 2,
+          holder.offsetTop + holder.clientHeight / 2,
+          holder.clientWidth,
+        ],
+      }
+    })
+  }, [still])
+
+  const { light, dark } = EDITIONS[edition]
+  const inks = {
+    "--first": light[0],
+    "--second": light[1],
+    "--first-dark": dark[0],
+    "--second-dark": dark[1],
+  } as CSSProperties
+
+  return (
+    <article
+      style={inks}
+      className="relative isolate flex h-[436px] w-full max-w-4xl flex-col justify-between overflow-hidden rounded-[4px] bg-[#f6f2ea] p-5 text-(--second) shadow-[0_1px_2px_#0000001a,0_18px_40px_-18px_#00000040] transition-colors delay-150 duration-500 sm:p-7 dark:bg-[#111110] dark:text-(--second-dark) dark:shadow-none"
+    >
+      <div
+        ref={stage}
+        className="absolute top-44 -right-40 -z-10 size-[520px] sm:-top-[130px] sm:right-[min(-130px,100%-866px)] sm:size-[720px]"
+      >
+        {/* Rendered at two thirds and scaled up: the shader needs no more. */}
+        <Globe
+          config={DATA}
+          className="inset-auto top-1/2 left-1/2 size-2/3 max-w-none -translate-1/2 scale-150 opacity-0"
+        />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+      />
+
+      <h2 className="pointer-events-none -ml-1 text-[62px] leading-[.8] font-bold tracking-[-0.07em] mix-blend-multiply [text-shadow:2px_-1.5px_0_color-mix(in_srgb,var(--first)_75%,transparent)] sm:-ml-2 sm:text-[132px] dark:mix-blend-screen dark:[text-shadow:2px_-1.5px_0_color-mix(in_srgb,var(--first-dark)_75%,transparent)]">
+        Latitude
+      </h2>
+
+      <div className="pointer-events-none mt-5 flex flex-1 flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="text-[13px] leading-[1.35] font-medium tracking-[-0.01em] sm:text-[15px]">
+          <p className="max-w-[18ch]">
+            Three days on maps, networks and interfaces
+          </p>
+          <p className="mt-3">
+            14–16 April 2027
+            <br />
+            Cordoaria Hall, Lisbon
+          </p>
+        </div>
+        <fieldset className="pointer-events-auto flex self-end rounded-full bg-[#f6f2ea] p-1 dark:bg-[#111110]">
+          <legend className="sr-only">Print edition</legend>
+          {EDITIONS.map(({ name, light: day, dark: night }, index) => (
+            <button
+              key={name}
+              type="button"
+              aria-label={name}
+              aria-pressed={index === edition}
+              onClick={() => {
+                if (index === edition) return
+                press.current = { before: edition, after: index, pass: -40 }
+                setEdition(index)
+              }}
+              style={
+                {
+                  "--a": day[0],
+                  "--b": day[1],
+                  "--c": night[0],
+                  "--d": night[1],
+                } as CSSProperties
+              }
+              className="grid h-9 w-12 grid-flow-col place-content-center rounded-full transition-[background-color,scale] duration-200 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current aria-pressed:bg-black/10 motion-safe:active:scale-95 dark:hover:bg-white/8 dark:aria-pressed:bg-white/16"
+            >
+              <span className="size-[18px] rounded-full bg-(--a) dark:bg-(--c)" />
+              <span className="-ml-2 size-[18px] rounded-full bg-(--b) mix-blend-multiply dark:bg-(--d) dark:mix-blend-screen" />
+            </button>
+          ))}
+        </fieldset>
+      </div>
+    </article>
+  )
+}
+
+
+===== EXAMPLE: globe-network =====
+Title: Network Globe
+
+--- file: components/globe-network.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { Globe } from "@/components/ui/globe"
+
+const REGIONS = [
+  { name: "Dallas", place: [32.8, -96.8] },
+  { name: "São Paulo", place: [-23.5, -46.6] },
+  { name: "Frankfurt", place: [50.1, 8.7] },
+  { name: "Mumbai", place: [19.1, 72.9] },
+  { name: "Tokyo", place: [35.7, 139.7] },
+  { name: "Sydney", place: [-33.9, 151.2] },
+].map(({ name, place }) => ({
+  name,
+  place: place as [number, number],
+  radians: place.map((degrees) => (degrees * Math.PI) / 180),
+}))
+
+// The globe is drawn as data: red is land and green is regions. Blue is one mark
+// in the Arctic at 0° east. It tells the shader which way the globe faces, so
+// the latency field stays on the right place.
+const DATA = {
+  width: 0,
+  height: 0,
+  onRender: () => {},
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0.42,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 26000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as [number, number, number],
+  markerColor: [0, 1, 0] as [number, number, number],
+  glowColor: [0, 0, 0] as [number, number, number],
+  markers: [
+    ...REGIONS.map(({ place }) => ({ location: place, size: 0.07 })),
+    {
+      location: [75, 0] as [number, number],
+      size: 0.16,
+      color: [0, 0, 1] as [number, number, number],
+    },
+  ],
+  context: { preserveDrawingBuffer: true },
+}
+
+const RAMP = [
+  [0.1, 0.88, 0.72],
+  [0.16, 0.5, 1],
+  [0.55, 0.27, 0.98],
+  [0.98, 0.25, 0.5],
+  [1, 0.56, 0.2],
+]
+
+const vertex = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float before[2], after[2];
+flat out vec3 oldHome, home;
+const vec2 tilt = vec2(cos(.42), sin(.42));
+
+vec3 onScreen(float lat, float turn) {
+  float y = sin(lat), z = -cos(lat) * sin(turn);
+  return vec3(cos(lat) * cos(turn), tilt.x * y - tilt.y * z, tilt.x * z + tilt.y * y);
+}
+
+void main() {
+  gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1);
+  vec2 heading = vec2(0);
+  for (int i = 0; i < 120; i++) {
+    float turn = float(i) * 6.283185 / 120.;
+    vec2 uv = .5 + .4 * onScreen(1.309, turn).xy;
+    heading += textureLod(globe, uv, 0.).b * vec2(cos(turn), sin(turn));
+  }
+  float phi = atan(heading.y, heading.x);
+  oldHome = onScreen(before[0], phi + before[1]);
+  home = onScreen(after[0], phi + after[1]);
+}`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float ratio[1], size[2], ball[3], front[1], time[1], dark[1], ramp[15];
+flat in vec3 oldHome, home;
+out vec4 color;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec3 stop(int i) { return vec3(ramp[i * 3], ramp[i * 3 + 1], ramp[i * 3 + 2]); }
+vec3 heat(float far) {
+  float t = clamp(far / 2.9, 0., .999) * 4.;
+  int i = int(t);
+  return mix(stop(i), stop(i + 1), smoothstep(0., 1., fract(t)));
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x / ratio[0], size[1] - gl_FragCoord.y / ratio[0]);
+  float R = ball[2] * .4;
+  vec2 p = (px - vec2(ball[0], ball[1])) / R;
+  p.y = -p.y;
+  float r = length(p), high = (r - 1.) * R;
+  vec3 n = vec3(p, sqrt(max(1. - r * r, 0.)));
+  if (r > 1.) n = normalize(vec3(p, .0));
+
+  // Latency grows with the distance on the ground from the selected region.
+  float now = acos(clamp(dot(n, home), -1., 1.));
+  float old = acos(clamp(dot(n, oldHome), -1., 1.));
+  float arrived = smoothstep(.03, -.03, now - front[0]);
+  float far = mix(old, now, arrived);
+  vec3 hue = heat(far);
+
+  // Contours every 25 ms, with slow pulses that travel outwards.
+  float bands = far / .2762;
+  float width = fwidth(bands);
+  float line = smoothstep(width * 1.4, width * .4, abs(fract(bands + .5) - .5)) * step(.5, bands);
+  float pulse = pow(max(0., sin(far * 5. - time[0] * 1.6)), 6.) * exp(-far * 1.5);
+  float wave = exp(-pow((now - front[0]) / .07, 2.)) * smoothstep(3.1, 2.2, front[0]);
+
+  vec3 data = texture(globe, vec2(.5 + p.x * .4, .5 + p.y * .4)).rgb;
+  float dot_ = smoothstep(.34, .62, data.r), node = smoothstep(.35, .6, data.g);
+  float body = .5 + .5 * dot(n, normalize(vec3(-.35, .6, .72)));
+  float rim = pow(1. - n.z, 3.);
+  float grain = (hash(gl_FragCoord.xy) - .5);
+
+  vec3 night = hue * (.12 + .5 * exp(-far * .85)) * (.35 + .9 * body) + hue * rim * .7;
+  night += hue * (line * .34 + pulse * .22);
+  night = mix(night, mix(hue, vec3(1), .62) * (.55 + .5 * body), dot_ * .9);
+  night += mix(hue, vec3(1), .4) * wave * .75;
+
+  vec3 day = mix(vec3(1), hue, .30 + .5 * exp(-far * 1.1)) * (.86 + .16 * body);
+  day = mix(day, hue, rim * .4 + pulse * .25);
+  day = mix(day, vec3(1), line * .7);
+  day = mix(day, hue * vec3(.42, .36, .5), dot_ * .86);
+  day = mix(day, vec3(1), wave * .8);
+
+  vec3 c = mix(day, night, dark[0]);
+  c = mix(c, vec3(1), node);
+  float ring = smoothstep(.02, .3, data.g) * (1. - node);
+  c = mix(c, mix(hue * .35, vec3(.02), dark[0]), ring * .8);
+
+  vec3 page = mix(vec3(.965, .965, .975), vec3(.028, .028, .036), dark[0]);
+  float air = exp(-max(high, 0.) / 34.) * .5 + exp(-max(high, 0.) / 120.) * .22;
+  vec3 sky = mix(mix(page, hue, air * .7), page + hue * air * .8, dark[0]);
+  color = vec4(mix(c, sky, smoothstep(-.6, .6, high)) + grain / 90., 1);
+}`
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  still: boolean,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 2)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    // With reduced motion the first loaded frame stays, so the globe holds still.
+    if (!still || age < 0.4) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+    }
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = {
+      ...frame(delta),
+      ratio: [ratio],
+      size: [canvas.clientWidth, canvas.clientHeight],
+    }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+/** The angle on the ground between two regions, in radians. */
+function distance(from: number, to: number) {
+  const [a, b] = [REGIONS[from].radians, REGIONS[to].radians]
+  return Math.acos(
+    Math.min(
+      1,
+      Math.sin(a[0]) * Math.sin(b[0]) +
+        Math.cos(a[0]) * Math.cos(b[0]) * Math.cos(a[1] - b[1])
+    )
+  )
+}
+
+// An estimate: about 90 ms there and back for each radian of the Earth.
+const latency = (from: number, to: number) =>
+  Math.round(4 + distance(from, to) * 90.5)
+
+export default function GlobeNetwork() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const field = useRef({ before: 4, after: 4, front: 4 })
+  const [origin, setOrigin] = useState(4)
+  const [changed, setChanged] = useState(false)
+  const still = useReducedMotion() ?? false
+
+  useEffect(() => {
+    const surface = canvas.current
+    const holder = stage.current
+    const globe = holder?.querySelector("canvas")
+    if (!surface || !holder || !globe) return
+    let time = 0
+    return paint(surface, globe, still, (delta) => {
+      const now = field.current
+      if (still) now.front = 4
+      else {
+        time += delta
+        now.front = Math.min(4, now.front + delta * 3)
+      }
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return {
+        before: REGIONS[now.before].radians,
+        after: REGIONS[now.after].radians,
+        front: [now.front],
+        time: [time],
+        dark: [Number(dark)],
+        ramp: RAMP.flat(),
+        ball: [
+          holder.offsetLeft + holder.clientWidth / 2,
+          holder.offsetTop + holder.clientHeight / 2,
+          holder.clientWidth,
+        ],
+      }
+    })
+  }, [still])
+
+  return (
+    <section className="relative isolate flex h-[436px] w-full max-w-4xl items-end overflow-hidden rounded-[24px] bg-[#f6f6f8] p-3 text-neutral-950 shadow-[inset_0_0_0_1px_#0000000d] sm:items-stretch sm:p-4 dark:bg-[#070709] dark:text-white">
+      <div
+        ref={stage}
+        className="absolute -top-[110px] left-[calc(50%-310px)] -z-10 size-[620px] sm:-top-[136px] sm:-right-[150px] sm:left-auto sm:size-[980px]"
+      >
+        {/* Rendered at two thirds and scaled up: the shader needs no more. */}
+        <Globe
+          config={DATA}
+          className="inset-auto top-1/2 left-1/2 size-2/3 max-w-none -translate-1/2 scale-150 opacity-0"
+        />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+      />
+
+      <div className="flex w-full flex-col justify-between rounded-[14px] bg-white/72 p-2 shadow-[0_0_0_1px_#0000000f,0_12px_32px_-12px_#00000040] backdrop-blur-xl sm:w-[232px] dark:bg-black/45 dark:shadow-[0_0_0_1px_#ffffff1a]">
+        <div className="px-2.5 pt-2 pb-3">
+          <h2 className="text-[13px] text-neutral-600 dark:text-neutral-300">
+            Latency from
+          </h2>
+          <p
+            className="text-[26px] leading-tight font-semibold tracking-[-0.035em]"
+            aria-live="polite"
+          >
+            {REGIONS[origin].name}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-0.5 sm:grid-cols-1">
+          {REGIONS.map(({ name }, index) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={index === origin}
+              onClick={() => {
+                if (index === origin) return
+                field.current = { before: origin, after: index, front: 0 }
+                setOrigin(index)
+                setChanged(true)
+              }}
+              className="flex h-10 items-center justify-between rounded-[8px] px-2 text-[13px] whitespace-nowrap transition-colors duration-150 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-blue-500 aria-pressed:bg-black/7 aria-pressed:font-medium sm:px-2.5 sm:text-sm dark:hover:bg-white/8 dark:aria-pressed:bg-white/14"
+            >
+              {name}
+              <motion.span
+                key={`${origin}-${index}`}
+                initial={changed && !still && { opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.3,
+                  delay: distance(origin, index) / 3,
+                }}
+                className="tabular-nums"
+              >
+                {latency(origin, index)}
+                <span className="ml-0.5 text-xs text-neutral-500 max-sm:hidden dark:text-neutral-400">
+                  ms
+                </span>
+              </motion.span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+
 
 ===== COMPONENT: glyph-matrix =====
 Title: Glyph Matrix

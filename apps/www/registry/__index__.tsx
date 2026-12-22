@@ -2140,6 +2140,108 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "globe-horizon": {
+    name: "globe-horizon",
+    description: "A landing page hero where pressing deploy breaks a sunrise and sweeps daylight across the planet.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-horizon.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-horizon.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-ascii": {
+    name: "globe-ascii",
+    description: "A status terminal that draws the live globe in text and rewrites every character when you switch view.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-ascii.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-ascii.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-daylight": {
+    name: "globe-daylight",
+    description: "A team clock with a time slider that moves day, night and city lights across the globe.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-daylight.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-daylight.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-orbits": {
+    name: "globe-orbits",
+    description: "Satellite constellations that rearrange around the globe with a live measure of ground coverage.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-orbits.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-orbits.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-halftone": {
+    name: "globe-halftone",
+    description: "A conference poster that reprints the globe in two inks with a new halftone screen for each edition.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-halftone.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-halftone.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-network": {
+    name: "globe-network",
+    description: "A latency map that recolors the whole globe with contours from the region you select.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-network.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-network.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "glyph-matrix-demo": {
     name: "glyph-matrix-demo",
     description: "Example showing an animated grid of subtly shifting glyphs.",
