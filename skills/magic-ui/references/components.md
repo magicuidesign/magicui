@@ -72,6 +72,7 @@ Use when product messaging needs motion emphasis.
 - `shimmer-button`
 - `rainbow-button`
 - `ripple-button`
+- `ripple-button-shader`
 
 Keep CTA style consistent within one page section.
 

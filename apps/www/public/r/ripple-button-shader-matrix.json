@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button-shader-matrix",
+  "title": "Matrix Ripple Button Shader",
+  "description": "Press to light and swell a grid of LEDs in an expanding ring.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@magicui/ripple-button-shader",
+    "@magicui/ripple-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/ripple-button-shader-matrix.tsx",
+      "content": "\"use client\"\n\nimport { ArrowUp } from \"lucide-react\"\n\nimport { RippleButtonShader } from \"@/registry/magicui/ripple-button-shader\"\n\nconst SURFACE = `\nconst float PITCH = 5.;\n\nvec3 surface(vec2 p) {\n  vec2 margin = mod(size, PITCH) / 2.;\n  vec2 cell = floor((p - margin) / PITCH);\n  vec2 led = (cell + .5) * PITCH + margin;\n  float dim = mix(1., .22, label(led));\n\n  // At rest the columns stand like a level meter, tallest at the sides.\n  float side = pow(abs(led.x / size.x - .5) * 2., 1.5);\n  float level = .22 + .5 * side * (.45 + .55 * noise(vec2(cell.x * .45, 3))) + .16 * noise(vec2(cell.x, 7));\n  float above = level - 1. + led.y / size.y;\n  float lit = smoothstep(-.06, .06, above);\n  float peak = lit * (1. - smoothstep(0., .22, above));\n\n  float front = min(ring(led, 7.), 1.);\n  float trail = wake(led, 34.) * (.5 + .5 * noise(cell + 9.));\n  float glow = min(front + trail * .6, 1.4);\n\n  vec3 tint = mix(vec3(.44, .2, 1.), vec3(1., .4, .86), clamp(peak + trail * 1.4, 0., 1.));\n  tint = mix(tint, vec3(1., .95, 1.), front);\n  float radius = min(.85 + .75 * lit + 1.25 * glow, 2.2);\n  float bulb = 1. - smoothstep(-.35, .35, distance(p, led) - radius);\n  bulb *= step(2.4, edge(led)) * min(.28 + .75 * lit + 1.6 * glow, 1.5);\n\n  vec3 c = mix(vec3(.06, .05, .08), vec3(.028, .018, .045), p.y / size.y);\n  c += vec3(.24, .06, .55) * (.45 * pow(p.y / size.y, 3.) + .35 * glow * dim);\n  return c + tint * bulb * dim;\n}\n`\n\nexport default function RippleButtonShaderMatrix() {\n  return (\n    <RippleButtonShader\n      type=\"button\"\n      shader={SURFACE}\n      className=\"group h-[52px] w-[184px] max-w-full rounded-[14px] border-0 bg-[#0a0710] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[inset_0_0_0_1px_#ffffff1f,0_0_0_1px_#05060a,0_1px_2px_#0006,0_12px_24px_-10px_#8b3dff99] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]\"\n    >\n      <span className=\"flex items-center gap-2\">\n        Deploy\n        <ArrowUp\n          aria-hidden=\"true\"\n          size={16}\n          strokeWidth={2.5}\n          className=\"motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5\"\n        />\n      </span>\n    </RippleButtonShader>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

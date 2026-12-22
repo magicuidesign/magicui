@@ -1985,6 +1985,124 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "ripple-button-shader-prism",
+    type: "registry:example",
+    title: "Prism Ripple Button Shader",
+    description:
+      "Press black glass to send out a ring of light that splits into color at its edge.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-prism.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-mercury",
+    type: "registry:example",
+    title: "Mercury Ripple Button Shader",
+    description: "Press liquid metal to roll waves through its reflections.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    files: [
+      {
+        path: "example/ripple-button-shader-mercury.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-ember",
+    type: "registry:example",
+    title: "Ember Ripple Button Shader",
+    description: "Press to send a heat front across glowing embers.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-ember.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-contour",
+    type: "registry:example",
+    title: "Contour Ripple Button Shader",
+    description:
+      "Press to bend the engraved lines as a wave passes under them.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    files: [
+      {
+        path: "example/ripple-button-shader-contour.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-liquid",
+    type: "registry:example",
+    title: "Liquid Ripple Button Shader",
+    description: "Press blue glass to spread damped waves across its surface.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-liquid.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-matrix",
+    type: "registry:example",
+    title: "Matrix Ripple Button Shader",
+    description:
+      "Press to light and swell a grid of LEDs in an expanding ring.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-matrix.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-arcade",
+    type: "registry:example",
+    title: "Arcade Ripple Button",
+    description:
+      "Collect a coin with each press. A diamond ripple spreads behind the score.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/ripple-button-arcade.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "file-tree-demo",
     type: "registry:example",
     title: "File Tree Demo",

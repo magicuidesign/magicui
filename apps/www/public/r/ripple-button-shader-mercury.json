@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button-shader-mercury",
+  "title": "Mercury Ripple Button Shader",
+  "description": "Press liquid metal to roll waves through its reflections.",
+  "registryDependencies": [
+    "@magicui/ripple-button-shader",
+    "@magicui/ripple-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/ripple-button-shader-mercury.tsx",
+      "content": "\"use client\"\n\nimport { RippleButtonShader } from \"@/registry/magicui/ripple-button-shader\"\n\nconst SURFACE = `\nfloat studio(float up) {\n  float tone = mix(.1, .82, smoothstep(-.75, -.1, up));\n  tone = mix(tone, .98, smoothstep(-.05, .2, up));\n  tone = mix(tone, .5, smoothstep(.35, .62, up));\n  tone = mix(tone, 1.06, smoothstep(.7, .8, up));\n  return mix(tone, .72, smoothstep(.9, 1., up));\n}\n\nvec3 surface(vec2 p) {\n  // A slow swell keeps the metal liquid at rest.\n  float a = cos(p.x * .045 + p.y * .07), b = cos(p.x * .03 - p.y * .11 + .6);\n  vec3 n = normal(p, 13., 2.4);\n  n = normalize(n - vec3(.036 * a + .024 * b, .056 * a - .088 * b, 0));\n\n  // Each color bends a little differently in the reflected studio light.\n  float up = -2. * n.z * n.y - .5 * n.x;\n  vec3 c = vec3(studio(up), studio(up + .02), studio(up + .045));\n  c *= mix(vec3(1.02, 1., .97), vec3(.93, .98, 1.06), smoothstep(-.5, .5, up));\n  return mix(c, max(c, .7), label(p));\n}\n`\n\nexport default function RippleButtonShaderMercury() {\n  return (\n    <RippleButtonShader\n      type=\"button\"\n      shader={SURFACE}\n      className=\"h-[54px] w-[180px] max-w-full rounded-full border-0 bg-linear-to-b from-white to-[#aab0bb] p-0 text-[15px] font-semibold tracking-tight text-[#0c0f16] shadow-[0_0_0_1px_#2b303b59,0_2px_3px_#0f172a40,0_14px_22px_-10px_#0f172a73] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]\"\n    >\n      Get started\n    </RippleButtonShader>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

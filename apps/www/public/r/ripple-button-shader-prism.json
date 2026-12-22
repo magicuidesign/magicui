@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button-shader-prism",
+  "title": "Prism Ripple Button Shader",
+  "description": "Press black glass to send out a ring of light that splits into color at its edge.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@magicui/ripple-button-shader",
+    "@magicui/ripple-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/ripple-button-shader-prism.tsx",
+      "content": "\"use client\"\n\nimport { ArrowUpRight } from \"lucide-react\"\n\nimport { RippleButtonShader } from \"@/registry/magicui/ripple-button-shader\"\n\nconst SURFACE = `\nvec3 spectrum(float x) {\n  return exp(-pow((x - vec3(.76, .5, .24)) * 3.6, vec3(2)));\n}\n\nvec3 surface(vec2 p) {\n  float y = p.y / size.y;\n  float rim = edge(p);\n  float lens = ring(p, 8., -8.) - ring(p, 8., 8.);\n\n  // Black glass that splits light along its lower edge.\n  float bent = y + lens * .2;\n  vec3 c = mix(vec3(.17, .17, .2), vec3(.035, .035, .05), smoothstep(0., .5, bent));\n  c *= bent < .46 ? 1. : .55;\n  vec3 light = .28 + spectrum(clamp(p.x / size.x + lens * .06, 0., 1.));\n  c += light * exp(-rim * .8) * smoothstep(.45, 1., y) * 1.3;\n  c += light * exp(-rim / 7.) * smoothstep(.4, 1., y) * .5;\n  c += exp(-abs(rim - .8) * 1.6) * (1. - smoothstep(0., .55, y)) * .6;\n\n  // Red leads the wave and blue trails it, around a white crest.\n  vec3 light_wave = vec3(ring(p, 6., 5.), ring(p, 6.), ring(p, 6., -5.));\n  light_wave += .8 * ring(p, 2.) + vec3(.22, .16, .52) * wake(p, 28.);\n  return c + light_wave * mix(1., .6, label(p));\n}\n`\n\nexport default function RippleButtonShaderPrism() {\n  return (\n    <RippleButtonShader\n      type=\"button\"\n      shader={SURFACE}\n      className=\"group h-[52px] w-[172px] max-w-full rounded-full border-0 bg-[#0b0b0f] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[0_1px_1px_#0005,0_14px_26px_-12px_#7a4dff99,-26px_12px_24px_-18px_#19d3ff80,26px_12px_24px_-18px_#ff4d8d80] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_1px_3px_#000a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]\"\n    >\n      <span className=\"flex items-center gap-2\">\n        Send\n        <ArrowUpRight\n          aria-hidden=\"true\"\n          size={17}\n          strokeWidth={2.4}\n          className=\"motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5\"\n        />\n      </span>\n    </RippleButtonShader>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
