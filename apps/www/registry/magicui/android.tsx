@@ -75,9 +75,10 @@ function ScreenVideo({
       aria-label={label}
       className="block object-cover"
       style={{
-        width: "min(100cqw * 360 / 392, 100cqh * 360 / 824)",
-        aspectRatio: "360 / 800",
-        borderRadius: "calc(100% / 9) / 5%",
+        // Tuck 2 units under the bezel so rounding cannot open a gap.
+        width: "min(100cqw * 364 / 392, 100cqh * 364 / 824)",
+        aspectRatio: "364 / 804",
+        borderRadius: "calc(100% * 42 / 364) / calc(100% * 42 / 804)",
       }}
       src={src}
       poster={poster}
