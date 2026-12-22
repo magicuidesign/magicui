@@ -2218,6 +2218,78 @@
       "type": "registry:example"
     },
     {
+      "name": "globe-orders",
+      "title": "Orders Globe",
+      "description": "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-orders.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "globe-payments",
+      "title": "Payments Globe",
+      "description": "A payments hero where money travels between two countries and lands in the local currency.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-payments.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "globe-customers",
+      "title": "Customers Globe",
+      "description": "A testimonial section where the globe turns to the customer you pick and shows their quote.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-customers.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "globe-destinations",
+      "title": "Destinations Globe",
+      "description": "A travel picker where the planet flies to a city and shows the light at your landing time.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-destinations.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "glyph-matrix-demo",
       "title": "Glyph Matrix Demo",
       "description": "Example showing an animated grid of subtly shifting glyphs.",

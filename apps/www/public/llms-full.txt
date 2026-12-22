@@ -11355,6 +11355,7 @@ export function Globe({
       onRender: (state) => {
         if (!pointerInteracting.current) phiRef.current += 0.005
         state.phi = phiRef.current + rs.get()
+        config.onRender(state)
         state.width = widthRef.current * 2
         state.height = widthRef.current * 2
       },
@@ -13064,6 +13065,1727 @@ export default function GlobeStorm() {
             Landfall in 36 hours
           </span>
         </button>
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-orders =====
+Title: Orders Globe
+
+--- file: components/globe-orders.tsx ---
+"use client"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Globe } from "@/components/ui/globe"
+
+type Place = [number, number]
+type Color = [number, number, number]
+
+const CITIES: [string, ...Place][] = [
+  ["New York", 40.7, -74],
+  ["Los Angeles", 34, -118.2],
+  ["Chicago", 41.9, -87.6],
+  ["Toronto", 43.7, -79.4],
+  ["Mexico City", 19.4, -99.1],
+  ["Miami", 25.8, -80.2],
+  ["Bogotá", 4.7, -74.1],
+  ["Lima", -12, -77],
+  ["São Paulo", -23.6, -46.6],
+  ["Buenos Aires", -34.6, -58.4],
+  ["London", 51.5, -0.1],
+  ["Paris", 48.9, 2.3],
+  ["Madrid", 40.4, -3.7],
+  ["Berlin", 52.5, 13.4],
+  ["Stockholm", 59.3, 18.1],
+  ["Istanbul", 41, 29],
+  ["Cairo", 30, 31.2],
+  ["Lagos", 6.5, 3.4],
+  ["Nairobi", -1.3, 36.8],
+  ["Cape Town", -33.9, 18.4],
+  ["Dubai", 25.2, 55.3],
+  ["Mumbai", 19.1, 72.9],
+  ["Delhi", 28.6, 77.2],
+  ["Bangkok", 13.8, 100.5],
+  ["Singapore", 1.35, 103.8],
+  ["Jakarta", -6.2, 106.8],
+  ["Hong Kong", 22.3, 114.2],
+  ["Shanghai", 31.2, 121.5],
+  ["Seoul", 37.6, 127],
+  ["Tokyo", 35.7, 139.7],
+  ["Manila", 14.6, 121],
+  ["Sydney", -33.9, 151.2],
+]
+const PRODUCTS: [string, number][] = [
+  ["Field jacket", 184],
+  ["Canvas tote", 42],
+  ["Wool beanie", 36],
+  ["Trail runner", 148],
+  ["Linen shirt", 88],
+  ["Desk lamp", 126],
+]
+
+const RAD = Math.PI / 180
+const SLOTS = 18
+const SPIN = 0.09
+
+// The globe is drawn as data: red is land, green is cities. The shader lights it.
+const DATA = {
+  width: 0,
+  height: 0,
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 110000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as Color,
+  markerColor: [0, 1, 0] as Color,
+  glowColor: [0, 0, 0] as Color,
+  markers: CITIES.map(([, lat, lng]) => ({
+    location: [lat, lng] as Place,
+    size: 0.05,
+  })),
+  scale: 1.25,
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float sale[72], view[2], on[1], dark[1], ratio[1], ball[3];
+out vec4 color;
+
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  vec2 o = vec2(0, 1);
+  return mix(
+    mix(mix(hash(i), hash(i + o.yxx), f.x), mix(hash(i + o.xyx), hash(i + o.yyx), f.x), f.y),
+    mix(mix(hash(i + o.xxy), hash(i + o.yxy), f.x), mix(hash(i + o.xyy), hash(i + 1.), f.x), f.y), f.z);
+}
+float fbm(vec3 p) {
+  float sum = 0., gain = .5;
+  for (int i = 0; i < 5; i++) { sum += gain * noise(p); p = p.yzx * 2.03 + 1.7; gain *= .5; }
+  return sum;
+}
+// From the screen to the globe's own axes, so that light and weather turn with it.
+vec3 world(vec3 l) {
+  float c = cos(view[1]), d = cos(view[0]), e = sin(view[1]), f = sin(view[0]);
+  return l * mat3(d, f * e, -f * c, 0, c, e, f, -d * e, d * c);
+}
+float coast(vec2 p, vec3 m) {
+  // The map has a gap one pixel wide at longitude 0. Read next to it.
+  if (m.x > 0. && abs(m.z) < .02) p.x -= .04;
+  float sum = 0.;
+  for (int i = 0; i < 6; i++) sum += textureLod(globe, p * .5 + .5 + .0035 * vec2(cos(float(i) * 1.047), sin(float(i) * 1.047)), 2.).r;
+  return smoothstep(.22, .5, sum / 6.);
+}
+
+void main() {
+  vec2 px = gl_FragCoord.xy / ratio[0];
+  float night = dark[0], up = on[0], R = ball[2];
+  vec2 p = (px - vec2(ball[0], ball[1])) / R;
+  float r = length(p), high = (r - 1.) * R;
+
+  float side = smoothstep(-.9, 1., dot(p / max(r, .001), vec2(-.55, .83)));
+  float thin = exp(-max(high, 0.) / 9.) * side, haze = exp(-max(high, 0.) / 60.) * side;
+  vec3 page = mix(vec3(.965, .972, .985), vec3(.012, .014, .022), night);
+  vec3 air = mix(vec3(.30, .50, 1.), vec3(1., .56, .24), up * .75);
+  vec3 c = mix(page, mix(mix(vec3(.62, .75, 1.), vec3(1., .80, .60), up * .8), air, night), thin * mix(.75, .7, night) + haze * mix(.38, .17, night));
+
+  if (r < 1.01) {
+    vec3 n = vec3(p / max(r, 1.), sqrt(max(1. - r * r, 0.))), m = world(n);
+    float land = coast(p, m), rim = pow(1. - n.z, 3.);
+    vec3 sea = mix(vec3(.030, .050, .115), vec3(.008, .013, .030), night);
+    vec3 soil = mix(vec3(.085, .12, .22), vec3(.032, .044, .080), night);
+    vec3 ground = mix(sea, soil, land * (.65 + .7 * fbm(m * 8.)));
+
+    // Streets: dense near the marked cities, sparse in the country.
+    float city = textureLod(globe, p * .5 + .5, 2.5).g;
+    float glow = textureLod(globe, p * .5 + .5, 5.).g;
+    float grain = pow(noise(m * 95.), 3.) * noise(m * 41. + 5.) * 4.;
+    float town = land * smoothstep(.50, .78, fbm(m * 6.5 + 20.));
+    vec3 lamp = mix(vec3(1., .74, .42), vec3(1., .84, .58), up);
+    ground += lamp * grain * (town * .85 + glow * 5. * max(land, .25)) * mix(1., 1.5, up);
+    ground += lamp * city * city * .75 + vec3(1., .5, .18) * glow * mix(.18, .5, up);
+    ground += air * rim * side * mix(1., .85, night);
+    c = mix(ground, c, smoothstep(-.7, .7, high));
+  }
+
+  // Each sale is a flash, a ring on the ground and a column of light.
+  vec3 light = vec3(0);
+  for (int i = 0; i < 18; i++) {
+    vec4 s = vec4(sale[i * 4], sale[i * 4 + 1], sale[i * 4 + 2], sale[i * 4 + 3]);
+    if (s.w > 2.4 || s.z < -.05) continue;
+    float fade = exp(-s.w * 1.9) * smoothstep(0., .07, s.w) * smoothstep(-.05, .2, s.z);
+    vec2 q = p - s.xy;
+    if (r < 1.) {
+      float a = distance(vec3(p, sqrt(1. - r * r)), s.xyz), ring = a - .30 * (1. - exp(-s.w * 2.2));
+      light += vec3(1., .60, .26) * (exp(-ring * ring / .00006) * .75 + exp(-a / .055) * .8) * fade;
+    }
+    float tall = .30 * (1. - exp(-s.w * 7.)) * (.35 + length(s.xy));
+    vec2 way = s.xy / max(length(s.xy), .001);
+    float along = clamp(dot(q, way), 0., tall), off = length(q - way * along);
+    float col = along / max(tall, .001);
+    light += mix(vec3(1., .93, .78), vec3(1., .52, .20), col) * (exp(-off * off / .000018) + .22 * exp(-off / .014)) * (1. - col * .92) * fade * 1.5;
+  }
+  vec3 bright = 1. - exp(-light * 1.4);
+  float amount = max(bright.r, max(bright.g, bright.b));
+  float over = smoothstep(-1., 1., high) * (1. - night);
+  c = mix(c + bright, mix(c, vec3(1., .55, .20), amount), over);
+  color = vec4(c + (hash(vec3(gl_FragCoord.xy, 1.)) - .5) / 128., 1);
+}`
+
+/** A place on the globe, in the globe's own axes. */
+function locate([lat, lng]: Place) {
+  const [up, turn] = [lat * RAD, lng * RAD - Math.PI]
+  return [
+    -Math.cos(up) * Math.cos(turn),
+    Math.sin(up),
+    Math.cos(up) * Math.sin(turn),
+  ]
+}
+
+/** Where that point is on the disc. x and y go from -1 to 1, and z points at you. */
+function project([x, y, z]: number[], phi: number, theta: number) {
+  const [c, d] = [Math.cos(theta), Math.cos(phi)]
+  const [e, f] = [Math.sin(theta), Math.sin(phi)]
+  return [
+    d * x + f * z,
+    f * e * x + c * y - d * e * z,
+    -f * c * x + e * y + d * c * z,
+  ]
+}
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE)
+  }
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 1.75)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = { ...frame(delta), ratio: [ratio] }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+type Sale = { id: number; city: string; product: string; price: number }
+
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+})
+
+export default function GlobeOrders() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const view = useRef({ phi: 3.25, theta: 0.42, busy: false })
+  const flashes = useRef<{ at: number[]; age: number }[]>([])
+  const still = useReducedMotion() ?? false
+  const [busy, setBusy] = useState(false)
+  const [total, setTotal] = useState(48_214)
+  const [sales, setSales] = useState<Sale[]>([
+    { id: 2, city: "Lisbon", product: "Linen shirt", price: 88 },
+    { id: 1, city: "Osaka", product: "Desk lamp", price: 126 },
+    { id: 0, city: "Denver", product: "Trail runner", price: 148 },
+  ])
+
+  const config = useMemo(
+    () => ({
+      ...DATA,
+      onRender: (state: Record<string, number>) => {
+        state.phi = view.current.phi
+        state.theta = view.current.theta
+      },
+    }),
+    []
+  )
+
+  useEffect(() => {
+    const surface = canvas.current
+    const frame = stage.current
+    const globe = frame?.querySelector("canvas")
+    if (!surface || !frame || !globe) return
+    let on = 0
+    return paint(surface, globe, (delta) => {
+      const { current } = view
+      on += (Number(current.busy) - on) * (still ? 1 : 1 - Math.exp(-delta * 3))
+      if (!still) current.phi += delta * SPIN
+      const sale = flashes.current.flatMap((flash) => {
+        flash.age += delta
+        return [...project(flash.at, current.phi, current.theta), flash.age]
+      })
+      while (sale.length < SLOTS * 4) sale.push(0, 0, -1, 9)
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      const { offsetLeft: x, offsetTop: y, offsetWidth: box } = frame
+      return {
+        sale,
+        view: [current.phi, current.theta],
+        on: [on],
+        dark: [Number(dark)],
+        ball: [x + box / 2, surface.clientHeight - y - box / 2, box / 2],
+      }
+    })
+  }, [still])
+
+  useEffect(() => {
+    view.current.busy = busy
+    let id = Date.now()
+    const timer = setInterval(
+      () => {
+        // Sell in a city that faces you, so every flash is seen.
+        const { phi, theta } = view.current
+        const facing = CITIES.filter(
+          ([, lat, lng]) => project(locate([lat, lng]), phi, theta)[2] > 0.25
+        )
+        const [city, lat, lng] =
+          facing[Math.floor(Math.random() * facing.length)] ?? CITIES[0]
+        const [product, price] =
+          PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)]
+        flashes.current = [
+          { at: locate([lat, lng]), age: 0 },
+          ...flashes.current,
+        ].slice(0, SLOTS)
+        id += 1
+        setTotal((sum) => sum + price * (busy ? 7 : 1))
+        // In a rush, list one sale in four, so people can still read it.
+        if (busy && id % 4) return
+        setSales((list) => [{ id, city, product, price }, ...list].slice(0, 3))
+      },
+      busy ? 190 : 1300
+    )
+    return () => clearInterval(timer)
+  }, [busy])
+
+  return (
+    <section className="@container relative isolate h-[436px] w-full max-w-4xl overflow-clip rounded-2xl bg-[#f6f8fb] shadow-[inset_0_0_0_1px_#0000000f] dark:bg-[#030406]">
+      <div
+        ref={stage}
+        className="absolute top-[236px] left-[calc(50%-190px)] size-[420px] @xl:top-[-40px] @xl:right-[-190px] @xl:left-auto @xl:size-[530px]"
+      >
+        <Globe config={config} className="max-w-none opacity-0" />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+      />
+
+      <div className="relative px-6 pt-8 text-neutral-950 @xl:px-10 @xl:pt-10 dark:text-white">
+        <h2 className="text-[15px] text-neutral-600 dark:text-white/65">
+          Sold in the last hour
+        </h2>
+        <p className="mt-1 text-[40px] leading-none font-semibold tracking-[-0.045em] tabular-nums @xl:text-[52px]">
+          {money.format(total)}
+        </p>
+        <button
+          type="button"
+          onClick={() => setBusy(!busy)}
+          className="mt-5 grid h-10 place-items-center rounded-full bg-neutral-950 px-5 text-sm font-medium text-white transition-[scale,background-color] duration-200 *:col-start-1 *:row-start-1 *:transition-[opacity,filter,translate] *:duration-500 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-500 motion-safe:active:scale-[.97] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+        >
+          <span
+            aria-hidden={busy}
+            className={cn(
+              busy && "opacity-0 blur-[3px] motion-safe:-translate-y-2"
+            )}
+          >
+            Start the sale
+          </span>
+          <span
+            aria-hidden={!busy}
+            className={cn(
+              !busy && "opacity-0 blur-[3px] motion-safe:translate-y-2"
+            )}
+          >
+            End the sale
+          </span>
+        </button>
+        <ul className="mt-9 hidden w-[232px] mask-b-from-40% @xl:block">
+          <AnimatePresence initial={false} mode="popLayout">
+            {sales.map(({ id, city, product, price }) => (
+              <motion.li
+                key={id}
+                layout={!still}
+                initial={{ opacity: 0, y: still ? 0 : -14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                transition={{ type: "spring", duration: 0.45, bounce: 0 }}
+                className="flex items-baseline justify-between py-2 text-sm"
+              >
+                <span>
+                  {product}
+                  <span className="block text-[13px] text-neutral-500 dark:text-white/50">
+                    {city}
+                  </span>
+                </span>
+                <span className="tabular-nums">{money.format(price)}</span>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-payments =====
+Title: Payments Globe
+
+--- file: components/globe-payments.tsx ---
+"use client"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Globe } from "@/components/ui/globe"
+
+type Place = [number, number]
+type Color = [number, number, number]
+type End = { city: string; amount: string; code: string; at: Place }
+
+const ROUTES: {
+  from: End
+  to: End
+  middle: Place
+  lean: Place
+  time: string
+}[] = [
+  {
+    from: { city: "London", amount: "£2,400", code: "GBP", at: [51.5, -0.1] },
+    to: { city: "Dubai", amount: "AED 11,800", code: "AED", at: [25.2, 55.3] },
+    middle: [36, 24],
+    lean: [0, 0.34],
+    time: "3 seconds",
+  },
+  {
+    from: { city: "New York", amount: "$850", code: "USD", at: [40.7, -74] },
+    to: {
+      city: "São Paulo",
+      amount: "R$ 4,600",
+      code: "BRL",
+      at: [-23.6, -46.6],
+    },
+    middle: [8, -58],
+    lean: [-0.42, 0.04],
+    time: "6 seconds",
+  },
+  {
+    from: {
+      city: "Singapore",
+      amount: "S$1,200",
+      code: "SGD",
+      at: [1.35, 103.8],
+    },
+    to: { city: "Tokyo", amount: "¥138,000", code: "JPY", at: [35.7, 139.7] },
+    middle: [18, 121],
+    lean: [-0.16, 0.34],
+    time: "4 seconds",
+  },
+]
+
+const RAD = Math.PI / 180
+const STEPS = 48
+
+// The globe is drawn as data: red is land. The shader lights it.
+const DATA = {
+  width: 0,
+  height: 0,
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 24000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as Color,
+  markerColor: [0, 1, 0] as Color,
+  glowColor: [0, 0, 0] as Color,
+  markers: [],
+  scale: 1.25,
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float ends[6], paid[1], dark[1], ratio[1], ball[3];
+out vec4 color;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// The colors of the money: cobalt, violet, pink, amber.
+vec3 tone(float t) {
+  vec3 c = mix(vec3(.10, .36, 1.), vec3(.46, .25, 1.), smoothstep(0., .38, t));
+  c = mix(c, vec3(1., .28, .56), smoothstep(.32, .68, t));
+  return mix(c, vec3(1., .66, .22), smoothstep(.66, 1., t));
+}
+
+void main() {
+  vec2 px = gl_FragCoord.xy / ratio[0];
+  float night = dark[0], R = ball[2];
+  vec2 p = (px - vec2(ball[0], ball[1])) / R;
+  float r = length(p), high = (r - 1.) * R;
+  vec3 a = vec3(ends[0], ends[1], ends[2]), b = vec3(ends[3], ends[4], ends[5]);
+  // How far a pixel is along the way from sender to receiver.
+  vec2 way = b.xy - a.xy;
+  float t = clamp(dot(p - a.xy, way) / max(dot(way, way), .01), 0., 1.);
+  vec3 tint = tone(t);
+
+  vec3 page = mix(vec3(.985, .985, .992), vec3(.020, .020, .032), night);
+  float halo = exp(-max(high, 0.) / 16.), haze = exp(-max(high, 0.) / 80.);
+  vec3 c = mix(page, tint, halo * mix(.30, .42, night) + haze * .13);
+
+  vec3 n = vec3(p / max(r, 1.), sqrt(max(1. - r * r, 0.)));
+  float lamp = pow(clamp(dot(n, normalize(vec3(-.4, .72, .6))) * .5 + .5, 0., 1.), 1.6), rim = pow(1. - n.z, 2.4);
+  vec3 body = mix(mix(vec3(.80, .82, .93), vec3(1.), lamp), mix(vec3(.016, .014, .040), vec3(.085, .080, .17), lamp), night);
+  body = mix(body, tint, rim * mix(.62, .80, night));
+
+  // Light pools around both ends. The second one arrives with the money.
+  float near = exp(-dot(n - a, n - a) * 5.), far = exp(-dot(n - b, n - b) * 5.) * paid[0];
+  body = mix(mix(body, tone(0.), near * .20), tone(.9), far * .26);
+  float dots = smoothstep(.08, .55, texture(globe, p * .5 + .5).r);
+  vec3 ink = mix(mix(vec3(.62, .64, .78), vec3(.36, .36, .56), night), tint, clamp(.30 + near + far, 0., 1.));
+  body = mix(body, ink * mix(1., 1. + .7 * (near + far), night), dots * mix(.9, .95, night));
+  c = mix(body, c, smoothstep(-.7, .7, high));
+  color = vec4(c + (hash(gl_FragCoord.xy) - .5) / 128., 1);
+}`
+
+/** A place on the globe, in the globe's own axes. */
+function locate([lat, lng]: Place) {
+  const [up, turn] = [lat * RAD, lng * RAD - Math.PI]
+  return [
+    -Math.cos(up) * Math.cos(turn),
+    Math.sin(up),
+    Math.cos(up) * Math.sin(turn),
+  ]
+}
+
+/** Where that point is on the disc. x and y go from -1 to 1, and z points at you. */
+function project([x, y, z]: number[], phi: number, theta: number) {
+  const [c, d] = [Math.cos(theta), Math.cos(phi)]
+  const [e, f] = [Math.sin(theta), Math.sin(phi)]
+  return [
+    d * x + f * z,
+    f * e * x + c * y - d * e * z,
+    -f * c * x + e * y + d * c * z,
+  ]
+}
+
+/** The turn and tilt that bring a place to x, y on the disc. */
+function aim([lat, lng]: Place, x: number, y: number) {
+  const side = Math.asin(x / Math.max(Math.cos(lat * RAD), 0.5))
+  return [1.5 * Math.PI - lng * RAD + side, lat * RAD - Math.asin(y)]
+}
+
+/** Moves a value and its speed one step toward a target, without overshoot. */
+function spring(state: number[], target: number, delta: number, force = 13) {
+  state[1] +=
+    (force * (target - state[0]) - 2 * Math.sqrt(force) * state[1]) * delta
+  state[0] += state[1] * delta
+}
+
+/** The short way round to an angle. */
+function nearest(angle: number, from: number) {
+  const turn = 2 * Math.PI
+  return angle - turn * Math.round((angle - from) / turn)
+}
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE)
+  }
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 1.75)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = { ...frame(delta), ratio: [ratio] }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+export default function GlobePayments() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const art = useRef<SVGSVGElement>(null)
+  const tags = useRef<(HTMLDivElement | null)[]>([])
+  const view = useRef({ phi: [3.6, 0], theta: [0.2, 0], route: 0, sent: 0 })
+  const still = useReducedMotion() ?? false
+  const [route, setRoute] = useState(0)
+  const { from, to, time } = ROUTES[route]
+
+  const config = useMemo(
+    () => ({
+      ...DATA,
+      onRender: (state: Record<string, number>) => {
+        state.phi = view.current.phi[0]
+        state.theta = view.current.theta[0]
+      },
+    }),
+    []
+  )
+
+  useEffect(() => {
+    const surface = canvas.current
+    const frame = stage.current
+    const globe = frame?.querySelector("canvas")
+    const [track, line, coin] = art.current?.querySelectorAll("path") ?? []
+    const fade = art.current?.querySelector("linearGradient")
+    if (!surface || !frame || !globe || !fade || !coin) return
+    return paint(surface, globe, (delta) => {
+      const { current } = view
+      const { from: start, to: end, middle, lean } = ROUTES[current.route]
+      const [phi, theta] = aim(
+        middle,
+        lean[0],
+        lean[1] + (surface.clientWidth < 576 ? 0.14 : 0)
+      )
+      const turn = nearest(phi, current.phi[0])
+      if (still) {
+        current.phi = [turn, 0]
+        current.theta = [theta, 0]
+        current.sent = 9
+      } else {
+        spring(current.phi, turn, delta)
+        spring(current.theta, theta, delta)
+        current.sent += delta
+      }
+      const angles = [current.phi[0], current.theta[0]] as const
+      const [a, b] = [locate(start.at), locate(end.at)]
+      const [near, far] = [project(a, ...angles), project(b, ...angles)]
+
+      const { offsetLeft, offsetTop, offsetWidth: box } = frame
+      const radius = box / 2
+      const [x, y] = [offsetLeft + radius, offsetTop + radius]
+      const screen = (point: number[]) =>
+        [x + point[0] * radius, y - point[1] * radius] as const
+
+      // Walk the great circle from one end to the other, and lift the middle.
+      const gap = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2])
+      const points = Array.from({ length: STEPS + 1 }, (_, step) => {
+        const t = step / STEPS
+        const lift = (1 + 1.25 * gap * t * (1 - t)) / Math.sin(gap)
+        const [k, l] = [Math.sin((1 - t) * gap), Math.sin(t * gap)]
+        const point = a.map((value, axis) => (value * k + b[axis] * l) * lift)
+        return screen(project(point, ...angles))
+          .map((value) => value.toFixed(1))
+          .join(" ")
+      })
+      const go = Math.min(Math.max((current.sent - 0.55) / 1.15, 0), 1)
+      const drawn = go * go * (3 - 2 * go)
+      const beat = still ? 0 : ((current.sent - 1.9) / 2.2) % 1
+      for (const shape of [track, line, coin]) {
+        shape.setAttribute("d", `M${points.join("L")}`)
+      }
+      line.style.strokeDashoffset = `${1 - drawn}`
+      line.style.opacity = drawn > 0 ? "1" : "0"
+      coin.style.strokeDashoffset = `${0.08 - beat * 1.16}`
+      coin.style.opacity = beat > 0 && drawn === 1 ? "1" : "0"
+      const [head, tail] = [screen(near), screen(far)]
+      for (const [name, value] of [
+        ["x1", head[0]],
+        ["y1", head[1]],
+        ["x2", tail[0]],
+        ["y2", tail[1]],
+      ] as const) {
+        fade.setAttribute(name, `${value}`)
+      }
+      for (const [index, spot] of [head, tail].entries()) {
+        const tag = tags.current[index]
+        if (!tag) continue
+        const shown = index === 0 ? current.sent > 0.25 : drawn > 0.96
+        tag.style.translate = `${spot[0]}px ${spot[1]}px`
+        tag.dataset.shown = `${shown}`
+      }
+
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return {
+        ends: [...near, ...far],
+        paid: [Math.min(Math.max((current.sent - 1.6) * 2, 0), 1)],
+        dark: [Number(dark)],
+        ball: [x, surface.clientHeight - y, radius],
+      }
+    })
+  }, [still])
+
+  return (
+    <section className="@container relative isolate h-[436px] w-full max-w-4xl overflow-clip rounded-2xl bg-[#fbfbfd] shadow-[inset_0_0_0_1px_#0000000f] dark:bg-[#050508]">
+      <div
+        ref={stage}
+        className="absolute top-[224px] left-[calc(50%-122px)] size-[244px] @xl:top-[36px] @xl:right-[-28px] @xl:left-auto @xl:size-[364px]"
+      >
+        <Globe config={config} className="max-w-none opacity-0" />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+      />
+      <svg
+        ref={art}
+        aria-hidden="true"
+        fill="none"
+        strokeLinecap="round"
+        className="pointer-events-none absolute inset-0 size-full"
+      >
+        <defs>
+          <linearGradient id="globe-payment" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#1a5cff" />
+            <stop offset=".38" stopColor="#7540ff" />
+            <stop offset=".68" stopColor="#ff478f" />
+            <stop offset="1" stopColor="#ffa838" />
+          </linearGradient>
+        </defs>
+        <path
+          className="stroke-neutral-950/10 dark:stroke-white/12"
+          strokeWidth="1.5"
+        />
+        <path
+          stroke="url(#globe-payment)"
+          strokeWidth="3"
+          pathLength="1"
+          strokeDasharray="1 2"
+        />
+        <path
+          className="stroke-white transition-opacity"
+          strokeWidth="3"
+          pathLength="1"
+          strokeDasharray=".08 2"
+        />
+      </svg>
+
+      {[from, to].map((end, index) => (
+        <div
+          key={index === 0 ? "from" : "to"}
+          ref={(tag) => {
+            tags.current[index] = tag
+          }}
+          className="group pointer-events-none absolute top-0 left-0"
+        >
+          <span
+            className={cn(
+              "absolute -top-[5px] -left-[5px] size-2.5 rounded-full border-2 border-white opacity-0 transition-opacity duration-300 group-data-[shown=true]:opacity-100",
+              index === 0 ? "bg-[#1a5cff]" : "bg-[#ff9d2e]"
+            )}
+          />
+          <span
+            className={cn(
+              "absolute left-0 -translate-x-1/2 rounded-full bg-white px-3 py-1.5 text-[13px] leading-none font-medium whitespace-nowrap text-neutral-950 tabular-nums opacity-0 shadow-[0_0_0_1px_#0000000f,0_6px_16px_-6px_#0000004d] transition-[opacity,scale] duration-300 ease-out group-data-[shown=true]:opacity-100 motion-safe:scale-90 motion-safe:group-data-[shown=true]:scale-100 dark:bg-[#1b1b26] dark:text-white dark:shadow-[0_0_0_1px_#ffffff1f,0_6px_16px_-6px_#000]",
+              end.at[0] === Math.max(from.at[0], to.at[0])
+                ? "bottom-3"
+                : "top-3"
+            )}
+          >
+            {end.amount}
+          </span>
+        </div>
+      ))}
+
+      <div className="pointer-events-none relative px-6 pt-8 text-neutral-950 @xl:px-10 @xl:pt-10 dark:text-white">
+        <h2 className="max-w-[10ch] text-[34px] leading-[1.02] font-semibold tracking-[-0.045em] @xl:max-w-[6ch] @xl:text-[46px]">
+          Pay anyone, anywhere
+        </h2>
+        <p
+          aria-live="polite"
+          className="mt-3 text-[15px] leading-snug text-balance text-neutral-600 @xl:max-w-[21ch] dark:text-white/65"
+        >
+          {from.city} to {to.city} in {time}.
+        </p>
+        <div className="pointer-events-auto mt-4 flex gap-1 @xl:mt-6 @xl:w-fit @xl:flex-col @xl:gap-1.5">
+          {ROUTES.map((option, index) => (
+            <button
+              key={option.from.code}
+              type="button"
+              aria-pressed={index === route}
+              onClick={() => {
+                view.current.route = index
+                view.current.sent = 0
+                setRoute(index)
+              }}
+              className="h-9 flex-1 rounded-full bg-neutral-950/[.06] text-[11px] font-medium tracking-tight whitespace-nowrap transition-[scale,background-color,color] duration-200 hover:bg-neutral-950/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 aria-pressed:bg-neutral-950 aria-pressed:text-white motion-safe:active:scale-[.97] @min-[300px]:text-xs @min-[300px]:tracking-normal @xl:flex-none @xl:px-4 @xl:text-sm dark:bg-white/10 dark:hover:bg-white/15 dark:aria-pressed:bg-white dark:aria-pressed:text-neutral-950"
+            >
+              {option.from.code}
+              <span aria-hidden="true" className="px-0.5 opacity-50 @xl:px-1.5">
+                →
+              </span>
+              <span className="sr-only"> to </span>
+              {option.to.code}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-customers =====
+Title: Customers Globe
+
+--- file: components/globe-customers.tsx ---
+"use client"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Globe } from "@/components/ui/globe"
+
+type Place = [number, number]
+type Color = [number, number, number]
+
+const CUSTOMERS: {
+  name: string
+  role: string
+  quote: string
+  at: Place
+  tint: string
+}[] = [
+  {
+    name: "Inês Duarte",
+    role: "Founder, Lisbon",
+    quote: "We opened in nine countries before we hired a second engineer.",
+    at: [38.7, -9.1],
+    tint: "from-[#ffb36b] to-[#f0506e]",
+  },
+  {
+    name: "Tunde Bello",
+    role: "Head of Product, Lagos",
+    quote: "Our checkout finally feels as fast as the shop next door.",
+    at: [6.5, 3.4],
+    tint: "from-[#5ee0b0] to-[#0b7f86]",
+  },
+  {
+    name: "Lena Vogt",
+    role: "CTO, Berlin",
+    quote: "The migration took one afternoon. We had planned a quarter.",
+    at: [52.5, 13.4],
+    tint: "from-[#8fe3ff] to-[#2a6df4]",
+  },
+  {
+    name: "Deniz Kaya",
+    role: "Head of Growth, Istanbul",
+    quote: "We launched in Turkish and English on the same day.",
+    at: [41, 29],
+    tint: "from-[#ffc58a] to-[#d9482b]",
+  },
+  {
+    name: "Mira Iyer",
+    role: "Design Lead, Bengaluru",
+    quote: "I sent one link on Monday. By Friday the whole team had moved.",
+    at: [13, 77.6],
+    tint: "from-[#c6a4ff] to-[#5a3df0]",
+  },
+  {
+    name: "Ren Sato",
+    role: "Studio Owner, Osaka",
+    quote: "It is the only tool we pay for that nobody complains about.",
+    at: [34.7, 135.5],
+    tint: "from-[#ffd36e] to-[#ef7d1a]",
+  },
+  {
+    name: "Ana Torres",
+    role: "Operations, Bogotá",
+    quote: "Month end took us four days. Now it takes one coffee.",
+    at: [4.7, -74.1],
+    tint: "from-[#7cc7ff] to-[#1d5fe0]",
+  },
+  {
+    name: "Jo Miller",
+    role: "Engineer, Denver",
+    quote: "I deleted three services and a pager. Best week of the year.",
+    at: [39.7, -105],
+    tint: "from-[#ff9fc0] to-[#c0338f]",
+  },
+]
+
+const RAD = Math.PI / 180
+
+// The globe is drawn as data: red is land. The shader lights it.
+const DATA = {
+  width: 0,
+  height: 0,
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 30000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as Color,
+  markerColor: [0, 1, 0] as Color,
+  glowColor: [0, 0, 0] as Color,
+  markers: [],
+  scale: 1.25,
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float dark[1], ratio[1], ball[3];
+out vec4 color;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+void main() {
+  vec2 px = gl_FragCoord.xy / ratio[0];
+  float night = dark[0], R = ball[2];
+  vec2 p = (px - vec2(ball[0], ball[1])) / R;
+  float r = length(p), high = (r - 1.) * R;
+  float lean = p.x / max(r, .001);
+
+  // Dawn comes up behind the top of the limb.
+  float lit = exp(-pow((lean + .05) / .62, 2.));
+  float thin = exp(-max(high, 0.) / 7.), haze = exp(-max(high, 0.) / 46.);
+  vec3 ember = vec3(1., .60, .32), blue = vec3(.20, .50, 1.);
+  vec3 band = mix(vec3(1., .82, .64), blue, smoothstep(0., 20., high));
+  vec2 cell = floor(px / 10.), spot = .2 + .6 * vec2(hash(cell + 3.), hash(cell + 5.));
+  float mag = pow(hash(cell + 7.), 6.);
+  float star = step(.9, hash(cell)) * (.2 + mag) * smoothstep(.5 + .6 * mag, 0., length(fract(px / 10.) - spot) * 10.);
+  vec3 darkSky = vec3(.010, .012, .020) + star * .7 * (1. - haze) + band * thin * (.12 + 1.05 * lit) + mix(band, blue, .6) * haze * (.05 + .42 * lit);
+  vec3 lightSky = mix(vec3(.988, .992, 1.), mix(vec3(.60, .77, 1.), vec3(1., .80, .62), lit * thin), clamp(haze * (.30 + .45 * lit) + thin * lit * .5, 0., 1.));
+  vec3 sky = mix(lightSky, darkSky, night);
+
+  vec3 n = vec3(p / max(r, 1.), sqrt(max(1. - r * r, 0.)));
+  float rim = pow(1. - n.z, 3.), day = smoothstep(.25, 1., n.y) * mix(.55, 1., lit);
+  float land = smoothstep(.10, .55, texture(globe, p * .5 + .5).r);
+  vec3 sea = mix(mix(vec3(.08, .24, .62), vec3(.16, .46, .96), day), mix(vec3(.008, .018, .050), vec3(.022, .115, .34), day), night);
+  vec3 soil = mix(mix(vec3(.55, .70, .98), vec3(.95, .98, 1.), day), mix(vec3(.10, .17, .32), vec3(.62, .80, 1.), day), night);
+  vec3 ground = mix(sea, soil, land * .88);
+  ground += mix(ember, vec3(.55, .76, 1.), .45) * rim * (.12 + .9 * lit);
+  vec3 c = mix(ground, sky, smoothstep(-.7, .7, high));
+  color = vec4(c + (hash(gl_FragCoord.xy) - .5) / 128., 1);
+}`
+
+/** A place on the globe, in the globe's own axes. */
+function locate([lat, lng]: Place) {
+  const [up, turn] = [lat * RAD, lng * RAD - Math.PI]
+  return [
+    -Math.cos(up) * Math.cos(turn),
+    Math.sin(up),
+    Math.cos(up) * Math.sin(turn),
+  ]
+}
+
+/** Where that point is on the disc. x and y go from -1 to 1, and z points at you. */
+function project([x, y, z]: number[], phi: number, theta: number) {
+  const [c, d] = [Math.cos(theta), Math.cos(phi)]
+  const [e, f] = [Math.sin(theta), Math.sin(phi)]
+  return [
+    d * x + f * z,
+    f * e * x + c * y - d * e * z,
+    -f * c * x + e * y + d * c * z,
+  ]
+}
+
+/** The turn and tilt that bring a place to x, y on the disc. */
+function aim([lat, lng]: Place, x: number, y: number) {
+  const side = Math.asin(x / Math.max(Math.cos(lat * RAD), 0.5))
+  return [1.5 * Math.PI - lng * RAD + side, lat * RAD - Math.asin(y)]
+}
+
+/** Moves a value and its speed one step toward a target, without overshoot. */
+function spring(state: number[], target: number, delta: number, force = 13) {
+  state[1] +=
+    (force * (target - state[0]) - 2 * Math.sqrt(force) * state[1]) * delta
+  state[0] += state[1] * delta
+}
+
+/** The short way round to an angle. */
+function nearest(angle: number, from: number) {
+  const turn = 2 * Math.PI
+  return angle - turn * Math.round((angle - from) / turn)
+}
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE)
+  }
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 1.75)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = { ...frame(delta), ratio: [ratio] }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+export default function GlobeCustomers() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const pins = useRef<(HTMLButtonElement | null)[]>([])
+  const view = useRef({ phi: [4.4, 0], theta: [0, 0], picked: 0 })
+  const still = useReducedMotion() ?? false
+  const [picked, setPicked] = useState(0)
+  const customer = CUSTOMERS[picked]
+
+  const config = useMemo(
+    () => ({
+      ...DATA,
+      onRender: (state: Record<string, number>) => {
+        state.phi = view.current.phi[0]
+        state.theta = view.current.theta[0]
+      },
+    }),
+    []
+  )
+
+  useEffect(() => {
+    const surface = canvas.current
+    const frame = stage.current
+    const globe = frame?.querySelector("canvas")
+    if (!surface || !frame || !globe) return
+    return paint(surface, globe, (delta) => {
+      const { current } = view
+      const [phi, theta] = aim(CUSTOMERS[current.picked].at, 0, 0.78)
+      const turn = nearest(phi, current.phi[0])
+      if (still) {
+        current.phi = [turn, 0]
+        current.theta = [theta, 0]
+      } else {
+        spring(current.phi, turn, delta, 11)
+        spring(current.theta, theta, delta, 11)
+      }
+
+      const { offsetLeft, offsetTop, offsetWidth: box } = frame
+      const radius = box / 2
+      const [x, y] = [offsetLeft + radius, offsetTop + radius]
+      for (const [index, pin] of pins.current.entries()) {
+        if (!pin) continue
+        const at = locate(CUSTOMERS[index].at)
+        const [left, up, near] = project(at, current.phi[0], current.theta[0])
+        const size = Math.min(Math.max(near * 2.4 + 0.25, 0), 1)
+        pin.style.translate = `${x + left * radius}px ${y - up * radius}px`
+        pin.style.opacity = `${size}`
+        pin.style.pointerEvents = size > 0.4 ? "auto" : "none"
+        pin.style.setProperty("--near", `${0.5 + size * 0.5}`)
+      }
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return {
+        dark: [Number(dark)],
+        ball: [x, surface.clientHeight - y, radius],
+      }
+    })
+  }, [still])
+
+  const pick = (index: number) => {
+    view.current.picked = index
+    setPicked(index)
+  }
+
+  return (
+    <section className="@container relative isolate h-[436px] w-full max-w-4xl overflow-clip rounded-2xl bg-[#fafcff] shadow-[inset_0_0_0_1px_#0000000f] dark:bg-[#030406]">
+      <div
+        ref={stage}
+        className="absolute top-[238px] left-[calc(50%-300px)] size-[600px] @xl:top-[214px] @xl:left-[calc(50%-420px)] @xl:size-[840px]"
+      >
+        <Globe
+          config={config}
+          className="inset-0 m-auto size-1/2 max-w-none scale-200 opacity-0"
+        />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+      />
+
+      <div
+        aria-live="polite"
+        className="relative grid justify-items-center px-6 pt-8 text-center text-neutral-950 @xl:pt-9 dark:text-white"
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.figure
+            key={picked}
+            initial={{ opacity: 0, filter: "blur(4px)", y: still ? 0 : 10 }}
+            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            exit={{ opacity: 0, filter: "blur(4px)", y: still ? 0 : -10 }}
+            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <blockquote className="max-w-[23ch] text-[25px] leading-[1.12] font-semibold tracking-[-0.035em] text-balance @xl:text-[33px]">
+              {customer.quote}
+            </blockquote>
+            <figcaption className="mt-3 text-[15px] leading-snug text-neutral-600 dark:text-white/65">
+              <span className="font-medium text-neutral-950 dark:text-white">
+                {customer.name}
+              </span>
+              <br />
+              {customer.role}
+            </figcaption>
+          </motion.figure>
+        </AnimatePresence>
+      </div>
+
+      {CUSTOMERS.map(({ name, tint }, index) => (
+        <button
+          key={name}
+          ref={(pin) => {
+            pins.current[index] = pin
+          }}
+          type="button"
+          aria-label={`Read what ${name} says`}
+          aria-pressed={index === picked}
+          onClick={() => pick(index)}
+          className="group absolute -top-6 -left-6 grid size-12 place-items-center rounded-full opacity-0 focus-visible:outline-none"
+        >
+          <span
+            className={cn(
+              "grid size-9 scale-(--near) place-items-center rounded-full bg-linear-to-br text-[13px] font-semibold text-white shadow-[0_0_0_2px_#fff,0_8px_20px_-6px_#001a4d99] transition-[width,height,font-size] duration-500 ease-[cubic-bezier(.23,1,.32,1)] group-hover:size-10 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-blue-500 group-aria-pressed:size-14 group-aria-pressed:text-lg",
+              tint
+            )}
+          >
+            {name
+              .split(" ")
+              .map((word) => word[0])
+              .join("")}
+          </span>
+        </button>
+      ))}
+
+      <div className="absolute inset-x-4 bottom-4 flex justify-between @xl:inset-x-6 @xl:bottom-6">
+        {[
+          { label: "Previous customer", step: -1, path: "m10 3-5 5 5 5" },
+          { label: "Next customer", step: 1, path: "m6 3 5 5-5 5" },
+        ].map(({ label, step, path }) => (
+          <button
+            key={label}
+            type="button"
+            aria-label={label}
+            onClick={() =>
+              pick((picked + step + CUSTOMERS.length) % CUSTOMERS.length)
+            }
+            className="grid size-10 place-items-center rounded-full bg-white/20 text-white backdrop-blur-md transition-[scale,background-color] duration-200 hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:active:scale-[.97]"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              className="size-4 stroke-current stroke-2"
+            >
+              <path d={path} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: globe-destinations =====
+Title: Destinations Globe
+
+--- file: components/globe-destinations.tsx ---
+"use client"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Globe } from "@/components/ui/globe"
+
+type Place = [number, number]
+type Color = [number, number, number]
+
+// The sun is where it stands when you land.
+const CITIES: {
+  name: string
+  price: string
+  trip: string
+  at: Place
+  sun: Color
+}[] = [
+  {
+    name: "Lisbon",
+    price: "$420",
+    trip: "Land at 6:40 PM",
+    at: [38.7, -9.1],
+    sun: [-0.93, 0.18, 0.05],
+  },
+  {
+    name: "Cape Town",
+    price: "$890",
+    trip: "Land at 11:15 AM",
+    at: [-33.9, 18.4],
+    sun: [-0.35, 0.5, 0.8],
+  },
+  {
+    name: "Tokyo",
+    price: "$740",
+    trip: "Land at 9:05 PM",
+    at: [35.7, 139.7],
+    sun: [-0.66, 0.5, -0.56],
+  },
+  {
+    name: "Mexico City",
+    price: "$310",
+    trip: "Land at 8:20 AM",
+    at: [19.4, -99.1],
+    sun: [0.24, 0.46, 0.84],
+  },
+]
+const LIGHTS: Place[] = [
+  [35.7, 139.7],
+  [34.7, 135.5],
+  [33.6, 130.4],
+  [43.1, 141.4],
+  [37.6, 127],
+  [35.2, 129],
+  [39.9, 116.4],
+  [31.2, 121.5],
+  [22.3, 114.2],
+  [25, 121.5],
+  [14.6, 121],
+  [13.8, 100.5],
+  [1.35, 103.8],
+  [28.6, 77.2],
+  [38.7, -9.1],
+  [40.4, -3.7],
+  [41.4, 2.2],
+  [48.9, 2.3],
+  [51.5, -0.1],
+  [52.5, 13.4],
+  [41.9, 12.5],
+  [30, 31.2],
+  [6.5, 3.4],
+  [40.7, -74],
+  [34, -118.2],
+  [19.4, -99.1],
+]
+
+const RAD = Math.PI / 180
+
+// The globe is drawn as data: red is land, green is city lights. The shader lights it.
+const DATA = {
+  width: 0,
+  height: 0,
+  devicePixelRatio: 2,
+  phi: 0,
+  theta: 0,
+  dark: 1,
+  diffuse: 0,
+  mapSamples: 110000,
+  mapBrightness: 1,
+  baseColor: [1, 0, 0] as Color,
+  markerColor: [0, 1, 0] as Color,
+  glowColor: [0, 0, 0] as Color,
+  markers: LIGHTS.map((location) => ({ location, size: 0.045 })),
+  scale: 1.25,
+  context: { preserveDrawingBuffer: true },
+}
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D globe;
+uniform float time[1], sun[3], view[2], dark[1], ratio[1], ball[3];
+out vec4 color;
+
+float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  vec2 o = vec2(0, 1);
+  return mix(
+    mix(mix(hash(i), hash(i + o.yxx), f.x), mix(hash(i + o.xyx), hash(i + o.yyx), f.x), f.y),
+    mix(mix(hash(i + o.xxy), hash(i + o.yxy), f.x), mix(hash(i + o.xyy), hash(i + 1.), f.x), f.y), f.z);
+}
+float fbm(vec3 p) {
+  float sum = 0., gain = .5;
+  for (int i = 0; i < 5; i++) { sum += gain * noise(p); p = p.yzx * 2.03 + 1.7; gain *= .5; }
+  return sum;
+}
+// From the screen to the globe's own axes, so that light and weather turn with it.
+vec3 world(vec3 l) {
+  float c = cos(view[1]), d = cos(view[0]), e = sin(view[1]), f = sin(view[0]);
+  return l * mat3(d, f * e, -f * c, 0, c, e, f, -d * e, d * c);
+}
+float coast(vec2 p, vec3 m) {
+  // The map has a gap one pixel wide at longitude 0. Read next to it.
+  if (m.x > 0. && abs(m.z) < .02) p.x -= .04;
+  float sum = 0.;
+  for (int i = 0; i < 6; i++) sum += textureLod(globe, p * .5 + .5 + .0035 * vec2(cos(float(i) * 1.047), sin(float(i) * 1.047)), 2.).r;
+  return smoothstep(.22, .5, sum / 6.);
+}
+float clouds(vec3 m) {
+  float warp = fbm(m * 2.4 + 3.);
+  return smoothstep(.49, .84, fbm(m * vec3(3.4, 5., 3.4) + warp * 2. + vec3(time[0] * .02, 11., 0)));
+}
+
+void main() {
+  vec2 px = gl_FragCoord.xy / ratio[0];
+  float night = dark[0], R = ball[2];
+  vec2 p = (px - vec2(ball[0], ball[1])) / R;
+  float r = length(p), high = (r - 1.) * R;
+  vec3 s = normalize(vec3(sun[0], sun[1], sun[2]));
+
+  // Low sun is warm, high sun is white.
+  float low = smoothstep(.75, .05, abs(s.z));
+  float facing = dot(p / max(r, .001), s.xy);
+  float thin = exp(-max(high, 0.) / 10.) * smoothstep(-.35, .8, facing), haze = exp(-max(high, 0.) / 60.) * smoothstep(-.6, 1., facing);
+  vec3 page = mix(vec3(.960, .972, .988), vec3(.010, .013, .020), night);
+  vec3 glow = mix(mix(vec3(.45, .68, 1.), vec3(.18, .45, 1.), night), vec3(1., .62, .34), low * thin * .6);
+  vec3 outside = mix(page, mix(vec3(.72, .80, .92), vec3(.05, .09, .18), night), exp(-max(high, 0.) / 12.) * .35 * (1. - thin));
+  outside = mix(outside, glow, clamp(thin * .72 + haze * mix(.30, .17, night), 0., 1.));
+  vec3 c = outside;
+
+  if (r < 1.01) {
+    vec3 n = vec3(p / max(r, 1.), sqrt(max(1. - r * r, 0.))), m = world(n);
+    float land = coast(p, m), ndl = dot(n, s), lit = smoothstep(-.10, .55, ndl);
+    float grain = fbm(m * 8.);
+    float dry = smoothstep(.30, .74, grain + .22 * (1. - smoothstep(.0, .28, abs(abs(m.y) - .38))));
+    vec3 sea = mix(vec3(.010, .080, .24), vec3(.03, .24, .48), smoothstep(.25, .75, grain) * .5 + .12);
+    vec3 soil = mix(mix(vec3(.12, .22, .12), vec3(.50, .42, .28), dry), vec3(.85), smoothstep(.86, .95, abs(m.y)));
+    vec3 ground = mix(sea, soil, land);
+    ground += mix(vec3(1., .94, .82), vec3(1., .62, .34), low) * pow(max(dot(n, normalize(s + vec3(0, 0, 1))), 0.), 30.) * .38 * (1. - land);
+    float cover = clouds(m), toward = clouds(world(normalize(n + s * .022)));
+    ground *= 1. - .5 * toward;
+    vec3 white = mix(vec3(.38, .48, .68), vec3(1.), clamp(.72 + (cover - toward) * 1.2, 0., 1.05));
+    vec3 day = mix(ground, white, cover * .95) * mix(vec3(1.), vec3(1.12, .86, .66), low * (1. - smoothstep(.1, .7, ndl)));
+    day += vec3(1., .40, .14) * exp(-pow((ndl - .05) / .12, 2.)) * (.05 + .32 * cover) * low;
+
+    float city = textureLod(globe, p * .5 + .5, 2.5).g, spread = textureLod(globe, p * .5 + .5, 5.).g;
+    float streets = pow(noise(m * 95.), 3.) * noise(m * 41. + 5.) * 4.4;
+    vec3 lamps = vec3(1., .76, .44) * (streets * (land * smoothstep(.5, .78, fbm(m * 6.5 + 20.)) * .7 + spread * 6. * max(land, .2)) + city * city * .8) + vec3(1., .5, .18) * spread * .5;
+    lamps *= 1. - smoothstep(.80, .88, abs(m.y));
+    vec3 dusk = mix(ground, white, cover * .8) * mix(vec3(.13, .17, .28), vec3(.085, .115, .20), night) + lamps * (1. - cover * .5);
+    c = mix(dusk, day * 1.1, lit);
+    c += glow * pow(1. - n.z, 2.8) * (.12 + .85 * smoothstep(-.3, .6, ndl));
+    c = mix(c, outside, smoothstep(-.7, .7, high));
+  }
+  color = vec4(c + (hash(vec3(gl_FragCoord.xy, 1.)) - .5) / 128., 1);
+}`
+
+/** A place on the globe, in the globe's own axes. */
+function locate([lat, lng]: Place) {
+  const [up, turn] = [lat * RAD, lng * RAD - Math.PI]
+  return [
+    -Math.cos(up) * Math.cos(turn),
+    Math.sin(up),
+    Math.cos(up) * Math.sin(turn),
+  ]
+}
+
+/** Where that point is on the disc. x and y go from -1 to 1, and z points at you. */
+function project([x, y, z]: number[], phi: number, theta: number) {
+  const [c, d] = [Math.cos(theta), Math.cos(phi)]
+  const [e, f] = [Math.sin(theta), Math.sin(phi)]
+  return [
+    d * x + f * z,
+    f * e * x + c * y - d * e * z,
+    -f * c * x + e * y + d * c * z,
+  ]
+}
+
+/** The turn and tilt that bring a place to x, y on the disc. */
+function aim([lat, lng]: Place, x: number, y: number) {
+  const side = Math.asin(x / Math.max(Math.cos(lat * RAD), 0.5))
+  return [1.5 * Math.PI - lng * RAD + side, lat * RAD - Math.asin(y)]
+}
+
+/** Moves a value and its speed one step toward a target, without overshoot. */
+function spring(state: number[], target: number, delta: number, force = 13) {
+  state[1] +=
+    (force * (target - state[0]) - 2 * Math.sqrt(force) * state[1]) * delta
+  state[0] += state[1] * delta
+}
+
+/** The short way round to an angle. */
+function nearest(angle: number, from: number) {
+  const turn = 2 * Math.PI
+  return angle - turn * Math.round((angle - from) / turn)
+}
+
+/** Runs `fragment` on `canvas`, with the live globe as its texture. */
+function paint(
+  canvas: HTMLCanvasElement,
+  globe: HTMLCanvasElement,
+  frame: (delta: number) => Record<string, number[]>
+) {
+  const gl = canvas.getContext("webgl2")
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  gl.useProgram(program)
+
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  )
+  for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE)
+  }
+
+  const ratio = Math.min(Math.max(devicePixelRatio, 1), 1.75)
+  let [request, last, age] = [0, 0, 0]
+  const draw = (now: number) => {
+    request = requestAnimationFrame(draw)
+    const delta = Math.min(0.032, (now - last) / 1000)
+    last = now
+    age += delta
+    const width = Math.round(canvas.clientWidth * ratio)
+    const height = Math.round(canvas.clientHeight * ratio)
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, globe)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    if (age > 0.4) canvas.style.opacity = "1"
+    const uniforms = { ...frame(delta), ratio: [ratio] }
+    for (const [name, value] of Object.entries(uniforms)) {
+      gl.uniform1fv(gl.getUniformLocation(program, name), value)
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(request)
+    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+  })
+  observer.observe(canvas)
+  return () => {
+    cancelAnimationFrame(request)
+    observer.disconnect()
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+  }
+}
+
+export default function GlobeDestinations() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const pin = useRef<HTMLDivElement>(null)
+  const view = useRef({
+    phi: [4.6, 0],
+    theta: [0.4, 0],
+    sun: CITIES[0].sun.map((axis) => [axis, 0]),
+    city: 0,
+  })
+  const still = useReducedMotion() ?? false
+  const [picked, setPicked] = useState(0)
+
+  const config = useMemo(
+    () => ({
+      ...DATA,
+      onRender: (state: Record<string, number>) => {
+        state.phi = view.current.phi[0]
+        state.theta = view.current.theta[0]
+      },
+    }),
+    []
+  )
+
+  useEffect(() => {
+    const surface = canvas.current
+    const frame = stage.current
+    const globe = frame?.querySelector("canvas")
+    if (!surface || !frame || !globe) return
+    let time = 20
+    return paint(surface, globe, (delta) => {
+      const { current } = view
+      const { at, sun } = CITIES[current.city]
+      const wide = surface.clientWidth >= 576
+      const [phi, theta] = aim(at, wide ? -0.36 : 0, wide ? 0.12 : 0.5)
+      const turn = nearest(phi, current.phi[0])
+      if (still) {
+        current.phi = [turn, 0]
+        current.theta = [theta, 0]
+        current.sun = sun.map((axis) => [axis, 0])
+      } else {
+        time += delta
+        spring(current.phi, turn, delta, 9)
+        spring(current.theta, theta, delta, 9)
+        for (const [axis, state] of current.sun.entries()) {
+          spring(state, sun[axis], delta, 7)
+        }
+      }
+      const angles = [current.phi[0], current.theta[0]] as const
+
+      // The planet drops back while it turns, and comes close when it lands.
+      const away = Math.hypot(turn - angles[0], theta - angles[1])
+      const { offsetLeft, offsetTop, offsetWidth: box } = frame
+      const radius = (box / 2) * (1 - 0.13 * (1 - Math.exp(-away * 1.6)))
+      const [x, y] = [offsetLeft + box / 2, offsetTop + box / 2]
+      const spot = project(locate(at), ...angles)
+      if (pin.current) {
+        pin.current.style.translate = `${x + spot[0] * radius}px ${y - spot[1] * radius}px`
+        pin.current.dataset.shown = `${away < 0.12}`
+      }
+      const dark = getComputedStyle(surface).getPropertyValue("--dark")
+      return {
+        time: [time],
+        sun: current.sun.map(([axis]) => axis),
+        view: [...angles],
+        dark: [Number(dark)],
+        ball: [x, surface.clientHeight - y, radius],
+      }
+    })
+  }, [still])
+
+  return (
+    <section className="@container relative isolate h-[436px] w-full max-w-4xl overflow-clip rounded-2xl bg-[#f5f8fc] shadow-[inset_0_0_0_1px_#0000000f] dark:bg-[#030406]">
+      <div
+        ref={stage}
+        className="absolute top-[248px] left-[calc(50%-190px)] size-[380px] @xl:top-[-22px] @xl:right-[-186px] @xl:left-auto @xl:size-[500px]"
+      >
+        <Globe config={config} className="max-w-none opacity-0" />
+      </div>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 [--dark:0] dark:[--dark:1]"
+      />
+      <div
+        ref={pin}
+        className="group pointer-events-none absolute top-0 left-0 text-white"
+      >
+        <span className="absolute -top-1.5 -left-1.5 size-3 rounded-full bg-white opacity-0 shadow-[0_0_0_5px_#ffffff40,0_2px_8px_#0006] transition-[opacity,scale] duration-300 group-data-[shown=true]:opacity-100 motion-safe:scale-50 motion-safe:group-data-[shown=true]:scale-100" />
+        <span className="absolute top-4 left-0 -translate-x-1/2 rounded-full bg-neutral-950/75 px-3 py-1.5 text-[13px] leading-none font-medium whitespace-nowrap opacity-0 transition-opacity duration-300 group-data-[shown=true]:opacity-100">
+          {CITIES[picked].trip}
+        </span>
+      </div>
+
+      <div className="relative px-6 pt-8 text-neutral-950 @xl:w-[300px] @xl:px-10 @xl:pt-10 dark:text-white">
+        <h2 className="text-[34px] leading-[1.02] font-semibold tracking-[-0.045em] @xl:max-w-[7ch] @xl:text-[46px]">
+          Where to next?
+        </h2>
+        <ul className="-mx-3 mt-3 @xl:mt-6">
+          {CITIES.map(({ name, price }, index) => (
+            <li key={name}>
+              <button
+                type="button"
+                aria-pressed={index === picked}
+                onClick={() => {
+                  view.current.city = index
+                  setPicked(index)
+                }}
+                className={cn(
+                  "flex h-9 w-full items-center justify-between rounded-lg px-3 text-[15px] text-neutral-500 transition-colors duration-200 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-blue-500 @xl:h-10 dark:text-white/50 dark:hover:text-white",
+                  index === picked &&
+                    "bg-neutral-950/[.06] font-medium text-neutral-950 dark:bg-white/12 dark:text-white"
+                )}
+              >
+                {name}
+                <span className="tabular-nums">{price}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

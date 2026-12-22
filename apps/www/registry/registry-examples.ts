@@ -702,6 +702,66 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "globe-orders",
+    type: "registry:example",
+    title: "Orders Globe",
+    description:
+      "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-orders.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-payments",
+    type: "registry:example",
+    title: "Payments Globe",
+    description:
+      "A payments hero where money travels between two countries and lands in the local currency.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-payments.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-customers",
+    type: "registry:example",
+    title: "Customers Globe",
+    description:
+      "A testimonial section where the globe turns to the customer you pick and shows their quote.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-customers.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-destinations",
+    type: "registry:example",
+    title: "Destinations Globe",
+    description:
+      "A travel picker where the planet flies to a city and shows the light at your landing time.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-destinations.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "glyph-matrix-demo",
     type: "registry:example",
     title: "Glyph Matrix Demo",

@@ -2242,6 +2242,74 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "globe-orders": {
+    name: "globe-orders",
+    description: "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-orders.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-orders.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-payments": {
+    name: "globe-payments",
+    description: "A payments hero where money travels between two countries and lands in the local currency.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-payments.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-payments.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-customers": {
+    name: "globe-customers",
+    description: "A testimonial section where the globe turns to the customer you pick and shows their quote.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-customers.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-customers.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-destinations": {
+    name: "globe-destinations",
+    description: "A travel picker where the planet flies to a city and shows the light at your landing time.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-destinations.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-destinations.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "glyph-matrix-demo": {
     name: "glyph-matrix-demo",
     description: "Example showing an animated grid of subtly shifting glyphs.",

@@ -148,6 +148,10 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Broadcast Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-broadcast.tsx): Example usage
 - [Glass Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-glass.tsx): Example usage
 - [Storm Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-storm.tsx): Example usage
+- [Orders Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-orders.tsx): Example usage
+- [Payments Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-payments.tsx): Example usage
+- [Customers Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-customers.tsx): Example usage
+- [Destinations Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-destinations.tsx): Example usage
 - [Glyph Matrix Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glyph-matrix-demo.tsx): Example usage
 - [Glare Hover Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glare-hover-demo.tsx): Example usage
 - [Glare Hover Demo — CTA](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glare-hover-demo-cta.tsx): Example usage
