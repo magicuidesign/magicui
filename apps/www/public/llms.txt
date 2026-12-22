@@ -143,11 +143,11 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Marquee 3D](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-3d.tsx): Example usage
 - [Globe Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-demo.tsx): Example usage
 - [Horizon Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-horizon.tsx): Example usage
-- [ASCII Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-ascii.tsx): Example usage
-- [Daylight Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-daylight.tsx): Example usage
-- [Orbits Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-orbits.tsx): Example usage
-- [Halftone Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-halftone.tsx): Example usage
-- [Network Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-network.tsx): Example usage
+- [Earthrise Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-earthrise.tsx): Example usage
+- [Aurora Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-aurora.tsx): Example usage
+- [Broadcast Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-broadcast.tsx): Example usage
+- [Glass Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-glass.tsx): Example usage
+- [Storm Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-storm.tsx): Example usage
 - [Glyph Matrix Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glyph-matrix-demo.tsx): Example usage
 - [Glare Hover Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glare-hover-demo.tsx): Example usage
 - [Glare Hover Demo — CTA](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glare-hover-demo-cta.tsx): Example usage

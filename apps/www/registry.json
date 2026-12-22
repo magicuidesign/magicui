@@ -2128,9 +2128,9 @@
       "type": "registry:example"
     },
     {
-      "name": "globe-ascii",
-      "title": "ASCII Globe",
-      "description": "A status terminal that draws the live globe in text and rewrites every character when you switch view.",
+      "name": "globe-earthrise",
+      "title": "Earthrise Globe",
+      "description": "A landing page hero on the surface of the Moon, where zooming out lifts a sunlit Earth above the horizon.",
       "dependencies": [
         "motion"
       ],
@@ -2139,35 +2139,16 @@
       ],
       "files": [
         {
-          "path": "registry/example/globe-ascii.tsx",
+          "path": "registry/example/globe-earthrise.tsx",
           "type": "registry:example"
         }
       ],
       "type": "registry:example"
     },
     {
-      "name": "globe-daylight",
-      "title": "Daylight Globe",
-      "description": "A team clock with a time slider that moves day, night and city lights across the globe.",
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@magicui/globe"
-      ],
-      "files": [
-        {
-          "path": "registry/example/globe-daylight.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
-      "name": "globe-orbits",
-      "title": "Orbits Globe",
-      "description": "Satellite constellations that rearrange around the globe with a live measure of ground coverage.",
+      "name": "globe-aurora",
+      "title": "Aurora Globe",
+      "description": "A night view from orbit where going off call sets aurora curtains alight over the pole.",
       "dependencies": [
         "motion"
       ],
@@ -2176,16 +2157,16 @@
       ],
       "files": [
         {
-          "path": "registry/example/globe-orbits.tsx",
+          "path": "registry/example/globe-aurora.tsx",
           "type": "registry:example"
         }
       ],
       "type": "registry:example"
     },
     {
-      "name": "globe-halftone",
-      "title": "Halftone Globe",
-      "description": "A conference poster that reprints the globe in two inks with a new halftone screen for each edition.",
+      "name": "globe-broadcast",
+      "title": "Broadcast Globe",
+      "description": "A porcelain globe where sending an update rolls a wave of color across every continent.",
       "dependencies": [
         "motion"
       ],
@@ -2194,16 +2175,16 @@
       ],
       "files": [
         {
-          "path": "registry/example/globe-halftone.tsx",
+          "path": "registry/example/globe-broadcast.tsx",
           "type": "registry:example"
         }
       ],
       "type": "registry:example"
     },
     {
-      "name": "globe-network",
-      "title": "Network Globe",
-      "description": "A latency map that recolors the whole globe with contours from the region you select.",
+      "name": "globe-glass",
+      "title": "Glass Globe",
+      "description": "A solid glass globe with frosted continents that splits its light into a spectrum on press.",
       "dependencies": [
         "motion"
       ],
@@ -2212,7 +2193,25 @@
       ],
       "files": [
         {
-          "path": "registry/example/globe-network.tsx",
+          "path": "registry/example/globe-glass.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "globe-storm",
+      "title": "Storm Globe",
+      "description": "A realistic planet under live clouds that wind up into a cyclone when you track the storm.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-storm.tsx",
           "type": "registry:example"
         }
       ],

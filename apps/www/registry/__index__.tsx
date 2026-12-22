@@ -2157,86 +2157,86 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "globe-ascii": {
-    name: "globe-ascii",
-    description: "A status terminal that draws the live globe in text and rewrites every character when you switch view.",
+  "globe-earthrise": {
+    name: "globe-earthrise",
+    description: "A landing page hero on the surface of the Moon, where zooming out lifts a sunlit Earth above the horizon.",
     type: "registry:example",
     registryDependencies: ["@magicui/globe"],
     files: [{
-      path: "registry/example/globe-ascii.tsx",
+      path: "registry/example/globe-earthrise.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-ascii.tsx")
+      const mod = await import("@/registry/example/globe-earthrise.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "globe-daylight": {
-    name: "globe-daylight",
-    description: "A team clock with a time slider that moves day, night and city lights across the globe.",
+  "globe-aurora": {
+    name: "globe-aurora",
+    description: "A night view from orbit where going off call sets aurora curtains alight over the pole.",
     type: "registry:example",
     registryDependencies: ["@magicui/globe"],
     files: [{
-      path: "registry/example/globe-daylight.tsx",
+      path: "registry/example/globe-aurora.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-daylight.tsx")
+      const mod = await import("@/registry/example/globe-aurora.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "globe-orbits": {
-    name: "globe-orbits",
-    description: "Satellite constellations that rearrange around the globe with a live measure of ground coverage.",
+  "globe-broadcast": {
+    name: "globe-broadcast",
+    description: "A porcelain globe where sending an update rolls a wave of color across every continent.",
     type: "registry:example",
     registryDependencies: ["@magicui/globe"],
     files: [{
-      path: "registry/example/globe-orbits.tsx",
+      path: "registry/example/globe-broadcast.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-orbits.tsx")
+      const mod = await import("@/registry/example/globe-broadcast.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "globe-halftone": {
-    name: "globe-halftone",
-    description: "A conference poster that reprints the globe in two inks with a new halftone screen for each edition.",
+  "globe-glass": {
+    name: "globe-glass",
+    description: "A solid glass globe with frosted continents that splits its light into a spectrum on press.",
     type: "registry:example",
     registryDependencies: ["@magicui/globe"],
     files: [{
-      path: "registry/example/globe-halftone.tsx",
+      path: "registry/example/globe-glass.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-halftone.tsx")
+      const mod = await import("@/registry/example/globe-glass.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "globe-network": {
-    name: "globe-network",
-    description: "A latency map that recolors the whole globe with contours from the region you select.",
+  "globe-storm": {
+    name: "globe-storm",
+    description: "A realistic planet under live clouds that wind up into a cyclone when you track the storm.",
     type: "registry:example",
     registryDependencies: ["@magicui/globe"],
     files: [{
-      path: "registry/example/globe-network.tsx",
+      path: "registry/example/globe-storm.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-network.tsx")
+      const mod = await import("@/registry/example/globe-storm.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
