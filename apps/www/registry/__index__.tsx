@@ -1122,7 +1122,7 @@ export const Index: Record<string, any> = {
   },
   "iphone": {
     name: "iphone",
-    description: "A mockup of the iPhone",
+    description: "A responsive iPhone frame for screenshots, videos and live React content.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{

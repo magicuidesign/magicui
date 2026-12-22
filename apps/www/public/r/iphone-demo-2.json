@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "registry/example/iphone-demo-2.tsx",
-      "content": "import { Iphone } from \"@/registry/magicui/iphone\"\n\nexport default function Demo() {\n  return (\n    <div className=\"w-[434px]\">\n      <Iphone src=\"https://placehold.co/900x1600?text=Hello+World\" />\n    </div>\n  )\n}\n",
+      "content": "import { Iphone } from \"@/registry/magicui/iphone\"\n\nexport default function IphoneImageDemo() {\n  return (\n    <Iphone\n      className=\"max-w-[260px] drop-shadow-xl\"\n      src=\"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?fit=crop&w=804&h=1748&q=85\"\n      role=\"img\"\n      aria-label=\"Waves on a beach at sunrise\"\n    />\n  )\n}\n",
       "type": "registry:example"
     }
   ],

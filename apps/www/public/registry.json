@@ -1175,7 +1175,7 @@
     {
       "name": "iphone",
       "title": "iPhone",
-      "description": "A mockup of the iPhone",
+      "description": "A responsive iPhone frame for screenshots, videos and live React content.",
       "files": [
         {
           "path": "registry/magicui/iphone.tsx",
@@ -3961,6 +3961,9 @@
       "name": "iphone-demo",
       "title": "iPhone Demo",
       "description": "Example showing an iPhone mockup.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@magicui/iphone"
       ],

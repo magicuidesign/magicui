@@ -2200,6 +2200,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "iPhone Demo",
     description: "Example showing an iPhone mockup.",
+    dependencies: ["lucide-react"],
     registryDependencies: ["@magicui/iphone"],
     files: [
       {

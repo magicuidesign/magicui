@@ -101,7 +101,6 @@ const DEMO_OVERRIDES: Record<string, string> = {
   backlight: "backlight-image-demo",
   "dot-pattern": "dot-pattern-with-glow-effect",
   "interactive-grid-pattern": "interactive-grid-pattern-demo-2",
-  iphone: "iphone-demo-3",
   "noise-texture": "noise-texture-demo-2",
   "rainbow-button": "rainbow-button-intelligence",
   safari: "safari-demo-3",
@@ -1341,6 +1340,15 @@ async function performInteractions(
     return
   }
 
+  if (slug === "iphone") {
+    // Start the 4 s notification loop on the first frame of the clip.
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        animation.currentTime = 0
+      }
+    })
+  }
+
   // Passive / auto-animated component: let it play smoothly across the full 4.0s clip
   await page.waitForTimeout(4200)
 }
@@ -1687,18 +1695,20 @@ class CloudflareMcpClient {
   constructor(config: R2UploadConfig) {
     this.config = config
     const windows = process.platform === "win32"
+    // mcp-remote drops the saved sign-in when the callback port changes, so
+    // use the same port as the shared MCP config.
     const command = windows ? "cmd.exe" : "npx"
     const args = windows
       ? [
           "/d",
           "/c",
-          'npx.cmd -y mcp-remote@0.15.2 "%R2_MCP_URL%" 33410 --auth-timeout 30',
+          'npx.cmd -y mcp-remote@0.15.2 "%R2_MCP_URL%" 33516 --auth-timeout 30',
         ]
       : [
           "-y",
           "mcp-remote@0.15.2",
           config.mcpUrl,
-          "33410",
+          "33516",
           "--auth-timeout",
           "30",
         ]

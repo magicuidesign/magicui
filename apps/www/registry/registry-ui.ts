@@ -1132,7 +1132,8 @@ export const ui: Registry["items"] = [
     name: "iphone",
     type: "registry:ui",
     title: "iPhone",
-    description: "A mockup of the iPhone",
+    description:
+      "A responsive iPhone frame for screenshots, videos and live React content.",
     files: [
       {
         path: "magicui/iphone.tsx",
