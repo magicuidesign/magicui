@@ -5,7 +5,6 @@ import {
   AnimatePresence,
   motion,
   MotionConfig,
-  useReducedMotion,
   type MotionProps,
 } from "motion/react"
 
@@ -35,7 +34,6 @@ export function WordRotate({
 }: WordRotateProps) {
   const [index, setIndex] = useState(0)
   const [isDocumentVisible, setIsDocumentVisible] = useState(true)
-  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -52,7 +50,6 @@ export function WordRotate({
 
   useEffect(() => {
     if (
-      prefersReducedMotion ||
       !isDocumentVisible ||
       words.length <= 1 ||
       !Number.isFinite(duration) ||
@@ -67,13 +64,13 @@ export function WordRotate({
 
     // Clean up interval on unmount
     return () => clearInterval(interval)
-  }, [words.length, duration, isDocumentVisible, prefersReducedMotion])
+  }, [words.length, duration, isDocumentVisible])
 
   if (words.length === 0) {
     return null
   }
 
-  const currentIndex = prefersReducedMotion ? 0 : index % words.length
+  const currentIndex = index % words.length
 
   return (
     <div className="overflow-hidden py-2">
