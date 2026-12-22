@@ -2387,13 +2387,26 @@
       "name": "src",
       "type": "string",
       "required": false,
-      "description": "The source of the image to display."
+      "description": "Image URL. Also serves as the poster when a video is present."
     },
     {
       "name": "videoSrc",
       "type": "string",
       "required": false,
-      "description": "The source of the video to display."
+      "description": "URL of a muted, looping screen recording."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Play the video in view unless the viewer prefers reduced motion.",
+      "default": "true"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "HTML content to layer over the 402 × 874 screen."
     },
     {
       "name": "className",
