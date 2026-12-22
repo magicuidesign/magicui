@@ -657,51 +657,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "globe-broadcast",
-    type: "registry:example",
-    title: "Broadcast Globe",
-    description:
-      "A porcelain globe where sending an update rolls a wave of color across every continent.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-broadcast.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "globe-glass",
-    type: "registry:example",
-    title: "Glass Globe",
-    description:
-      "A solid glass globe with frosted continents that splits its light into a spectrum on press.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-glass.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "globe-storm",
-    type: "registry:example",
-    title: "Storm Globe",
-    description:
-      "A realistic planet under live clouds that wind up into a cyclone when you track the storm.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-storm.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "globe-orders",
     type: "registry:example",
     title: "Orders Globe",
@@ -727,21 +682,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "example/globe-payments.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "globe-customers",
-    type: "registry:example",
-    title: "Customers Globe",
-    description:
-      "A testimonial section where the globe turns to the customer you pick and shows their quote.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-customers.tsx",
         type: "registry:example",
       },
     ],

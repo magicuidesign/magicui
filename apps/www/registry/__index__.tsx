@@ -2191,57 +2191,6 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "globe-broadcast": {
-    name: "globe-broadcast",
-    description: "A porcelain globe where sending an update rolls a wave of color across every continent.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-broadcast.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-broadcast.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "globe-glass": {
-    name: "globe-glass",
-    description: "A solid glass globe with frosted continents that splits its light into a spectrum on press.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-glass.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-glass.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "globe-storm": {
-    name: "globe-storm",
-    description: "A realistic planet under live clouds that wind up into a cyclone when you track the storm.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-storm.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-storm.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
   "globe-orders": {
     name: "globe-orders",
     description: "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
@@ -2271,23 +2220,6 @@ export const Index: Record<string, any> = {
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/example/globe-payments.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "globe-customers": {
-    name: "globe-customers",
-    description: "A testimonial section where the globe turns to the customer you pick and shows their quote.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-customers.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-customers.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
