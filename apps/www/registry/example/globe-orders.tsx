@@ -355,7 +355,7 @@ export default function GlobeOrders() {
     <section className="@container relative isolate h-[436px] w-full max-w-4xl overflow-clip rounded-2xl bg-[#f6f8fb] shadow-[inset_0_0_0_1px_#0000000f] dark:bg-[#030406]">
       <div
         ref={stage}
-        className="absolute top-[236px] left-[calc(50%-190px)] size-[420px] @xl:top-[-40px] @xl:right-[-190px] @xl:left-auto @xl:size-[530px]"
+        className="absolute top-[236px] left-[calc(50%-190px)] size-[420px] @xl:top-[-40px] @xl:right-[-218px] @xl:left-auto @xl:size-[530px]"
       >
         <Globe config={config} className="max-w-none opacity-0" />
       </div>
@@ -394,7 +394,7 @@ export default function GlobeOrders() {
             End the sale
           </span>
         </button>
-        <ul className="mt-9 hidden w-[232px] mask-b-from-40% @xl:block">
+        <ul className="mt-9 hidden w-[190px] mask-b-from-40% @xl:block">
           <AnimatePresence initial={false} mode="popLayout">
             {sales.map(({ id, city, product, price }) => (
               <motion.li
