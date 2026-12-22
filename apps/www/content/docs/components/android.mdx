@@ -1,12 +1,12 @@
 ---
 title: Android
 date: 2024-12-20
-description: A mockup of an Android device.
+description: A responsive Android frame for screenshots, videos and live React content.
 author: dillionverma
 published: true
 ---
 
-<ComponentPreview name="android-demo" />
+<ComponentPreview name="android-demo" compact />
 
 ## Installation
 
@@ -38,16 +38,6 @@ npx shadcn@latest add @magicui/android
 
 </Tabs>
 
-## Examples
-
-### With Image
-
-<ComponentPreview name="android-demo-2" />
-
-### With Video
-
-<ComponentPreview name="android-demo-3" />
-
 ## Usage
 
 ```tsx showLineNumbers
@@ -55,11 +45,44 @@ import { Android } from "@/components/ui/android"
 ```
 
 ```tsx showLineNumbers
-<Android />
+<Android
+  width={260}
+  src="/screenshot.png"
+  role="img"
+  aria-label="App home screen"
+/>
+```
+
+Set either `width` or `height` to scale the device proportionally. For a responsive layout, use `className="h-auto w-full max-w-xs"`.
+
+## Examples
+
+### Image
+
+The frame centers and crops images to fill a 360 × 800 screen. Use a 9:20 screenshot to show the full image.
+
+<ComponentPreview name="android-demo-2" compact />
+
+### Video
+
+Use `videoSrc` for a muted loop. Set `src` to supply a poster. With autoplay enabled, the video pauses offscreen. Viewers who prefer reduced motion can start playback with the video controls. Set `autoPlay={false}` to show controls for everyone.
+
+<ComponentPreview name="android-demo-3" compact />
+
+### Live content
+
+Pass children to render HTML over the image or video. The content scales with the device. Leave room for the camera at the top center.
+
+```tsx showLineNumbers
+<Android width={260}>
+  <div className="size-full bg-white px-6 pt-14 text-black">
+    <h1 className="text-3xl font-bold">Your library</h1>
+  </div>
+</Android>
 ```
 
 ## Props
 
 <PropsTable />
 
-The `Android` component also accepts all properties of the `SVGElement` type.
+The frame accepts standard SVG props. With video, the component applies className and style to a wrapper so the recording scales correctly in Safari.

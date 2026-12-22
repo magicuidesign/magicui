@@ -1,15 +1,18 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "android-demo",
-  "title": "Android Demo",
-  "description": "Example showing a mockup of an Android device.",
+  "title": "Android Lock Screen",
+  "description": "A lock screen with React content over a wallpaper.",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@magicui/android"
   ],
   "files": [
     {
       "path": "registry/example/android-demo.tsx",
-      "content": "import { Android } from \"@/registry/magicui/android\"\n\nexport default function AndroidDemo() {\n  return (\n    <div className=\"relative\">\n      <Android className=\"size-full\" />\n    </div>\n  )\n}\n",
+      "content": "import {\n  BatteryFull,\n  Camera,\n  Fingerprint,\n  Flashlight,\n  LockKeyhole,\n  Signal,\n  Sun,\n  Wifi,\n} from \"lucide-react\"\n\nimport { Android } from \"@/registry/magicui/android\"\n\nexport default function AndroidDemo() {\n  return (\n    <Android\n      className=\"h-auto w-[260px] max-w-full drop-shadow-xl\"\n      src=\"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?fit=crop&w=720&h=1600&q=85\"\n      role=\"img\"\n      aria-label=\"Android lock screen at 9:41 with a desert highway wallpaper\"\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"flex size-full flex-col items-center bg-linear-to-b from-white/25 via-transparent to-black/50 text-neutral-900\"\n      >\n        <div className=\"flex h-11 w-full items-center gap-1 px-7\">\n          <span className=\"mr-auto text-sm font-medium\">Magic</span>\n          <Wifi className=\"size-4\" />\n          <Signal className=\"size-4\" />\n          <BatteryFull className=\"size-5\" />\n        </div>\n        <LockKeyhole className=\"mt-5 size-5\" />\n        <div className=\"mt-10 flex items-center gap-2 text-lg font-medium\">\n          Tue, May 20 <Sun className=\"ml-1 size-5\" /> 73°\n        </div>\n        <div className=\"pr-2 text-[124px] leading-none font-medium tracking-[-0.075em] tabular-nums\">\n          9:41\n        </div>\n        <Fingerprint className=\"mt-auto size-12 text-white\" strokeWidth={1.5} />\n        <div className=\"mt-16 flex w-full justify-between px-6 text-white\">\n          <Flashlight className=\"size-12 rounded-full bg-white/20 p-3\" />\n          <Camera className=\"size-12 rounded-full bg-white/20 p-3\" />\n        </div>\n        <div className=\"mt-5 mb-3 h-1 w-28 rounded-full bg-white\" />\n      </div>\n    </Android>\n  )\n}\n",
       "type": "registry:example"
     }
   ],

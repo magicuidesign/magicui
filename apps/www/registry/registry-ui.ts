@@ -19,7 +19,8 @@ export const ui: Registry["items"] = [
     name: "android",
     type: "registry:ui",
     title: "Android",
-    description: "A mockup of an Android device.",
+    description:
+      "A responsive Android frame for screenshots, videos and live React content.",
     files: [
       {
         path: "magicui/android.tsx",
