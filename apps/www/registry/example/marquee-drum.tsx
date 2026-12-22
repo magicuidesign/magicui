@@ -182,9 +182,9 @@ export default function MarqueeDrum() {
       current.frame(Math.min(0.05, (now - last) / 1000))
       last = now
     }
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
       cancelAnimationFrame(request)
-      if (entry.isIntersecting) request = requestAnimationFrame(loop)
+      if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(loop)
     })
     observer.observe(stage.current)
     return () => {
