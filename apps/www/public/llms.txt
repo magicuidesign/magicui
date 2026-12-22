@@ -256,6 +256,12 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [iPhone Demo 3](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/iphone-demo-3.tsx): Example usage
 - [Rainbow Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-demo.tsx): Example usage
 - [Rainbow Button Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-demo-2.tsx): Example usage
+- [Intelligence Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-intelligence.tsx): Example usage
+- [Dispersion Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-dispersion.tsx): Example usage
+- [Oil Slick Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-oil-slick.tsx): Example usage
+- [Fluted Glass Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-fluted.tsx): Example usage
+- [Grain Mesh Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-mesh.tsx): Example usage
+- [Projection Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-projection.tsx): Example usage
 - [Interactive Hover Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/interactive-hover-button-demo.tsx): Example usage
 - [Terminal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/terminal-demo.tsx): Example usage
 - [Terminal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/terminal-demo-2.tsx): Example usage

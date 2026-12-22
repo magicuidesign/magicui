@@ -3889,6 +3889,111 @@
       "type": "registry:example"
     },
     {
+      "name": "rainbow-button-intelligence",
+      "title": "Intelligence Rainbow Button",
+      "description": "Spectral light circles a black glass pill and speeds up while it thinks.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-intelligence.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-dispersion",
+      "title": "Dispersion Rainbow Button",
+      "description": "A smoked glass lens that splits light into color as it bends around the edge.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-dispersion.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-oil-slick",
+      "title": "Oil Slick Rainbow Button",
+      "description": "An iridescent film dents under the pointer and changes color when you upgrade.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-oil-slick.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-fluted",
+      "title": "Fluted Glass Rainbow Button",
+      "description": "Ribs of fluted glass compress in a wave and bend the spectrum behind them.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-fluted.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-mesh",
+      "title": "Grain Mesh Rainbow Button",
+      "description": "A grainy mesh gradient floods from the pointer to confirm a subscription.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-mesh.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-projection",
+      "title": "Projection Rainbow Button",
+      "description": "A light slit ignites under the pointer and casts color below the button.",
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-projection.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "interactive-hover-button-demo",
       "title": "Interactive Hover Button Demo",
       "description": "Example showing an interactive button with hover effects.",
