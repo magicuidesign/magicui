@@ -279,9 +279,9 @@ function paint(
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver((entries) => {
     cancelAnimationFrame(request)
-    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+    if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(draw)
   })
   observer.observe(canvas)
   return () => {
