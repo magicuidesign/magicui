@@ -2123,6 +2123,108 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "marquee-lens": {
+    name: "marquee-lens",
+    description: "A customer logo wall with a glass lens that magnifies and colors the logos under your pointer.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/marquee"],
+    files: [{
+      path: "registry/example/marquee-lens.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/marquee-lens.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "marquee-scanner": {
+    name: "marquee-scanner",
+    description: "Documents pass through a light beam and come out as JSON, fields or a table.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/marquee"],
+    files: [{
+      path: "registry/example/marquee-scanner.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/marquee-scanner.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "marquee-led": {
+    name: "marquee-led",
+    description: "A dot matrix market ticker that rewrites every lamp when you change the market.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/marquee"],
+    files: [{
+      path: "registry/example/marquee-led.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/marquee-led.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "marquee-records": {
+    name: "marquee-records",
+    description: "A shelf of 3D album sleeves that colors the whole scene to match the record you pick.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/marquee"],
+    files: [{
+      path: "registry/example/marquee-records.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/marquee-records.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "marquee-prompts": {
+    name: "marquee-prompts",
+    description: "An AI chat start screen where a suggestion flies into the composer and the rows go quiet.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/marquee"],
+    files: [{
+      path: "registry/example/marquee-prompts.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/marquee-prompts.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "marquee-drum": {
+    name: "marquee-drum",
+    description: "A hero headline with a 3D word cylinder that you can flick, tap or step to change the audience.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/marquee"],
+    files: [{
+      path: "registry/example/marquee-drum.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/marquee-drum.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "globe-demo": {
     name: "globe-demo",
     description: "Example showing an autorotating, interactive WebGL globe.",

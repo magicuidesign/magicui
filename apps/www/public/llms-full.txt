@@ -15872,6 +15872,2479 @@ export default function Marquee3D() {
 }
 
 
+===== EXAMPLE: marquee-lens =====
+Title: Lens Marquee
+
+--- file: components/marquee-lens.tsx ---
+"use client"
+
+import {
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+} from "react"
+import {
+  animate,
+  useMotionValueEvent,
+  useReducedMotion,
+  useSpring,
+  type AnimationPlaybackControls,
+} from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+interface Brand {
+  name: string
+  type: string
+  tones: [string, string]
+  mark: ReactNode
+}
+
+const a = { fill: "var(--a)" }
+const b = { fill: "var(--b)" }
+
+const rows: Brand[][] = [
+  [
+    {
+      name: "Kestrel",
+      type: "font-semibold tracking-[-0.045em]",
+      tones: ["#ff5a1f", "#ffa928"],
+      mark: (
+        <>
+          <path d="M12 3 2 21l10-6z" style={a} />
+          <path d="m12 3 10 18-10-6z" style={b} />
+        </>
+      ),
+    },
+    {
+      name: "oriel",
+      type: "font-medium tracking-[-0.02em]",
+      tones: ["#7a3cff", "#d9a8ff"],
+      mark: (
+        <>
+          <path d="M3 22V11a9 9 0 0 1 18 0v11z" style={a} />
+          <path d="M8 22V12a4 4 0 0 1 8 0v10z" style={b} />
+        </>
+      ),
+    },
+    {
+      name: "Tessera",
+      type: "font-serif text-[25px] tracking-[-0.03em]",
+      tones: ["#0a7cff", "#5fd0ff"],
+      mark: (
+        <>
+          <path d="M2 2h9v9H2zM13 13h9v9h-9z" style={a} />
+          <path d="M13 11a9 9 0 0 1 9-9v9zM11 13a9 9 0 0 1-9 9v-9z" style={b} />
+        </>
+      ),
+    },
+    {
+      name: "HALDEN",
+      type: "text-[17px] font-bold tracking-[0.14em]",
+      tones: ["#e11d48", "#ff8fa3"],
+      mark: (
+        <>
+          <path d="M2 2h6v20H2zM16 2h6v20h-6z" style={a} />
+          <path d="m8 15 8-8v4l-8 8z" style={b} />
+        </>
+      ),
+    },
+  ],
+  [
+    {
+      name: "lumera",
+      type: "font-light text-[25px] tracking-[-0.02em]",
+      tones: ["#ff9d00", "#ff3d77"],
+      mark: (
+        <>
+          <path d="M2 11a10 10 0 0 1 20 0z" style={a} />
+          <path d="M4 13.5h16v2.4H4zM7 18.2h10v2.4H7z" style={b} />
+        </>
+      ),
+    },
+    {
+      name: "Parcelry",
+      type: "font-semibold tracking-[-0.03em]",
+      tones: ["#00a870", "#7be7b4"],
+      mark: (
+        <>
+          <path d="m12 1.5 9.3 5.2L12 12 2.7 6.7z" style={b} />
+          <path
+            d="M2 8.4 11.2 13.6V23L2 17.8zM22 8.4 12.8 13.6V23l9.2-5.2z"
+            style={a}
+          />
+        </>
+      ),
+    },
+    {
+      name: "Quillon",
+      type: "font-serif text-[25px] italic tracking-[-0.03em]",
+      tones: ["#1d4ed8", "#ff6b4a"],
+      mark: (
+        <>
+          <path
+            fillRule="evenodd"
+            d="M11 1a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10"
+            style={a}
+          />
+          <path d="m12 12 11 11h-7l-6-6z" style={b} />
+        </>
+      ),
+    },
+    {
+      name: "tandem",
+      type: "font-bold tracking-[-0.05em]",
+      tones: ["#c026d3", "#ff7ac6"],
+      mark: (
+        <>
+          <rect x="1" y="1" width="10" height="16" rx="5" style={a} />
+          <rect x="13" y="7" width="10" height="16" rx="5" style={b} />
+        </>
+      ),
+    },
+  ],
+  [
+    {
+      name: "Vantry",
+      type: "font-semibold tracking-[-0.04em]",
+      tones: ["#0891b2", "#67e8f9"],
+      mark: (
+        <>
+          <path d="M1 3h7l4 18z" style={b} />
+          <path d="M23 3h-7l-4 18z" style={a} />
+        </>
+      ),
+    },
+    {
+      name: "solstead",
+      type: "font-mono text-[18px] font-medium tracking-[-0.04em]",
+      tones: ["#f59e0b", "#fbbf24"],
+      mark: (
+        <>
+          <path d="m12 .5 11.5 11.5L12 23.5.5 12z" style={b} />
+          <path d="M5.5 14.5a6.5 6.5 0 0 1 13 0L12 21z" style={a} />
+        </>
+      ),
+    },
+    {
+      name: "Brackish",
+      type: "font-medium tracking-[-0.03em]",
+      tones: ["#2563eb", "#38d6c4"],
+      mark: (
+        <>
+          <path d="M1 5q5.5-5 11 0t11 0v4q-5.5 5-11 0T1 9z" style={b} />
+          <path d="M1 14q5.5-5 11 0t11 0v4q-5.5 5-11 0t-11 0z" style={a} />
+        </>
+      ),
+    },
+    {
+      name: "Monogrove",
+      type: "font-serif text-[22px] tracking-[-0.04em]",
+      tones: ["#15803d", "#a3d977"],
+      mark: (
+        <>
+          <path d="M12 1a7.5 7.5 0 0 1 0 15 7.5 7.5 0 0 1 0-15" style={b} />
+          <path
+            d="M12 8c5 0 9 3.2 9 7.5S17.5 23 12 23s-9-3.2-9-7.5S7 8 12 8"
+            style={a}
+          />
+        </>
+      ),
+    },
+  ],
+]
+
+/** Red bends most and blue least, which leaves a thin prism at the rim. */
+const channels = [
+  { spread: 1, matrix: "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" },
+  { spread: 0.94, matrix: "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" },
+  { spread: 0.88, matrix: "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" },
+]
+
+const LENS = 212
+const ZOOM = 1.6
+const FIELD = Math.round(LENS * ZOOM)
+
+/** Bends the rim until it meets the wall outside, so the glass has no seam. */
+function drawRefraction() {
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = FIELD
+  const context = canvas.getContext("2d")
+  if (!context) return ""
+  const map = context.createImageData(FIELD, FIELD)
+  for (let i = 0; i < FIELD * FIELD; i++) {
+    const x = (i % FIELD) + 0.5 - FIELD / 2
+    const y = Math.floor(i / FIELD) + 0.5 - FIELD / 2
+    const r = Math.hypot(x, y) || 1
+    const bend = Math.min(1, r / (LENS / 2)) ** 5 * 127
+    map.data.set([128 + (x / r) * bend, 128 + (y / r) * bend, 0, 255], i * 4)
+  }
+  context.putImageData(map, 0, 0)
+  return canvas.toDataURL()
+}
+
+function Wall({ lit = false }: { lit?: boolean }) {
+  return (
+    <div className="flex h-full flex-col justify-between py-1">
+      {rows.map((row, i) => (
+        <Marquee
+          key={row[0].name}
+          reverse={i === 1}
+          className="p-0 [--gap:48px]"
+          style={{ "--duration": `${[30, 36, 33][i]}s` } as CSSProperties}
+        >
+          {row.map(({ name, type, tones, mark }) => (
+            <div
+              key={name}
+              style={
+                lit
+                  ? ({ "--a": tones[0], "--b": tones[1] } as CSSProperties)
+                  : undefined
+              }
+              className={cn(
+                "flex h-14 items-center gap-2.5 text-[24px] whitespace-nowrap",
+                lit
+                  ? "text-foreground"
+                  : "text-zinc-400 [--a:#a1a1aa] [--b:#d4d4d8] dark:text-zinc-600 dark:[--a:#52525b] dark:[--b:#3f3f46]"
+              )}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="size-[30px]"
+                aria-hidden="true"
+              >
+                {mark}
+              </svg>
+              <span className={type}>{name}</span>
+            </div>
+          ))}
+        </Marquee>
+      ))}
+    </div>
+  )
+}
+
+export default function MarqueeLens() {
+  const stage = useRef<HTMLDivElement>(null)
+  const glass = useRef<HTMLDivElement>(null)
+  const pacing = useRef<AnimationPlaybackControls>(null)
+  const still = useReducedMotion() ?? false
+  const filter = useId()
+  const [refraction, setRefraction] = useState("")
+  const spring = { stiffness: 260, damping: 28, mass: 0.7 }
+  const x = useSpring(0.5, spring)
+  const y = useSpring(0.5, spring)
+
+  useMotionValueEvent(x, "change", (value) =>
+    glass.current?.style.setProperty("--x", `${value}`)
+  )
+  useMotionValueEvent(y, "change", (value) =>
+    glass.current?.style.setProperty("--y", `${value}`)
+  )
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setRefraction(drawRefraction()))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  function move(nextX: number, nextY: number) {
+    const [toX, toY] = [nextX, nextY].map((v) => Math.min(1, Math.max(0, v)))
+    if (still) {
+      x.jump(toX)
+      y.jump(toY)
+    } else {
+      x.set(toX)
+      y.set(toY)
+    }
+  }
+
+  // Every track gets the same rate in the same frame, so both walls stay aligned.
+  function pace(rate: number) {
+    const tracks = stage.current?.getAnimations({ subtree: true }) ?? []
+    pacing.current?.stop()
+    pacing.current = animate(tracks[0]?.playbackRate ?? 1, rate, {
+      duration: 0.6,
+      onUpdate: (value) => {
+        for (const track of tracks) track.playbackRate = value
+      },
+    })
+  }
+
+  function follow(event: PointerEvent<HTMLDivElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    move(
+      (event.clientX - box.left) / box.width,
+      (event.clientY - box.top) / box.height
+    )
+  }
+
+  function rest() {
+    move(0.5, 0.5)
+    pace(1)
+  }
+
+  return (
+    <div className="w-full max-w-3xl">
+      <p className="text-muted-foreground mb-5 text-center text-[15px] tracking-[-0.01em]">
+        Trusted by 4,000 teams, from first commit to IPO
+      </p>
+      <div
+        ref={stage}
+        onPointerEnter={() => pace(0.35)}
+        onPointerDown={follow}
+        onPointerMove={follow}
+        onPointerLeave={rest}
+        className="@container-[size] relative h-[272px] touch-pan-y select-none"
+      >
+        <div className="h-full mask-x-from-80% mask-x-to-100%">
+          <Wall />
+        </div>
+        <div
+          ref={glass}
+          style={
+            {
+              "--x": 0.5,
+              "--y": 0.5,
+              width: LENS,
+              height: LENS,
+              transform: `translate(calc(var(--x) * 100cqw - 50%), calc(var(--y) * 100cqh - 50%))`,
+            } as CSSProperties
+          }
+          className="pointer-events-none absolute top-0 left-0 rounded-full shadow-[0_2px_4px_#0000001f,0_18px_32px_-10px_#0000004d,0_40px_60px_-20px_#00000040] will-change-transform dark:shadow-[0_2px_6px_#000,0_24px_48px_-8px_#000]"
+        >
+          <input
+            type="range"
+            aria-label="Move the lens across the customer logos"
+            defaultValue={50}
+            onFocus={() => pace(0.35)}
+            onBlur={rest}
+            onChange={(event) =>
+              move(Number(event.target.value) / 100, y.get())
+            }
+            className="peer sr-only"
+          />
+          <div
+            aria-hidden="true"
+            className="bg-background absolute inset-0 overflow-hidden rounded-full dark:bg-[#131316]"
+          >
+            <div
+              className="bg-background absolute top-1/2 left-1/2 -translate-1/2 overflow-hidden dark:bg-[#131316]"
+              style={{
+                width: FIELD,
+                height: FIELD,
+                filter: refraction ? `url(#${filter})` : undefined,
+              }}
+            >
+              <div
+                className="h-[100cqh] w-[100cqw] origin-top-left"
+                style={{
+                  transform: `translate(calc(${FIELD / 2}px - var(--x) * ${ZOOM * 100}cqw), calc(${FIELD / 2}px - var(--y) * ${ZOOM * 100}cqh)) scale(${ZOOM})`,
+                }}
+              >
+                <Wall lit />
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_50%,transparent_62%,#ffffff40_67%,#0000001f_71%),radial-gradient(60%_34%_at_38%_10%,#ffffffb3,transparent)] shadow-[inset_0_0_0_1px_#ffffffb3,inset_0_1px_3px_1px_#fff,inset_0_-10px_22px_-6px_#0000002e,inset_0_0_14px_#00000026] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-blue-500 dark:bg-[radial-gradient(circle_at_50%_50%,transparent_60%,#ffffff14_68%,#ffffff05_71%),radial-gradient(60%_30%_at_38%_8%,#ffffff38,transparent)] dark:shadow-[inset_0_0_0_1px_#ffffff2e,inset_0_1.5px_2px_#ffffff80,inset_0_-1px_2px_#ffffff40,inset_0_-14px_26px_-8px_#ffffff1f]"
+          />
+          <svg aria-hidden="true" className="absolute size-0">
+            <filter
+              id={filter}
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feImage href={refraction || undefined} result="map" />
+              {channels.map(({ matrix, spread }) => (
+                <Fragment key={matrix}>
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="map"
+                    scale={LENS * (ZOOM - 1) * spread}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                  <feColorMatrix values={matrix} result={`c${spread}`} />
+                </Fragment>
+              ))}
+              <feBlend in="c1" in2="c0.94" mode="screen" />
+              <feBlend in2="c0.88" mode="screen" />
+            </filter>
+          </svg>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-scanner =====
+Title: Scanner Marquee
+
+--- file: components/marquee-scanner.tsx ---
+"use client"
+
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import {
+  animate,
+  useReducedMotion,
+  type AnimationPlaybackControls,
+} from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+interface Field {
+  y: number
+  key: string
+  label?: string
+  value: string
+  json?: string
+  /** A graphic is drawn by the art of the page, and read as one tall field. */
+  size?: "title" | "total" | "graphic"
+}
+
+interface Doc {
+  file: string
+  width: number
+  paper: string
+  art: ReactNode
+  fields: Field[]
+}
+
+const bars = [3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1]
+
+function Barcode({ className }: { className?: string }) {
+  return (
+    <div className={cn("absolute flex justify-between", className)}>
+      {bars.map((width, i) => (
+        <span key={i} className="bg-zinc-900" style={{ width: width * 1.3 }} />
+      ))}
+    </div>
+  )
+}
+
+const docs: Doc[] = [
+  {
+    file: "invoice",
+    width: 214,
+    paper: "rounded-[3px]",
+    art: (
+      <>
+        <div className="absolute top-5 right-4 size-6 rounded-full border-[5px] border-[#1f5eff] border-r-transparent" />
+        <div className="absolute inset-x-4 top-[132px] h-px bg-zinc-200" />
+        <div className="absolute inset-x-4 top-[232px] h-px bg-zinc-900" />
+      </>
+    ),
+    fields: [
+      { y: 18, key: "vendor", value: "Norrland Paper", size: "title" },
+      { y: 58, key: "number", label: "Invoice", value: "NP-20418" },
+      { y: 80, key: "issued", label: "Issued", value: "12 Mar 2026" },
+      { y: 102, key: "due", label: "Due", value: "11 Apr 2026" },
+      {
+        y: 144,
+        key: "stock",
+        label: "Cotton stock",
+        value: "€640.00",
+        json: "640",
+      },
+      {
+        y: 166,
+        key: "foil",
+        label: "Foil stamping",
+        value: "€385.00",
+        json: "385",
+      },
+      {
+        y: 188,
+        key: "vat",
+        label: "VAT 25%",
+        value: "€256.25",
+        json: "256.25",
+      },
+      {
+        y: 246,
+        key: "total",
+        label: "Total",
+        value: "€1,281.25",
+        json: "1281.25",
+        size: "total",
+      },
+    ],
+  },
+  {
+    file: "receipt",
+    width: 172,
+    paper:
+      "font-mono tracking-[-0.04em] bg-[#fffdf8] [mask:conic-gradient(from_-45deg_at_bottom,#0000,#000_1deg_89deg,#0000_90deg)_50%/10px_100%]",
+    art: (
+      <>
+        <div className="absolute inset-x-4 top-[58px] border-t border-dashed border-zinc-400" />
+        <div className="absolute inset-x-4 top-[160px] border-t border-dashed border-zinc-400" />
+        <Barcode className="inset-x-6 bottom-6 h-9" />
+      </>
+    ),
+    fields: [
+      { y: 18, key: "store", value: "Café Lumen", size: "title" },
+      {
+        y: 70,
+        key: "flat_white",
+        label: "2 Flat white",
+        value: "9.00",
+        json: "9.00",
+      },
+      {
+        y: 92,
+        key: "cardamom_bun",
+        label: "1 Cardamom bun",
+        value: "4.50",
+        json: "4.50",
+      },
+      { y: 114, key: "tip", label: "Tip", value: "2.00", json: "2.00" },
+      { y: 136, key: "card", label: "Visa", value: "··4417", json: '"4417"' },
+      {
+        y: 176,
+        key: "total",
+        label: "Total",
+        value: "$15.50",
+        json: "15.50",
+        size: "total",
+      },
+      { y: 224, key: "barcode", value: "0417-22", size: "graphic" },
+    ],
+  },
+  {
+    file: "waybill",
+    width: 214,
+    paper: "rounded-[3px]",
+    art: (
+      <>
+        <div className="absolute inset-2 rounded-[2px] border-2 border-zinc-900" />
+        <div className="absolute inset-x-2 top-[52px] h-0.5 bg-zinc-900" />
+        <div className="absolute inset-x-2 top-[190px] h-0.5 bg-zinc-900" />
+        <div className="absolute top-[15px] right-4 grid size-[30px] place-items-center bg-zinc-900 text-[17px] font-bold text-white">
+          2
+        </div>
+        <Barcode className="inset-x-6 bottom-6 h-14" />
+      </>
+    ),
+    fields: [
+      { y: 18, key: "carrier", value: "Halcyon Air", size: "title" },
+      { y: 64, key: "tracking", label: "Tracking", value: "HA 7702 184" },
+      { y: 86, key: "from", label: "From", value: "Rotterdam" },
+      { y: 108, key: "to", label: "To", value: "Osaka" },
+      {
+        y: 130,
+        key: "weight_kg",
+        label: "Weight",
+        value: "18.4 kg",
+        json: "18.4",
+      },
+      { y: 152, key: "pieces", label: "Pieces", value: "3", json: "3" },
+      { y: 208, key: "barcode", value: "HA7702184", size: "graphic" },
+    ],
+  },
+  {
+    file: "statement",
+    width: 214,
+    paper: "rounded-[3px]",
+    art: (
+      <>
+        <div className="absolute inset-x-0 top-0 h-1.5 rounded-t-[3px] bg-[#0b8f63]" />
+        <div className="absolute inset-x-4 bottom-4 flex h-[64px] items-end gap-1.5 border-b border-zinc-300">
+          {[38, 52, 46, 64, 58, 82, 70, 96].map((height) => (
+            <span
+              key={height}
+              className="flex-1 bg-[#0b8f63]/25 last:bg-[#0b8f63]"
+              style={{ height: `${height}%` }}
+            />
+          ))}
+        </div>
+      </>
+    ),
+    fields: [
+      { y: 18, key: "utility", value: "Verde Energy", size: "title" },
+      { y: 58, key: "account", label: "Account", value: "8840-221" },
+      { y: 80, key: "period", label: "Period", value: "Feb 2026" },
+      {
+        y: 102,
+        key: "usage_kwh",
+        label: "Usage",
+        value: "312 kWh",
+        json: "312",
+      },
+      { y: 124, key: "rate", label: "Rate", value: "$0.21", json: "0.21" },
+      {
+        y: 158,
+        key: "balance",
+        label: "Balance",
+        value: "$65.52",
+        json: "65.52",
+        size: "total",
+      },
+      {
+        y: 208,
+        key: "history",
+        value: "8 months",
+        json: "[21, 28, 25, 34]",
+        size: "graphic",
+      },
+    ],
+  },
+]
+
+const formats = ["JSON", "Fields", "Table"] as const
+type Format = (typeof formats)[number]
+
+const line = "absolute flex h-5 items-center justify-between whitespace-nowrap"
+
+function Paper({ doc }: { doc: Doc }) {
+  return (
+    <div
+      className={cn(
+        "relative h-full bg-white text-[11.5px] text-zinc-900 dark:brightness-95",
+        doc.paper
+      )}
+    >
+      {doc.art}
+      {doc.fields
+        .filter(({ size }) => size !== "graphic")
+        .map(({ y, key, label, value, size }) => (
+          <div key={key} style={{ top: y }} className={cn(line, "inset-x-4")}>
+            {label && <span className="text-zinc-500">{label}</span>}
+            <span
+              className={cn(
+                size && "font-semibold tracking-[-0.03em]",
+                size === "title" && "text-[16px]",
+                size === "total" && "text-[18px]"
+              )}
+            >
+              {value}
+            </span>
+          </div>
+        ))}
+    </div>
+  )
+}
+
+/** The boxes that the reader draws on a page just before it meets the beam. */
+function Detection({ doc }: { doc: Doc }) {
+  return (
+    <div className="relative h-full">
+      {doc.fields.map(({ y, key, size }) => (
+        <div
+          key={key}
+          style={{ top: y }}
+          data-size={size}
+          className="absolute inset-x-2.5 h-5 rounded-[4px] bg-[#3d6bff]/14 shadow-[inset_0_0_0_1px_#3d6bffb3] data-[size=graphic]:h-[68px]"
+        />
+      ))}
+    </div>
+  )
+}
+
+function Output({ doc, format }: { doc: Doc; format: Format }) {
+  return (
+    <div
+      className={cn(
+        "relative h-full overflow-hidden rounded-[10px] font-mono text-[11.5px] tracking-[-0.03em]",
+        format === "JSON" &&
+          "bg-[#0e1016] text-[#7e869c] shadow-[inset_0_0_0_1px_#ffffff14]",
+        format === "Fields" && "bg-[#eef2ff] dark:bg-[#10152a]",
+        format === "Table" &&
+          "bg-white shadow-[inset_0_0_0_1px_#e4e4e7] dark:bg-[#17171a] dark:shadow-[inset_0_0_0_1px_#2e2e33]"
+      )}
+    >
+      {format === "JSON" && (
+        <>
+          <span className="absolute top-1 left-3">{"{"}</span>
+          <span className="absolute bottom-2 left-3">{"}"}</span>
+        </>
+      )}
+      {doc.fields.map(({ y, key, value, json }) => (
+        <div
+          key={key}
+          style={{ top: y }}
+          className={cn(
+            line,
+            format === "JSON" && "left-6",
+            format === "Fields" &&
+              "inset-x-2.5 rounded-[5px] bg-white px-1.5 shadow-[0_1px_2px_#1e3a8a26] dark:bg-[#1d2547]",
+            format === "Table" &&
+              "inset-x-0 h-[22px] border-b border-zinc-200 px-3 dark:border-[#2e2e33]"
+          )}
+        >
+          <span
+            className={cn(
+              format === "JSON" && "text-[#8fb0ff]",
+              format === "Fields" && "text-[#3d6bff] dark:text-[#8fa9ff]",
+              format === "Table" && "text-zinc-500"
+            )}
+          >
+            {format === "JSON" ? `"${key}"` : key}
+          </span>
+          {format === "JSON" ? (
+            <span>
+              :&nbsp;
+              <span className={json ? "text-[#ffb86b]" : "text-[#7ee2a8]"}>
+                {json ?? `"${value}"`}
+              </span>
+              ,
+            </span>
+          ) : (
+            <span className="text-zinc-900 dark:text-zinc-100">{value}</span>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Line({ children }: { children: (doc: Doc) => ReactNode }) {
+  return (
+    <Marquee
+      reverse
+      repeat={2}
+      className="h-full items-center p-0 [--duration:24s] [--gap:28px]"
+    >
+      {docs.map((doc) => (
+        <div key={doc.file} style={{ width: doc.width }} className="h-[292px]">
+          {children(doc)}
+        </div>
+      ))}
+    </Marquee>
+  )
+}
+
+const OPEN = "inset(0 0% 0 50%)"
+
+export default function MarqueeScanner() {
+  const stage = useRef<HTMLDivElement>(null)
+  const surge = useRef<AnimationPlaybackControls>(null)
+  const name = useId()
+  const still = useReducedMotion()
+  // The last format is on top. Older ones stay below it until the wipe ends.
+  const [stack, setStack] = useState<Format[]>(["Table", "Fields", "JSON"])
+  const [changes, setChanges] = useState(0)
+  const active = stack[2]
+
+  useLayoutEffect(() => {
+    if (!changes || still || !stage.current) return
+    const top = stage.current.querySelector("[data-active=true]")
+    const beam = stage.current.querySelector("[data-beam]")
+    top?.animate([{ clipPath: "inset(0 50% 0 50%)" }, { clipPath: OPEN }], {
+      duration: 900,
+      easing: "cubic-bezier(.5,0,.15,1)",
+    })
+    beam?.animate(
+      [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }],
+      {
+        duration: 1300,
+        easing: "ease-out",
+      }
+    )
+    // All layers share one rate per frame, so paper and data stay aligned.
+    const tracks = stage.current
+      .getAnimations({ subtree: true })
+      .filter((track) => track instanceof CSSAnimation)
+    surge.current?.stop()
+    surge.current = animate(tracks[0]?.playbackRate ?? 1, [null, 5, 1], {
+      duration: 1.7,
+      times: [0, 0.25, 1],
+      ease: ["easeOut", "easeInOut"],
+      onUpdate: (rate) => {
+        for (const track of tracks) track.playbackRate = rate
+      },
+    })
+  }, [changes, still])
+
+  return (
+    <div className="flex w-full max-w-3xl flex-col items-center">
+      <div
+        ref={stage}
+        className="relative h-[336px] w-full mask-x-from-88% mask-x-to-100%"
+      >
+        <div className="absolute inset-0 drop-shadow-[0_8px_14px_#18181b24] [clip-path:inset(0_50%_0_0)] dark:drop-shadow-none">
+          <Line>{(doc) => <Paper doc={doc} />}</Line>
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 [mask-image:linear-gradient(90deg,transparent_calc(50%-120px),#000_calc(50%-60px),#000_50%,transparent_50%)]"
+        >
+          <Line>{(doc) => <Detection doc={doc} />}</Line>
+        </div>
+        {formats.map((format) => (
+          <div
+            key={format}
+            aria-hidden={format !== active}
+            data-active={format === active}
+            style={{ clipPath: OPEN, zIndex: stack.indexOf(format) }}
+            className="absolute inset-0"
+          >
+            <Line>{(doc) => <Output doc={doc} format={format} />}</Line>
+          </div>
+        ))}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-0"
+        >
+          <div className="absolute inset-y-0 right-0 w-28 bg-linear-to-l from-[#3d6bff]/35 to-transparent mask-y-from-70% mask-y-to-100%" />
+          <div className="absolute inset-y-0 left-0 w-16 bg-linear-to-r from-[#3d6bff]/45 to-transparent mask-y-from-70% mask-y-to-100%" />
+          <div
+            data-beam
+            className="absolute inset-y-0 -left-40 w-80 bg-[radial-gradient(closest-side,#a9c0ff,#3d6bff80_35%,transparent)] opacity-0"
+          />
+          <div className="absolute inset-y-0 -left-px w-0.5 bg-[linear-gradient(transparent,#7d9dff_12%,#fff_40%,#fff_60%,#7d9dff_90%,#3d6bff)] shadow-[0_0_6px_1px_#3d6bff,0_0_18px_2px_#3d6bff99]" />
+        </div>
+      </div>
+      <fieldset className="relative flex rounded-full bg-zinc-100 p-1 shadow-[inset_0_0_0_1px_#0000000f] dark:bg-zinc-900 dark:shadow-[inset_0_0_0_1px_#ffffff1a]">
+        <legend className="sr-only">Output format</legend>
+        {formats.map((format) => (
+          <label
+            key={format}
+            className="text-muted-foreground has-checked:text-foreground relative cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors has-checked:bg-white has-checked:shadow-[0_1px_2px_#0000002e] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#3d6bff] dark:has-checked:bg-zinc-700"
+          >
+            <input
+              type="radio"
+              name={name}
+              className="sr-only"
+              checked={format === active}
+              onChange={() => {
+                setStack([...stack.filter((item) => item !== format), format])
+                setChanges(changes + 1)
+              }}
+            />
+            {format}
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-led =====
+Title: LED Marquee
+
+--- file: components/marquee-led.tsx ---
+"use client"
+
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react"
+import { useReducedMotion } from "motion/react"
+
+import { Marquee } from "@/components/ui/marquee"
+
+/** Size of one lamp cell in px. Everything on the panel sits on this grid. */
+const PITCH = 5
+const UP = "#3dff8f"
+const DOWN = "#ff4b3e"
+
+type Bitmap = boolean[][]
+
+/** A 5x7 font. Each pair of hex digits is one column, with the top lamp first. */
+const font: Record<string, string> = {
+  "0": "3E5149453E",
+  "1": "00427F4000",
+  "2": "4261514946",
+  "3": "2141454B31",
+  "4": "1814127F10",
+  "5": "2745454539",
+  "6": "3C4A494930",
+  "7": "0171090503",
+  "8": "3649494936",
+  "9": "064949291E",
+  A: "7E1111117E",
+  B: "7F49494936",
+  C: "3E41414122",
+  D: "7F4141221C",
+  E: "7F49494941",
+  F: "7F09090901",
+  G: "3E4149497A",
+  H: "7F0808087F",
+  I: "00417F4100",
+  J: "2040413F01",
+  K: "7F08142241",
+  L: "7F40404040",
+  M: "7F020C027F",
+  N: "7F0408107F",
+  O: "3E4141413E",
+  P: "7F09090906",
+  Q: "3E4151215E",
+  R: "7F09192946",
+  S: "4649494931",
+  T: "01017F0101",
+  U: "3F4040403F",
+  V: "1F2040201F",
+  W: "3F4038403F",
+  X: "6314081463",
+  Y: "0708700807",
+  Z: "6151494543",
+  ".": "6060",
+  ",": "5030",
+  "-": "080808",
+  "/": "2010080402",
+  "%": "2313086462",
+  "+": "08083E0808",
+  "^": "2030383020",
+  v: "040C1C0C04",
+  " ": "0000",
+}
+
+function write(text: string): Bitmap {
+  const columns = [...text].flatMap((letter) => [
+    ...(font[letter].match(/../g) ?? [])
+      .map((pair) => Number.parseInt(pair, 16))
+      .filter((column) => column || letter === " "),
+    0,
+  ])
+  return Array.from({ length: 7 }, (_, y) =>
+    columns.map((column) => Math.floor(column / 2 ** y) % 2 === 1)
+  )
+}
+
+/** Doubles a bitmap and rounds its diagonals (the Scale2x rule). */
+function double(source: Bitmap): Bitmap {
+  const at = (x: number, y: number) => source[y]?.[x] ?? false
+  return Array.from({ length: source.length * 2 }, (_, y) =>
+    Array.from({ length: source[0].length * 2 }, (_, x) => {
+      const [cx, cy] = [Math.floor(x / 2), Math.floor(y / 2)]
+      const near = at(cx + (x % 2 ? 1 : -1), cy)
+      const far = at(cx + (x % 2 ? -1 : 1), cy)
+      const beside = at(cx, cy + (y % 2 ? 1 : -1))
+      const opposite = at(cx, cy + (y % 2 ? -1 : 1))
+      return near === beside && near !== opposite && beside !== far
+        ? near
+        : at(cx, cy)
+    })
+  )
+}
+
+function trace(bitmap: Bitmap, left = 0, top = 0) {
+  return bitmap
+    .flatMap((row, y) =>
+      row.map((lit, x) => (lit ? `M${left + x} ${top + y}h1v1h-1z` : ""))
+    )
+    .join("")
+}
+
+interface Quote {
+  symbol: string
+  price: string
+  change: number
+}
+
+function layOut({ symbol, price, change }: Quote) {
+  const rising = change >= 0
+  const name = write(symbol)
+  const move = write(`${rising ? "^" : "v"} ${Math.abs(change).toFixed(2)}%`)
+  const big = double(write(price))
+  const priceAt = Math.max(name[0].length, move[0].length) + 4
+  const chartAt = priceAt + big[0].length + 3
+  const seed = symbol.charCodeAt(0) + symbol.charCodeAt(1) * 3
+  const heights = Array.from({ length: 30 }, (_, i) =>
+    Math.round(
+      7 +
+        (rising ? 1 : -1) * (i / 29 - 0.5) * 8 +
+        Math.sin(i * 0.55 + seed) * 2 +
+        Math.sin(i * 1.7 + seed * 2) * 1.2
+    )
+  )
+  return {
+    tint: rising ? UP : DOWN,
+    width: chartAt + heights.length + 14,
+    name: trace(name),
+    move: trace(move, 0, 9),
+    price: trace(big, priceAt, 1),
+    line: heights.map((h, i) => `M${chartAt + i} ${15 - h}h1v2h-1z`).join(""),
+    fill: heights.map((h, i) => `M${chartAt + i} ${17 - h}h1V16h-1z`).join(""),
+  }
+}
+
+const boards = [
+  {
+    name: "Commodities",
+    tone: "#ffb224",
+    quotes: [
+      { symbol: "GOLD", price: "2,384.10", change: 0.42 },
+      { symbol: "BRENT", price: "81.36", change: -1.18 },
+      { symbol: "COFFEE", price: "241.75", change: 3.06 },
+      { symbol: "SILVER", price: "29.48", change: 0.87 },
+      { symbol: "WHEAT", price: "566.25", change: -0.54 },
+      { symbol: "COPPER", price: "4.512", change: 1.33 },
+    ],
+    news: "COFFEE AT A FOUR YEAR HIGH ON DRY BRAZIL FORECAST   -   GOLD HOLDS NEAR RECORD   -   ",
+  },
+  {
+    name: "Crypto",
+    tone: "#74c7ff",
+    quotes: [
+      { symbol: "BTC", price: "97,410", change: 2.14 },
+      { symbol: "ETH", price: "3,462.8", change: 1.67 },
+      { symbol: "SOL", price: "188.92", change: -2.35 },
+      { symbol: "LINK", price: "23.07", change: 4.48 },
+      { symbol: "AVAX", price: "38.64", change: -0.91 },
+      { symbol: "ADA", price: "0.8817", change: 0.36 },
+    ],
+    news: "NETWORK FEES FALL TO A TWO YEAR LOW   -   STAKED ETH PASSES 34 MILLION   -   ",
+  },
+  {
+    name: "Currencies",
+    tone: "#c3a6ff",
+    quotes: [
+      { symbol: "EUR/USD", price: "1.0842", change: 0.12 },
+      { symbol: "USD/JPY", price: "154.31", change: -0.66 },
+      { symbol: "GBP/USD", price: "1.2716", change: 0.28 },
+      { symbol: "USD/CHF", price: "0.8893", change: -0.09 },
+      { symbol: "AUD/USD", price: "0.6634", change: 0.51 },
+      { symbol: "USD/SEK", price: "10.472", change: -0.37 },
+    ],
+    news: "YEN GAINS AS TOKYO SIGNALS HIGHER RATES   -   EURO STEADY BEFORE INFLATION DATA   -   ",
+  },
+].map(({ quotes, news, ...board }) => {
+  const headline = write(news)
+  const cells = quotes.map((quote) => ({ ...quote, ...layOut(quote) }))
+  return {
+    ...board,
+    rows: [cells.slice(0, 3), cells.slice(3)],
+    news: { text: news, path: trace(headline), width: headline[0].length },
+  }
+})
+
+type Board = (typeof boards)[number]
+
+/** Moves one lamp per step, so a character never lands between two lamps. */
+function stepBy(lamps: number, perSecond: number) {
+  return {
+    "--gap": "0px",
+    "--duration": `${lamps / perSecond}s`,
+    "--steps": `steps(${lamps})`,
+  } as CSSProperties
+}
+
+const track =
+  "p-0 *:[animation-timing-function:var(--steps)] motion-reduce:*:[animation:none]"
+
+function Screen({ tone, rows, news }: Board) {
+  return (
+    <div
+      className="flex flex-col bg-[#2f2a25]"
+      style={{ gap: PITCH * 4, paddingBlock: PITCH * 3 }}
+    >
+      {rows.map((row, i) => {
+        const lamps = row.reduce((sum, { width }) => sum + width, 0)
+        return (
+          <Marquee
+            key={row[0].symbol}
+            pauseOnHover
+            className={track}
+            style={stepBy(lamps, i ? 20 : 27)}
+          >
+            {row.map((quote) => (
+              <svg
+                key={quote.symbol}
+                role="img"
+                aria-label={`${quote.symbol} ${quote.price}, ${quote.change}%`}
+                width={quote.width * PITCH}
+                height={16 * PITCH}
+                viewBox={`0 0 ${quote.width} 16`}
+                shapeRendering="crispEdges"
+                className="shrink-0"
+              >
+                <path d={quote.name} fill={tone} />
+                <path d={quote.price} fill="#fff4e2" />
+                <path d={quote.move + quote.line} fill={quote.tint} />
+                <path d={quote.fill} fill={quote.tint} opacity=".3" />
+              </svg>
+            ))}
+          </Marquee>
+        )
+      })}
+      <Marquee pauseOnHover className={track} style={stepBy(news.width, 34)}>
+        <svg
+          role="img"
+          aria-label={news.text}
+          width={news.width * PITCH}
+          height={7 * PITCH}
+          viewBox={`0 0 ${news.width} 7`}
+          shapeRendering="crispEdges"
+          className="shrink-0"
+        >
+          <path d={news.path} fill={tone} />
+        </svg>
+      </Marquee>
+    </div>
+  )
+}
+
+export default function MarqueeLed() {
+  const panel = useRef<HTMLDivElement>(null)
+  const name = useId()
+  const still = useReducedMotion()
+  const [shown, setShown] = useState([boards[0]])
+  const board = shown[shown.length - 1]
+
+  // A bar of lit lamps crosses the panel and leaves the new board behind it.
+  useLayoutEffect(() => {
+    if (shown.length < 2 || still || !panel.current) return
+    const timing = {
+      duration: 850,
+      easing: `steps(${Math.round(panel.current.offsetWidth / PITCH)})`,
+    }
+    const wipe = panel.current
+      .querySelector("[data-top=true]")
+      ?.animate(
+        [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+        timing
+      )
+    const bar = panel.current.querySelector("[data-bar]")?.animate(
+      [
+        { transform: "translateX(0)", opacity: 1 },
+        { transform: "translateX(100%)", opacity: 1 },
+      ],
+      timing
+    )
+    return () => {
+      wipe?.cancel()
+      bar?.cancel()
+    }
+  }, [shown, still])
+
+  return (
+    <div
+      className="w-full max-w-[740px]"
+      style={{ "--tone": board.tone } as CSSProperties}
+    >
+      <div className="relative isolate rounded-[16px] bg-[linear-gradient(#3a3a3e,#141416_12%,#0c0c0e_88%,#2a2a2d)] p-2.5 shadow-[0_0_0_1px_#000,0_1px_0_1px_#ffffff33,0_24px_40px_-18px_#00000080] dark:shadow-[0_0_0_1px_#000,inset_0_1px_0_#ffffff40,inset_0_0_0_1px_#ffffff1f]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-10 -bottom-7 -z-10 h-14 rounded-full bg-(--tone) opacity-35 blur-2xl transition-colors duration-700 dark:opacity-25"
+        />
+        <div
+          ref={panel}
+          className="relative mx-auto overflow-hidden rounded-[3px] bg-[#2f2a25]"
+          style={{ width: `round(down, 100%, ${PITCH}px)` }}
+        >
+          <div className="grid *:col-start-1 *:row-start-1 *:min-w-0">
+            {shown.map((item) => (
+              <div
+                key={item.name}
+                data-top={item === board}
+                aria-hidden={item !== board}
+                className="isolate"
+              >
+                <Screen {...item} />
+              </div>
+            ))}
+          </div>
+          <div
+            data-bar
+            aria-hidden="true"
+            className="absolute inset-0 opacity-0"
+          >
+            <div className="absolute inset-y-0 -left-[90px] w-[95px] bg-[linear-gradient(90deg,transparent,var(--tone)_85%,#fff_95%)]" />
+          </div>
+          {/* The mask over the lamps. It stays a little clear, so light bleeds. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundSize: `${PITCH}px ${PITCH}px`,
+              backgroundImage:
+                "radial-gradient(circle,transparent 1.7px,#09090ac7 2.15px,#09090aeb 3.5px)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,#ffffff12,#ffffff05_32%,transparent_32.2%)] shadow-[inset_0_2px_10px_#000]"
+          />
+        </div>
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 px-1">
+        <fieldset className="flex gap-5">
+          <legend className="sr-only">Market</legend>
+          {boards.map((item) => (
+            <label
+              key={item.name}
+              className="text-muted-foreground has-checked:text-foreground cursor-pointer rounded-[4px] py-1 text-[14px] font-medium tracking-[-0.01em] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#ffb224]"
+            >
+              <input
+                type="radio"
+                name={name}
+                className="sr-only"
+                checked={item === board}
+                onChange={() => setShown([board, item])}
+              />
+              {item.name}
+            </label>
+          ))}
+        </fieldset>
+        <span className="text-muted-foreground text-[13px]">
+          Delayed 15 min
+        </span>
+      </div>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-records =====
+Title: Records Marquee
+
+--- file: components/marquee-records.tsx ---
+"use client"
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+interface Album {
+  title: string
+  artist: string
+  length: string
+  /** Colours that flood the scene, from the wall to the floor. */
+  scene: [string, string, string]
+  ink?: "dark"
+  art: ReactNode
+}
+
+const albums: Album[] = [
+  {
+    title: "Low Tide Radio",
+    artist: "Mara Vell",
+    length: "11 songs, 42 min",
+    scene: ["#ffb07c", "#e8645a", "#5b2150"],
+    art: (
+      <>
+        <linearGradient id="tide-sky" x2="0" y2="1">
+          <stop stopColor="#f2545b" />
+          <stop offset=".6" stopColor="#ffc48a" />
+        </linearGradient>
+        <linearGradient id="tide-sun" x2="0" y2="1">
+          <stop stopColor="#fff3cf" />
+          <stop offset="1" stopColor="#ff8f5e" />
+        </linearGradient>
+        <path fill="url(#tide-sky)" d="M0 0h200v200H0z" />
+        <circle cx="100" cy="96" r="54" fill="url(#tide-sun)" />
+        {["#e0606a", "#b23f66", "#7c2a5e", "#491c4d", "#250f33"].map(
+          (fill, i) => (
+            <path
+              key={fill}
+              fill={fill}
+              d={`M0 ${104 + i * 20}q25-${14 - i} 50 0t50 0 50 0 50 0V200H0z`}
+              transform={`translate(${i % 2 ? -18 : 0}) scale(1.1 1)`}
+            />
+          )
+        )}
+      </>
+    ),
+  },
+  {
+    title: "Second Weather",
+    artist: "Juno Arrow",
+    length: "8 songs, 36 min",
+    scene: ["#3f63ff", "#1a34d6", "#070f52"],
+    art: (
+      <>
+        <path fill="#1f3dff" d="M0 0h200v200H0z" />
+        {[70, 130].map((x) => (
+          <g key={x} fill="none" stroke="#eef1ff" strokeWidth="2.2">
+            {Array.from({ length: 22 }, (_, i) => (
+              <circle key={i} cx={x} cy="106" r={4 + i * 5.6} />
+            ))}
+          </g>
+        ))}
+      </>
+    ),
+  },
+  {
+    title: "Paper Suns",
+    artist: "Ines Okoro",
+    length: "10 songs, 39 min",
+    scene: ["#fbf3df", "#f3dcae", "#e2a86f"],
+    ink: "dark",
+    art: (
+      <>
+        <path fill="#f8f0dc" d="M0 0h200v200H0z" />
+        <g style={{ mixBlendMode: "multiply" }}>
+          <circle cx="78" cy="84" r="50" fill="#f6402d" />
+        </g>
+        <g style={{ mixBlendMode: "multiply" }}>
+          <circle cx="128" cy="96" r="50" fill="#ffc21f" />
+        </g>
+        <g style={{ mixBlendMode: "multiply" }}>
+          <circle cx="94" cy="132" r="50" fill="#2f7fe0" />
+        </g>
+      </>
+    ),
+  },
+  {
+    title: "Static Bloom",
+    artist: "Veda Rae",
+    length: "12 songs, 47 min",
+    scene: ["#c04bff", "#6a1fc4", "#1b0740"],
+    art: (
+      <>
+        <radialGradient id="bloom" cy="1" r="1">
+          <stop stopColor="#ffe3a6" />
+          <stop offset=".35" stopColor="#ff4f9a" />
+          <stop offset="1" stopColor="#5a19d6" />
+        </radialGradient>
+        <path fill="#14052e" d="M0 0h200v200H0z" />
+        {[
+          [16, 92, 0.75],
+          [11, 62, 0.9],
+        ].map(([count, height, opacity]) =>
+          Array.from({ length: count }, (_, i) => (
+            <ellipse
+              key={`${count}-${i}`}
+              cx="100"
+              cy={104 - height / 2}
+              rx={height / 5}
+              ry={height / 2}
+              fill="url(#bloom)"
+              opacity={opacity}
+              style={{ mixBlendMode: "screen" }}
+              transform={`rotate(${(i * 360) / count} 100 104)`}
+            />
+          ))
+        )}
+        <circle cx="100" cy="104" r="9" fill="#fff0c4" />
+      </>
+    ),
+  },
+  {
+    title: "Slow Machines",
+    artist: "Kit Harlow",
+    length: "9 songs, 41 min",
+    scene: ["#ff7a33", "#f04e12", "#571803"],
+    art: (
+      <>
+        <path fill="#f4ede1" d="M0 0h200v200H0z" />
+        {[
+          "0#161412",
+          "1#ff5a1f",
+          "2#161412",
+          "3#f7a8b8",
+          "1#f7a8b8",
+          "3#161412",
+          "0#ff5a1f",
+          "2#1c6b57",
+          "2#ff5a1f",
+          "0#1c6b57",
+          "3#f7a8b8",
+          "1#161412",
+          "3#161412",
+          "2#f7a8b8",
+          "1#161412",
+          "0#ff5a1f",
+        ].map((tile, i) => (
+          <path
+            key={i}
+            d="M0 0h50a50 50 0 0 1-50 50z"
+            fill={tile.slice(1)}
+            transform={`translate(${(i % 4) * 50} ${Math.floor(i / 4) * 50}) rotate(${Number(tile[0]) * 90} 25 25)`}
+          />
+        ))}
+      </>
+    ),
+  },
+  {
+    title: "Night Ferry",
+    artist: "Adem & Lio",
+    length: "7 songs, 33 min",
+    scene: ["#2b4a68", "#12263d", "#040a14"],
+    art: (
+      <>
+        <linearGradient id="ferry-sky" x2="0" y2="1">
+          <stop stopColor="#050b18" />
+          <stop offset="1" stopColor="#28506f" />
+        </linearGradient>
+        <path fill="url(#ferry-sky)" d="M0 0h200v118H0z" />
+        <path fill="#081321" d="M0 118h200v82H0z" />
+        <circle cx="138" cy="62" r="25" fill="#fdf0cf" />
+        {Array.from({ length: 13 }, (_, i) => (
+          <rect
+            key={i}
+            x={138 - (30 - i * 1.3) + Math.sin(i * 2.1) * 6}
+            y={122 + i * 5.8}
+            width={60 - i * 2.6}
+            height={3 - i * 0.12}
+            rx="1.5"
+            fill="#fdf0cf"
+            opacity={0.95 - i * 0.065}
+          />
+        ))}
+        <path
+          fill="#02060d"
+          d="M24 110h62l-7 10H31zM36 102h34v8H36zM54 94h6v8h-6z"
+        />
+        <path
+          stroke="#ffc861"
+          strokeWidth="2.5"
+          strokeDasharray="3 3"
+          d="M39 106h28"
+        />
+      </>
+    ),
+  },
+  {
+    title: "Glasshouse",
+    artist: "Nilo Park",
+    length: "10 songs, 44 min",
+    scene: ["#a9e36b", "#2f9a5b", "#062f26"],
+    art: (
+      <>
+        <linearGradient id="flute">
+          <stop stopColor="#fbffd6" />
+          <stop offset=".35" stopColor="#a6e84f" />
+          <stop offset=".75" stopColor="#1c9257" />
+          <stop offset="1" stopColor="#053b2e" />
+        </linearGradient>
+        <path fill="#0a4b39" d="M0 0h200v200H0z" />
+        {Array.from({ length: 10 }, (_, i) => (
+          <rect
+            key={i}
+            x={i * 20}
+            y={100 - 92 * Math.sin(((i + 0.8) / 10.5) * Math.PI)}
+            width="20"
+            height="200"
+            fill="url(#flute)"
+          />
+        ))}
+      </>
+    ),
+  },
+  {
+    title: "Soft Errors",
+    artist: "Oda Lind",
+    length: "13 songs, 51 min",
+    scene: ["#ffc9dc", "#ff8fb4", "#9c3c86"],
+    ink: "dark",
+    art: (
+      <>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="20" />
+        </filter>
+        <path fill="#ffd3e0" d="M0 0h200v200H0z" />
+        <g filter="url(#soft)">
+          <circle cx="40" cy="40" r="55" fill="#8fd3ff" />
+          <circle cx="165" cy="60" r="50" fill="#ff6aa2" />
+          <circle cx="60" cy="170" r="60" fill="#ff9a5a" />
+          <circle cx="160" cy="170" r="45" fill="#a77bff" />
+        </g>
+        <path fill="#fff" d="M60 98h80v4H60z" />
+      </>
+    ),
+  },
+]
+
+const SLOT = 104
+const SLEEVE = 184
+const LOOP = SLOT * albums.length
+const SPEED = 34
+/** The album that faces the viewer first. */
+const FIRST = 4
+
+const wrap = (value: number) => ((value % LOOP) + LOOP) % LOOP
+
+/** Moves the marquee and turns each sleeve by its distance from the centre. */
+function createShelf(
+  stage: HTMLElement,
+  still: boolean,
+  onCenter: (index: number) => void
+) {
+  const tracks = [
+    ...stage.querySelectorAll("[data-slot=record]:first-child"),
+  ].flatMap((slot) => slot.parentElement?.getAnimations() ?? [])
+  let centered = -1
+
+  const slots = [...stage.querySelectorAll<HTMLElement>("[data-slot=record]")]
+  let offset = wrap((FIRST + 0.5) * SLOT - stage.clientWidth / 2)
+  let speed = still ? 0 : SPEED
+  let open = 0
+  let target: number | null = null
+  let opened = false
+
+  function frame(dt: number) {
+    const follow = still ? 1 : 1 - Math.exp(-dt * 6)
+    if (target === null) {
+      speed += ((still ? 0 : SPEED) - speed) * follow * 0.4
+      // Drifts slowly while a sleeve faces the viewer, faster between two.
+      const phase = (offset + stage.clientWidth / 2) / SLOT
+      offset = wrap(
+        offset + speed * dt * (1 + 0.8 * Math.cos(phase * Math.PI * 2))
+      )
+    } else {
+      speed = 0
+      offset += (target - offset) * follow
+    }
+    open += (Number(opened) - open) * follow
+
+    for (const track of tracks) {
+      const { duration } = track.effect?.getComputedTiming() ?? {}
+      track.currentTime = (wrap(offset) / LOOP) * Number(duration)
+    }
+    const middle = (wrap(offset) + stage.clientWidth / 2) / SLOT
+    const facing = Math.floor(middle) % albums.length
+    if (facing !== centered) {
+      centered = facing
+      onCenter(facing)
+    }
+    const roomy = Math.min(1, stage.clientWidth / 640)
+    for (const [i, slot] of slots.entries()) {
+      const far = i + 0.5 - middle
+      const turn = Math.sin((Math.min(1, Math.max(-1, far)) * Math.PI) / 2)
+      const near = 1 - Math.abs(turn)
+      slot.style.zIndex = `${100 - Math.round(Math.abs(far) * 10)}`
+      slot.style.setProperty("--open", `${(near * open).toFixed(3)}`)
+      slot.style.setProperty("--shade", `${(Math.abs(turn) * 0.35).toFixed(3)}`)
+      slot.style.setProperty(
+        "--pose",
+        `perspective(900px) translate3d(${turn * (56 + open * (far > 0 ? 112 : 66)) - near * open * 26}px,0,${near * (50 + open * 170 * roomy) - 70}px) rotateY(${turn * -58}deg)`
+      )
+    }
+  }
+
+  return {
+    frame,
+    center(index: number) {
+      const base = (index + 0.5) * SLOT - stage.clientWidth / 2
+      target = base + Math.round((offset - base) / LOOP) * LOOP
+    },
+    open(next: boolean) {
+      opened = next
+    },
+    release() {
+      if (target !== null) offset = wrap(offset)
+      target = null
+    },
+  }
+}
+
+function Sleeve({ album }: { album: Album }) {
+  return (
+    <svg viewBox="0 0 200 200" aria-hidden="true" className="block size-full">
+      {album.art}
+    </svg>
+  )
+}
+
+export default function MarqueeRecords() {
+  const stage = useRef<HTMLDivElement>(null)
+  const shelf = useRef<ReturnType<typeof createShelf>>(null)
+  const still = useReducedMotion() ?? false
+  const [selected, setSelected] = useState<number | null>(null)
+  const [facing, setFacing] = useState(FIRST)
+  const [focused, setFocused] = useState<number | null>(null)
+  const album = selected === null ? null : albums[selected]
+  const caption = album ?? albums[facing]
+
+  useEffect(() => {
+    if (!stage.current) return
+    const current = createShelf(stage.current, still, setFacing)
+    shelf.current = current
+    // Copies are hidden from screen readers, so the Tab key must skip them too.
+    for (const button of stage.current.querySelectorAll<HTMLElement>(
+      "[aria-hidden=true] button"
+    )) {
+      button.tabIndex = -1
+    }
+    let request = 0
+    let last = 0
+    const loop = (now: number) => {
+      request = requestAnimationFrame(loop)
+      current.frame(Math.min(0.05, (now - last) / 1000))
+      last = now
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(request)
+      if (entry.isIntersecting) request = requestAnimationFrame(loop)
+    })
+    observer.observe(stage.current)
+    return () => {
+      cancelAnimationFrame(request)
+      observer.disconnect()
+    }
+  }, [still])
+
+  function select(index: number | null) {
+    setSelected(index)
+    shelf.current?.open(index !== null)
+    if (index === null) shelf.current?.release()
+    else shelf.current?.center(index)
+  }
+
+  return (
+    <section
+      aria-label="New releases"
+      onKeyDown={(event) => event.key === "Escape" && select(null)}
+      className="relative isolate h-[436px] w-full max-w-[736px] overflow-hidden rounded-[24px] bg-[linear-gradient(#f6f6f7,#ececee_66%,#dcdce0_66.2%,#f4f4f5)] shadow-[inset_0_0_0_1px_#0000000d] dark:bg-[linear-gradient(#1b1b1e,#121214_66%,#0a0a0b_66.2%,#151517)] dark:shadow-[inset_0_0_0_1px_#ffffff14]"
+    >
+      {albums.map(({ title, scene: [wall, low, floor] }) => (
+        <div
+          key={title}
+          aria-hidden="true"
+          style={{
+            background: `radial-gradient(70% 60% at 50% 38%, ${wall}, transparent), linear-gradient(${low}, color-mix(in oklab, ${low}, ${floor} 35%) 66%, color-mix(in oklab, ${low}, ${floor} 75%) 66.2%, ${floor})`,
+          }}
+          className={cn(
+            "absolute inset-0 -z-10 opacity-0 transition-opacity duration-700",
+            album?.title === title && "opacity-100"
+          )}
+        />
+      ))}
+
+      <div
+        className={cn(
+          "absolute inset-x-6 top-5 flex justify-between text-[15px] font-medium tracking-[-0.01em] transition-colors duration-500",
+          album && (album.ink ? "text-black/80" : "text-white/90")
+        )}
+      >
+        <span>New releases</span>
+        <span className="opacity-60">Friday</span>
+      </div>
+
+      <div ref={stage} className="absolute inset-0">
+        <Marquee
+          repeat={3}
+          style={{ "--duration": `${LOOP / SPEED}s` } as CSSProperties}
+          className="*:animate-marquee! h-full items-start overflow-clip p-0 pt-[82px] [--gap:0px] *:[animation-play-state:paused]!"
+        >
+          {albums.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              data-slot="record"
+              aria-pressed={selected === i}
+              aria-label={`${item.title} by ${item.artist}`}
+              onClick={() => select(selected === i ? null : i)}
+              onFocus={(event) => {
+                if (event.target.matches(":focus-visible")) {
+                  shelf.current?.center(i)
+                  setFocused(i)
+                }
+              }}
+              onBlur={() => {
+                setFocused(null)
+                if (selected === null) shelf.current?.release()
+              }}
+              style={{ width: SLOT, height: SLEEVE }}
+              className="relative cursor-pointer outline-none"
+            >
+              <span
+                style={{ width: SLEEVE, height: SLEEVE }}
+                className="absolute top-0 left-1/2 -ml-[92px] block [transform:var(--pose)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-[3px] block translate-x-[calc(var(--open,0)*44%)] rounded-full opacity-[min(1,calc(var(--open,0)*4))]"
+                >
+                  <span className="block size-full rounded-full bg-[repeating-radial-gradient(circle,#1b1b1d_0_1px,#0c0c0d_1px_2.5px)] shadow-[0_6px_16px_#0006] motion-safe:animate-[spin_6s_linear_infinite]">
+                    <span
+                      className="absolute inset-[34%] rounded-full shadow-[0_0_0_2px_#0c0c0d]"
+                      style={{
+                        background: `linear-gradient(120deg, ${item.scene[0]} 50%, ${item.scene[1]} 50%)`,
+                      }}
+                    />
+                    <span className="absolute inset-[48%] rounded-full bg-[#0c0c0d]" />
+                  </span>
+                  <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_20deg,transparent_4%,#ffffff40_10%,transparent_17%_53%,#ffffff33_60%,transparent_67%)]" />
+                </span>
+                <span
+                  className={cn(
+                    "absolute inset-0 block overflow-hidden rounded-[3px] shadow-[0_10px_24px_-6px_#00000073]",
+                    // The copy at the center can differ from the one with focus.
+                    focused === i &&
+                      "outline-3 outline-offset-3 outline-current"
+                  )}
+                >
+                  <Sleeve album={item} />
+                  <span className="absolute inset-0 rounded-[3px] bg-[linear-gradient(100deg,#ffffff40,#ffffff00_6%,#ffffff1f_40%,#ffffff00_60%)] shadow-[inset_0_0_0_1px_#ffffff26]" />
+                  <span className="absolute inset-0 bg-black opacity-(--shade)" />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-[calc(100%+3px)] block h-full -scale-y-100 overflow-hidden rounded-[3px] [mask-image:linear-gradient(transparent_52%,#000)] opacity-35"
+                >
+                  <Sleeve album={item} />
+                </span>
+              </span>
+            </button>
+          ))}
+        </Marquee>
+      </div>
+
+      <div
+        aria-live={album ? "polite" : "off"}
+        className={cn(
+          "pointer-events-none absolute inset-x-6 bottom-6 z-10 text-center transition-colors duration-500",
+          album && (album.ink ? "text-black/85" : "text-white")
+        )}
+      >
+        <motion.div
+          key={caption.title}
+          initial={{ opacity: 0, filter: "blur(4px)" }}
+          animate={{ opacity: 1, filter: "blur(0px)" }}
+          transition={{ duration: 0.4 }}
+        >
+          <p className="text-[26px] leading-8 font-semibold tracking-[-0.035em]">
+            {caption.title}
+          </p>
+          <p className="text-[14px] opacity-70">
+            {caption.artist}, {caption.length}
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+
+===== EXAMPLE: marquee-prompts =====
+Title: Prompts Marquee
+
+--- file: components/marquee-prompts.tsx ---
+"use client"
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FocusEvent,
+  type MouseEvent,
+} from "react"
+import {
+  ArrowUp,
+  Code2,
+  LineChart,
+  PenLine,
+  Plane,
+  Plus,
+  SquarePen,
+  Utensils,
+  type LucideIcon,
+} from "lucide-react"
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type AnimationPlaybackControls,
+} from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+interface Prompt {
+  icon: LucideIcon
+  tone: string
+  text: string
+  reply: string
+}
+
+const write = { icon: PenLine, tone: "text-[#c2688f] dark:text-[#e59bbb]" }
+const code = { icon: Code2, tone: "text-[#4f74d9] dark:text-[#93b0ff]" }
+const data = { icon: LineChart, tone: "text-[#3c9270] dark:text-[#7fd1b0]" }
+const travel = { icon: Plane, tone: "text-[#8465cf] dark:text-[#bba4f5]" }
+const food = { icon: Utensils, tone: "text-[#c9782e] dark:text-[#f0b077]" }
+
+const rows: Prompt[][] = [
+  [
+    {
+      ...travel,
+      text: "Plan three slow days in Lisbon",
+      reply:
+        "Stay in Graça and keep one hill per day. Start Friday at the Feira da Ladra, take lunch by the river, then follow the 28 tram line home on foot.",
+    },
+    {
+      ...write,
+      text: "Rewrite this email to sound warmer",
+      reply:
+        "Open with thanks, not the request. Then ask for one thing, give a clear date, and end with a line only you could have written.",
+    },
+    {
+      ...data,
+      text: "Explain why March churn went up",
+      reply:
+        "Most of it is one cohort. Customers who joined in the January sale left at twice the usual rate, and everyone else stayed level.",
+    },
+    {
+      ...code,
+      text: "Find the bug in this React hook",
+      reply:
+        "The effect reads count, but count is not in the dependency list. Every tick sees the first value, so the timer never moves past one.",
+    },
+  ],
+  [
+    {
+      ...food,
+      text: "Cook dinner with what is in my fridge",
+      reply:
+        "Eggs, leeks and old bread make a good strata. Soften the leeks slowly in butter, soak the bread, then bake it all for 35 minutes.",
+    },
+    {
+      ...code,
+      text: "Turn this script into a small CLI",
+      reply:
+        "Two commands are enough: sync and status. Read the folder from the first argument, and print one line for each file that changes.",
+    },
+    {
+      ...write,
+      text: "Name a podcast about old maps",
+      reply:
+        "Try Terra Almost. It is short, easy to say, and it hints at the best part of old maps: the places they got wrong.",
+    },
+    {
+      ...travel,
+      text: "Pack for a week with one small bag",
+      reply:
+        "Choose one colour and two layers. Three shirts, one knit, one shell and a pair of shoes that can manage both rain and dinner.",
+    },
+  ],
+  [
+    {
+      ...data,
+      text: "Chart our signups by country",
+      reply:
+        "Germany passed the UK in week nine. I would show the top five as lines and put the other countries in one quiet grey band.",
+    },
+    {
+      ...write,
+      text: "Draft a toast for my sister's wedding",
+      reply:
+        "Begin with the summer she taught you to swim. Keep it under two minutes, and turn to her partner before you raise the glass.",
+    },
+    {
+      ...food,
+      text: "Teach me to bake a proper sourdough",
+      reply:
+        "Feed the starter the night before. When it doubles in four hours it is ready, and the rest is patience, salt and a very hot pot.",
+    },
+    {
+      ...code,
+      text: "Write tests for the checkout flow",
+      reply:
+        "Cover the paths that lose money first: an expired card, a double click on Pay, and a coupon that runs out during payment.",
+    },
+  ],
+]
+
+const fallback =
+  "Good place to start. Tell me who it is for, and I will write a first version that we can cut down together."
+
+/** Slides a row until the focused pill is in the middle. */
+function bringIntoView(event: FocusEvent<HTMLButtonElement>) {
+  const track = event.target.parentElement
+  const row = track?.parentElement
+  if (!track || !row || !event.target.matches(":focus-visible")) return
+  const pill = event.target.getBoundingClientRect()
+  const box = row.getBoundingClientRect()
+  const away = pill.left + pill.width / 2 - box.left - box.width / 2
+  if (Math.abs(away) < box.width / 2 - pill.width) return
+  const loop =
+    track.offsetWidth + Number.parseFloat(getComputedStyle(row).columnGap)
+  const moved = track.getBoundingClientRect().left - box.left - away
+  const progress = Math.min(1, Math.max(0, -moved / loop))
+  for (const item of [...row.children].flatMap((el) => el.getAnimations())) {
+    const { duration, direction } = item.effect?.getComputedTiming() ?? {}
+    item.currentTime =
+      Number(duration) *
+      (direction === "reverse" ? Math.min(0.9999, 1 - progress) : progress)
+  }
+}
+
+export default function MarqueePrompts() {
+  const root = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLInputElement>(null)
+  const pacing = useRef<AnimationPlaybackControls>(null)
+  const still = useReducedMotion()
+  const [draft, setDraft] = useState("")
+  const [sent, setSent] = useState<{ text: string; reply: string } | null>(null)
+  const [flight, setFlight] = useState<{
+    text: string
+    from: [number, number]
+    to: [number, number]
+    width: number
+  } | null>(null)
+  const calm = Boolean(draft || flight)
+
+  // Copies are hidden from screen readers, so the Tab key must skip them too.
+  useEffect(() => {
+    const copies = root.current?.querySelectorAll<HTMLElement>(
+      "[aria-hidden=true] > button"
+    )
+    for (const button of copies ?? []) button.tabIndex = -1
+  }, [])
+
+  useEffect(() => {
+    const tracks = (
+      root.current?.getAnimations({ subtree: true }) ?? []
+    ).filter(
+      (item) => item instanceof CSSAnimation && item.animationName === "marquee"
+    )
+    pacing.current?.stop()
+    pacing.current = animate(tracks[0]?.playbackRate ?? 1, calm ? 0.12 : 1, {
+      duration: 0.9,
+      onUpdate: (rate) => {
+        for (const track of tracks) track.playbackRate = rate
+      },
+    })
+  }, [calm])
+
+  function pick(event: MouseEvent<HTMLButtonElement>, text: string) {
+    const label = event.currentTarget.querySelector("[data-label]")
+    if (!root.current || !field.current || !label) return
+    if (still) {
+      setDraft(text)
+      return
+    }
+    const origin = root.current.getBoundingClientRect()
+    const start = label.getBoundingClientRect()
+    const end = field.current.getBoundingClientRect()
+    label.animate(
+      [{ opacity: 0 }, { opacity: 0, offset: 0.75 }, { opacity: 1 }],
+      1600
+    )
+    setDraft("")
+    setFlight({
+      text,
+      from: [start.left - origin.left, start.top - origin.top],
+      to: [
+        end.left - origin.left,
+        end.top - origin.top + (end.height - 24) / 2,
+      ],
+      width: end.width,
+    })
+  }
+
+  function land() {
+    if (!flight) return
+    setDraft(flight.text)
+    setFlight(null)
+    if (matchMedia("(pointer: fine)").matches) {
+      field.current?.focus({ preventScroll: true })
+    }
+  }
+
+  return (
+    <div
+      ref={root}
+      className={cn(
+        "relative isolate w-full max-w-[720px] transition-[translate] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none",
+        !sent && "-translate-y-6"
+      )}
+    >
+      <div className="relative mx-auto grid h-[196px] max-w-[600px] *:col-start-1 *:row-start-1 sm:h-[136px]">
+        <AnimatePresence initial={false}>
+          {sent ? (
+            <motion.div
+              key={sent.text}
+              aria-live="polite"
+              exit={{ opacity: 0, transition: { duration: still ? 0 : 0.15 } }}
+              className="flex flex-col justify-end gap-3 text-[14px] leading-[21px] tracking-[-0.01em] sm:text-[15px] sm:leading-[23px]"
+            >
+              <motion.p
+                initial={still ? false : { opacity: 0, y: 72, scale: 1.04 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: "spring", duration: 0.7, bounce: 0.18 }}
+                className="max-w-[85%] origin-bottom-right self-end rounded-[18px] bg-zinc-100 px-3.5 py-1.5 dark:bg-zinc-800"
+              >
+                {sent.text}
+              </motion.p>
+              <p>
+                {sent.reply.split(" ").map((word, i) => (
+                  <motion.span
+                    key={`${word}-${i}`}
+                    initial={
+                      still ? false : { opacity: 0, filter: "blur(3px)" }
+                    }
+                    animate={{ opacity: 1, filter: "blur(0px)" }}
+                    transition={{ delay: 0.45 + i * 0.035, duration: 0.35 }}
+                  >
+                    {word}{" "}
+                  </motion.span>
+                ))}
+              </p>
+            </motion.div>
+          ) : (
+            <motion.h2
+              key="greeting"
+              initial={{ opacity: 0, y: still ? 0 : 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                y: still ? 0 : -14,
+                transition: { duration: still ? 0 : 0.2 },
+              }}
+              transition={{ duration: 0.5 }}
+              className="self-end pb-3 text-center text-[32px] leading-9 font-medium tracking-[-0.04em] text-balance"
+            >
+              What is on your mind, Ada?
+            </motion.h2>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div className="relative mx-auto mt-4 max-w-[600px]">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-5 top-6 -bottom-5 -z-10 rounded-[40px] bg-[linear-gradient(90deg,#ffb27a,#ff8fb8_35%,#a990ff_68%,#79bcff)] opacity-0 blur-2xl transition-[opacity,scale] duration-1000 motion-safe:scale-x-75",
+            calm && "opacity-50 motion-safe:scale-x-100 dark:opacity-40"
+          )}
+        />
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!draft.trim()) return
+            const known = rows.flat().find(({ text }) => text === draft)
+            setSent({ text: draft, reply: known?.reply ?? fallback })
+            setDraft("")
+          }}
+          className="relative rounded-[24px] bg-white p-3 shadow-[0_0_0_1px_#00000014,0_1px_2px_#0000000f,0_12px_28px_-12px_#0000002e] transition-shadow duration-300 focus-within:shadow-[0_0_0_1px_#00000029,0_1px_2px_#0000000f,0_12px_28px_-12px_#0000002e] dark:bg-[#1c1c1f] dark:shadow-[0_0_0_1px_#ffffff1c,inset_0_1px_0_#ffffff0f,0_16px_32px_-12px_#000] dark:focus-within:shadow-[0_0_0_1px_#ffffff3d,inset_0_1px_0_#ffffff0f,0_16px_32px_-12px_#000]"
+        >
+          <input
+            ref={field}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            aria-label="Message"
+            placeholder={
+              flight ? "" : sent ? "Ask a follow-up" : "Ask anything"
+            }
+            className="placeholder:text-muted-foreground mx-2 h-11 w-[calc(100%-16px)] bg-transparent text-[16px] tracking-[-0.01em] caret-[#a990ff] outline-none"
+          />
+          <div className="mt-1 flex items-center justify-between">
+            <button
+              type="button"
+              aria-label={sent ? "New chat" : "Add a file"}
+              onClick={() => {
+                setSent(null)
+                setDraft("")
+              }}
+              className="text-muted-foreground hover:text-foreground grid size-9 place-items-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#a990ff] dark:hover:bg-white/10"
+            >
+              {sent ? (
+                <SquarePen size={18} strokeWidth={1.75} />
+              ) : (
+                <Plus size={20} strokeWidth={1.75} />
+              )}
+            </button>
+            <button
+              type="submit"
+              aria-label="Send"
+              disabled={!draft.trim()}
+              className="bg-foreground text-background grid size-9 place-items-center rounded-full transition-[background-color,color,scale] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a990ff] active:scale-95 disabled:bg-zinc-200 disabled:text-zinc-400 motion-safe:disabled:scale-90 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-600"
+            >
+              <ArrowUp size={18} strokeWidth={2.25} />
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div className="mt-6 -mb-6 flex flex-col mask-x-from-80% mask-x-to-100% pb-6">
+        {rows.map((row, i) => (
+          <div
+            key={row[0].text}
+            className={cn(
+              "transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]",
+              calm &&
+                "opacity-45 focus-within:opacity-100 focus-within:blur-none hover:opacity-100 hover:blur-none motion-safe:translate-y-(--drop) motion-safe:blur-[1px]"
+            )}
+            style={
+              {
+                "--drop": `${6 + i * 5}px`,
+                transitionDelay: `${i * 50}ms`,
+              } as CSSProperties
+            }
+          >
+            <Marquee
+              pauseOnHover
+              repeat={2}
+              reverse={i === 1}
+              style={{ "--duration": `${[38, 44, 50][i]}s` } as CSSProperties}
+              className="overflow-clip px-0 py-1 [--gap:8px] motion-reduce:[scrollbar-width:none] motion-reduce:overflow-x-auto"
+            >
+              {row.map(({ icon: Icon, tone, text }) => (
+                <button
+                  key={text}
+                  type="button"
+                  onFocus={bringIntoView}
+                  onClick={(event) => pick(event, text)}
+                  className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-zinc-100 pr-4 pl-3 text-[14px] tracking-[-0.01em] whitespace-nowrap text-zinc-700 transition-[background-color,color] hover:bg-zinc-200 hover:text-zinc-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a990ff] dark:bg-zinc-900 dark:text-zinc-300 dark:shadow-[inset_0_0_0_1px_#ffffff12] dark:hover:bg-zinc-800 dark:hover:text-white"
+                >
+                  <Icon
+                    size={15}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className={tone}
+                  />
+                  <span data-label>{text}</span>
+                </button>
+              ))}
+            </Marquee>
+          </div>
+        ))}
+      </div>
+
+      {flight && (
+        <motion.span
+          key={flight.text}
+          aria-hidden="true"
+          initial={{ x: flight.from[0], y: flight.from[1], scale: 0.875 }}
+          animate={{ x: flight.to[0], y: flight.to[1], scale: 1 }}
+          transition={{
+            duration: 0.62,
+            ease: [0.3, 0, 0.1, 1],
+            y: { duration: 0.62, ease: [0.45, -0.25, 0.15, 1] },
+          }}
+          onAnimationComplete={land}
+          style={{ maxWidth: flight.width }}
+          className="pointer-events-none absolute top-0 left-0 z-20 origin-top-left overflow-hidden text-[16px] leading-6 tracking-[-0.01em] whitespace-nowrap"
+        >
+          {flight.text}
+        </motion.span>
+      )}
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-drum =====
+Title: Drum Marquee
+
+--- file: components/marquee-drum.tsx ---
+"use client"
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react"
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { Marquee } from "@/components/ui/marquee"
+
+const audiences = [
+  {
+    word: "marketplaces",
+    accent: "#6a5cff",
+    line: "Split one payment between many sellers, and pay each of them in their own currency.",
+  },
+  {
+    word: "clinics",
+    accent: "#0c9d8c",
+    line: "Take a deposit at booking, and keep patient details out of your accounts.",
+  },
+  {
+    word: "studios",
+    accent: "#f0416c",
+    line: "Sell classes, packs and memberships from one page that members already know.",
+  },
+  {
+    word: "landlords",
+    accent: "#cc7a00",
+    line: "Collect rent by bank transfer, with reminders that send themselves.",
+  },
+  {
+    word: "festivals",
+    accent: "#c43bd2",
+    line: "Sell 10,000 tickets in a minute, then take taps at the gate all weekend.",
+  },
+  {
+    word: "farm shops",
+    accent: "#3f9a2c",
+    line: "Take cards beside the field, even on the days when there is no signal.",
+  },
+  {
+    word: "charities",
+    accent: "#e8512a",
+    line: "Accept a gift in 30 seconds, and send the tax receipt right after it.",
+  },
+  {
+    word: "agencies",
+    accent: "#2175f3",
+    line: "Turn a signed quote into an invoice, and that invoice into a paid one.",
+  },
+]
+
+const COUNT = audiences.length
+const REST = 2.4
+
+const wrap = (value: number, size: number) => ((value % size) + size) % size
+
+/** Turns the flat marquee into a cylinder and gives it weight. */
+function createDrum(
+  stage: HTMLElement,
+  still: boolean,
+  onSettle: (index: number) => void
+) {
+  const slots = [...stage.querySelectorAll<HTMLElement>("[data-slot=word]")]
+  const tracks = [
+    ...stage.querySelectorAll("[data-slot=word]:first-child"),
+  ].flatMap((slot) => slot.parentElement?.getAnimations() ?? [])
+  let [position, velocity, target, idle] = [0, 0, 0, 0]
+  let drag: { y: number; from: number; moved: boolean } | null = null
+  let shown = 0
+  let held = false
+
+  const radius = () => stage.clientHeight / 2
+  const pitch = () => slots[0].offsetHeight
+
+  function move(dt: number) {
+    if (drag) return
+    if (still) {
+      position = target
+      velocity = 0
+      return
+    }
+    idle += dt
+    if (idle > REST && !held) {
+      target += 1
+      idle = 0
+    }
+    velocity += (70 * (target - position) - 12.5 * velocity) * dt
+    position += velocity * dt
+  }
+
+  return {
+    frame(dt: number) {
+      const steps = Math.max(1, Math.ceil(dt / 0.008))
+      for (let i = 0; i < steps; i++) move(dt / steps)
+
+      const item = pitch()
+      const middle = radius()
+      const loop = item * COUNT
+      const offset = wrap((position + 0.5) * item - middle, loop)
+      for (const track of tracks) {
+        const { duration } = track.effect?.getComputedTiming() ?? {}
+        track.currentTime = (offset / loop) * Number(duration)
+      }
+      for (const [i, slot] of slots.entries()) {
+        const flat = (i + 0.5) * item - offset - middle
+        const angle = flat / (middle * 0.94)
+        const hidden = Math.abs(angle) > Math.PI / 2
+        slot.style.visibility = hidden ? "hidden" : "visible"
+        if (hidden) continue
+        const depth = Math.cos(angle)
+        const scale = 900 / (900 + middle * (1 - depth))
+        const rise = Math.sin(angle) * middle * 0.94 * scale
+        const near = Math.max(0, 1 - Math.abs(flat / item) * 1.4)
+        slot.style.transform = `translateY(${rise - flat}px) scale(${scale}) perspective(900px) rotateX(${-angle}rad)`
+        slot.style.opacity = `${near + (1 - near) * 0.5 * depth ** 1.3}`
+        slot.style.setProperty("--near", `${near * 100}%`)
+      }
+
+      const index = wrap(Math.round(position), COUNT)
+      if (index !== shown && Math.abs(velocity) < 3.5) {
+        shown = index
+        onSettle(index)
+      }
+    },
+    turn(by: number) {
+      target = Math.round(target) + by
+      idle = 0
+    },
+    hold(next: boolean) {
+      held = next
+      idle = 0
+    },
+    grab(y: number) {
+      drag = { y, from: position, moved: false }
+      velocity = 0
+    },
+    pull(y: number, seconds: number) {
+      if (!drag) return
+      if (Math.abs(y - drag.y) > 4) drag.moved = true
+      if (!drag.moved) return
+      const next = drag.from - (y - drag.y) / pitch()
+      velocity =
+        velocity * 0.6 + ((next - position) / Math.max(seconds, 0.004)) * 0.4
+      position = next
+    },
+    /** A flick keeps its speed and lands on a word. A tap rolls to that word. */
+    drop(fromMiddle: number, paused: boolean) {
+      if (!drag) return
+      if (paused) velocity = 0
+      const reach = Math.min(1, Math.max(-1, fromMiddle / (radius() * 0.94)))
+      target = drag.moved
+        ? Math.round(position + velocity * 0.32)
+        : Math.round(position + (Math.asin(reach) * radius() * 0.94) / pitch())
+      drag = null
+      idle = 0
+    },
+  }
+}
+
+export default function MarqueeDrum() {
+  const stage = useRef<HTMLDivElement>(null)
+  const drum = useRef<ReturnType<typeof createDrum>>(null)
+  const stamp = useRef(0)
+  const still = useReducedMotion() ?? false
+  const [active, setActive] = useState(0)
+  const { word, accent, line } = audiences[active]
+
+  useEffect(() => {
+    if (!stage.current) return
+    const current = createDrum(stage.current, still, setActive)
+    drum.current = current
+    let request = 0
+    let last = 0
+    const loop = (now: number) => {
+      request = requestAnimationFrame(loop)
+      current.frame(Math.min(0.05, (now - last) / 1000))
+      last = now
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(request)
+      if (entry.isIntersecting) request = requestAnimationFrame(loop)
+    })
+    observer.observe(stage.current)
+    return () => {
+      cancelAnimationFrame(request)
+      observer.disconnect()
+    }
+  }, [still])
+
+  function release(event: PointerEvent<HTMLDivElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    // A pause before release means that there is no flick.
+    const paused = event.timeStamp - stamp.current > 80
+    drum.current?.drop(event.clientY - box.top - box.height / 2, paused)
+  }
+
+  return (
+    <div className="@container w-full max-w-[736px]">
+      <section
+        style={{ "--accent": accent } as CSSProperties}
+        onPointerEnter={() => drum.current?.hold(true)}
+        onPointerLeave={() => drum.current?.hold(false)}
+        onFocus={() => drum.current?.hold(true)}
+        onBlur={() => drum.current?.hold(false)}
+        className="relative isolate flex flex-col @lg:h-[400px] @lg:flex-row"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute top-[160px] right-0 -z-10 h-[300px] w-2/3 -translate-y-1/2 bg-[radial-gradient(closest-side,var(--accent),transparent)] opacity-14 transition-colors duration-700 @lg:top-1/2 dark:opacity-22"
+        />
+        <div className="contents @lg:relative @lg:block @lg:w-[278px] @lg:shrink-0 @2xl:w-[338px]">
+          <h2 className="text-[40px] leading-[52px] font-semibold tracking-[-0.055em] whitespace-nowrap @lg:absolute @lg:top-1/2 @lg:-translate-y-1/2 @lg:text-[46px] @lg:leading-[56px] @2xl:text-[56px] @2xl:leading-[66px]">
+            Payments for
+            <span className="sr-only" aria-live="off">
+              {" "}
+              {word}
+            </span>
+          </h2>
+          <div className="order-last mt-3 @lg:absolute @lg:top-[calc(50%+48px)] @lg:mt-0 @lg:w-[258px] @2xl:w-[290px]">
+            <motion.p
+              key={word}
+              initial={{ opacity: 0, filter: "blur(4px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+              className="text-muted-foreground h-[72px] text-[16px] leading-6 tracking-[-0.01em] text-pretty"
+            >
+              {line}
+            </motion.p>
+            <div className="mt-4 flex items-center gap-2">
+              <button
+                type="button"
+                className="flex h-10 items-center gap-1.5 rounded-full bg-(--accent) pr-3.5 pl-4 text-[14px] font-medium whitespace-nowrap text-white transition-[background-color,scale] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) active:scale-[.98]"
+              >
+                Open an account
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+              {[
+                { label: "Previous", by: -1, Icon: ChevronUp },
+                { label: "Next", by: 1, Icon: ChevronDown },
+              ].map(({ label, by, Icon }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={`${label} business type`}
+                  onClick={() => drum.current?.turn(by)}
+                  className="text-foreground grid size-10 place-items-center rounded-full bg-black/5 transition-[background-color,scale] hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) active:scale-95 dark:bg-white/10 dark:hover:bg-white/15"
+                >
+                  <Icon size={18} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div
+          ref={stage}
+          aria-hidden="true"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId)
+            stamp.current = event.timeStamp
+            drum.current?.grab(event.clientY)
+          }}
+          onPointerMove={(event) => {
+            drum.current?.pull(
+              event.clientY,
+              (event.timeStamp - stamp.current) / 1000
+            )
+            stamp.current = event.timeStamp
+          }}
+          onPointerUp={release}
+          onPointerCancel={release}
+          className="relative h-[210px] cursor-grab touch-none select-none active:cursor-grabbing @lg:h-full @lg:flex-1"
+        >
+          <Marquee
+            vertical
+            repeat={3}
+            className="*:animate-marquee-vertical! h-full p-0 [--duration:20s] [--gap:0px] *:[animation-play-state:paused]!"
+          >
+            {audiences.map((item) => (
+              <div
+                key={item.word}
+                data-slot="word"
+                style={
+                  {
+                    "--tone": item.accent,
+                    color:
+                      "color-mix(in oklab, var(--tone) var(--near, 0%), var(--foreground))",
+                  } as CSSProperties
+                }
+                className="h-[52px] text-[40px] leading-[52px] font-semibold tracking-[-0.055em] whitespace-nowrap will-change-transform @lg:h-[56px] @lg:text-[46px] @lg:leading-[56px] @2xl:h-[66px] @2xl:text-[56px] @2xl:leading-[66px]"
+              >
+                {item.word}
+              </div>
+            ))}
+          </Marquee>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
 

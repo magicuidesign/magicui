@@ -2095,6 +2095,116 @@
       "type": "registry:example"
     },
     {
+      "name": "marquee-lens",
+      "title": "Lens Marquee",
+      "description": "A customer logo wall with a glass lens that magnifies and colors the logos under your pointer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-lens.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-scanner",
+      "title": "Scanner Marquee",
+      "description": "Documents pass through a light beam and come out as JSON, fields or a table.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-scanner.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-led",
+      "title": "LED Marquee",
+      "description": "A dot matrix market ticker that rewrites every lamp when you change the market.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-led.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-records",
+      "title": "Records Marquee",
+      "description": "A shelf of 3D album sleeves that colors the whole scene to match the record you pick.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-records.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-prompts",
+      "title": "Prompts Marquee",
+      "description": "An AI chat start screen where a suggestion flies into the composer and the rows go quiet.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-prompts.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-drum",
+      "title": "Drum Marquee",
+      "description": "A hero headline with a 3D word cylinder that you can flick, tap or step to change the audience.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-drum.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "globe-demo",
       "title": "Globe Demo",
       "description": "Example showing an autorotating, interactive WebGL globe.",

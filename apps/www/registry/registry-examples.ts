@@ -599,6 +599,96 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "marquee-lens",
+    type: "registry:example",
+    title: "Lens Marquee",
+    description:
+      "A customer logo wall with a glass lens that magnifies and colors the logos under your pointer.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-lens.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-scanner",
+    type: "registry:example",
+    title: "Scanner Marquee",
+    description:
+      "Documents pass through a light beam and come out as JSON, fields or a table.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-scanner.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-led",
+    type: "registry:example",
+    title: "LED Marquee",
+    description:
+      "A dot matrix market ticker that rewrites every lamp when you change the market.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-led.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-records",
+    type: "registry:example",
+    title: "Records Marquee",
+    description:
+      "A shelf of 3D album sleeves that colors the whole scene to match the record you pick.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-records.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-prompts",
+    type: "registry:example",
+    title: "Prompts Marquee",
+    description:
+      "An AI chat start screen where a suggestion flies into the composer and the rows go quiet.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-prompts.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-drum",
+    type: "registry:example",
+    title: "Drum Marquee",
+    description:
+      "A hero headline with a 3D word cylinder that you can flick, tap or step to change the audience.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-drum.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "globe-demo",
     type: "registry:example",
     title: "Globe Demo",
