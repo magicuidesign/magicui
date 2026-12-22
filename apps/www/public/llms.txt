@@ -284,6 +284,12 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Animated Theme Toggler — Triangle](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-triangle-demo.tsx): Example usage
 - [Animated Theme Toggler — Star](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-star-demo.tsx): Example usage
 - [Animated Theme Toggler — next-themes](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-next-themes-demo.tsx): Example usage
+- [Eclipse Theme Toggler](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-eclipse.tsx): Example usage
+- [Glass Theme Toggler](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-glass.tsx): Example usage
+- [Sun Path Theme Toggler](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-sun-path.tsx): Example usage
+- [Window Light Theme Toggler](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-window.tsx): Example usage
+- [Dial Theme Toggler](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-dial.tsx): Example usage
+- [Skyline Theme Toggler](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-theme-toggler-skyline.tsx): Example usage
 - [light-rays-demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/light-rays-demo.tsx): Example usage
 - [Dotted Map Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dotted-map-demo.tsx): Example usage
 - [Dotted Map Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dotted-map-demo-2.tsx): Example usage

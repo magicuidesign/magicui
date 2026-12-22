@@ -2535,6 +2535,90 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "animated-theme-toggler-eclipse",
+    type: "registry:example",
+    title: "Eclipse Theme Toggler",
+    description:
+      "A moon slides across a textured sun to a total eclipse, with a corona and a diamond ring flash.",
+    registryDependencies: ["@magicui/animated-theme-toggler"],
+    files: [
+      {
+        path: "example/animated-theme-toggler-eclipse.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-theme-toggler-glass",
+    type: "registry:example",
+    title: "Glass Theme Toggler",
+    description:
+      "A Light and Dark switch with a thick glass lens that magnifies and refracts what is under it.",
+    registryDependencies: ["@magicui/animated-theme-toggler"],
+    files: [
+      {
+        path: "example/animated-theme-toggler-glass.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-theme-toggler-sun-path",
+    type: "registry:example",
+    title: "Sun Path Theme Toggler",
+    description:
+      "A sunset widget where the sun follows its arc below the horizon as day turns to night.",
+    registryDependencies: ["@magicui/animated-theme-toggler"],
+    files: [
+      {
+        path: "example/animated-theme-toggler-sun-path.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-theme-toggler-window",
+    type: "registry:example",
+    title: "Window Light Theme Toggler",
+    description:
+      "A focus card lit through a window, where leafy sunlight swings across the wall and becomes moonlight.",
+    registryDependencies: ["@magicui/animated-theme-toggler"],
+    files: [
+      {
+        path: "example/animated-theme-toggler-window.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-theme-toggler-dial",
+    type: "registry:example",
+    title: "Dial Theme Toggler",
+    description:
+      "A machined brightness knob that turns with spring weight as its ticks light in sequence.",
+    registryDependencies: ["@magicui/animated-theme-toggler"],
+    files: [
+      {
+        path: "example/animated-theme-toggler-dial.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "animated-theme-toggler-skyline",
+    type: "registry:example",
+    title: "Skyline Theme Toggler",
+    description:
+      "A display settings card with a paper city whose windows light up one by one at dusk.",
+    registryDependencies: ["@magicui/animated-theme-toggler"],
+    files: [
+      {
+        path: "example/animated-theme-toggler-skyline.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "light-rays-demo",
     description:
       "Demo of the light-rays component showcasing animated light rays",

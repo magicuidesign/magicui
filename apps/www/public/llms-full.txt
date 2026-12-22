@@ -2944,6 +2944,1435 @@ export default function AnimatedThemeTogglerNextThemesDemo() {
 }
 
 
+===== EXAMPLE: animated-theme-toggler-eclipse =====
+Title: Eclipse Theme Toggler
+
+--- file: components/animated-theme-toggler-eclipse.tsx ---
+"use client"
+
+import { useEffect, useRef } from "react"
+
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+const SIZE = 236
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+// Units are sun radii. The moon travels from first contact (-1) through totality (0) to last contact (1).
+const fragment = `#version 300 es
+precision highp float;
+uniform float size, travel, time, heat;
+out vec4 color;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
+    mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float sum = 0., gain = .5;
+  for (int i = 0; i < 5; i++) {
+    sum += gain * noise(p);
+    p = mat2(1.6, 1.2, -1.2, 1.6) * p;
+    gain *= .5;
+  }
+  return sum;
+}
+void over(inout vec4 base, vec4 layer) { base = layer + base * (1. - layer.a); }
+
+void main() {
+  vec2 p = (gl_FragCoord.xy / size - .5) * ${(SIZE / 48).toFixed(4)};
+  float r = length(p), px = ${(SIZE / 48).toFixed(4)} / size;
+  vec2 path = normalize(vec2(1, .34));
+  vec2 moon = path * travel * 2.08;
+  float gap = length(moon), m = length(p - moon);
+  float open = smoothstep(.0, 1.5, gap), total = smoothstep(.13, .015, gap);
+  vec2 dir = p / max(r, .001);
+  float frame = smoothstep(2.42, 1.5, r);
+  vec4 c = vec4(0);
+
+  // Uncovered sunlight blooms into the sky.
+  float bloom = exp(-max(r - 1., 0.) * 3.4) * (.12 + .3 * open + .1 * heat) * (1. - total) * frame;
+  over(c, vec4(vec3(1, .56, .16) * bloom, bloom));
+
+  // Corona: long equatorial streamers, short polar plumes, fine radial threads.
+  vec2 axis = mat2(.93, -.36, .36, .93) * dir;
+  float drift = time * .025;
+  float broad = fbm(axis * 1.7 + vec2(4.2, 1.3) + drift);
+  float threads = fbm(axis * 9. + r * .35 + vec2(1.7, 9.2) - drift);
+  float fine = fbm(axis * 26. + r * .5 + 3.);
+  float reach = mix(3.9, 1.7, smoothstep(.3, .75, broad * .75 + axis.x * axis.x * .32));
+  float h = max(r - 1., 0.);
+  float glow = exp(-h * 9.) * .95 + exp(-h * reach) * (.16 + .9 * threads * threads + .28 * fine * threads);
+  glow *= total * frame * smoothstep(.96, 1.015, r) * (1. + .22 * heat);
+  vec3 pearl = mix(vec3(1, .97, .92), vec3(.72, .82, 1), smoothstep(0., 1.1, h));
+  float light = 1. - exp(-glow * 1.7);
+  over(c, vec4(pearl * light, light));
+
+  // Photosphere: limb darkening and boiling granules.
+  float mu = sqrt(max(1. - r * r, 0.));
+  vec2 ball = p / (.55 + .45 * mu);
+  float grain = fbm(ball * 17. + fbm(ball * 9. + time * .06) * 1.3);
+  float cells = fbm(ball * 2.4 - time * .02);
+  vec3 sun = mix(vec3(.87, .33, .05), vec3(1, .77, .33), pow(mu, .62));
+  sun += (grain - .48) * vec3(.2, .3, .2) + (cells - .5) * vec3(.08, .2, .1);
+  sun += pow(mu, 3.) * vec3(.07, .09, .1) * (1. + heat);
+  float disc = smoothstep(px, -px, r - 1.);
+  over(c, vec4(min(sun, 1.) * disc, disc));
+
+  // The moon is only visible against the sun, as in the sky.
+  float shade = smoothstep(px * 1.5, -px * 1.5, m - 1.025) * smoothstep(px, -px, r - 1.012);
+  float maria = fbm((p - moon) * 2.6 + 7.);
+  vec3 earthshine = vec3(.035, .038, .046) + maria * vec3(.03, .032, .038) * total;
+  over(c, vec4(earthshine * shade, shade));
+
+  // Chromosphere and prominences, lit only in totality.
+  float flame = pow(fbm(axis * 5.5 + 12.), 3.) * .34;
+  float rim = smoothstep(px * 2., 0., abs(r - 1.012) - flame * .22) * total * (.25 + flame * 4.);
+  c.rgb += vec3(1, .3, .32) * rim * .6;
+
+  // Diamond ring: the last bead of sunlight on the limb.
+  float bead = smoothstep(.004, .03, gap) * smoothstep(.17, .05, gap);
+  vec2 q = p + normalize(moon + path * 1e-4) * 1.0;
+  float d = length(q);
+  vec2 s = mat2(.94, .34, -.34, .94) * q;
+  float star = exp(-d * d * 60.) * 2.4 + .06 / (d * d + .02) * exp(-d * 2.4);
+  star += exp(-abs(s.y) * 38.) * exp(-abs(s.x) * 2.4) * .9;
+  star = 1. - exp(-star * bead * 1.5);
+  over(c, vec4(vec3(1, .965, .9) * star, star) * frame);
+  color = clamp(c + (hash(gl_FragCoord.xy) - .5) / 255. * step(.004, c.a), 0., 1.);
+}`
+
+function createSky(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext("webgl2", { alpha: true, antialias: false })
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  const sources = [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const
+  for (const [type, source] of sources) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  const names = ["size", "travel", "time", "heat"] as const
+  const at = names.map((name) => gl.getUniformLocation(program, name))
+  return {
+    draw(...values: number[]) {
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      for (const [i, value] of values.entries()) gl.uniform1f(at[i], value)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    },
+    destroy: () => gl.deleteProgram(program),
+  }
+}
+
+export default function AnimatedThemeTogglerEclipse() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hoverRef = useRef(false)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const sky = canvas && createSky(canvas)
+    if (!canvas || !sky) return
+    const root = document.documentElement
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const isDark = () => root.classList.contains("dark")
+    let dark = isDark()
+    let travel = dark ? 0 : -1
+    let move = { from: travel, to: travel, start: 0 }
+    let heat = 0
+    let raf = 0
+
+    canvas.width = SIZE * Math.min(window.devicePixelRatio || 1, 2)
+    canvas.height = canvas.width
+
+    const frame = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - move.start) / 2100))
+      // Slow down around totality, where the diamond ring appears.
+      const eased = dark ? 1 - (1 - t) ** 2.6 : t ** 2.1
+      travel = still.matches
+        ? move.to
+        : move.from + (move.to - move.from) * eased
+      if (t === 1 && travel === 1) move = { from: -1, to: -1, start: 0 }
+      heat += (Number(hoverRef.current) - heat) * 0.08
+      sky.draw(canvas.width, travel, still.matches ? 0 : now / 1000, heat)
+      raf = still.matches ? 0 : requestAnimationFrame(frame)
+    }
+    const theme = new MutationObserver(() => {
+      if (dark === isDark()) return
+      dark = !dark
+      const exit = travel < 0 ? -1 : 1
+      move = { from: travel, to: dark ? 0 : exit, start: performance.now() }
+      if (!raf) raf = requestAnimationFrame(frame)
+    })
+    const view = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf)
+      raf = entry.isIntersecting ? requestAnimationFrame(frame) : 0
+    })
+    theme.observe(root, { attributes: true, attributeFilter: ["class"] })
+    view.observe(canvas)
+    return () => {
+      cancelAnimationFrame(raf)
+      theme.disconnect()
+      view.disconnect()
+      sky.destroy()
+    }
+  }, [])
+
+  return (
+    <div className="relative grid size-[236px] place-items-center">
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-full"
+      />
+      <AnimatedThemeToggler
+        aria-label="Dark mode"
+        duration={900}
+        onPointerEnter={() => {
+          hoverRef.current = true
+        }}
+        onPointerLeave={() => {
+          hoverRef.current = false
+        }}
+        className="focus-visible:outline-foreground/60 relative size-24 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-8 [&>svg]:hidden"
+      />
+      <p
+        aria-hidden="true"
+        className="text-muted-foreground pointer-events-none absolute bottom-0 text-[13px] font-medium tracking-tight"
+      >
+        <span className="dark:hidden">Light</span>
+        <span className="hidden dark:inline">Dark</span>
+      </p>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-theme-toggler-glass =====
+Title: Glass Theme Toggler
+
+--- file: components/animated-theme-toggler-glass.tsx ---
+"use client"
+
+import { useEffect, useRef } from "react"
+
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+const CARD = { width: 416, height: 236 }
+/** The segmented control, centred in the card. */
+const TRACK = { width: 248, height: 64 }
+
+const SUN =
+  "M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+const MOON =
+  "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+// Wallpaper, frosted track and labels are one scene. The lens bends the rays that sample it.
+const fragment = `#version 300 es
+precision highp float;
+uniform sampler2D labels;
+uniform float ratio, slide, stretch, lift, night, time;
+out vec4 color;
+const vec2 track = vec2(${TRACK.width / 2}, ${TRACK.height / 2});
+
+float capsule(vec2 p, vec2 b) {
+  vec2 q = abs(p) - b + b.y;
+  return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - b.y;
+}
+vec3 ramp(float k, bool dark) {
+  vec3 day[6] = vec3[6](vec3(.72, .86, .96), vec3(.98, .9, .8), vec3(1, .72, .5),
+    vec3(.98, .47, .3), vec3(.3, .56, .84), vec3(.1, .3, .62));
+  vec3 dusk[6] = vec3[6](vec3(.018, .03, .07), vec3(.03, .075, .15), vec3(.04, .16, .27),
+    vec3(.06, .33, .44), vec3(.88, .4, .2), vec3(.09, .06, .13));
+  return dark ? dusk[int(k)] : day[int(k)];
+}
+// Broad folded sheets of colour, each lit along its crest.
+vec3 paper(vec2 p, bool dark) {
+  vec3 c = ramp(0., dark) * (1. + p.y * -.0006);
+  for (int i = 1; i < 6; i++) {
+    float k = float(i), t = time * .12 + k * 1.7;
+    float crest = -128. + k * 41. + p.x * (.34 - .1 * k) + 24. * sin(p.x * .0125 + t) + 9. * sin(p.x * .027 - t * 1.3);
+    float d = p.y - crest;
+    float sheet = smoothstep(-.7, .7, d);
+    c = mix(c, c * c * .8, .55 * (1. - sheet) * exp(min(d, 0.) / 18.));
+    vec3 tone = ramp(k, dark);
+    tone = mix(min(tone * 1.12 + .05, 1.), mix(tone, tone * tone, .5), smoothstep(0., 90., d));
+    tone += .16 * exp(-max(d, 0.) / 2.2) * (dark ? tone + .05 : vec3(1));
+    c = mix(c, tone, sheet);
+  }
+  return c;
+}
+vec3 wallpaper(vec2 p) { return mix(paper(p, false), paper(p, true), night); }
+
+vec3 scene(vec2 p, float inside) {
+  vec3 c = wallpaper(p);
+  float d = capsule(p, track);
+  float body = smoothstep(.6, -.6, d);
+  vec3 frost = mix(mix(c, vec3(1), .46), mix(c, vec3(.03, .04, .07), .52), night);
+  frost += mix(.05, .035, night) * smoothstep(-30., 30., -p.y);
+  c *= 1. - .16 * exp(-max(capsule(p - vec2(0, 5), track), 0.) / 9.) * (1. - body);
+  c = mix(c, frost, body);
+  c += body * smoothstep(1.6, 0., abs(d + .8)) * (.12 + .4 * smoothstep(0., -30., p.y)) * mix(.8, .4, night);
+  float ink = texture(labels, p / vec2(${CARD.width}, ${CARD.height}) + .5).a;
+  vec3 plain = mix(vec3(.1, .13, .2), vec3(.93, .95, 1), night);
+  vec3 tint = mix(vec3(.6, .13, .0), vec3(1), night);
+  return mix(c, mix(plain, tint, inside), ink * mix(.74, 1., inside));
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, ${CARD.height}. * ratio - gl_FragCoord.y) / ratio - vec2(${CARD.width / 2}, ${CARD.height / 2});
+  vec2 half_ = vec2(60. + 7. * lift + stretch * 13., 28. + 6. * lift - stretch * 4.);
+  vec2 q = p - vec2(slide * 62., 0);
+  float d = capsule(q, half_);
+  vec3 c = scene(p, 0.);
+
+  // Contact shadow, and the light the lens focuses below itself.
+  float under = capsule(q - vec2(0, 5. + 5. * lift), half_ - 2.);
+  c *= 1. - (.2 + .14 * lift) * exp(-max(under, 0.) / (6. + 6. * lift));
+  float focus = exp(-pow((under - 3.) / 4., 2.)) * smoothstep(8., 40., q.y);
+  c += focus * mix(vec3(.3, .26, .2), vec3(.08, .13, .18), night);
+
+  if (d < 1.) {
+    vec2 e = vec2(.5, 0);
+    vec2 n = normalize(vec2(capsule(q + e.xy, half_) - capsule(q - e.xy, half_),
+      capsule(q + e.yx, half_) - capsule(q - e.yx, half_)) + 1e-5);
+    float rim = 17. + 4. * lift;
+    float t = clamp(1. + d / rim, 0., 1.);       // 0 on the flat top, 1 at the edge
+    float slope = t * t * t / sqrt(1.15 - t * t); // side of a convex bevel
+    vec2 zoom = slide * vec2(62, 0) + q / (1.1 + .1 * lift);
+    vec2 bend = n * slope * (15. + 6. * lift);
+    vec3 g;
+    g.r = scene(zoom - bend * .9, 1.).r;
+    g.g = scene(zoom - bend, 1.).g;
+    g.b = scene(zoom - bend * 1.12, 1.).b;
+    g = mix(g, vec3(1), mix(.12, .05, night) * (1. - .6 * lift) * (1. - t * t));
+    // Key light from the upper left, its echo through the glass on the far edge.
+    float key = dot(n, normalize(vec2(-.45, -.9)));
+    float edge = smoothstep(2.4, .3, abs(d + 1.1));
+    float inner = exp(-pow((d + 5.5) / 3.2, 2.));
+    g += edge * (pow(max(key, 0.), 1.6) * .95 + pow(max(-key, 0.), 2.2) * .7 + .1);
+    g += inner * (pow(max(key, 0.), 3.) * .2 + pow(max(-key, 0.), 2.) * .28) * mix(1., .75, night);
+    g -= smoothstep(9., 1., -d) * .11 * (1. - abs(key));
+    c = mix(c, g, smoothstep(.6, -.6, d));
+  }
+  color = vec4(clamp(c, 0., 1.), 1);
+}`
+
+/** Draws the two labels, so that the lens can refract them. */
+function drawLabels(font: string) {
+  const canvas = document.createElement("canvas")
+  canvas.width = CARD.width * 4
+  canvas.height = CARD.height * 4
+  const context = canvas.getContext("2d")
+  if (!context) return canvas
+  context.scale(4, 4)
+  context.translate(CARD.width / 2, CARD.height / 2)
+  context.font = `600 16px ${font}`
+  context.textBaseline = "middle"
+  context.lineWidth = 2.1
+  context.lineCap = "round"
+  context.lineJoin = "round"
+  for (const [text, icon, x] of [
+    ["Light", SUN, -62],
+    ["Dark", MOON, 62],
+  ] as const) {
+    const left = x - (context.measureText(text).width + 27) / 2
+    context.fillText(text, left + 27, 1)
+    context.save()
+    context.translate(left, -9.5)
+    context.scale(0.79, 0.79)
+    context.stroke(new Path2D(icon))
+    context.restore()
+  }
+  return canvas
+}
+
+function createGlass(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext("webgl2", { antialias: false })
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  const sources = [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const
+  for (const [type, source] of sources) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  const names = ["ratio", "slide", "stretch", "lift", "night", "time"]
+  const at = names.map((name) => gl.getUniformLocation(program, name))
+  return {
+    label(font: string) {
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        drawLabels(font)
+      )
+      gl.generateMipmap(gl.TEXTURE_2D)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    },
+    draw(...values: number[]) {
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      for (const [i, value] of values.entries()) gl.uniform1f(at[i], value)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    },
+    destroy() {
+      gl.deleteTexture(texture)
+      gl.deleteProgram(program)
+    },
+  }
+}
+
+export default function AnimatedThemeTogglerGlass() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const pressedRef = useRef(false)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const glass = canvas && createGlass(canvas)
+    if (!canvas || !glass) return
+    const root = document.documentElement
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const isDark = () => root.classList.contains("dark")
+    const ratio = Math.min(window.devicePixelRatio || 1, 2)
+    canvas.width = CARD.width * ratio
+    canvas.height = CARD.height * ratio
+
+    let slide = isDark() ? 1 : -1
+    let [speed, lift, night] = [0, 0, Number(isDark())]
+    let [last, raf, alive] = [0, 0, true]
+
+    const paint = (time: number) =>
+      glass.draw(
+        ratio,
+        slide,
+        Math.min(1, Math.abs(speed) / 9),
+        lift,
+        night,
+        time
+      )
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.032, (now - last) / 1000)
+      last = now
+      const target = isDark() ? 1 : -1
+      for (let i = 0; i < 4; i++) {
+        speed += ((target - slide) * 48 - speed * 9.4) * (dt / 4)
+        slide += speed * (dt / 4)
+      }
+      const raised = pressedRef.current || Math.abs(target - slide) > 0.12
+      lift += (Number(raised) - lift) * (1 - Math.exp(-dt * (raised ? 16 : 6)))
+      night += (Number(isDark()) - night) * (1 - Math.exp(-dt * 3.6))
+      paint(now / 1000)
+      raf = requestAnimationFrame(frame)
+    }
+    const settle = () => {
+      slide = isDark() ? 1 : -1
+      night = Number(isDark())
+      paint(0)
+    }
+    const font = getComputedStyle(canvas).fontFamily
+    glass.label(font)
+    document.fonts.load(`600 16px ${font}`).then(() => {
+      if (!alive) return
+      glass.label(font)
+      if (still.matches) settle()
+    })
+
+    const theme = new MutationObserver(() => still.matches && settle())
+    const view = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf)
+      if (still.matches) settle()
+      else if (entry.isIntersecting) raf = requestAnimationFrame(frame)
+    })
+    theme.observe(root, { attributes: true, attributeFilter: ["class"] })
+    view.observe(canvas)
+    return () => {
+      alive = false
+      cancelAnimationFrame(raf)
+      theme.disconnect()
+      view.disconnect()
+      glass.destroy()
+    }
+  }, [])
+
+  return (
+    <div className="relative flex h-[236px] w-full max-w-[416px] items-center justify-center overflow-hidden rounded-[28px] bg-[#f3b48f] shadow-[0_24px_44px_-26px_#25406a80] dark:bg-[#0a2033] dark:shadow-none">
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 h-[236px] w-[416px] max-w-none -translate-x-1/2"
+      />
+      <AnimatedThemeToggler
+        aria-label="Dark appearance"
+        duration={500}
+        onPointerDown={() => {
+          pressedRef.current = true
+        }}
+        onPointerUp={() => {
+          pressedRef.current = false
+        }}
+        onPointerLeave={() => {
+          pressedRef.current = false
+        }}
+        onPointerCancel={() => {
+          pressedRef.current = false
+        }}
+        className="relative h-16 w-[248px] cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white [&>svg]:hidden"
+      />
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-theme-toggler-sun-path =====
+Title: Sun Path Theme Toggler
+
+--- file: components/animated-theme-toggler-sun-path.tsx ---
+import { cn } from "@/lib/utils"
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+const HORIZON = 150
+const NOW = { day: 200, night: 304 }
+
+/** The height of the sun: up at x = 90, down at x = 280. */
+function trace(from: number, to: number) {
+  const points: string[] = []
+  for (let x = from; x <= to; x += 2) {
+    const y = HORIZON - 76 * Math.sin((Math.PI * (x - 90)) / 190)
+    points.push(`${x} ${y.toFixed(2)}`)
+  }
+  return `M${points.join("L")}`
+}
+
+const ORBIT = trace(-6, 422)
+const PAST = trace(-6, NOW.day)
+const TRAVEL = trace(NOW.day, NOW.night)
+
+const STARS = [
+  [34, 96, 0.8],
+  [62, 122, 0.6],
+  [118, 34, 0.7],
+  [146, 92, 0.9],
+  [171, 26, 0.6],
+  [196, 61, 1.1],
+  [226, 30, 0.7],
+  [243, 104, 0.6],
+  [262, 52, 0.9],
+  [291, 86, 0.7],
+  [304, 24, 0.6],
+  [338, 98, 1],
+  [362, 74, 0.6],
+  [391, 112, 0.8],
+]
+
+const clock = "duration-[2200ms] ease-[cubic-bezier(.5,0,.25,1)]"
+const still = "motion-reduce:transition-none"
+
+function Sun({ className, children }: React.ComponentProps<"g">) {
+  return (
+    <g
+      className={cn(
+        "transition-[offset-distance] [offset-distance:0%] dark:[offset-distance:100%]",
+        clock,
+        still,
+        className
+      )}
+      style={{ offsetPath: `path("${TRAVEL}")`, offsetRotate: "0deg" }}
+    >
+      {children}
+    </g>
+  )
+}
+
+/** Shows the first child by day and the second by night. */
+function Swap({ day, night }: { day: string; night: string }) {
+  const line = cn("col-start-1 row-start-1 transition duration-700", still)
+  return (
+    <span className="grid overflow-hidden">
+      <span
+        className={cn(
+          line,
+          "dark:-translate-y-full dark:opacity-0",
+          "delay-700"
+        )}
+      >
+        {day}
+      </span>
+      <span
+        className={cn(
+          line,
+          "translate-y-full opacity-0 delay-700 dark:translate-y-0 dark:opacity-100"
+        )}
+      >
+        {night}
+      </span>
+    </span>
+  )
+}
+
+export default function AnimatedThemeTogglerSunPath() {
+  return (
+    <div className="relative h-[236px] w-full max-w-[416px] overflow-hidden rounded-[28px] bg-[#2f70bd] text-white shadow-[0_18px_40px_-20px_#1c3f7a90,0_2px_6px_#0b20401f] dark:bg-[#0b1230] dark:shadow-[0_0_0_1px_#ffffff14]">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 416 236"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 size-full"
+      >
+        <defs>
+          <linearGradient id="sun-path-night" x2="0" y2="1">
+            <stop stopColor="#070b1f" />
+            <stop offset=".64" stopColor="#1c2a57" />
+            <stop offset="1" stopColor="#0b1230" />
+          </linearGradient>
+          <linearGradient id="sun-path-golden" x2="0" y2="1">
+            <stop stopColor="#37508f" />
+            <stop offset=".3" stopColor="#a8719a" />
+            <stop offset=".5" stopColor="#f08c62" />
+            <stop offset=".64" stopColor="#ffc877" />
+            <stop offset=".64" stopColor="#c97a78" />
+            <stop offset="1" stopColor="#4b3768" />
+          </linearGradient>
+          <linearGradient id="sun-path-day" x2="0" y2="1">
+            <stop stopColor="#1f6fd0" />
+            <stop offset=".64" stopColor="#8fc7f5" />
+            <stop offset="1" stopColor="#2f70bd" />
+          </linearGradient>
+          <radialGradient id="sun-path-halo">
+            <stop stopColor="#fff" stopOpacity=".95" />
+            <stop offset=".16" stopColor="#fffaf0" stopOpacity=".55" />
+            <stop offset=".42" stopColor="#fff" stopOpacity=".16" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="sun-path-dusk">
+            <stop stopColor="#ffe9c9" />
+            <stop offset=".35" stopColor="#ffb07a" stopOpacity=".7" />
+            <stop offset="1" stopColor="#ff7a4a" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="sun-path-fade" x2="0" y2="1">
+            <stop offset=".68" stopColor="#fff" />
+            <stop offset=".83" stopColor="#000" />
+          </linearGradient>
+          <mask
+            id="sun-path-line"
+            maskUnits="userSpaceOnUse"
+            width="416"
+            height="236"
+          >
+            <rect width="416" height="236" fill="url(#sun-path-fade)" />
+          </mask>
+          <clipPath id="sun-path-sky">
+            <rect width="416" height={HORIZON} />
+          </clipPath>
+          <clipPath id="sun-path-ground">
+            <rect y={HORIZON} width="416" height="90" />
+          </clipPath>
+        </defs>
+
+        <rect width="416" height="236" fill="url(#sun-path-night)" />
+        {STARS.map(([x, y, r], i) => (
+          <circle
+            key={x}
+            cx={x}
+            cy={y}
+            r={r}
+            fill="#fff"
+            className={cn(
+              "opacity-0 transition-opacity duration-700 dark:opacity-80 dark:delay-(--rise)",
+              still
+            )}
+            style={{ "--rise": `${1500 + i * 60}ms` } as React.CSSProperties}
+          />
+        ))}
+        {/* Day fades to reveal golden hour, then golden hour fades to reveal night. */}
+        <g
+          className={cn(
+            "transition-opacity duration-1000 dark:opacity-0 dark:delay-[1150ms]",
+            still
+          )}
+        >
+          <rect width="416" height="236" fill="url(#sun-path-golden)" />
+          <g clipPath="url(#sun-path-sky)">
+            <ellipse
+              cx="276"
+              cy={HORIZON}
+              rx="190"
+              ry="92"
+              fill="url(#sun-path-dusk)"
+            />
+          </g>
+        </g>
+        <rect
+          width="416"
+          height="236"
+          fill="url(#sun-path-day)"
+          className={cn(
+            "transition-opacity delay-1000 duration-1000 dark:opacity-0 dark:delay-100",
+            still
+          )}
+        />
+
+        <g mask="url(#sun-path-line)">
+          <path
+            d={ORBIT}
+            fill="none"
+            stroke="#fff"
+            strokeOpacity=".28"
+            strokeWidth="2.5"
+          />
+          <path
+            d={PAST}
+            fill="none"
+            stroke="#fff"
+            strokeOpacity=".75"
+            strokeWidth="2.5"
+          />
+          <path
+            d={TRAVEL}
+            pathLength={1}
+            fill="none"
+            stroke="#fff"
+            strokeOpacity=".75"
+            strokeWidth="2.5"
+            strokeDasharray="1 1"
+            className={cn(
+              "transition-[stroke-dashoffset] [stroke-dashoffset:1] dark:[stroke-dashoffset:0]",
+              clock,
+              still
+            )}
+          />
+        </g>
+        <g clipPath="url(#sun-path-sky)">
+          <Sun>
+            <circle
+              r="74"
+              fill="url(#sun-path-halo)"
+              className={cn(
+                "transition-opacity delay-700 duration-700 dark:opacity-0",
+                still
+              )}
+            />
+            <circle r="12" fill="#fffdf4" />
+          </Sun>
+        </g>
+        <rect
+          y={HORIZON}
+          width="416"
+          height="90"
+          fill="#050a24"
+          fillOpacity=".2"
+        />
+        <g clipPath="url(#sun-path-ground)">
+          <Sun>
+            <circle r="12" fill="#5a6da6" />
+            <circle
+              r="11.25"
+              fill="#fff"
+              fillOpacity=".12"
+              stroke="#fff"
+              strokeOpacity=".8"
+              strokeWidth="1.5"
+            />
+          </Sun>
+        </g>
+        <path d={`M0 ${HORIZON}H416`} stroke="#fff" strokeOpacity=".55" />
+      </svg>
+
+      <div className="absolute inset-x-5 top-[18px] flex justify-between text-[13px] font-medium text-white/85">
+        <div>
+          <Swap day="Sunset" night="Sunrise" />
+          <span className="block text-[26px] leading-8 font-medium tracking-[-0.035em] text-white tabular-nums min-[420px]:text-[34px] min-[420px]:leading-10">
+            <Swap day="19:18" night="6:42" />
+          </span>
+        </div>
+        <div className="text-right">
+          <Swap day="Now 14:02" night="Now 20:54" />
+        </div>
+      </div>
+      <div className="absolute inset-x-5 bottom-[18px] flex justify-between text-[13px] font-medium text-white/85 tabular-nums">
+        <Swap day="Sunrise 6:42" night="Sunset 19:18" />
+        <span>12 h 36 min</span>
+      </div>
+
+      <AnimatedThemeToggler
+        aria-label="Dark mode"
+        duration={800}
+        className="absolute inset-0 cursor-pointer rounded-[28px] outline-offset-[-5px] focus-visible:outline-2 focus-visible:outline-white [&>svg]:hidden"
+      />
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-theme-toggler-window =====
+Title: Window Light Theme Toggler
+
+--- file: components/animated-theme-toggler-window.tsx ---
+"use client"
+
+import { useEffect, useRef } from "react"
+
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+const vertex = `#version 300 es
+void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`
+
+// A plaster wall lit through a window. "swing" is the light's angle: 0 is afternoon sun, 1 is moonlight.
+const fragment = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float ratio, swing, time;
+out vec4 color;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
+    mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+float plaster(vec2 p) { return noise(p * .22) * .5 + noise(p * .7) * .32 + noise(p * 1.9) * .18; }
+mat2 turn(float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)); }
+
+// Soft-edged pane with half size b. "blur" is the width of the penumbra.
+float pane(vec2 p, vec2 b, float blur) {
+  vec2 e = smoothstep(b + blur, b - blur, abs(p));
+  return e.x * e.y;
+}
+// Pointed leaf of length l along x, starting at the origin.
+float leaf(vec2 p, float l, float w, float blur) {
+  float t = clamp(p.x / l, 0., 1.);
+  float edge = w * sin(3.1416 * pow(t, .8)) * (1. - .3 * t);
+  float ends = smoothstep(-blur, blur, p.x) * smoothstep(l + blur, l - blur, p.x);
+  return smoothstep(blur, -blur, abs(p.y + .06 * p.x * t) - edge) * ends;
+}
+float branch(vec2 p, vec2 root, float angle, float l, float blur, float seed) {
+  float breeze = sin(time * .7 + seed) * .035 + sin(time * 1.7 + seed * 2.) * .012;
+  p = turn(-angle - breeze) * (p - root);
+  p.y -= p.x * p.x * .0016;
+  float shade = smoothstep(blur + .8, 0., abs(p.y)) * step(0., p.x) * smoothstep(l, l - 8., p.x) * .8;
+  for (int i = 0; i < 9; i++) {
+    float k = float(i), side = mod(k, 2.) * 2. - 1.;
+    vec2 q = p - vec2(l * (.16 + k * .1), 0);
+    float flutter = sin(time * 1.3 + k * 1.9 + seed) * .07;
+    float grow = 1. - .05 * k;
+    shade = max(shade, leaf(turn(-side * (.72 - .03 * k) - flutter) * q, 40. * grow, 8.5 * grow, blur));
+  }
+  return shade;
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y * ratio - gl_FragCoord.y) / ratio - size * .5;
+  float a = mix(-.62, .56, swing);
+  // Project the window along the light: it leans, slides and stretches with the angle.
+  vec2 q = p - vec2(mix(64., 26., swing), mix(4., -6., swing));
+  q = vec2(q.x - q.y * a, q.y + q.x * a * .3) / (1. + .1 * abs(a));
+
+  float far = smoothstep(-90., 150., q.y);
+  float blur = mix(1.6, 6., far);
+  float light = 0.;
+  for (int i = 0; i < 6; i++) {
+    vec2 cell = vec2(float(i % 3) - 1., float(i / 3) - .5);
+    light = max(light, pane(q - cell * vec2(76, 108), vec2(33, 49), blur));
+  }
+  float leaves = branch(q, vec2(132, -118), 2.62, 190., 2.2, 0.);
+  leaves = max(leaves, .85 * branch(q, vec2(120, 40), 3.5, 165., 4.5, 2.4));
+  leaves = max(leaves, .6 * branch(q, vec2(-130, -96), .42, 170., 8., 4.1));
+  light *= 1. - leaves * .86;
+
+  // Grazing light picks out the trowel marks.
+  vec2 graze = vec2(sign(a) * 1.1, -1.);
+  float relief = plaster(p) - plaster(p + graze);
+  float night = smoothstep(.4, .75, swing), dusk = exp(-pow((swing - .42) / .17, 2.));
+
+  vec3 wall = mix(vec3(.875, .842, .79), vec3(.066, .082, .118), night);
+  vec3 beam = mix(vec3(.13, .125, .1), vec3(.15, .205, .3), night);
+  wall *= 1. - .1 * dot(p / size, p / size) * 4.;
+  wall = mix(wall, vec3(.45, .32, .29), dusk * .75);
+  beam = mix(beam, vec3(.5, .2, .04), dusk);
+  vec3 c = wall + beam * light;
+  c += c * relief * (.07 + .2 * light);
+  c += (hash(gl_FragCoord.xy) - .5) / 160.;
+  color = vec4(c, 1);
+}`
+
+function createWall(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext("webgl2", { antialias: false })
+  const program = gl?.createProgram()
+  if (!gl || !program) return
+  const sources = [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const
+  for (const [type, source] of sources) {
+    const shader = gl.createShader(type)
+    if (!shader) return
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  const at = (name: string) => gl.getUniformLocation(program, name)
+  const [size, ratio, swing, time] = ["size", "ratio", "swing", "time"].map(at)
+  return {
+    draw(angle: number, seconds: number) {
+      const scale = Math.min(window.devicePixelRatio || 1, 2)
+      const [w, h] = [canvas.clientWidth, canvas.clientHeight]
+      if (canvas.width !== Math.round(w * scale)) {
+        canvas.width = Math.round(w * scale)
+        canvas.height = Math.round(h * scale)
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.uniform2f(size, w, h)
+      gl.uniform1f(ratio, scale)
+      gl.uniform1f(swing, angle)
+      gl.uniform1f(time, seconds)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    },
+    destroy: () => gl.deleteProgram(program),
+  }
+}
+
+export default function AnimatedThemeTogglerWindow() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const wall = canvas && createWall(canvas)
+    if (!canvas || !wall) return
+    const root = document.documentElement
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const target = () => Number(root.classList.contains("dark"))
+    let swing = target()
+    let move = { from: swing, to: swing, start: 0 }
+    let raf = 0
+
+    const frame = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - move.start) / 2200))
+      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
+      swing = still.matches
+        ? move.to
+        : move.from + (move.to - move.from) * eased
+      wall.draw(swing, still.matches ? 0 : now / 1000)
+      raf = still.matches ? 0 : requestAnimationFrame(frame)
+    }
+    const theme = new MutationObserver(() => {
+      if (move.to === target()) return
+      move = { from: swing, to: target(), start: performance.now() }
+      if (!raf) raf = requestAnimationFrame(frame)
+    })
+    const view = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf)
+      raf = entry.isIntersecting ? requestAnimationFrame(frame) : 0
+    })
+    theme.observe(root, { attributes: true, attributeFilter: ["class"] })
+    view.observe(canvas)
+    return () => {
+      cancelAnimationFrame(raf)
+      theme.disconnect()
+      view.disconnect()
+      wall.destroy()
+    }
+  }, [])
+
+  return (
+    <div className="relative flex h-[236px] w-full max-w-[416px] flex-col justify-between overflow-hidden rounded-[24px] bg-[#e4dccf] p-6 text-[#2a231b] shadow-[0_24px_40px_-24px_#5b472c80,0_1px_3px_#5b472c33] transition-colors delay-800 duration-500 motion-reduce:transition-none dark:bg-[#121722] dark:text-[#e9eef8] dark:shadow-none">
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-full"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0_0_0_1px_#0000000f] dark:shadow-[inset_0_0_0_1px_#ffffff14]"
+      />
+      <div className="relative">
+        <p className="text-[13px] font-medium opacity-75">Focus</p>
+        <p className="mt-1 text-[28px] leading-8 font-semibold tracking-[-0.03em]">
+          Reading hour
+        </p>
+      </div>
+      <div className="relative flex items-end justify-between gap-4">
+        <div className="text-[13px] leading-5 font-medium">
+          <p>42 min left</p>
+          <p className="opacity-75">Notifications are paused</p>
+        </div>
+        <AnimatedThemeToggler
+          aria-label="Dark mode"
+          duration={1100}
+          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-[#2a231b] text-[#fbf4e8] shadow-[0_6px_14px_-4px_#3b2a1580] transition-[scale,background-color,color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#2a231b] motion-safe:hover:scale-105 motion-safe:active:scale-95 dark:bg-[#e9eef8] dark:text-[#141a26] dark:shadow-[0_6px_18px_-4px_#000] dark:focus-visible:outline-[#e9eef8] [&>svg]:size-[18px]"
+        />
+      </div>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-theme-toggler-dial =====
+Title: Dial Theme Toggler
+
+--- file: components/animated-theme-toggler-dial.tsx ---
+import { cn } from "@/lib/utils"
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+const LEVEL = { day: 80, night: 20 }
+const TICKS = Array.from({ length: 41 }, (_, i) => i * 2.5)
+const DIGITS = ["8", "7", "6", "5", "4", "3", "2"]
+
+/** A heavy, slightly underdamped spring. */
+const SPRING =
+  "linear(0,0.056,0.19,0.362,0.54,0.703,0.84,0.946,1.02,1.066,1.089,1.095,1.089,1.075,1.059,1.042,1.027,1.014,1.004,0.998,0.993,0.991,0.991,0.992,0.993,0.995,0.996,0.998,0.999,1,1)"
+
+const face =
+  "bg-[linear-gradient(170deg,#f6f6f4,#e4e4e0)] shadow-[inset_0_1px_0_#fff,inset_0_0_0_1px_#0000000f,0_1px_2px_#0000001f,0_22px_34px_-22px_#00000059] dark:bg-[linear-gradient(170deg,#232426,#161718)] dark:shadow-[inset_0_1px_0_#ffffff1f,inset_0_0_0_1px_#ffffff0d,0_22px_34px_-20px_#000]"
+
+function Tick({ level }: { level: number }) {
+  const lit = level <= LEVEL.night
+  const moving = level > LEVEL.night && level <= LEVEL.day
+  const major = level % 25 === 0
+  const line = {
+    y1: major ? -103 : -101,
+    y2: -93,
+    strokeLinecap: "round",
+  } as const
+  return (
+    <g
+      transform={`rotate(${level * 2.7 - 135})`}
+      strokeWidth={major ? 2.5 : 1.75}
+    >
+      <line {...line} className="stroke-black/20 dark:stroke-white/18" />
+      {(lit || moving) && (
+        <line
+          {...line}
+          stroke="#ff5416"
+          className={cn(
+            "transition-opacity delay-(--on) duration-150 motion-reduce:transition-none dark:delay-(--off)",
+            moving && "dark:opacity-0"
+          )}
+          style={
+            {
+              "--on": `${90 + (level - LEVEL.night) * 7}ms`,
+              "--off": `${90 + (LEVEL.day - level) * 7}ms`,
+            } as React.CSSProperties
+          }
+        />
+      )}
+    </g>
+  )
+}
+
+export default function AnimatedThemeTogglerDial() {
+  return (
+    <div
+      className={cn(
+        "flex h-[236px] w-full max-w-[416px] items-center justify-center gap-6 rounded-[26px] px-3 min-[420px]:justify-between min-[420px]:pr-8",
+        face
+      )}
+    >
+      <div className="relative size-[212px] shrink-0">
+        <svg
+          aria-hidden="true"
+          viewBox="-106 -106 212 212"
+          className="pointer-events-none absolute inset-0 size-full"
+        >
+          {TICKS.map((level) => (
+            <Tick key={level} level={level} />
+          ))}
+        </svg>
+        <div
+          aria-hidden="true"
+          className="absolute inset-[27px] rounded-full bg-black/10 shadow-[0_3px_3px_#00000038,0_14px_16px_-2px_#0000004d,0_30px_30px_-8px_#00000047] dark:shadow-[0_3px_3px_#0009,0_16px_18px_#000c]"
+        />
+        <AnimatedThemeToggler
+          aria-label="Dark mode"
+          duration={700}
+          style={{ transitionTimingFunction: SPRING }}
+          className={cn(
+            "absolute inset-[28px] rotate-[81deg] cursor-pointer rounded-full transition-[rotate] duration-[1800ms] motion-reduce:transition-none dark:-rotate-[81deg]",
+            "bg-[repeating-conic-gradient(#8d8d89_0_.9deg,#fbfbf9_1.7deg_2.1deg,#8d8d89_3deg)] dark:bg-[repeating-conic-gradient(#0a0a0b_0_.9deg,#6b6c70_1.7deg_2.1deg,#0a0a0b_3deg)]",
+            "before:absolute before:inset-[7px] before:rounded-full before:bg-[repeating-radial-gradient(circle,#00000009_0_.5px,transparent_.5px_1.5px),linear-gradient(#dcdcd8,#dcdcd8)] dark:before:bg-[repeating-radial-gradient(circle,#ffffff0b_0_.5px,transparent_.5px_1.5px),linear-gradient(#2a2b2d,#2a2b2d)]",
+            "after:absolute after:top-[14px] after:left-1/2 after:h-6 after:w-[5px] after:-translate-x-1/2 after:rounded-full after:bg-[#ff5416] after:shadow-[inset_0_1px_2px_#7a1d00]",
+            "focus-visible:outline-foreground focus-visible:outline-2 focus-visible:outline-offset-2 [&>svg]:hidden"
+          )}
+        />
+        {/* The light stays still while the metal turns beneath it. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[28px] rounded-full bg-[linear-gradient(160deg,#fff6,transparent_35%,transparent_60%,#0005)] [mask:radial-gradient(closest-side,transparent_calc(100%-7px),#000_calc(100%-6px))] dark:bg-[linear-gradient(160deg,#fff4,transparent_35%,transparent_60%,#0009)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[35px] rounded-full bg-[conic-gradient(from_-32deg,#fffd,#fff0_12%,#0000001f_24%,#fff0_36%,#fffb_50%,#fff0_62%,#00000024_76%,#fff0_88%,#fffd)] shadow-[inset_0_1px_1px_#fff,inset_0_-1px_2px_#0000004d,0_0_0_1px_#00000026] dark:bg-[conic-gradient(from_-32deg,#ffffff38,#fff0_12%,#0006_24%,#fff0_36%,#ffffff29_50%,#fff0_62%,#0006_76%,#fff0_88%,#ffffff38)] dark:shadow-[inset_0_1px_1px_#fff5,inset_0_-1px_2px_#000,0_0_0_1px_#000]"
+        />
+      </div>
+
+      <div className="hidden h-[172px] w-[116px] flex-col justify-between text-[#1b1b1a] min-[420px]:flex dark:text-[#ededeb]">
+        <p className="text-[13px] font-medium tracking-tight">Brightness</p>
+        <p
+          aria-hidden="true"
+          className="flex h-16 items-start overflow-hidden text-[64px] leading-16 font-light tracking-[-0.05em] tabular-nums [mask:linear-gradient(transparent,#000_16%,#000_84%,transparent)]"
+        >
+          <span className="flex flex-col transition-transform duration-[1200ms] ease-[cubic-bezier(.4,0,.1,1)] motion-reduce:transition-none dark:-translate-y-[384px]">
+            {DIGITS.map((digit) => (
+              <span key={digit}>{digit}</span>
+            ))}
+          </span>
+          0<span className="mt-1.5 ml-1.5 text-xl leading-6 opacity-45">%</span>
+        </p>
+        <p className="text-[13px] tracking-tight opacity-60">
+          <span className="dark:hidden">Day, until 20:00</span>
+          <span className="hidden dark:inline">Night, until 7:00</span>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: animated-theme-toggler-skyline =====
+Title: Skyline Theme Toggler
+
+--- file: components/animated-theme-toggler-skyline.tsx ---
+import { cn } from "@/lib/utils"
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+
+const SHORE = 206
+const still = "motion-reduce:transition-none"
+
+type Roof = "mast" | "gable" | "step" | "tank" | "slope"
+
+type Building = [
+  x: number,
+  width: number,
+  height: number,
+  columns: number,
+  rows: number,
+  /** Share of each cell that is glass. */
+  glassWidth: number,
+  glassHeight: number,
+  tone: string,
+  roof?: Roof,
+]
+
+const back = "fill-[#d3dbe4] dark:fill-[#1d2540]"
+const mid = "fill-[#e6eaee] dark:fill-[#151b30]"
+const front = "fill-[#fbfbfa] dark:fill-[#0e1322]"
+
+/** Back row first, so that nearer buildings cover it. */
+const CITY: Building[] = [
+  [14, 40, 66, 4, 6, 0.42, 0.5, back],
+  [92, 36, 112, 4, 11, 0.4, 0.5, back, "step"],
+  [176, 34, 96, 3, 9, 0.44, 0.5, back],
+  [262, 40, 152, 4, 15, 0.42, 0.52, back, "mast"],
+  [352, 40, 104, 4, 10, 0.42, 0.5, back, "slope"],
+  [440, 42, 78, 4, 7, 0.42, 0.5, back],
+  [46, 54, 84, 5, 6, 0.5, 0.58, mid, "tank"],
+  [196, 58, 118, 3, 12, 0.84, 0.42, mid],
+  [298, 60, 90, 6, 7, 0.44, 0.62, mid, "step"],
+  [390, 58, 122, 5, 11, 0.46, 0.5, mid],
+  [-8, 58, 42, 5, 3, 0.42, 0.58, front],
+  [100, 50, 58, 4, 4, 0.42, 0.6, front, "gable"],
+  [150, 52, 44, 4, 3, 0.46, 0.62, front],
+  [252, 48, 50, 4, 3, 0.42, 0.62, front, "gable"],
+  [340, 56, 46, 3, 3, 0.76, 0.52, front],
+  [446, 62, 54, 5, 4, 0.42, 0.58, front, "gable"],
+]
+
+/** Stable pseudo-random number in [0, 1). */
+function chance(a: number, b: number) {
+  const value = (a * 7919 + b * 104729 + a * b * 37) % 1009
+  return ((value * 509) % 1009) / 1009
+}
+
+function roofPath([x, w, h, , , , , , roof]: Building) {
+  const y = SHORE - h
+  switch (roof) {
+    case "gable":
+      return `M${x} ${y}l${w / 2}-14l${w / 2} 14z`
+    case "step":
+      return `M${x + w * 0.2} ${y}v-9h${w * 0.18}v-7h${w * 0.24}v7h${w * 0.18}v9z`
+    case "slope":
+      return `M${x} ${y}v-6l${w}-16v22z`
+    case "tank":
+      return `M${x + 9} ${y}v-6h-1v-9l6.5-4l6.5 4v9h-1v6h-1.5v-6h-8v6z`
+    case "mast":
+      return `M${x + w * 0.22} ${y}v-8h${w * 0.24}v-26h${w * 0.08}v26h${w * 0.24}v8z`
+    default:
+      return `M${x + w * 0.6} ${y}v-5h${w * 0.22}v5z`
+  }
+}
+
+function Facade({ building, index }: { building: Building; index: number }) {
+  const [x, width, height, columns, rows, glassWidth, glassHeight, tone] =
+    building
+  const y = SHORE - height
+  const cell = { w: (width - 6) / columns, h: (height - 8) / rows }
+  const windows = Array.from({ length: columns * rows }, (_, i) => {
+    const column = i % columns
+    const row = Math.floor(i / columns)
+    const seed = index * 31 + i
+    return {
+      seed,
+      lit: chance(seed, 3) > 0.36,
+      warm: chance(seed, 11),
+      rect: {
+        x: x + 3 + (column + (1 - glassWidth) / 2) * cell.w,
+        y: y + 5 + (row + (1 - glassHeight) / 2) * cell.h,
+        width: cell.w * glassWidth,
+        height: cell.h * glassHeight,
+      },
+    }
+  })
+  return (
+    <g>
+      <g className={cn(tone, "transition-[fill] duration-1000", still)}>
+        <path d={roofPath(building)} />
+        <rect x={x} y={y} width={width} height={height + 1} />
+      </g>
+      <rect
+        x={x + width - 5}
+        y={y}
+        width="5"
+        height={height}
+        className="fill-[#1a2740]/8 dark:fill-black/25"
+      />
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        fill="url(#skyline-face)"
+      />
+      <path d={roofPath(building)} fill="#fff" fillOpacity=".13" />
+      <rect
+        x={x}
+        y={SHORE - 60}
+        width={width}
+        height="60"
+        fill="url(#skyline-street)"
+        clipPath={height < 60 ? `inset(${60 - height}px 0 0 0)` : undefined}
+        className={cn(
+          "opacity-0 transition-opacity duration-700 dark:opacity-100 dark:delay-[900ms] dark:duration-[1600ms]",
+          still
+        )}
+      />
+      {windows.map(({ seed, rect, lit, warm }) => (
+        <g key={seed}>
+          <rect
+            {...rect}
+            fillOpacity={0.55 + chance(seed, 13) * 0.45}
+            className={cn(
+              "fill-[#aebccb] transition-[fill] duration-1000 dark:fill-[#2a3554]",
+              still
+            )}
+          />
+          {lit && (
+            <rect
+              {...rect}
+              fill={
+                warm > 0.8 ? "#fff0cf" : warm > 0.35 ? "#ffcf82" : "#ffad52"
+              }
+              className={cn(
+                "opacity-0 transition-opacity delay-(--off) duration-200 dark:opacity-100 dark:delay-(--on)",
+                still
+              )}
+              style={
+                {
+                  "--on": `${Math.round(350 + 2300 * chance(seed, 7) ** 1.5)}ms`,
+                  "--off": `${Math.round(500 * chance(seed, 5))}ms`,
+                } as React.CSSProperties
+              }
+            />
+          )}
+        </g>
+      ))}
+    </g>
+  )
+}
+
+function City() {
+  return CITY.map((building, index) => (
+    <Facade key={building[0]} building={building} index={index} />
+  ))
+}
+
+export default function AnimatedThemeTogglerSkyline() {
+  return (
+    <div className="relative h-[286px] w-full max-w-[496px] overflow-hidden rounded-[26px] bg-[#f4f6f8] text-[#171b22] shadow-[inset_0_0_0_1px_#0000000d,0_24px_40px_-28px_#2b3a5259] transition-colors duration-700 motion-reduce:transition-none dark:bg-[#0c1228] dark:text-white dark:shadow-none">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 496 286"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 size-full"
+      >
+        <defs>
+          <linearGradient id="skyline-day" x2="0" y2="1">
+            <stop stopColor="#cbdcec" />
+            <stop offset=".72" stopColor="#fafaf8" />
+          </linearGradient>
+          <linearGradient id="skyline-dusk" x2="0" y2="1">
+            <stop stopColor="#0b122b" />
+            <stop offset=".28" stopColor="#2a3a6c" />
+            <stop offset=".48" stopColor="#7d6390" />
+            <stop offset=".66" stopColor="#f3a076" />
+          </linearGradient>
+          <linearGradient id="skyline-water" x2="0" y2="1">
+            <stop
+              className="[stop-color:#e9edf1] dark:[stop-color:#6b5a78]"
+              stopOpacity=".35"
+            />
+            <stop
+              offset=".35"
+              className="[stop-color:#dfe5eb] dark:[stop-color:#141b38]"
+              stopOpacity=".8"
+            />
+            <stop
+              offset="1"
+              className="[stop-color:#d3dce5] dark:[stop-color:#0a0f22]"
+            />
+          </linearGradient>
+          <linearGradient id="skyline-face" x2="0" y2="1">
+            <stop stopColor="#fff" stopOpacity=".13" />
+            <stop offset=".7" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="skyline-street" x2="0" y2="1">
+            <stop offset=".3" stopColor="#ff9b52" stopOpacity="0" />
+            <stop offset="1" stopColor="#ff9b52" stopOpacity=".3" />
+          </linearGradient>
+          <radialGradient id="skyline-haze">
+            <stop stopColor="#ffb27a" stopOpacity=".75" />
+            <stop offset="1" stopColor="#ffb27a" stopOpacity="0" />
+          </radialGradient>
+          <filter id="skyline-ripple" x="0" y="0" width="1" height="1">
+            <feTurbulence baseFrequency=".012 .22" numOctaves="2" seed="4" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              scale="9"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="wave"
+            />
+            <feGaussianBlur in="wave" stdDeviation=".5 2.2" />
+          </filter>
+          <clipPath id="skyline-bay">
+            <rect y={SHORE} width="496" height="80" />
+          </clipPath>
+        </defs>
+
+        {/* Hidden once dusk covers it, so that it does not show at the card's rounded edge. */}
+        <rect
+          width="496"
+          height="286"
+          fill="url(#skyline-day)"
+          className={cn(
+            "transition-opacity duration-0 dark:opacity-0 dark:delay-[1400ms]",
+            still
+          )}
+        />
+        <rect
+          width="496"
+          height="286"
+          fill="url(#skyline-dusk)"
+          className={cn(
+            "opacity-0 transition-opacity duration-[1400ms] dark:opacity-100",
+            still
+          )}
+        />
+        <ellipse
+          cx="248"
+          cy={SHORE}
+          rx="300"
+          ry="70"
+          fill="url(#skyline-haze)"
+          className={cn(
+            "opacity-0 transition-opacity delay-0 duration-500 dark:opacity-100 dark:delay-700 dark:duration-[1800ms]",
+            still
+          )}
+        />
+        <City />
+        <g clipPath="url(#skyline-bay)">
+          <g filter="url(#skyline-ripple)">
+            <g transform={`matrix(1 0 0 -.8 0 ${SHORE * 1.8})`}>
+              <rect width="496" height={SHORE} fill="url(#skyline-day)" />
+              <rect
+                width="496"
+                height={SHORE}
+                fill="url(#skyline-dusk)"
+                className={cn(
+                  "opacity-0 transition-opacity duration-[1400ms] dark:opacity-100",
+                  still
+                )}
+              />
+              <City />
+            </g>
+          </g>
+          <rect y={SHORE} width="496" height="80" fill="url(#skyline-water)" />
+        </g>
+        <path
+          d={`M0 ${SHORE}H496`}
+          className="stroke-[#c3ccd6] dark:stroke-[#ffd9a8]/35"
+        />
+      </svg>
+
+      <div className="absolute inset-x-6 top-5 flex items-start justify-between">
+        <div>
+          <p className="text-[22px] leading-7 font-semibold tracking-[-0.025em]">
+            Display
+          </p>
+          <p className="text-[13px] font-medium opacity-70">
+            <span className="dark:hidden">Light until 18:40</span>
+            <span className="hidden dark:inline">Dark until 6:55</span>
+          </p>
+        </div>
+        <AnimatedThemeToggler
+          aria-label="Dark mode"
+          variant="rectangle"
+          duration={900}
+          className="grid size-11 cursor-pointer place-items-center rounded-full bg-white text-[#171b22] shadow-[0_0_0_1px_#1b274014,0_6px_14px_-6px_#1b274066] transition-[scale] duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-current motion-safe:hover:scale-105 motion-safe:active:scale-95 dark:bg-white/14 dark:text-white dark:shadow-[inset_0_0_0_1px_#ffffff2e] dark:backdrop-blur-md [&>svg]:size-[18px]"
+        />
+      </div>
+    </div>
+  )
+}
+
+
 
 ===== COMPONENT: aurora-text =====
 Title: Aurora Text
