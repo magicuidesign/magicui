@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rainbow-button-horizon",
+  "title": "Horizon Rainbow Button",
+  "description": "A sunrise arc disperses into the spectrum and follows the pointer.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/rainbow-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/rainbow-button-horizon.tsx",
+      "content": "\"use client\"\n\nimport { useState, type PointerEvent } from \"react\"\nimport { ArrowRight } from \"lucide-react\"\nimport {\n  motion,\n  useAnimationFrame,\n  useMotionTemplate,\n  useReducedMotion,\n  useSpring,\n} from \"motion/react\"\n\nimport { RainbowButton } from \"@/registry/magicui/rainbow-button\"\n\nconst atmosphere =\n  \"radial-gradient(ellipse 78% 100% at 50% 100%,#040308 65%,#fff 66%,#fff3c4 67%,#ffb13d 69.5%,#ff4d4d 74%,#e02bd0 80%,#6a3dff 87%,#168cff80 94%,transparent)\"\n\nexport default function RainbowButtonHorizon() {\n  const [sunrise, setSunrise] = useState(0)\n  const [hovered, setHovered] = useState(false)\n  const reduceMotion = useReducedMotion()\n  const sun = useSpring(50, { stiffness: 90, damping: 20 })\n  const light = useMotionTemplate`radial-gradient(78% 200% at ${sun}% 100%,#000 30%,transparent)`\n\n  useAnimationFrame((time) => {\n    if (!hovered && !reduceMotion) sun.set(50 + 24 * Math.sin(time / 1800))\n  })\n\n  function follow(event: PointerEvent<HTMLButtonElement>) {\n    if (reduceMotion) return\n    const box = event.currentTarget.getBoundingClientRect()\n    sun.set((100 * (event.clientX - box.left)) / box.width)\n  }\n\n  return (\n    <RainbowButton\n      type=\"button\"\n      variant=\"outline\"\n      onPointerEnter={() => setHovered(true)}\n      onPointerLeave={() => setHovered(false)}\n      onPointerMove={follow}\n      onClick={() => setSunrise((value) => value + 1)}\n      className=\"isolate h-[52px] w-[184px] max-w-full rounded-[16px] border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none\"\n    >\n      <motion.span\n        aria-hidden=\"true\"\n        className=\"absolute -inset-x-4 -bottom-7 -z-20 h-14 px-7 pt-4 pb-5\"\n        style={{ maskImage: light }}\n      >\n        <span className=\"block size-full bg-[linear-gradient(90deg,#6a3dff,#e02bd0,#ff4d4d,#ffb13d,#ff4d4d,#e02bd0,#6a3dff)] opacity-60 blur-[9px] transition-opacity duration-300 group-hover:opacity-100\" />\n      </motion.span>\n      <span\n        aria-hidden=\"true\"\n        className=\"absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-[linear-gradient(#1a1824,#060509)] shadow-[0_1px_3px_#0006]\"\n      >\n        <motion.span\n          className=\"absolute inset-x-0 top-0 -bottom-1 transition-[translate] duration-500 ease-out motion-safe:group-hover:-translate-y-0.5\"\n          style={{ maskImage: light }}\n        >\n          <motion.span\n            key={sunrise}\n            className=\"absolute inset-x-[-10%] top-[46%] h-full origin-bottom\"\n            style={{ background: atmosphere }}\n            initial={\n              sunrise && !reduceMotion ? { scaleY: 1.3, scaleX: 1.12 } : false\n            }\n            animate={{ scaleY: 1, scaleX: 1 }}\n            transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}\n          />\n        </motion.span>\n        <span className=\"absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_#ffffff1f,inset_0_1px_0_#ffffff59]\" />\n      </span>\n      <span className=\"flex -translate-y-0.5 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-white text-shadow-[0_1px_3px_#000c]\">\n        Start building\n        <ArrowRight\n          aria-hidden=\"true\"\n          strokeWidth={2.4}\n          className=\"transition-transform motion-safe:group-hover:translate-x-0.5\"\n        />\n      </span>\n    </RainbowButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

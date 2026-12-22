@@ -18017,84 +18017,429 @@ export default function RainbowButtonDemo() {
 }
 
 
-===== EXAMPLE: rainbow-button-opal =====
-Title: Opal Prism Rainbow Button
+===== EXAMPLE: rainbow-button-intelligence =====
+Title: Intelligence Rainbow Button
 
---- file: components/rainbow-button-opal.tsx ---
+--- file: components/rainbow-button-intelligence.tsx ---
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  type MotionValue,
+} from "motion/react"
 
+import { cn } from "@/lib/utils"
 import { RainbowButton } from "@/components/ui/rainbow-button"
 
-const spectrum = [
-  "#ff6487",
-  "#ffae77",
-  "#ffef8a",
-  "#6bffca",
-  "#54c5ff",
-  "#b084ff",
-]
+const spectrum =
+  "conic-gradient(#ff9d2e,#ff4d6d 14%,#f043d8 28%,#8b5cff 42%,#2f7bff 56%,#2fd9ff 68%,#8b5cff 80%,#ff4d9a 90%,#ff9d2e)"
 
-export default function RainbowButtonOpal() {
-  const [split, setSplit] = useState(false)
+function Light({ angle }: { angle: MotionValue<number> }) {
+  return (
+    <span className="absolute inset-0 overflow-hidden rounded-full">
+      <span className="absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2 scale-x-[3.6]">
+        <motion.span
+          className="absolute -inset-1/4 rounded-full"
+          style={{ background: spectrum, rotate: angle }}
+        />
+      </span>
+    </span>
+  )
+}
+
+export default function RainbowButtonIntelligence() {
+  const [thinking, setThinking] = useState(false)
+  const reduceMotion = useReducedMotion()
+  const angle = useMotionValue(0)
+  const speed = useSpring(60, { stiffness: 90, damping: 20 })
+
+  useAnimationFrame((_, delta) => {
+    if (!reduceMotion) {
+      angle.set((angle.get() + (speed.get() * delta) / 1000) % 360)
+    }
+  })
+
+  useEffect(() => {
+    speed.set(thinking ? 420 : 60)
+    if (!thinking) return
+    const timer = setTimeout(() => setThinking(false), 2000)
+    return () => clearTimeout(timer)
+  }, [thinking, speed])
 
   return (
     <RainbowButton
       type="button"
       variant="outline"
-      aria-pressed={split}
-      onClick={() => setSplit((value) => !value)}
-      className="h-14 w-48 max-w-full rounded-2xl border-0 p-[1.5px] text-white shadow-[0_3px_6px_#18153440,0_12px_26px_-12px_#6354ff99] transition-transform [--speed:5s] before:bottom-0 hover:brightness-110 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none"
-      style={{
-        backgroundImage:
-          "linear-gradient(110deg,#97faff,#b79bff,#ffaacc,#ffe8a5,#7dffbf,#97faff)",
-      }}
+      onClick={() => setThinking((value) => !value)}
+      className="isolate h-[52px] w-[168px] max-w-full rounded-full border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
     >
-      <span className="relative isolate flex size-full items-center justify-center gap-3 overflow-hidden rounded-[14.5px] bg-[radial-gradient(ellipse_at_20%_120%,#423468,#151528_45%,#080812_85%)] pr-3 text-[15px] font-semibold tracking-tight shadow-[inset_0_1px_3px_#ffffff42]">
-        <span aria-hidden="true" className="absolute inset-0 -z-10">
-          <span className="absolute top-1/2 left-0 h-px w-[26%] bg-linear-to-r from-white/10 to-white shadow-[0_0_5px_#b5dcff]" />
-          {spectrum.map((color, index) => (
-            <span
-              key={color}
-              className="absolute top-1/2 left-1/4 h-[1.5px] w-full origin-left [mask-image:linear-gradient(to_right,black,transparent_15%,transparent_53%,black_72%)] opacity-90 transition-transform duration-500 group-hover:brightness-150 motion-reduce:transition-none"
-              style={{
-                backgroundColor: color,
-                boxShadow: `0 0 5px ${color}`,
-                transform: `rotate(${(index - 2.5) * (split ? 4.2 : 1.5)}deg)`,
-              }}
-            />
-          ))}
+      <span aria-hidden="true" className="absolute inset-0 -z-10">
+        <span className="absolute inset-x-1 top-1 -bottom-1.5 opacity-50 blur-[10px] transition-opacity duration-300 group-hover:opacity-90">
+          <Light angle={angle} />
         </span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 32 30"
-          className="size-8 drop-shadow-[0_0_7px_#a2d7ff88] motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"
-          strokeLinejoin="round"
-        >
-          <title>Glass prism</title>
-          <path
-            d="M16 2 30 27H2Z"
-            fill="#b9f6ff"
-            fillOpacity=".24"
-            stroke="#efffff"
-            strokeWidth="1.5"
+        <Light angle={angle} />
+        <span className="absolute inset-[1.5px] overflow-hidden rounded-full bg-[#08070d]/35">
+          <motion.span
+            className="absolute inset-x-1.5 inset-y-1 rounded-full bg-[#08070d] blur-[6px]"
+            animate={
+              reduceMotion
+                ? undefined
+                : { scaleX: [1, 0.95, 1], scaleY: [1, 0.86, 1] }
+            }
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           />
-          <path d="m16 2 3 17-17 8Z" fill="#c8f4ff" fillOpacity=".52" />
-          <path d="m19 19 11 8H2Z" fill="#c3a4ff" />
-          <path d="m16 2 3 17 11 8M19 19 2 27" stroke="white" fill="none" />
-        </svg>
-        Split light
+        </span>
+        <span className="absolute inset-0 rounded-full shadow-[inset_0_1px_1px_#ffffffa6,inset_0_-1px_1px_#ffffff33]" />
+      </span>
+      <span className="grid text-[15px] font-semibold tracking-[-0.01em] text-white *:col-start-1 *:row-start-1 *:transition-[opacity,filter,translate] *:duration-200">
+        <span
+          className={cn(thinking && "-translate-y-2 opacity-0 blur-[3px]")}
+          aria-hidden={thinking}
+        >
+          Ask AI
+        </span>
+        <span
+          className={cn(!thinking && "translate-y-2 opacity-0 blur-[3px]")}
+          aria-hidden={!thinking}
+        >
+          Thinking
+        </span>
       </span>
     </RainbowButton>
   )
 }
 
 
-===== EXAMPLE: rainbow-button-pearl =====
-Title: Satin Pearl Rainbow Button
+===== EXAMPLE: rainbow-button-dispersion =====
+Title: Dispersion Rainbow Button
 
---- file: components/rainbow-button-pearl.tsx ---
+--- file: components/rainbow-button-dispersion.tsx ---
+"use client"
+
+import { useRef, useState, type MouseEvent, type PointerEvent } from "react"
+import { ArrowUpRight } from "lucide-react"
+import {
+  motion,
+  useAnimationFrame,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+const warm = ["#ff2d55", "#ffb020", "#3dff9e"]
+const cool = ["#5b3dff", "#1aa0ff", "#2ff3e0"]
+
+function fringe(angle: number) {
+  const x = Math.cos(angle)
+  const y = Math.sin(angle) * 0.7
+  const side = (colors: string[], sign: number) =>
+    colors.map((color, i) => {
+      const reach = sign * (4 + i * 3.5)
+      return `inset ${(x * reach).toFixed(2)}px ${(y * reach).toFixed(2)}px ${4 + i * 2}px ${-1.5 - i}px ${color}`
+    })
+  return [...side(warm, 1), ...side(cool, -1)].join(",")
+}
+
+export default function RainbowButtonDispersion() {
+  const [flash, setFlash] = useState({ id: 0, x: 0, y: 0 })
+  const reduceMotion = useReducedMotion()
+  const target = useRef(0.4)
+  const hovered = useRef(false)
+  const angle = useSpring(0.4, { stiffness: 70, damping: 18 })
+  const boxShadow = useTransform(angle, fringe)
+
+  useAnimationFrame((time) => {
+    if (hovered.current || reduceMotion) return
+    target.current = 0.4 + 0.6 * Math.sin(time / 1700)
+    angle.set(target.current)
+  })
+
+  function follow(event: PointerEvent<HTMLButtonElement>) {
+    if (reduceMotion) return
+    hovered.current = true
+    const box = event.currentTarget.getBoundingClientRect()
+    const next = Math.atan2(
+      event.clientY - box.top - box.height / 2,
+      event.clientX - box.left - box.width / 2
+    )
+    const turn = next - target.current
+    target.current += Math.atan2(Math.sin(turn), Math.cos(turn))
+    angle.set(target.current)
+  }
+
+  function refract(event: MouseEvent<HTMLButtonElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    setFlash(({ id }) => ({
+      id: id + 1,
+      x: keyboard ? box.width / 2 : event.clientX - box.left,
+      y: keyboard ? box.height / 2 : event.clientY - box.top,
+    }))
+  }
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      onPointerMove={follow}
+      onPointerLeave={() => {
+        hovered.current = false
+      }}
+      onClick={refract}
+      className="isolate h-14 w-[164px] max-w-full rounded-full border-0 bg-none p-0 text-zinc-950 shadow-[0_0_0_1px_#0f172a14,0_1px_2px_#0f172a33,0_14px_24px_-12px_#4338ca66] transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none dark:text-white"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 overflow-hidden rounded-full bg-[linear-gradient(#ffffffcc,#eef2f9aa)] backdrop-blur-md dark:bg-[linear-gradient(#ffffff1f,#ffffff08)]"
+      >
+        <motion.span
+          className="absolute inset-0 rounded-full"
+          style={{ boxShadow }}
+        />
+        {flash.id > 0 && !reduceMotion && (
+          <motion.span
+            key={flash.id}
+            className="absolute size-[360px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,transparent_80%,#5b3dff_84%,#1aa0ff_87%,#3dff9e_90%,#ffb020_93%,#ff2d55_96%,transparent)]"
+            style={{ left: flash.x, top: flash.y }}
+            initial={{ scale: 0.05, opacity: 0.75 }}
+            animate={{ scale: 1, opacity: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+          />
+        )}
+        <span className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,#fff,transparent)] dark:opacity-20" />
+        <span className="absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_#ffffff80,inset_0_1px_1px_#fff]" />
+      </span>
+      <span className="flex items-center gap-1.5 text-base font-semibold tracking-[-0.015em]">
+        Explore
+        <ArrowUpRight
+          aria-hidden="true"
+          strokeWidth={2.4}
+          className="transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+        />
+      </span>
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-horizon =====
+Title: Horizon Rainbow Button
+
+--- file: components/rainbow-button-horizon.tsx ---
+"use client"
+
+import { useState, type PointerEvent } from "react"
+import { ArrowRight } from "lucide-react"
+import {
+  motion,
+  useAnimationFrame,
+  useMotionTemplate,
+  useReducedMotion,
+  useSpring,
+} from "motion/react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+const atmosphere =
+  "radial-gradient(ellipse 78% 100% at 50% 100%,#040308 65%,#fff 66%,#fff3c4 67%,#ffb13d 69.5%,#ff4d4d 74%,#e02bd0 80%,#6a3dff 87%,#168cff80 94%,transparent)"
+
+export default function RainbowButtonHorizon() {
+  const [sunrise, setSunrise] = useState(0)
+  const [hovered, setHovered] = useState(false)
+  const reduceMotion = useReducedMotion()
+  const sun = useSpring(50, { stiffness: 90, damping: 20 })
+  const light = useMotionTemplate`radial-gradient(78% 200% at ${sun}% 100%,#000 30%,transparent)`
+
+  useAnimationFrame((time) => {
+    if (!hovered && !reduceMotion) sun.set(50 + 24 * Math.sin(time / 1800))
+  })
+
+  function follow(event: PointerEvent<HTMLButtonElement>) {
+    if (reduceMotion) return
+    const box = event.currentTarget.getBoundingClientRect()
+    sun.set((100 * (event.clientX - box.left)) / box.width)
+  }
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onPointerMove={follow}
+      onClick={() => setSunrise((value) => value + 1)}
+      className="isolate h-[52px] w-[184px] max-w-full rounded-[16px] border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
+    >
+      <motion.span
+        aria-hidden="true"
+        className="absolute -inset-x-4 -bottom-7 -z-20 h-14 px-7 pt-4 pb-5"
+        style={{ maskImage: light }}
+      >
+        <span className="block size-full bg-[linear-gradient(90deg,#6a3dff,#e02bd0,#ff4d4d,#ffb13d,#ff4d4d,#e02bd0,#6a3dff)] opacity-60 blur-[9px] transition-opacity duration-300 group-hover:opacity-100" />
+      </motion.span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-[linear-gradient(#1a1824,#060509)] shadow-[0_1px_3px_#0006]"
+      >
+        <motion.span
+          className="absolute inset-x-0 top-0 -bottom-1 transition-[translate] duration-500 ease-out motion-safe:group-hover:-translate-y-0.5"
+          style={{ maskImage: light }}
+        >
+          <motion.span
+            key={sunrise}
+            className="absolute inset-x-[-10%] top-[46%] h-full origin-bottom"
+            style={{ background: atmosphere }}
+            initial={
+              sunrise && !reduceMotion ? { scaleY: 1.3, scaleX: 1.12 } : false
+            }
+            animate={{ scaleY: 1, scaleX: 1 }}
+            transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
+          />
+        </motion.span>
+        <span className="absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_#ffffff1f,inset_0_1px_0_#ffffff59]" />
+      </span>
+      <span className="flex -translate-y-0.5 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-white text-shadow-[0_1px_3px_#000c]">
+        Start building
+        <ArrowRight
+          aria-hidden="true"
+          strokeWidth={2.4}
+          className="transition-transform motion-safe:group-hover:translate-x-0.5"
+        />
+      </span>
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-oil-slick =====
+Title: Oil Slick Rainbow Button
+
+--- file: components/rainbow-button-oil-slick.tsx ---
+"use client"
+
+import { useState, type MouseEvent, type PointerEvent } from "react"
+import { motion, useReducedMotion, useSpring } from "motion/react"
+
+import { RainbowButton } from "@/components/ui/rainbow-button"
+
+const ramp = [
+  "06050f",
+  "2410a8",
+  "7a1fff",
+  "ff2fa8",
+  "ff7a45",
+  "ffe08a",
+  "ff4fa0",
+  "5a18d8",
+  "0a0828",
+  "0a48e8",
+  "12c8ff",
+  "7dffd0",
+  "0a86d0",
+  "120a50",
+]
+const channel = (offset: number) =>
+  [...ramp, ...ramp]
+    .map((hex) =>
+      (Number.parseInt(hex.slice(offset, offset + 2), 16) / 255).toFixed(2)
+    )
+    .join(" ")
+
+const film = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140"><filter id="f" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".005 .02" numOctaves="2" seed="8"/><feColorMatrix values="1.8 0 0 0 -.4 1.8 0 0 0 -.4 1.8 0 0 0 -.4 0 0 0 0 1"/><feComponentTransfer><feFuncR type="table" tableValues="${channel(0)}"/><feFuncG type="table" tableValues="${channel(2)}"/><feFuncB type="table" tableValues="${channel(4)}"/></feComponentTransfer><feGaussianBlur stdDeviation="1.2"/></filter><rect width="420" height="140" filter="url(#f)"/></svg>`
+)}")`
+
+export default function RainbowButtonOilSlick() {
+  const [drop, setDrop] = useState({ id: 0, x: 0, y: 0 })
+  const reduceMotion = useReducedMotion()
+  const x = useSpring(0, { stiffness: 80, damping: 18 })
+  const y = useSpring(0, { stiffness: 80, damping: 18 })
+
+  function tilt(event: PointerEvent<HTMLButtonElement>) {
+    if (reduceMotion) return
+    const box = event.currentTarget.getBoundingClientRect()
+    x.set(((event.clientX - box.left) / box.width - 0.5) * -70)
+    y.set(((event.clientY - box.top) / box.height - 0.5) * -36)
+  }
+
+  function ripple(event: MouseEvent<HTMLButtonElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    const keyboard = event.detail === 0
+    setDrop(({ id }) => ({
+      id: id + 1,
+      x: keyboard ? box.width / 2 : event.clientX - box.left,
+      y: keyboard ? box.height / 2 : event.clientY - box.top,
+    }))
+  }
+
+  return (
+    <RainbowButton
+      type="button"
+      variant="outline"
+      onPointerMove={tilt}
+      onPointerLeave={() => {
+        x.set(0)
+        y.set(0)
+      }}
+      onClick={ripple}
+      className="isolate h-[54px] w-[190px] max-w-full rounded-[18px] border-0 bg-none p-0 shadow-[0_2px_3px_#0b061860,0_10px_24px_-8px_#6d28d9aa,0_4px_18px_-6px_#0891b2aa] transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-[#07050d]"
+      >
+        <motion.span
+          className="absolute -inset-x-[60px] -inset-y-[40px]"
+          style={{ x, y }}
+        >
+          <motion.span
+            className="absolute inset-0 bg-cover"
+            style={{ backgroundImage: film }}
+            animate={
+              reduceMotion
+                ? undefined
+                : { x: [-18, 18], y: [10, -10], rotate: [-3, 3] }
+            }
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              repeatType: "reverse",
+              ease: "easeInOut",
+            }}
+          />
+        </motion.span>
+        {drop.id > 0 && !reduceMotion && (
+          <motion.span
+            key={drop.id}
+            className="absolute size-[380px] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,transparent_66%,#2410a8_72%,#12c8ff_78%,#ff2fa8_84%,#ffe08a_89%,transparent_93%)] mix-blend-screen"
+            style={{ left: drop.x, top: drop.y }}
+            initial={{ scale: 0.05, opacity: 0.9 }}
+            animate={{ scale: 1, opacity: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+          />
+        )}
+        <span className="absolute inset-0 bg-[radial-gradient(ellipse_48%_46%_at_50%_50%,#08041ccc,#08041c99_55%,transparent)]" />
+        <span className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(#ffffff3d,transparent_42%)] shadow-[inset_0_1px_1px_#ffffffd9,inset_0_0_0_1px_#ffffff33,inset_0_-6px_10px_-4px_#000]" />
+      </span>
+      <span className="text-[15px] font-semibold tracking-[-0.01em] text-white text-shadow-[0_1px_3px_#000]">
+        Upgrade to Pro
+      </span>
+    </RainbowButton>
+  )
+}
+
+
+===== EXAMPLE: rainbow-button-fluted =====
+Title: Fluted Glass Rainbow Button
+
+--- file: components/rainbow-button-fluted.tsx ---
 "use client"
 
 import { useState } from "react"
@@ -18102,218 +18447,203 @@ import { motion, useReducedMotion } from "motion/react"
 
 import { RainbowButton } from "@/components/ui/rainbow-button"
 
-function Bubble() {
-  return (
-    <span className="block size-full rounded-full bg-[radial-gradient(circle_at_30%_23%,white_6%,transparent_15%),radial-gradient(circle_at_68%_80%,#fff9af,transparent_28%),radial-gradient(circle_at_40%_40%,#fff4_20%,#87dfff_48%,#ed97ec_69%,#fff_77%)] shadow-[inset_0_0_0_1px_#806bb04d,0_2px_4px_#52498140]" />
-  )
-}
+const spectrum =
+  "linear-gradient(90deg,#ff4f1f,#ee1670 14%,#9a22f5 30%,#2f50ff 42%,#0092d6 50%,#2f50ff 58%,#9a22f5 70%,#ee1670 86%,#ff4f1f)"
+const ribs = Array.from({ length: 19 }, (_, index) => index)
 
-export default function RainbowButtonPearl() {
-  const [burst, setBurst] = useState(0)
-  const reduced = useReducedMotion()
+export default function RainbowButtonFluted() {
+  const [wave, setWave] = useState({ id: 0, from: 9 })
+  const reduceMotion = useReducedMotion()
 
   return (
     <RainbowButton
       type="button"
       variant="outline"
-      onClick={() => setBurst((value) => value + 1)}
-      className="h-14 w-52 max-w-full gap-3 rounded-full border-0 text-[15px] font-semibold tracking-tight text-[#3d335e] shadow-[0_0_0_1px_#9385bf80,0_3px_4px_#6960b22e,0_12px_24px_-10px_#a377e6a1,inset_0_2px_2px_white,inset_0_-4px_5px_#9277cb66,inset_0_-7px_8px_white] transition-transform [--speed:8s] before:opacity-40 hover:saturate-150 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none"
-      style={{
-        backgroundImage:
-          "linear-gradient(165deg,#ffffffb3,transparent 45%,#fff9 55%,transparent),linear-gradient(115deg,#ffc8e9,#d2c0ff,#aaf7ff,#fff2bb,#ffc0fa,#b8caff,#ffc8e9)",
+      onClick={(event) => {
+        const box = event.currentTarget.getBoundingClientRect()
+        const from =
+          event.detail === 0
+            ? 9
+            : Math.floor(((event.clientX - box.left) / box.width) * ribs.length)
+        setWave(({ id }) => ({ id: id + 1, from }))
       }}
+      className="isolate h-[54px] w-[190px] max-w-full rounded-[16px] border-0 bg-none p-0 shadow-[0_1px_2px_#1e0a4d80] transition-[scale] duration-150 [--speed:9s] before:bottom-[-12%] before:-z-20 before:h-1/2 before:w-[86%] before:bg-[linear-gradient(90deg,#ff5a1f,#f5177f,#8a2bff,#2a55ff,#00a5d8,#2a55ff,#8a2bff,#f5177f,#ff5a1f)] before:opacity-55 before:transition-opacity before:duration-300 hover:before:opacity-90 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
     >
       <span
         aria-hidden="true"
-        className="absolute inset-1 rounded-full border border-white/75 bg-linear-to-b from-white/45 via-transparent to-white/20"
-      />
-      <span
-        aria-hidden="true"
-        className="relative size-7 motion-safe:transition-transform motion-safe:group-hover:scale-110"
+        className="absolute inset-0 -z-10 flex overflow-hidden rounded-[inherit]"
       >
-        <span className="absolute bottom-0 left-0 size-5">
-          <Bubble />
-        </span>
-        <span className="absolute top-0 right-0 size-3">
-          <Bubble />
-        </span>
-        <span className="absolute right-0 bottom-0 size-1.5">
-          <Bubble />
-        </span>
-      </span>
-      <span className="relative text-shadow-[0_1px_white]">Blow bubbles</span>
-      {burst > 0 && (
-        <span
-          key={burst}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2"
-        >
-          {[-62, -27, 0, 38, 58].map((x, index) => (
+        {ribs.map((rib) => (
+          <span key={rib} className="relative flex-1 overflow-hidden">
             <motion.span
-              key={x}
-              className="absolute -translate-x-1/2"
-              style={{ width: 12 + (index % 3) * 6, aspectRatio: 1 }}
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: [0, 1, 1, 0],
-                x: reduced ? x : [x / 2, x],
-                y: reduced ? -30 : [0, -65 - (index % 2) * 20],
-              }}
-              transition={{ duration: 1.2, delay: index * 0.08 }}
-            >
-              <Bubble />
-            </motion.span>
-          ))}
-        </span>
-      )}
-    </RainbowButton>
-  )
-}
-
-
-===== EXAMPLE: rainbow-button-arcade =====
-Title: Pixel Arcade Rainbow Button
-
---- file: components/rainbow-button-arcade.tsx ---
-"use client"
-
-import { useState } from "react"
-
-import { RainbowButton } from "@/components/ui/rainbow-button"
-
-const corners =
-  "linear-gradient(black 0 0) center / calc(100% - 16px) 100% no-repeat, linear-gradient(black 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat, linear-gradient(black 0 0) center / 100% calc(100% - 16px) no-repeat"
-
-export default function RainbowButtonArcade() {
-  const [level, setLevel] = useState(2)
-
-  return (
-    <RainbowButton
-      type="button"
-      variant="outline"
-      onClick={() => setLevel((value) => (value % 4) + 1)}
-      className="h-14 w-52 max-w-full rounded-none border-0 bg-none p-0 text-white transition-transform [--speed:6s] before:opacity-50 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-fuchsia-500 focus-visible:outline-solid motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-1 motion-reduce:transition-none dark:bg-none"
-    >
-      <span
-        className="absolute inset-x-0 top-0 -bottom-1.5 bg-[#27134f] motion-safe:transition-transform motion-safe:group-active:-translate-y-1"
-        style={{ mask: corners }}
-      />
-      <span
-        className="relative size-full bg-[length:200%] [background-position:inherit] p-1"
-        style={{
-          mask: corners,
-          backgroundImage:
-            "linear-gradient(90deg,#ff6198 12%,#ffbc5d 12% 24%,#fff47a 24% 36%,#61fcb7 36% 48%,#54d7ff 48% 60%,#8774ff 60% 72%,#ec7aff 72% 84%,#ff6198 84%)",
-        }}
-      >
-        <span
-          className="flex size-full items-center justify-center gap-3 bg-[repeating-linear-gradient(#160f33_0_2px,#241944_2px_4px)] font-mono text-base font-extrabold tracking-wide uppercase text-shadow-[2px_2px_#9835ae] group-hover:brightness-125"
-          style={{ mask: corners }}
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 11 10"
-            className="size-7 motion-safe:transition-transform motion-safe:group-hover:scale-110"
-            shapeRendering="crispEdges"
-          >
-            <title>Pixel heart</title>
-            <path
-              fill="#fd417a"
-              d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"
+              className="absolute inset-y-0 left-0 w-[1500%]"
+              style={{ background: `${spectrum} 0 0 / 33.334% 100%` }}
+              initial={{ x: `${rib * -1.5}%` }}
+              animate={
+                reduceMotion ? undefined : { x: `${rib * -1.5 - 33.334}%` }
+              }
+              transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
             />
-            <path fill="#ffe7f4" d="M2 2h2v1H3v1H2Z" />
-            <path
-              fill="#c32664"
-              d="M10 3h1v2h-1v1H9v1H8v1H7v1H6v1H5V8h1V7h1V6h1V5h1V4h1Z"
-            />
-          </svg>
-          Power up
-          <span aria-hidden="true" className="flex gap-0.5">
-            {["#57eaff", "#67ffa5", "#ffe66b", "#ff6383"].map(
-              (color, index) => (
-                <span
-                  key={color}
-                  className="h-4 w-1.5"
-                  style={{ backgroundColor: index < level ? color : "#524670" }}
-                />
-              )
+            <span className="absolute inset-0 bg-[linear-gradient(90deg,#ffffff80,#ffffff14_22%,transparent_50%,#0a003340)]" />
+            {wave.id > 0 && !reduceMotion && (
+              <motion.span
+                key={wave.id}
+                className="absolute inset-0 bg-white"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: [0, 0.2, 0] }}
+                transition={{
+                  duration: 0.32,
+                  delay: Math.abs(rib - wave.from) * 0.022,
+                }}
+              />
             )}
           </span>
-          <span role="status" className="sr-only">
-            Level {level} of 4
-          </span>
-        </span>
+        ))}
+        <span className="absolute inset-0 bg-[radial-gradient(ellipse_50%_65%_at_50%_50%,#4a006633,#4a00661f_60%,transparent)]" />
+        <span className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(#ffffff59,transparent_40%,#0a003340)] shadow-[inset_0_1px_1px_#fff,inset_0_0_0_1px_#ffffff4d]" />
+      </span>
+      <span className="text-[15px] font-semibold tracking-[-0.01em] text-white text-shadow-[0_1px_2px_#1a0050,0_0_4px_#1a005099]">
+        Join the waitlist
       </span>
     </RainbowButton>
   )
 }
 
 
-===== EXAMPLE: rainbow-button-ticket =====
-Title: Holographic Ticket Rainbow Button
+===== EXAMPLE: rainbow-button-mesh =====
+Title: Grain Mesh Rainbow Button
 
---- file: components/rainbow-button-ticket.tsx ---
+--- file: components/rainbow-button-mesh.tsx ---
 "use client"
 
-import { useState } from "react"
+import { useState, type MouseEvent } from "react"
+import { Check } from "lucide-react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { RainbowButton } from "@/components/ui/rainbow-button"
 
-export default function RainbowButtonTicket() {
-  const [punched, setPunched] = useState(false)
+const grain = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="120" height="120" filter="url(#n)"/></svg>`
+)}")`
+
+const blobs = [
+  {
+    color: "#ff5208",
+    left: "-16%",
+    size: 140,
+    x: [-10, 24],
+    y: [4, 34],
+    duration: 5,
+  },
+  {
+    color: "#d90d68",
+    left: "10%",
+    size: 150,
+    x: [-14, 32],
+    y: [-26, 12],
+    duration: 6.5,
+  },
+  {
+    color: "#0a55ff",
+    left: "56%",
+    size: 130,
+    x: [14, -20],
+    y: [-20, 18],
+    duration: 6,
+  },
+  {
+    color: "#00b4e0",
+    left: "78%",
+    size: 90,
+    x: [8, -10],
+    y: [30, 10],
+    duration: 5.5,
+  },
+]
+
+function Mesh() {
+  const reduceMotion = useReducedMotion()
+  return blobs.map(({ color, left, size, x, y, duration }) => (
+    <motion.span
+      key={color}
+      className="absolute -top-11 rounded-full"
+      style={{
+        left,
+        width: size,
+        height: size,
+        background: `radial-gradient(closest-side,${color} 25%,transparent)`,
+      }}
+      animate={reduceMotion ? undefined : { x, y }}
+      transition={{
+        duration,
+        repeat: Infinity,
+        repeatType: "mirror",
+        ease: "easeInOut",
+      }}
+    />
+  ))
+}
+
+export default function RainbowButtonMesh() {
+  const [subscribed, setSubscribed] = useState(false)
+  const [origin, setOrigin] = useState("50% 50%")
+  const reduceMotion = useReducedMotion()
+
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    setOrigin(
+      event.detail === 0
+        ? "50% 50%"
+        : `${event.clientX - box.left}px ${event.clientY - box.top}px`
+    )
+    setSubscribed((value) => !value)
+  }
 
   return (
     <RainbowButton
       type="button"
       variant="outline"
-      aria-pressed={punched}
-      onClick={() => setPunched((value) => !value)}
-      className="h-16 w-56 max-w-full rounded-lg border-0 bg-none p-0 text-[#242142] drop-shadow-[0_5px_5px_#40337038] transition-transform [--speed:6s] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 focus-visible:outline-solid motion-safe:hover:-rotate-2 motion-safe:active:scale-95 motion-reduce:transition-none dark:bg-none"
+      aria-label="Subscribe"
+      aria-pressed={subscribed}
+      onClick={toggle}
+      className="isolate h-[52px] w-[176px] max-w-full rounded-full border-0 bg-none p-0 shadow-[0_1px_2px_#3b076499] transition-[scale] duration-150 before:bottom-[-14%] before:-z-20 before:h-3/5 before:w-[88%] before:animate-none before:bg-[linear-gradient(90deg,#ff5208,#e3106f,#7a2bff,#0a55ff,#00b4e0)] before:bg-[length:100%] before:opacity-65 before:transition-opacity before:duration-300 hover:before:opacity-100 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
     >
       <span
-        className="flex size-full rounded-lg [mask-image:radial-gradient(circle_at_75%_0,transparent_5px,black_5.5px),radial-gradient(circle_at_75%_100%,transparent_5px,black_5.5px)] bg-[length:200%] [background-position:inherit] [mask-composite:intersect] shadow-[inset_0_0_0_1px_#4a386a70,inset_0_2px_3px_white] group-hover:saturate-150"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(120deg,#ffffff55 0 1px,transparent 1px 4px),linear-gradient(112deg,#c1b5ff,#ffcef5 12%,#fff6bd 18%,#b0f5ff 26%,#b8b5fa 34%,#ffe7fc 43%,#bbcfff 52%,#c4ffed 65%,#ffdcab 78%,#ffc3f8 90%,#c1b5ff)",
-        }}
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-[#6d1fe0]"
       >
-        <span className="flex w-3/4 items-center justify-center gap-2 border-r border-dashed border-current/60">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 32 32"
-            className="size-8 fill-current motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-90"
-          >
-            <title>Starburst</title>
-            <path d="M16 0 18 10 24 2 21 12 30 8 22 14 32 16 22 18 30 24 21 20 24 30 18 22 16 32 14 22 8 30 11 20 2 24 10 18 0 16 10 14 2 8 11 12 8 2 14 10Z" />
-          </svg>
-          <span className="flex flex-col items-start leading-none">
-            <span className="text-lg font-black tracking-tight uppercase">
-              Admit one
-            </span>
-            <span
-              aria-hidden="true"
-              className="font-mono text-[10px] tracking-[0.18em] uppercase"
-            >
-              Row A · 001
-            </span>
+        <Mesh />
+        <span
+          className="absolute inset-0 bg-[#6d1fe0] transition-[clip-path] duration-600 ease-[cubic-bezier(.23,1,.32,1)] motion-reduce:transition-none"
+          style={{
+            clipPath: `circle(${subscribed ? "190px" : "0px"} at ${origin})`,
+          }}
+        >
+          <span className="absolute inset-0 -scale-x-100">
+            <Mesh />
           </span>
         </span>
-        <span aria-hidden="true" className="grid w-1/4 place-items-center">
-          <span className="col-start-1 row-start-1 h-9 w-8 bg-[repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_3px,currentColor_3px_6px,transparent_6px_7px,currentColor_7px_9px,transparent_9px_12px)] group-aria-pressed:opacity-0" />
-          <span className="col-start-1 row-start-1 grid size-9 scale-0 -rotate-12 place-items-center rounded-full bg-[#242142] text-white ring-2 ring-white group-aria-pressed:scale-100 motion-safe:transition-transform">
-            <svg
-              viewBox="0 0 24 24"
-              className="size-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-            >
-              <title>Punched</title>
-              <path d="m5 12 5 5L20 7" />
-            </svg>
-          </span>
-        </span>
+        <span
+          className="absolute inset-0 opacity-50 mix-blend-soft-light"
+          style={{ backgroundImage: grain }}
+        />
+        <span className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(ellipse_46%_40%_at_50%_54%,#40005c66,transparent),radial-gradient(ellipse_64%_42%_at_50%_0%,#ffffff80,transparent)] shadow-[inset_0_1px_1px_#ffffffd9,inset_0_0_0_1px_#ffffff38,inset_0_-4px_8px_#1e004d59]" />
       </span>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={subscribed ? "on" : "off"}
+          className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-white text-shadow-[0_1px_2px_#2a0066b3]"
+          initial={
+            reduceMotion ? false : { opacity: 0, y: 10, filter: "blur(4px)" }
+          }
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : -10, filter: "blur(4px)" }}
+          transition={{ duration: reduceMotion ? 0 : 0.2 }}
+        >
+          {subscribed && <Check aria-hidden="true" strokeWidth={3} />}
+          {subscribed ? "Subscribed" : "Subscribe"}
+        </motion.span>
+      </AnimatePresence>
     </RainbowButton>
   )
 }
@@ -18330,92 +18660,133 @@ import { useState } from "react"
 import { RainbowButton } from "@/components/ui/rainbow-button"
 
 export default function RainbowButtonProjection() {
-  const [wide, setWide] = useState(false)
+  const [live, setLive] = useState(false)
 
   return (
     <RainbowButton
       type="button"
       variant="outline"
-      aria-pressed={wide}
-      onClick={() => setWide((value) => !value)}
-      className="isolate h-[54px] w-48 max-w-full rounded-[18px] border-0 p-0.5 text-white shadow-[0_3px_5px_#04041250] [--speed:4s] before:bottom-0 before:h-1/3 before:w-4/5 before:blur-lg hover:brightness-110 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 focus-visible:outline-solid motion-safe:active:scale-95 motion-reduce:transition-none"
+      aria-pressed={live}
+      aria-label="Go live"
+      onClick={() => setLive((value) => !value)}
+      className="isolate h-[54px] w-44 max-w-full rounded-[18px] border-0 p-0 text-white shadow-[0_2px_4px_#04041259] transition-[scale] duration-150 [--speed:5s] before:-bottom-1 before:-z-10 before:h-1/3 before:w-[86%] before:blur-md focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none"
       style={{
         backgroundImage:
-          "linear-gradient(90deg,#43ebff,#6981ff,#ff62df,#ffad70,#fff884,#56ffae,#43ebff)",
+          "linear-gradient(90deg,#00b7ff,#5b5bff,#d13bff,#ff2f87,#ff7a1f,#ffc21a,#ff7a1f,#ff2f87,#d13bff,#5b5bff,#00b7ff)",
       }}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[8%] top-[98%] -z-10 h-16 origin-top [transform:perspective(110px)_rotateX(32deg)] [mask-image:linear-gradient(black,transparent_95%),linear-gradient(to_right,transparent,black_15%_85%,transparent)] [mask-composite:intersect] opacity-80 [background:inherit] group-hover:opacity-100 group-aria-pressed:h-[72px] group-aria-pressed:scale-x-110 motion-safe:transition-[height,scale,opacity] motion-safe:duration-500"
+        className="pointer-events-none absolute -inset-x-[30%] top-[97%] -z-10 h-20 origin-top [mask-image:linear-gradient(#000,#0006_35%,transparent_92%),conic-gradient(from_139deg_at_50%_-84px,transparent,#000_16deg_66deg,transparent_82deg)] [mask-composite:intersect] opacity-85 [background:inherit] group-hover:opacity-100 group-aria-pressed:scale-x-105 group-aria-pressed:scale-y-125 group-aria-pressed:opacity-100 motion-safe:transition-[scale,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(.23,1,.32,1)]"
       >
-        <span className="absolute inset-0 bg-[repeating-conic-gradient(from_90deg_at_50%_-80%,transparent_0deg,#ffffff59_1deg,transparent_3deg_6deg)]" />
+        <span className="absolute inset-0 bg-[repeating-conic-gradient(from_177deg_at_50%_-84px,transparent_0deg,#ffffff80_.6deg,transparent_1.5deg_6deg)]" />
       </span>
-      <span className="relative flex size-full items-center justify-center gap-2.5 rounded-2xl bg-linear-to-b from-[#535564] via-[#22232b] to-[#080912] text-[15px] font-semibold tracking-tight shadow-[inset_0_1px_1px_#fffa,inset_0_-3px_4px_#000,0_-2px_0_#15151a]">
-        <svg
+      <span className="relative flex size-full items-center justify-center gap-2.5 rounded-[inherit] bg-linear-to-b from-[#454653] via-[#1e1f27] to-[#090a11] text-[15px] font-semibold tracking-[-0.01em] shadow-[inset_0_1px_1px_#ffffffb3,inset_0_0_0_1px_#ffffff1a]">
+        <span
           aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="size-5 fill-none stroke-current drop-shadow-[0_0_4px_#bddeff] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-aria-pressed:rotate-180"
-          strokeWidth="2"
-          strokeLinecap="round"
-        >
-          <title>Light rays</title>
-          <circle cx="12" cy="12" r="4" fill="white" />
-          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.5 2.5m11 11L20 20M4 20l2.5-2.5m11-11L20 4" />
-        </svg>
-        High beam
+          className="size-2 rounded-full bg-white/45 transition-[background-color,box-shadow] duration-300 group-aria-pressed:bg-[#ff4d5e] group-aria-pressed:shadow-[0_0_0_3px_#ff4d5e40,0_0_10px_#ff4d5e]"
+        />
+        {live ? "You’re live" : "Go live"}
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-x-[14%] bottom-0 h-[3px] rounded-full shadow-[inset_0_1px_1px_#fffc,0_1px_4px_#fff9] [background:inherit]"
+        className="absolute inset-x-[10%] bottom-0 h-[3px] rounded-full shadow-[inset_0_1px_1px_#fffc,0_0_6px_#fff9] [background:inherit]"
       />
     </RainbowButton>
   )
 }
 
 
-===== EXAMPLE: rainbow-button-vinyl =====
-Title: Vinyl Record Rainbow Button
+===== EXAMPLE: rainbow-button-arcade =====
+Title: Pixel Arcade Rainbow Button
 
---- file: components/rainbow-button-vinyl.tsx ---
+--- file: components/rainbow-button-arcade.tsx ---
 "use client"
 
 import { useState } from "react"
 
 import { RainbowButton } from "@/components/ui/rainbow-button"
 
-export default function RainbowButtonVinyl() {
-  const [flips, setFlips] = useState(0)
-  const side = flips % 2 === 0 ? "A" : "B"
+const corners =
+  "linear-gradient(#000 0 0) center / calc(100% - 16px) 100% no-repeat, linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 16px) no-repeat"
+const hues = [
+  "#ff3d7f",
+  "#ff8a2b",
+  "#ffe14d",
+  "#4dff9d",
+  "#2fe3ff",
+  "#5b7bff",
+  "#b44dff",
+]
+const lights = `linear-gradient(90deg,${hues
+  .flatMap((hue, i) =>
+    [0, 1, 2, 3].map((step) => {
+      const at = ((i * 4 + step) * 100) / 28
+      const next = hues[(i + 1) % hues.length]
+      return `color-mix(in oklab,${next} ${step * 25}%,${hue}) ${at}% ${at + 100 / 28}%`
+    })
+  )
+  .join(",")})`
+const levels = ["#2fe3ff", "#4dff9d", "#ffe14d", "#ff4d7d"]
+
+export default function RainbowButtonArcade() {
+  const [level, setLevel] = useState(2)
 
   return (
     <RainbowButton
       type="button"
       variant="outline"
-      onClick={() => setFlips((value) => value + 1)}
-      className="h-14 w-52 max-w-full justify-start gap-3 rounded-full border-2 border-solid border-[#311e27] bg-[#fff2ce] p-0 text-[#311e27] shadow-[0_3px_0_#311e27,0_8px_12px_#451c3929] transition-transform [--speed:5s] before:opacity-40 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-orange-500 focus-visible:outline-solid motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 motion-reduce:transition-none"
-      style={{
-        backgroundImage:
-          "linear-gradient(90deg,#ff5461,#ff9e35,#ffe64c,#66dfaa,#5293fd,#cd80ff,#ff5461)",
-      }}
+      onClick={() => setLevel((value) => (value % 4) + 1)}
+      className="isolate h-14 w-[212px] max-w-full rounded-none border-0 bg-none p-0 text-white transition-none [--speed:8s] before:-bottom-3 before:-z-20 before:h-1/2 before:w-[90%] before:opacity-60 before:blur-md focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-fuchsia-500 focus-visible:outline-solid dark:bg-none"
+      style={{ backgroundImage: "none" }}
     >
-      <span className="absolute inset-0 rounded-full bg-[#fff2ce] [mask-image:linear-gradient(black_68%,transparent_68%_85%,black_85%)]" />
       <span
         aria-hidden="true"
-        className="relative -ml-1 grid size-16 place-items-center rounded-full bg-[conic-gradient(from_30deg,#181322,#ffffff38,transparent_25%,#181322_50%,#ffffff38,transparent_75%,#181322),repeating-radial-gradient(#100b13_0_1px,#34313a_1px_2px)] shadow-[0_2px_4px_#27142bad,inset_0_0_0_2px_#17101c] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:rotate-12"
-        style={{ transform: `rotate(${flips * 360}deg)` }}
+        className="absolute inset-x-0 top-0 -bottom-2 -z-10 bg-[length:200%] [background-position:inherit] after:absolute after:inset-0 after:bg-[#0d0630b8]"
+        style={{ mask: corners, backgroundImage: lights }}
+      />
+      <span
+        className="relative size-full bg-[length:200%] [background-position:inherit] p-1 group-active:translate-y-1"
+        style={{ mask: corners, backgroundImage: lights }}
       >
         <span
-          className="grid size-8 place-items-center rounded-full bg-[#ff5b35] text-xs font-black text-black shadow-[inset_0_0_0_2px_#0002,inset_0_0_0_3px_#fff5] ring-1 ring-[#ffefc2] data-[side=B]:bg-[#66dfaa]"
-          data-side={side}
+          className="flex size-full items-center justify-center gap-3 bg-[linear-gradient(#5b3fb8_4px,transparent_4px),linear-gradient(#2a1a5e_55%,#1c1145_55%)] font-mono text-base leading-none font-extrabold tracking-wide uppercase text-shadow-[0_2px_#7a2bd6] group-hover:brightness-125"
+          style={{ mask: corners }}
         >
-          {side}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 11 10"
+            className="size-6"
+            shapeRendering="crispEdges"
+          >
+            <title>Pixel heart</title>
+            <path
+              fill="#ff3b6f"
+              d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"
+            />
+            <path fill="#fff" d="M2 2h2v1H3v1H2Z" />
+            <path
+              fill="#b3164f"
+              d="M10 3h1v2h-1v1H9v1H8v1H7v1H6v1H5V8h1V7h1V6h1V5h1V4h1Z"
+            />
+          </svg>
+          Power up
+          <span aria-hidden="true" className="flex gap-0.5">
+            {levels.map((color, index) => (
+              <span
+                key={color}
+                className="h-4 w-1.5 shadow-[inset_0_2px_#ffffff80,inset_0_-2px_#0003]"
+                style={{
+                  background: index < level ? color : "#4a3a80",
+                  opacity: index < level ? 1 : 0.6,
+                }}
+              />
+            ))}
+          </span>
+          <span role="status" className="sr-only">
+            Level {level} of 4
+          </span>
         </span>
-      </span>
-      <span className="relative mb-3 text-xl font-black tracking-tighter italic">
-        Flip record
-      </span>
-      <span role="status" className="sr-only">
-        Side {side}
       </span>
     </RainbowButton>
   )

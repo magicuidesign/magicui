@@ -2142,52 +2142,91 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "rainbow-button-opal",
+    name: "rainbow-button-intelligence",
     type: "registry:example",
-    title: "Opal Prism Rainbow Button",
+    title: "Intelligence Rainbow Button",
     description:
-      "Split a beam of light through a glass prism inside a rainbow border.",
-    registryDependencies: ["@magicui/rainbow-button"],
-    files: [
-      { path: "example/rainbow-button-opal.tsx", type: "registry:example" },
-    ],
-  },
-  {
-    name: "rainbow-button-pearl",
-    type: "registry:example",
-    title: "Satin Pearl Rainbow Button",
-    description: "Release iridescent bubbles from a pearl button.",
+      "Spectral light circles a black glass pill and speeds up while it thinks.",
     registryDependencies: ["@magicui/rainbow-button"],
     dependencies: ["motion"],
     files: [
-      { path: "example/rainbow-button-pearl.tsx", type: "registry:example" },
+      {
+        path: "example/rainbow-button-intelligence.tsx",
+        type: "registry:example",
+      },
     ],
   },
   {
-    name: "rainbow-button-arcade",
+    name: "rainbow-button-dispersion",
     type: "registry:example",
-    title: "Pixel Arcade Rainbow Button",
-    description: "Press the pixel heart to cycle through four power levels.",
+    title: "Dispersion Rainbow Button",
+    description:
+      "Clear glass that splits light into color at its edges and follows the pointer.",
     registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
     files: [
-      { path: "example/rainbow-button-arcade.tsx", type: "registry:example" },
+      {
+        path: "example/rainbow-button-dispersion.tsx",
+        type: "registry:example",
+      },
     ],
   },
   {
-    name: "rainbow-button-ticket",
+    name: "rainbow-button-horizon",
     type: "registry:example",
-    title: "Holographic Ticket Rainbow Button",
-    description: "Stamp a foil ticket and press again to reveal its barcode.",
+    title: "Horizon Rainbow Button",
+    description:
+      "A sunrise arc disperses into the spectrum and follows the pointer.",
     registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
     files: [
-      { path: "example/rainbow-button-ticket.tsx", type: "registry:example" },
+      { path: "example/rainbow-button-horizon.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-oil-slick",
+    type: "registry:example",
+    title: "Oil Slick Rainbow Button",
+    description:
+      "Iridescent film shifts with the pointer and ripples on click.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/rainbow-button-oil-slick.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-fluted",
+    type: "registry:example",
+    title: "Fluted Glass Rainbow Button",
+    description: "A moving spectrum refracts through ribs of fluted glass.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/rainbow-button-fluted.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-mesh",
+    type: "registry:example",
+    title: "Grain Mesh Rainbow Button",
+    description:
+      "A grainy mesh gradient floods from the pointer to confirm a subscription.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/rainbow-button-mesh.tsx", type: "registry:example" },
     ],
   },
   {
     name: "rainbow-button-projection",
     type: "registry:example",
     title: "Projection Rainbow Button",
-    description: "Widen the rainbow glow under a beveled light switch.",
+    description:
+      "Cast spectral light below the button and widen it when you go live.",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [
       {
@@ -2197,13 +2236,13 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "rainbow-button-vinyl",
+    name: "rainbow-button-arcade",
     type: "registry:example",
-    title: "Vinyl Record Rainbow Button",
-    description: "Spin the record to switch between sides A and B.",
+    title: "Pixel Arcade Rainbow Button",
+    description: "Press the pixel button to cycle through four power levels.",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [
-      { path: "example/rainbow-button-vinyl.tsx", type: "registry:example" },
+      { path: "example/rainbow-button-arcade.tsx", type: "registry:example" },
     ],
   },
   {

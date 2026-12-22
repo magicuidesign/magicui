@@ -3889,24 +3889,9 @@
       "type": "registry:example"
     },
     {
-      "name": "rainbow-button-opal",
-      "title": "Opal Prism Rainbow Button",
-      "description": "Split a beam of light through a glass prism inside a rainbow border.",
-      "registryDependencies": [
-        "@magicui/rainbow-button"
-      ],
-      "files": [
-        {
-          "path": "registry/example/rainbow-button-opal.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
-      "name": "rainbow-button-pearl",
-      "title": "Satin Pearl Rainbow Button",
-      "description": "Release iridescent bubbles from a pearl button.",
+      "name": "rainbow-button-intelligence",
+      "title": "Intelligence Rainbow Button",
+      "description": "Spectral light circles a black glass pill and speeds up while it thinks.",
       "dependencies": [
         "motion"
       ],
@@ -3915,37 +3900,97 @@
       ],
       "files": [
         {
-          "path": "registry/example/rainbow-button-pearl.tsx",
+          "path": "registry/example/rainbow-button-intelligence.tsx",
           "type": "registry:example"
         }
       ],
       "type": "registry:example"
     },
     {
-      "name": "rainbow-button-arcade",
-      "title": "Pixel Arcade Rainbow Button",
-      "description": "Press the pixel heart to cycle through four power levels.",
+      "name": "rainbow-button-dispersion",
+      "title": "Dispersion Rainbow Button",
+      "description": "Clear glass that splits light into color at its edges and follows the pointer.",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "@magicui/rainbow-button"
       ],
       "files": [
         {
-          "path": "registry/example/rainbow-button-arcade.tsx",
+          "path": "registry/example/rainbow-button-dispersion.tsx",
           "type": "registry:example"
         }
       ],
       "type": "registry:example"
     },
     {
-      "name": "rainbow-button-ticket",
-      "title": "Holographic Ticket Rainbow Button",
-      "description": "Stamp a foil ticket and press again to reveal its barcode.",
+      "name": "rainbow-button-horizon",
+      "title": "Horizon Rainbow Button",
+      "description": "A sunrise arc disperses into the spectrum and follows the pointer.",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "@magicui/rainbow-button"
       ],
       "files": [
         {
-          "path": "registry/example/rainbow-button-ticket.tsx",
+          "path": "registry/example/rainbow-button-horizon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-oil-slick",
+      "title": "Oil Slick Rainbow Button",
+      "description": "Iridescent film shifts with the pointer and ripples on click.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-oil-slick.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-fluted",
+      "title": "Fluted Glass Rainbow Button",
+      "description": "A moving spectrum refracts through ribs of fluted glass.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-fluted.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "rainbow-button-mesh",
+      "title": "Grain Mesh Rainbow Button",
+      "description": "A grainy mesh gradient floods from the pointer to confirm a subscription.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/rainbow-button"
+      ],
+      "files": [
+        {
+          "path": "registry/example/rainbow-button-mesh.tsx",
           "type": "registry:example"
         }
       ],
@@ -3954,7 +3999,7 @@
     {
       "name": "rainbow-button-projection",
       "title": "Projection Rainbow Button",
-      "description": "Widen the rainbow glow under a beveled light switch.",
+      "description": "Cast spectral light below the button and widen it when you go live.",
       "registryDependencies": [
         "@magicui/rainbow-button"
       ],
@@ -3967,15 +4012,15 @@
       "type": "registry:example"
     },
     {
-      "name": "rainbow-button-vinyl",
-      "title": "Vinyl Record Rainbow Button",
-      "description": "Spin the record to switch between sides A and B.",
+      "name": "rainbow-button-arcade",
+      "title": "Pixel Arcade Rainbow Button",
+      "description": "Press the pixel button to cycle through four power levels.",
       "registryDependencies": [
         "@magicui/rainbow-button"
       ],
       "files": [
         {
-          "path": "registry/example/rainbow-button-vinyl.tsx",
+          "path": "registry/example/rainbow-button-arcade.tsx",
           "type": "registry:example"
         }
       ],
