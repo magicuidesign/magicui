@@ -289,11 +289,13 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Dotted Map Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dotted-map-demo-2.tsx): Example usage
 - [Dotted Map Demo 3](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/dotted-map-demo-3.tsx): Example usage
 - [backlight-video-demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-video-demo.tsx): Example usage
-- [backlight-image-demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-image-demo.tsx): Example usage
-- [backlight-svg-demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-svg-demo.tsx): Example usage
 - [backlight-now-playing](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-now-playing.tsx): Example usage
 - [backlight-prompt](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-prompt.tsx): Example usage
 - [backlight-neon](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-neon.tsx): Example usage
+- [backlight-orb](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-orb.tsx): Example usage
+- [backlight-scenes](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-scenes.tsx): Example usage
+- [backlight-card](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-card.tsx): Example usage
+- [backlight-iphone](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/backlight-iphone.tsx): Example usage
 - [kinetic-text-demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/kinetic-text-demo.tsx): Example usage
 - [Text 3D Flip Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/text-3d-flip-demo.tsx): Example usage
 - [Text 3D Flip Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/text-3d-flip-demo-2.tsx): Example usage

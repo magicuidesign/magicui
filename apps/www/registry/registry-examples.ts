@@ -2600,30 +2600,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "backlight-image-demo",
-    description: "An example of the backlight component with a image.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/backlight"],
-    files: [
-      {
-        path: "example/backlight-image-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "backlight-svg-demo",
-    description: "An example of the backlight component with SVGs.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/backlight"],
-    files: [
-      {
-        path: "example/backlight-svg-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "backlight-now-playing",
     description:
       "An example of the backlight component with a music player whose glow follows the album cover.",
@@ -2661,6 +2637,60 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "example/backlight-neon.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-orb",
+    description: "An example of the backlight component with a voice orb.",
+    type: "registry:example",
+    dependencies: ["motion"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-orb.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-scenes",
+    description:
+      "An example of the backlight component with a photo picker whose glow follows the photo.",
+    type: "registry:example",
+    dependencies: ["motion"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-scenes.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-card",
+    description:
+      "An example of the backlight component with a payment card that tilts.",
+    type: "registry:example",
+    dependencies: ["motion", "lucide-react"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-card.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-iphone",
+    description:
+      "An example of the backlight component with an iPhone that glows from its screen.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/backlight", "@magicui/iphone"],
+    files: [
+      {
+        path: "example/backlight-iphone.tsx",
         type: "registry:example",
       },
     ],

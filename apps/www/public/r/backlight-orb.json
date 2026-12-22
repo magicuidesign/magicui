@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backlight-orb",
+  "description": "An example of the backlight component with a voice orb.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/backlight"
+  ],
+  "files": [
+    {
+      "path": "registry/example/backlight-orb.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { Backlight } from \"@/registry/magicui/backlight\"\n\nconst BLOBS = [\n  { color: \"#5b7cff\", position: \"-top-[10%] -left-[10%]\", duration: 9 },\n  { color: \"#ff5ca8\", position: \"-right-[15%] top-[5%]\", duration: 12 },\n  { color: \"#38d6ff\", position: \"-bottom-[20%] left-[0%]\", duration: 10 },\n  { color: \"#a45cff\", position: \"-right-[5%] -bottom-[15%]\", duration: 14 },\n]\n\nexport default function BacklightOrb() {\n  const [listening, setListening] = useState(false)\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <div className=\"flex flex-col items-center gap-10\">\n      <motion.button\n        type=\"button\"\n        aria-label=\"Voice input\"\n        aria-pressed={listening}\n        onClick={() => setListening((value) => !value)}\n        className=\"focus-visible:outline-ring size-44 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-8\"\n        animate={{\n          scale: listening && !reduceMotion ? [1, 1.09, 1.03, 1.12, 1] : 1,\n        }}\n        transition={\n          listening\n            ? { duration: 1.8, ease: \"easeInOut\", repeat: Infinity }\n            : { duration: 0.3 }\n        }\n      >\n        <Backlight\n          blur={30}\n          saturation={1.5}\n          opacity={listening ? 0.8 : 0.5}\n          className=\"size-full\"\n        >\n          <span className=\"relative block size-full overflow-hidden rounded-full bg-[#7a6bff]\">\n            {BLOBS.map((blob) => (\n              <motion.span\n                key={blob.color}\n                className={`absolute size-[85%] rounded-full blur-xl ${blob.position}`}\n                style={{ background: blob.color, originX: 0.75, originY: 0.7 }}\n                animate={reduceMotion ? undefined : { rotate: 360 }}\n                transition={{\n                  duration: blob.duration,\n                  ease: \"linear\",\n                  repeat: Infinity,\n                }}\n              />\n            ))}\n            <span className=\"absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_22%,#ffffffb3,transparent_38%)] shadow-[inset_0_-12px_28px_#ffffff40,inset_0_2px_6px_#ffffff80]\" />\n          </span>\n        </Backlight>\n      </motion.button>\n      <p\n        aria-live=\"polite\"\n        className=\"text-foreground/70 relative text-sm font-medium\"\n      >\n        {listening ? \"Listening\" : \"Tap to talk\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

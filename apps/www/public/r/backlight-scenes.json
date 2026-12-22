@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backlight-scenes",
+  "description": "An example of the backlight component with a photo picker whose glow follows the photo.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/backlight"
+  ],
+  "files": [
+    {
+      "path": "registry/example/backlight-scenes.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Backlight } from \"@/registry/magicui/backlight\"\n\nconst SCENES = [\n  { name: \"Lago di Braies\", photo: \"1501785888041-af3ef285b470\" },\n  { name: \"Red Rock Canyon\", photo: \"1500530855697-b586d89ba3ee\" },\n  { name: \"Sunrise shore\", photo: \"1507525428034-b723cf961d3e\" },\n  { name: \"Base camp\", photo: \"1736606355698-5efdb410fe93\" },\n]\n\nconst photoUrl = (photo: string, width: number, height: number) =>\n  `https://images.unsplash.com/photo-${photo}?fit=crop&w=${width}&h=${height}&q=80`\n\nexport default function BacklightScenes() {\n  const [scene, setScene] = useState(SCENES[0])\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <div className=\"w-full max-w-md\">\n      <Backlight blur={28}>\n        <div className=\"relative aspect-[16/10] overflow-hidden rounded-2xl\">\n          <AnimatePresence initial={false}>\n            <motion.img\n              key={scene.photo}\n              src={photoUrl(scene.photo, 960, 600)}\n              alt={scene.name}\n              className=\"absolute inset-0 size-full object-cover\"\n              initial={{ opacity: 0 }}\n              animate={{ opacity: 1 }}\n              exit={{ opacity: 0.99 }}\n              transition={{ duration: reduceMotion ? 0 : 0.6 }}\n            />\n          </AnimatePresence>\n        </div>\n      </Backlight>\n\n      <div className=\"relative mt-5 flex items-center justify-between gap-4\">\n        <p\n          aria-live=\"polite\"\n          className=\"text-foreground text-sm font-medium tracking-tight\"\n        >\n          {scene.name}\n        </p>\n        <div className=\"flex gap-2\">\n          {SCENES.map((item) => (\n            <button\n              key={item.photo}\n              type=\"button\"\n              aria-label={item.name}\n              aria-pressed={item === scene}\n              onClick={() => setScene(item)}\n              className={cn(\n                \"focus-visible:outline-ring size-10 overflow-hidden rounded-[10px] transition-[opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95\",\n                item === scene\n                  ? \"ring-foreground ring-offset-background ring-2 ring-offset-2\"\n                  : \"opacity-60 hover:opacity-100\"\n              )}\n            >\n              <img\n                src={photoUrl(item.photo, 96, 96)}\n                alt=\"\"\n                className=\"size-full object-cover\"\n              />\n            </button>\n          ))}\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

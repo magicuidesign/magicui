@@ -4438,34 +4438,6 @@
       "type": "registry:example"
     },
     {
-      "name": "backlight-image-demo",
-      "description": "An example of the backlight component with a image.",
-      "registryDependencies": [
-        "@magicui/backlight"
-      ],
-      "files": [
-        {
-          "path": "registry/example/backlight-image-demo.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
-      "name": "backlight-svg-demo",
-      "description": "An example of the backlight component with SVGs.",
-      "registryDependencies": [
-        "@magicui/backlight"
-      ],
-      "files": [
-        {
-          "path": "registry/example/backlight-svg-demo.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
       "name": "backlight-now-playing",
       "description": "An example of the backlight component with a music player whose glow follows the album cover.",
       "dependencies": [
@@ -4513,6 +4485,73 @@
       "files": [
         {
           "path": "registry/example/backlight-neon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "backlight-orb",
+      "description": "An example of the backlight component with a voice orb.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/backlight"
+      ],
+      "files": [
+        {
+          "path": "registry/example/backlight-orb.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "backlight-scenes",
+      "description": "An example of the backlight component with a photo picker whose glow follows the photo.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/backlight"
+      ],
+      "files": [
+        {
+          "path": "registry/example/backlight-scenes.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "backlight-card",
+      "description": "An example of the backlight component with a payment card that tilts.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/backlight"
+      ],
+      "files": [
+        {
+          "path": "registry/example/backlight-card.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "backlight-iphone",
+      "description": "An example of the backlight component with an iPhone that glows from its screen.",
+      "registryDependencies": [
+        "@magicui/backlight",
+        "@magicui/iphone"
+      ],
+      "files": [
+        {
+          "path": "registry/example/backlight-iphone.tsx",
           "type": "registry:example"
         }
       ],
