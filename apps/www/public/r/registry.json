@@ -3925,24 +3925,6 @@
       "type": "registry:example"
     },
     {
-      "name": "rainbow-button-horizon",
-      "title": "Horizon Rainbow Button",
-      "description": "A press gathers the light, then a planet rises through the button.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@magicui/rainbow-button"
-      ],
-      "files": [
-        {
-          "path": "registry/example/rainbow-button-horizon.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
       "name": "rainbow-button-oil-slick",
       "title": "Oil Slick Rainbow Button",
       "description": "An iridescent film dents under the pointer and changes color when you upgrade.",

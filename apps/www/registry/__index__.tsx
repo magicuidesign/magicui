@@ -4112,23 +4112,6 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "rainbow-button-horizon": {
-    name: "rainbow-button-horizon",
-    description: "A press gathers the light, then a planet rises through the button.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/rainbow-button"],
-    files: [{
-      path: "registry/example/rainbow-button-horizon.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/rainbow-button-horizon.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
   "rainbow-button-oil-slick": {
     name: "rainbow-button-oil-slick",
     description: "An iridescent film dents under the pointer and changes color when you upgrade.",

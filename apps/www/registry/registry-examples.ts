@@ -2172,18 +2172,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "rainbow-button-horizon",
-    type: "registry:example",
-    title: "Horizon Rainbow Button",
-    description:
-      "A press gathers the light, then a planet rises through the button.",
-    registryDependencies: ["@magicui/rainbow-button"],
-    dependencies: ["motion"],
-    files: [
-      { path: "example/rainbow-button-horizon.tsx", type: "registry:example" },
-    ],
-  },
-  {
     name: "rainbow-button-oil-slick",
     type: "registry:example",
     title: "Oil Slick Rainbow Button",
