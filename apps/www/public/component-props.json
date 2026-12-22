@@ -3301,15 +3301,21 @@
       "name": "rippleColor",
       "type": "string",
       "required": false,
-      "description": "The color of the rippling waves.",
+      "description": "The color of the rippling waves. With `shader`, it colors the fallback ripple.",
       "default": "\"#ffffff\""
     },
     {
       "name": "duration",
       "type": "string",
       "required": false,
-      "description": "The time span of one ripple.",
+      "description": "The time span of one ripple. A shader wave slows down in proportion.",
       "default": "\"600ms\""
+    },
+    {
+      "name": "shader",
+      "type": "string",
+      "required": false,
+      "description": "A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves. See \"Custom surface\" for the helpers it can call."
     },
     {
       "name": "className",
