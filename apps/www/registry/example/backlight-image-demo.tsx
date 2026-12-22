@@ -2,7 +2,7 @@ import { Backlight } from "@/registry/magicui/backlight"
 
 export default function BacklightImageDemo() {
   return (
-    <Backlight blur={32} className="mx-auto w-full max-w-lg">
+    <Backlight blur={28} className="mx-auto w-full max-w-lg">
       <img
         className="h-auto w-full rounded-xl"
         src={

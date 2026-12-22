@@ -55,7 +55,7 @@ export default function BacklightNeon() {
           }}
           transition={{ duration: on ? 0.6 : 0.12, ease: "linear" }}
         >
-          <Backlight blur={18} saturation={1.8}>
+          <Backlight blur={14} opacity={0.8}>
             <svg
               viewBox="0 0 360 160"
               className="block w-full overflow-visible"

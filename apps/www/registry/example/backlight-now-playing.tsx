@@ -65,7 +65,7 @@ export default function BacklightNowPlaying() {
         animate={{ scale: playing || reduceMotion ? 1 : 0.92 }}
         transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}
       >
-        <Backlight blur={34} saturation={2.2}>
+        <Backlight blur={28}>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <AnimatePresence initial={false}>
               <motion.img
@@ -75,7 +75,7 @@ export default function BacklightNowPlaying() {
                 className="absolute inset-0 size-full object-cover"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                exit={{ opacity: 0.99 }}
                 transition={{ duration: reduceMotion ? 0 : 0.6 }}
               />
             </AnimatePresence>

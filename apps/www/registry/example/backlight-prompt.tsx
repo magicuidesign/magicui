@@ -19,10 +19,10 @@ export default function BacklightPrompt() {
       }}
     >
       <Backlight
-        blur={22}
+        blur={18}
         saturation={1.6}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100 [&>div]:h-full"
+        className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100 [&>div]:h-full"
       >
         <div className="relative h-full overflow-hidden rounded-[26px]">
           <motion.div

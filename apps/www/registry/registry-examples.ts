@@ -2652,48 +2652,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "backlight-rings",
-    description:
-      "An example of the backlight component with glowing activity rings.",
-    type: "registry:example",
-    dependencies: ["motion"],
-    registryDependencies: ["@magicui/backlight"],
-    files: [
-      {
-        path: "example/backlight-rings.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "backlight-chart",
-    description:
-      "An example of the backlight component with a glowing line chart that you can scrub.",
-    type: "registry:example",
-    dependencies: ["motion"],
-    registryDependencies: ["@magicui/backlight"],
-    files: [
-      {
-        path: "example/backlight-chart.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "backlight-dock",
-    description:
-      "An example of the backlight component with app icons that light up.",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@magicui/backlight"],
-    files: [
-      {
-        path: "example/backlight-dock.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "backlight-neon",
     description:
       "An example of the backlight component with a neon sign that you can switch on and off.",

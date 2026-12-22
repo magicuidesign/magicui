@@ -514,7 +514,7 @@
       "type": "number",
       "required": false,
       "description": "Opacity of the glow, from `0` to `1`.",
-      "default": "1"
+      "default": "0.6"
     }
   ],
   "bento-grid.BentoCard": [

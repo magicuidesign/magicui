@@ -25,7 +25,7 @@ interface BacklightProps extends ComponentPropsWithoutRef<"div"> {
 export function Backlight({
   blur = 20,
   saturation = 2,
-  opacity = 1,
+  opacity = 0.6,
   children,
   className,
   ...props
@@ -46,31 +46,29 @@ export function Backlight({
   }, [])
 
   // A blur fades out after three deviations. A region based on that distance
-  // keeps the glow whole around small elements.
-  const spread = blur * 3
-  const region = size
-    ? {
-        filterUnits: "userSpaceOnUse" as const,
-        x: -spread,
-        y: -spread,
-        width: size.width + spread * 2,
-        height: size.height + spread * 2,
-      }
-    : { x: "-50%", y: "-50%", width: "200%", height: "200%" }
+  // keeps the glow whole around small elements. The region uses fractions of the
+  // element, because Safari measures `userSpaceOnUse` from the page.
+  const spreadX = size?.width ? (blur * 3) / size.width : 0.5
+  const spreadY = size?.height ? (blur * 3) / size.height : 0.5
 
   return (
     <div className={className} {...props}>
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         {/* sRGB keeps the dark tones of the content unchanged. */}
-        <filter id={id} colorInterpolationFilters="sRGB" {...region}>
+        <filter
+          id={id}
+          colorInterpolationFilters="sRGB"
+          x={-spreadX}
+          y={-spreadY}
+          width={1 + spreadX * 2}
+          height={1 + spreadY * 2}
+        >
           <feGaussianBlur in="SourceGraphic" stdDeviation={blur} />
           <feColorMatrix type="saturate" values={String(saturation)} />
           <feComponentTransfer result="glow">
             <feFuncA type="linear" slope={opacity} />
           </feComponentTransfer>
-          {/* Two layers make the glow brighter at the edge of the content. */}
           <feMerge>
-            <feMergeNode in="glow" />
             <feMergeNode in="glow" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>

@@ -3238,7 +3238,7 @@ Description: A backlight glow effect for videos, images, and SVGs.
 | `className` | `string` | - | Additional class names for the wrapper div. |
 | `blur` | `number` | `20` | How far the glow spreads, in pixels. |
 | `saturation` | `number` | `2` | Color strength of the glow. `1` keeps the original colors. |
-| `opacity` | `number` | `1` | Opacity of the glow, from `0` to `1`. |
+| `opacity` | `number` | `0.6` | Opacity of the glow, from `0` to `1`. |
 
 --- file: components/ui/backlight.tsx ---
 "use client"
@@ -3268,7 +3268,7 @@ interface BacklightProps extends ComponentPropsWithoutRef<"div"> {
 export function Backlight({
   blur = 20,
   saturation = 2,
-  opacity = 1,
+  opacity = 0.6,
   children,
   className,
   ...props
@@ -3289,31 +3289,29 @@ export function Backlight({
   }, [])
 
   // A blur fades out after three deviations. A region based on that distance
-  // keeps the glow whole around small elements.
-  const spread = blur * 3
-  const region = size
-    ? {
-        filterUnits: "userSpaceOnUse" as const,
-        x: -spread,
-        y: -spread,
-        width: size.width + spread * 2,
-        height: size.height + spread * 2,
-      }
-    : { x: "-50%", y: "-50%", width: "200%", height: "200%" }
+  // keeps the glow whole around small elements. The region uses fractions of the
+  // element, because Safari measures `userSpaceOnUse` from the page.
+  const spreadX = size?.width ? (blur * 3) / size.width : 0.5
+  const spreadY = size?.height ? (blur * 3) / size.height : 0.5
 
   return (
     <div className={className} {...props}>
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         {/* sRGB keeps the dark tones of the content unchanged. */}
-        <filter id={id} colorInterpolationFilters="sRGB" {...region}>
+        <filter
+          id={id}
+          colorInterpolationFilters="sRGB"
+          x={-spreadX}
+          y={-spreadY}
+          width={1 + spreadX * 2}
+          height={1 + spreadY * 2}
+        >
           <feGaussianBlur in="SourceGraphic" stdDeviation={blur} />
           <feColorMatrix type="saturate" values={String(saturation)} />
           <feComponentTransfer result="glow">
             <feFuncA type="linear" slope={opacity} />
           </feComponentTransfer>
-          {/* Two layers make the glow brighter at the edge of the content. */}
           <feMerge>
-            <feMergeNode in="glow" />
             <feMergeNode in="glow" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
@@ -3336,7 +3334,7 @@ import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightVideoDemo() {
   return (
-    <Backlight blur={32} saturation={3} className="mx-auto w-full max-w-lg">
+    <Backlight blur={28} className="mx-auto w-full max-w-lg">
       <video
         className="aspect-video w-full rounded-xl object-cover"
         src="https://videos.pexels.com/video-files/3163534/3163534-sd_960_540_30fps.mp4"
@@ -3360,7 +3358,7 @@ import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightImageDemo() {
   return (
-    <Backlight blur={32} className="mx-auto w-full max-w-lg">
+    <Backlight blur={28} className="mx-auto w-full max-w-lg">
       <img
         className="h-auto w-full rounded-xl"
         src={
@@ -3381,7 +3379,7 @@ import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightSVGDemo() {
   return (
-    <Backlight blur={12}>
+    <Backlight blur={10}>
       <div className="flex max-w-lg gap-16">
         <svg className="h-16 w-16" viewBox="0 0 256 256" fill="none">
           <rect
@@ -3540,7 +3538,7 @@ export default function BacklightNowPlaying() {
         animate={{ scale: playing || reduceMotion ? 1 : 0.92 }}
         transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}
       >
-        <Backlight blur={34} saturation={2.2}>
+        <Backlight blur={28}>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <AnimatePresence initial={false}>
               <motion.img
@@ -3550,7 +3548,7 @@ export default function BacklightNowPlaying() {
                 className="absolute inset-0 size-full object-cover"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                exit={{ opacity: 0.99 }}
                 transition={{ duration: reduceMotion ? 0 : 0.6 }}
               />
             </AnimatePresence>
@@ -3638,10 +3636,10 @@ export default function BacklightPrompt() {
       }}
     >
       <Backlight
-        blur={22}
+        blur={18}
         saturation={1.6}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100 [&>div]:h-full"
+        className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100 [&>div]:h-full"
       >
         <div className="relative h-full overflow-hidden rounded-[26px]">
           <motion.div
@@ -3686,379 +3684,6 @@ export default function BacklightPrompt() {
         </div>
       </div>
     </form>
-  )
-}
-
-
-===== EXAMPLE: backlight-rings =====
-Title: backlight-rings
-
---- file: components/backlight-rings.tsx ---
-"use client"
-
-import { useId } from "react"
-import { motion, useReducedMotion } from "motion/react"
-
-import { Backlight } from "@/components/ui/backlight"
-
-const RINGS = [
-  {
-    label: "Move",
-    value: 482,
-    goal: 560,
-    unit: "cal",
-    radius: 84,
-    from: "#ff2d6f",
-    to: "#ff7a5c",
-  },
-  {
-    label: "Exercise",
-    value: 24,
-    goal: 30,
-    unit: "min",
-    radius: 62,
-    from: "#8be000",
-    to: "#d4ff3a",
-  },
-  {
-    label: "Stand",
-    value: 7,
-    goal: 12,
-    unit: "hr",
-    radius: 40,
-    from: "#00b8f5",
-    to: "#3df5e0",
-  },
-]
-
-export default function BacklightRings() {
-  const id = useId()
-  const reduceMotion = useReducedMotion()
-
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-      <div className="relative size-52">
-        <svg
-          viewBox="0 0 200 200"
-          className="absolute inset-0 size-full"
-          aria-hidden="true"
-        >
-          {RINGS.map((ring) => (
-            <circle
-              key={ring.label}
-              cx="100"
-              cy="100"
-              r={ring.radius}
-              fill="none"
-              stroke={ring.from}
-              strokeOpacity="0.16"
-              strokeWidth="18"
-            />
-          ))}
-        </svg>
-        <Backlight blur={14} saturation={1.6} opacity={0.75}>
-          <svg
-            viewBox="0 0 200 200"
-            className="size-full -rotate-90"
-            aria-hidden="true"
-          >
-            <defs>
-              {RINGS.map((ring) => (
-                <linearGradient
-                  key={ring.label}
-                  id={`${id}-${ring.label}`}
-                  x1="1"
-                  y1="0"
-                  x2="0"
-                  y2="1"
-                >
-                  <stop stopColor={ring.from} />
-                  <stop offset="1" stopColor={ring.to} />
-                </linearGradient>
-              ))}
-            </defs>
-            {RINGS.map((ring, index) => (
-              <motion.circle
-                key={ring.label}
-                cx="100"
-                cy="100"
-                r={ring.radius}
-                fill="none"
-                stroke={`url(#${id}-${ring.label})`}
-                strokeLinecap="round"
-                strokeWidth="18"
-                initial={reduceMotion ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: ring.value / ring.goal }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: reduceMotion ? 0 : 1.4,
-                  delay: reduceMotion ? 0 : index * 0.12,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-              />
-            ))}
-          </svg>
-        </Backlight>
-      </div>
-
-      <dl className="relative flex gap-8 sm:flex-col sm:gap-4">
-        {RINGS.map((ring) => (
-          <div key={ring.label}>
-            <dt className="text-muted-foreground flex items-center gap-2 text-sm">
-              <span
-                className="size-2 rounded-full"
-                style={{ background: ring.from }}
-              />
-              {ring.label}
-            </dt>
-            <dd className="text-foreground text-xl font-semibold tracking-tight tabular-nums">
-              {ring.value}
-              <span className="text-muted-foreground text-sm font-normal">
-                /{ring.goal} {ring.unit}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
-}
-
-
-===== EXAMPLE: backlight-chart =====
-Title: backlight-chart
-
---- file: components/backlight-chart.tsx ---
-"use client"
-
-import { useId, useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
-
-import { Backlight } from "@/components/ui/backlight"
-
-const VISITORS = [
-  312, 286, 254, 238, 262, 341, 468, 596, 642, 618, 655, 731, 802, 764, 728,
-  791, 886, 948, 912, 846, 779, 802, 871, 924,
-]
-const WIDTH = 440
-const HEIGHT = 160
-const MAX = 1000
-
-const POINTS = VISITORS.map((value, index) => ({
-  x: (index / (VISITORS.length - 1)) * WIDTH,
-  y: HEIGHT - (value / MAX) * HEIGHT,
-}))
-
-// Each curve leaves a point along the line between its two neighbors.
-const LINE = POINTS.map((point, index) => {
-  if (index === 0) return `M${point.x} ${point.y}`
-  const start = POINTS[index - 1]
-  const before = POINTS[index - 2] ?? start
-  const after = POINTS[index + 1] ?? point
-  const x1 = start.x + (point.x - before.x) / 6
-  const y1 = start.y + (point.y - before.y) / 6
-  const x2 = point.x - (after.x - start.x) / 6
-  const y2 = point.y - (after.y - start.y) / 6
-  return `C${x1} ${y1} ${x2} ${y2} ${point.x} ${point.y}`
-}).join(" ")
-
-const formatHour = (hour: number) => `${String(hour).padStart(2, "0")}:00`
-
-export default function BacklightChart() {
-  const id = useId()
-  const [hour, setHour] = useState(VISITORS.length - 1)
-  const reduceMotion = useReducedMotion()
-  const point = POINTS[hour]
-
-  return (
-    <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-neutral-950 p-6 text-white">
-      <div className="flex items-end justify-between">
-        <div>
-          <p className="text-sm text-neutral-400">Visitors</p>
-          <p className="text-3xl font-semibold tracking-tight tabular-nums">
-            {VISITORS[hour]}
-          </p>
-        </div>
-        <p className="text-sm text-neutral-400 tabular-nums">
-          {formatHour(hour)}
-        </p>
-      </div>
-
-      <div className="relative mt-8" style={{ aspectRatio: WIDTH / HEIGHT }}>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 flex flex-col justify-between"
-        >
-          {["top", "upper", "lower", "bottom"].map((line) => (
-            <span key={line} className="h-px bg-white/[0.06]" />
-          ))}
-        </div>
-
-        <Backlight blur={16} saturation={1.8} className="relative">
-          <svg
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            className="block w-full overflow-visible"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient
-                id={id}
-                x1="0"
-                x2={WIDTH}
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#4f7cff" />
-                <stop offset="0.45" stopColor="#a45cff" />
-                <stop offset="0.75" stopColor="#ff5ca8" />
-                <stop offset="1" stopColor="#ffa24c" />
-              </linearGradient>
-            </defs>
-            <motion.path
-              d={LINE}
-              fill="none"
-              stroke={`url(#${id})`}
-              strokeWidth="4"
-              strokeLinecap="round"
-              initial={reduceMotion ? false : { pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.6, ease: [0.77, 0, 0.175, 1] }}
-            />
-          </svg>
-        </Backlight>
-
-        <motion.span
-          aria-hidden="true"
-          className="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-neutral-950 bg-white"
-          style={{
-            left: `${(point.x / WIDTH) * 100}%`,
-            top: `${(point.y / HEIGHT) * 100}%`,
-          }}
-          initial={reduceMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: reduceMotion ? 0 : 1.4, duration: 0.2 }}
-        />
-
-        <input
-          type="range"
-          min={0}
-          max={VISITORS.length - 1}
-          value={hour}
-          aria-label="Hour"
-          aria-valuetext={`${formatHour(hour)}, ${VISITORS[hour]} visitors`}
-          onChange={(event) => setHour(Number(event.target.value))}
-          onPointerMove={(event) => {
-            const box = event.currentTarget.getBoundingClientRect()
-            const ratio = (event.clientX - box.left) / box.width
-            const last = VISITORS.length - 1
-            setHour(Math.min(last, Math.max(0, Math.round(ratio * last))))
-          }}
-          className="peer absolute inset-0 size-full cursor-crosshair touch-pan-y opacity-0"
-        />
-        <span className="pointer-events-none absolute -inset-3 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-white/60" />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="mt-4 flex justify-between text-xs text-neutral-400 tabular-nums"
-      >
-        <span>00:00</span>
-        <span>12:00</span>
-        <span>23:00</span>
-      </div>
-    </div>
-  )
-}
-
-
-===== EXAMPLE: backlight-dock =====
-Title: backlight-dock
-
---- file: components/backlight-dock.tsx ---
-"use client"
-
-import { useState } from "react"
-import {
-  CameraIcon,
-  CloudSunIcon,
-  MessageCircleIcon,
-  MusicIcon,
-  SparklesIcon,
-} from "lucide-react"
-
-import { cn } from "@/lib/utils"
-import { Backlight } from "@/components/ui/backlight"
-
-const APPS = [
-  {
-    name: "Messages",
-    icon: MessageCircleIcon,
-    fill: "bg-linear-to-b from-[#7dff8a] to-[#0fc13f]",
-  },
-  {
-    name: "Weather",
-    icon: CloudSunIcon,
-    fill: "bg-linear-to-b from-[#1f7bff] to-[#6fd0ff]",
-  },
-  {
-    name: "Assistant",
-    icon: SparklesIcon,
-    fill: "bg-linear-to-br from-[#5b7cff] via-[#b45cff] to-[#ff7a8a]",
-  },
-  {
-    name: "Music",
-    icon: MusicIcon,
-    fill: "bg-linear-to-b from-[#ff6a7d] to-[#ff1f4b]",
-  },
-  {
-    name: "Camera",
-    icon: CameraIcon,
-    fill: "bg-linear-to-b from-[#ffd84a] to-[#ff9500]",
-  },
-]
-
-export default function BacklightDock() {
-  const [active, setActive] = useState("Assistant")
-
-  return (
-    <div className="border-foreground/10 bg-foreground/[0.04] flex gap-3 rounded-[28px] border p-3 sm:gap-4 sm:p-4">
-      {APPS.map(({ name, icon: Icon, fill }) => (
-        <button
-          key={name}
-          type="button"
-          aria-label={name}
-          aria-pressed={active === name}
-          onClick={() => setActive(name)}
-          className="group focus-visible:outline-ring relative size-12 rounded-[14px] transition-transform duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-95 motion-safe:hover:-translate-y-2 sm:size-16 sm:rounded-[18px]"
-        >
-          <Backlight
-            blur={16}
-            saturation={1.6}
-            aria-hidden="true"
-            className={cn(
-              "absolute inset-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100",
-              active === name ? "opacity-100" : "opacity-0"
-            )}
-          >
-            <span
-              className={cn(
-                "block size-12 rounded-[14px] sm:size-16 sm:rounded-[18px]",
-                fill
-              )}
-            />
-          </Backlight>
-          <span
-            className={cn(
-              "absolute inset-0 flex items-center justify-center rounded-[inherit] text-white shadow-[inset_0_1px_0_#ffffff59]",
-              fill
-            )}
-          >
-            <Icon className="size-6 sm:size-8" strokeWidth={2} />
-          </span>
-        </button>
-      ))}
-    </div>
   )
 }
 
@@ -4124,7 +3749,7 @@ export default function BacklightNeon() {
           }}
           transition={{ duration: on ? 0.6 : 0.12, ease: "linear" }}
         >
-          <Backlight blur={18} saturation={1.8}>
+          <Backlight blur={14} opacity={0.8}>
             <svg
               viewBox="0 0 360 160"
               className="block w-full overflow-visible"

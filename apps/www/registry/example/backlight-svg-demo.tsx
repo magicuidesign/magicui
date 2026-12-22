@@ -2,7 +2,7 @@ import { Backlight } from "@/registry/magicui/backlight"
 
 export default function BacklightSVGDemo() {
   return (
-    <Backlight blur={12}>
+    <Backlight blur={10}>
       <div className="flex max-w-lg gap-16">
         <svg className="h-16 w-16" viewBox="0 0 256 256" fill="none">
           <rect

@@ -4711,57 +4711,6 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "backlight-rings": {
-    name: "backlight-rings",
-    description: "An example of the backlight component with glowing activity rings.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/backlight"],
-    files: [{
-      path: "registry/example/backlight-rings.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/backlight-rings.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "backlight-chart": {
-    name: "backlight-chart",
-    description: "An example of the backlight component with a glowing line chart that you can scrub.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/backlight"],
-    files: [{
-      path: "registry/example/backlight-chart.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/backlight-chart.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "backlight-dock": {
-    name: "backlight-dock",
-    description: "An example of the backlight component with app icons that light up.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/backlight"],
-    files: [{
-      path: "registry/example/backlight-dock.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/backlight-dock.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
   "backlight-neon": {
     name: "backlight-neon",
     description: "An example of the backlight component with a neon sign that you can switch on and off.",
