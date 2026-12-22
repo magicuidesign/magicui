@@ -627,21 +627,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "globe-earthrise",
-    type: "registry:example",
-    title: "Earthrise Globe",
-    description:
-      "A landing page hero on the surface of the Moon, where zooming out lifts a sunlit Earth above the horizon.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-earthrise.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "globe-aurora",
     type: "registry:example",
     title: "Aurora Globe",

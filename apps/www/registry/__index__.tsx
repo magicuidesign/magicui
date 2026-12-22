@@ -2157,23 +2157,6 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "globe-earthrise": {
-    name: "globe-earthrise",
-    description: "A landing page hero on the surface of the Moon, where zooming out lifts a sunlit Earth above the horizon.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-earthrise.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-earthrise.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
   "globe-aurora": {
     name: "globe-aurora",
     description: "A night view from orbit where going off call sets aurora curtains alight over the pole.",
