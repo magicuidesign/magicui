@@ -3909,7 +3909,7 @@
     {
       "name": "rainbow-button-dispersion",
       "title": "Dispersion Rainbow Button",
-      "description": "Clear glass that splits light into color at its edges and follows the pointer.",
+      "description": "A smoked glass lens that splits light into color as it bends around the edge.",
       "dependencies": [
         "motion"
       ],
@@ -3927,7 +3927,7 @@
     {
       "name": "rainbow-button-horizon",
       "title": "Horizon Rainbow Button",
-      "description": "A sunrise arc disperses into the spectrum and follows the pointer.",
+      "description": "A press gathers the light, then a planet rises through the button.",
       "dependencies": [
         "motion"
       ],
@@ -3945,7 +3945,7 @@
     {
       "name": "rainbow-button-oil-slick",
       "title": "Oil Slick Rainbow Button",
-      "description": "Iridescent film shifts with the pointer and ripples on click.",
+      "description": "An iridescent film dents under the pointer and changes color when you upgrade.",
       "dependencies": [
         "motion"
       ],
@@ -3963,7 +3963,7 @@
     {
       "name": "rainbow-button-fluted",
       "title": "Fluted Glass Rainbow Button",
-      "description": "A moving spectrum refracts through ribs of fluted glass.",
+      "description": "Ribs of fluted glass compress in a wave and bend the spectrum behind them.",
       "dependencies": [
         "motion"
       ],
@@ -3999,28 +3999,13 @@
     {
       "name": "rainbow-button-projection",
       "title": "Projection Rainbow Button",
-      "description": "Cast spectral light below the button and widen it when you go live.",
+      "description": "A light slit ignites under the pointer and casts color below the button.",
       "registryDependencies": [
         "@magicui/rainbow-button"
       ],
       "files": [
         {
           "path": "registry/example/rainbow-button-projection.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
-      "name": "rainbow-button-arcade",
-      "title": "Pixel Arcade Rainbow Button",
-      "description": "Press the pixel button to cycle through four power levels.",
-      "registryDependencies": [
-        "@magicui/rainbow-button"
-      ],
-      "files": [
-        {
-          "path": "registry/example/rainbow-button-arcade.tsx",
           "type": "registry:example"
         }
       ],

@@ -2161,7 +2161,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Dispersion Rainbow Button",
     description:
-      "Clear glass that splits light into color at its edges and follows the pointer.",
+      "A smoked glass lens that splits light into color as it bends around the edge.",
     registryDependencies: ["@magicui/rainbow-button"],
     dependencies: ["motion"],
     files: [
@@ -2176,7 +2176,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Horizon Rainbow Button",
     description:
-      "A sunrise arc disperses into the spectrum and follows the pointer.",
+      "A press gathers the light, then a planet rises through the button.",
     registryDependencies: ["@magicui/rainbow-button"],
     dependencies: ["motion"],
     files: [
@@ -2188,7 +2188,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Oil Slick Rainbow Button",
     description:
-      "Iridescent film shifts with the pointer and ripples on click.",
+      "An iridescent film dents under the pointer and changes color when you upgrade.",
     registryDependencies: ["@magicui/rainbow-button"],
     dependencies: ["motion"],
     files: [
@@ -2202,7 +2202,8 @@ export const examples: Registry["items"] = [
     name: "rainbow-button-fluted",
     type: "registry:example",
     title: "Fluted Glass Rainbow Button",
-    description: "A moving spectrum refracts through ribs of fluted glass.",
+    description:
+      "Ribs of fluted glass compress in a wave and bend the spectrum behind them.",
     registryDependencies: ["@magicui/rainbow-button"],
     dependencies: ["motion"],
     files: [
@@ -2226,23 +2227,13 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Projection Rainbow Button",
     description:
-      "Cast spectral light below the button and widen it when you go live.",
+      "A light slit ignites under the pointer and casts color below the button.",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [
       {
         path: "example/rainbow-button-projection.tsx",
         type: "registry:example",
       },
-    ],
-  },
-  {
-    name: "rainbow-button-arcade",
-    type: "registry:example",
-    title: "Pixel Arcade Rainbow Button",
-    description: "Press the pixel button to cycle through four power levels.",
-    registryDependencies: ["@magicui/rainbow-button"],
-    files: [
-      { path: "example/rainbow-button-arcade.tsx", type: "registry:example" },
     ],
   },
   {

@@ -4097,7 +4097,7 @@ export const Index: Record<string, any> = {
   },
   "rainbow-button-dispersion": {
     name: "rainbow-button-dispersion",
-    description: "Clear glass that splits light into color at its edges and follows the pointer.",
+    description: "A smoked glass lens that splits light into color as it bends around the edge.",
     type: "registry:example",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [{
@@ -4114,7 +4114,7 @@ export const Index: Record<string, any> = {
   },
   "rainbow-button-horizon": {
     name: "rainbow-button-horizon",
-    description: "A sunrise arc disperses into the spectrum and follows the pointer.",
+    description: "A press gathers the light, then a planet rises through the button.",
     type: "registry:example",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [{
@@ -4131,7 +4131,7 @@ export const Index: Record<string, any> = {
   },
   "rainbow-button-oil-slick": {
     name: "rainbow-button-oil-slick",
-    description: "Iridescent film shifts with the pointer and ripples on click.",
+    description: "An iridescent film dents under the pointer and changes color when you upgrade.",
     type: "registry:example",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [{
@@ -4148,7 +4148,7 @@ export const Index: Record<string, any> = {
   },
   "rainbow-button-fluted": {
     name: "rainbow-button-fluted",
-    description: "A moving spectrum refracts through ribs of fluted glass.",
+    description: "Ribs of fluted glass compress in a wave and bend the spectrum behind them.",
     type: "registry:example",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [{
@@ -4182,7 +4182,7 @@ export const Index: Record<string, any> = {
   },
   "rainbow-button-projection": {
     name: "rainbow-button-projection",
-    description: "Cast spectral light below the button and widen it when you go live.",
+    description: "A light slit ignites under the pointer and casts color below the button.",
     type: "registry:example",
     registryDependencies: ["@magicui/rainbow-button"],
     files: [{
@@ -4192,23 +4192,6 @@ export const Index: Record<string, any> = {
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/example/rainbow-button-projection.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "rainbow-button-arcade": {
-    name: "rainbow-button-arcade",
-    description: "Press the pixel button to cycle through four power levels.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/rainbow-button"],
-    files: [{
-      path: "registry/example/rainbow-button-arcade.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/rainbow-button-arcade.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),

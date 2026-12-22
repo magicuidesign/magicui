@@ -53,7 +53,7 @@ export default function RainbowButtonIntelligence() {
       type="button"
       variant="outline"
       onClick={() => setThinking((value) => !value)}
-      className="isolate h-[52px] w-[168px] max-w-full rounded-full border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
+      className="isolate h-[52px] w-[168px] max-w-full rounded-full border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid active:opacity-100 motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
     >
       <span aria-hidden="true" className="absolute inset-0 -z-10">
         <span className="absolute inset-x-1 top-1 -bottom-1.5 opacity-50 blur-[10px] transition-opacity duration-300 group-hover:opacity-90">

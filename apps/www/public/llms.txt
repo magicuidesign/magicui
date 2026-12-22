@@ -263,7 +263,6 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Fluted Glass Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-fluted.tsx): Example usage
 - [Grain Mesh Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-mesh.tsx): Example usage
 - [Projection Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-projection.tsx): Example usage
-- [Pixel Arcade Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-arcade.tsx): Example usage
 - [Interactive Hover Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/interactive-hover-button-demo.tsx): Example usage
 - [Terminal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/terminal-demo.tsx): Example usage
 - [Terminal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/terminal-demo-2.tsx): Example usage
