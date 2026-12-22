@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rainbow-button-intelligence",
+  "title": "Intelligence Rainbow Button",
+  "description": "Spectral light circles a black glass pill and speeds up while it thinks.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/rainbow-button"
+  ],
+  "files": [
+    {
+      "path": "registry/example/rainbow-button-intelligence.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useState } from \"react\"\nimport {\n  motion,\n  useAnimationFrame,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n  type MotionValue,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { RainbowButton } from \"@/registry/magicui/rainbow-button\"\n\nconst spectrum =\n  \"conic-gradient(#ff9d2e,#ff4d6d 14%,#f043d8 28%,#8b5cff 42%,#2f7bff 56%,#2fd9ff 68%,#8b5cff 80%,#ff4d9a 90%,#ff9d2e)\"\n\nfunction Light({ angle }: { angle: MotionValue<number> }) {\n  return (\n    <span className=\"absolute inset-0 overflow-hidden rounded-full\">\n      <span className=\"absolute inset-y-0 left-1/2 aspect-square -translate-x-1/2 scale-x-[3.6]\">\n        <motion.span\n          className=\"absolute -inset-1/4 rounded-full\"\n          style={{ background: spectrum, rotate: angle }}\n        />\n      </span>\n    </span>\n  )\n}\n\nexport default function RainbowButtonIntelligence() {\n  const [thinking, setThinking] = useState(false)\n  const reduceMotion = useReducedMotion()\n  const angle = useMotionValue(0)\n  const speed = useSpring(60, { stiffness: 90, damping: 20 })\n\n  useAnimationFrame((_, delta) => {\n    if (!reduceMotion) {\n      angle.set((angle.get() + (speed.get() * delta) / 1000) % 360)\n    }\n  })\n\n  useEffect(() => {\n    speed.set(thinking ? 420 : 60)\n    if (!thinking) return\n    const timer = setTimeout(() => setThinking(false), 2000)\n    return () => clearTimeout(timer)\n  }, [thinking, speed])\n\n  return (\n    <RainbowButton\n      type=\"button\"\n      variant=\"outline\"\n      onClick={() => setThinking((value) => !value)}\n      className=\"isolate h-[52px] w-[168px] max-w-full rounded-full border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 focus-visible:outline-solid active:opacity-100 motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none\"\n    >\n      <span aria-hidden=\"true\" className=\"absolute inset-0 -z-10\">\n        <span className=\"absolute inset-x-1 top-1 -bottom-1.5 opacity-50 blur-[10px] transition-opacity duration-300 group-hover:opacity-90\">\n          <Light angle={angle} />\n        </span>\n        <Light angle={angle} />\n        <span className=\"absolute inset-[1.5px] overflow-hidden rounded-full bg-[#08070d]/35\">\n          <motion.span\n            className=\"absolute inset-x-1.5 inset-y-1 rounded-full bg-[#08070d] blur-[6px]\"\n            animate={\n              reduceMotion\n                ? undefined\n                : { scaleX: [1, 0.95, 1], scaleY: [1, 0.86, 1] }\n            }\n            transition={{ duration: 3.6, repeat: Infinity, ease: \"easeInOut\" }}\n          />\n        </span>\n        <span className=\"absolute inset-0 rounded-full shadow-[inset_0_1px_1px_#ffffffa6,inset_0_-1px_1px_#ffffff33]\" />\n      </span>\n      <span className=\"grid text-[15px] font-semibold tracking-[-0.01em] text-white *:col-start-1 *:row-start-1 *:transition-[opacity,filter,translate] *:duration-200\">\n        <span\n          className={cn(thinking && \"-translate-y-2 opacity-0 blur-[3px]\")}\n          aria-hidden={thinking}\n        >\n          Ask AI\n        </span>\n        <span\n          className={cn(!thinking && \"translate-y-2 opacity-0 blur-[3px]\")}\n          aria-hidden={!thinking}\n        >\n          Thinking\n        </span>\n      </span>\n    </RainbowButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

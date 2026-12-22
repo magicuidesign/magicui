@@ -2260,6 +2260,89 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "rainbow-button-intelligence",
+    type: "registry:example",
+    title: "Intelligence Rainbow Button",
+    description:
+      "Spectral light circles a black glass pill and speeds up while it thinks.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/rainbow-button-intelligence.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-dispersion",
+    type: "registry:example",
+    title: "Dispersion Rainbow Button",
+    description:
+      "A smoked glass lens that splits light into color as it bends around the edge.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/rainbow-button-dispersion.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-oil-slick",
+    type: "registry:example",
+    title: "Oil Slick Rainbow Button",
+    description:
+      "An iridescent film dents under the pointer and changes color when you upgrade.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/rainbow-button-oil-slick.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-fluted",
+    type: "registry:example",
+    title: "Fluted Glass Rainbow Button",
+    description:
+      "Ribs of fluted glass compress in a wave and bend the spectrum behind them.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/rainbow-button-fluted.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-mesh",
+    type: "registry:example",
+    title: "Grain Mesh Rainbow Button",
+    description:
+      "A grainy mesh gradient floods from the pointer to confirm a subscription.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/rainbow-button-mesh.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-projection",
+    type: "registry:example",
+    title: "Projection Rainbow Button",
+    description:
+      "A light slit ignites under the pointer and casts color below the button.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    files: [
+      {
+        path: "example/rainbow-button-projection.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "interactive-hover-button-demo",
     type: "registry:example",
     title: "Interactive Hover Button Demo",
