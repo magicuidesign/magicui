@@ -2624,6 +2624,90 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "backlight-now-playing",
+    description:
+      "An example of the backlight component with a music player whose glow follows the album cover.",
+    type: "registry:example",
+    dependencies: ["motion", "lucide-react"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-now-playing.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-prompt",
+    description:
+      "An example of the backlight component with a prompt box with a moving color glow.",
+    type: "registry:example",
+    dependencies: ["motion", "lucide-react"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-prompt.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-rings",
+    description:
+      "An example of the backlight component with glowing activity rings.",
+    type: "registry:example",
+    dependencies: ["motion"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-rings.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-chart",
+    description:
+      "An example of the backlight component with a glowing line chart that you can scrub.",
+    type: "registry:example",
+    dependencies: ["motion"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-chart.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-dock",
+    description:
+      "An example of the backlight component with app icons that light up.",
+    type: "registry:example",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-dock.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "backlight-neon",
+    description:
+      "An example of the backlight component with a neon sign that you can switch on and off.",
+    type: "registry:example",
+    dependencies: ["motion"],
+    registryDependencies: ["@magicui/backlight"],
+    files: [
+      {
+        path: "example/backlight-neon.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "kinetic-text-demo",
     description: "An example of the kinetic text component.",
     type: "registry:example",
