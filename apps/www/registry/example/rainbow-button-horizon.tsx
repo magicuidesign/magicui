@@ -19,53 +19,50 @@ const pose = (
   air: number,
   reach: number,
   heat: number,
-  glow: number
+  glow: number,
+  lift: number
 ) => ({
   "--apex": `${apex}px`,
   "--air": `${air}px`,
   "--reach": `${reach}%`,
   "--heat": heat,
   "--glow": glow,
+  "--lift": `${lift}px`,
 })
 
-const sink = { type: "spring", stiffness: 700, damping: 42 } as const
-const rise = {
-  type: "spring",
-  stiffness: 95,
-  damping: 11,
-  "--air": { type: "spring", stiffness: 70, damping: 5.5, velocity: 420 },
-} as const
+const sink = { type: "spring", stiffness: 500, damping: 40 } as const
+const rise = { type: "spring", stiffness: 110, damping: 16 } as const
 const set = { type: "spring", stiffness: 60, damping: 15 } as const
 
 const poses = {
-  rest: { ...pose(42, 18, 72, 0, 0.7), transition: set },
-  hover: { ...pose(40, 20, 100, 0.2, 1), transition: set },
-  press: { ...pose(45, 10, 17, 1, 0.75), transition: sink },
-  dawn: { ...pose(8, 30, 120, 0.4, 1), transition: rise },
-  pressDawn: { ...pose(17, 12, 24, 1, 0.75), transition: sink },
+  rest: { ...pose(42, 15, 80, 0.35, 0.6, 9), transition: set },
+  hover: { ...pose(40, 17, 110, 0.55, 0.85, 9), transition: set },
+  press: { ...pose(45, 11, 26, 1, 0.5, 9), transition: sink },
+  dawn: { ...pose(11, 26, 130, 0.8, 1, -7), transition: rise },
+  pressDawn: { ...pose(16, 15, 34, 1, 0.7, -4), transition: sink },
 }
 
-const planet = "circle at var(--turn) calc(var(--apex) + 260px)"
+const planet = "circle at 50% calc(var(--apex) + 420px)"
 const sky = [
-  "#ffe9b0 .06",
-  "#ffab3d .17",
-  "#ff4d4d .34",
-  "#c026d3 .54",
-  "#6a3dff .74",
-  "#168cff80 .88",
+  "#ffe9b0 .05",
+  "#ffab3d .16",
+  "#ff4d4d .33",
+  "#d026c9 .52",
+  "#6a3dffcc .73",
+  "#3b6bff55 .88",
   "transparent 1",
 ]
   .map((stop) => {
     const [color, height] = stop.split(" ")
-    return `${color} calc(260px + var(--air)*${height})`
+    return `${color} calc(420px + var(--air)*${height})`
   })
   .join(",")
-const limb = `radial-gradient(${planet},#050409 259px,#fff 260px,#fff 261px,${sky})`
-const halo = `radial-gradient(circle at 50% calc(var(--apex) + 300px),transparent 256px,${sky})`
+const limb = `radial-gradient(${planet},transparent 419.3px,#fff 420px,#fff 420.8px,${sky})`
 const beam =
-  "radial-gradient(var(--reach) 300% at var(--sun) 50%,#000 25%,transparent)"
-const above = `radial-gradient(${planet},transparent 263px,#000 274px)`
-const below = `radial-gradient(${planet},#000 256px,transparent 260px)`
+  "radial-gradient(var(--reach) 400% at var(--sun) 50%,#000 25%,#0004)"
+const above = `radial-gradient(${planet},transparent 422px,#000 432px)`
+const below = `radial-gradient(${planet},#000 417px,transparent 420px)`
+const day = `radial-gradient(${planet},transparent 419.5px,#000 420.5px)`
 
 export default function RainbowButtonHorizon() {
   const [building, setBuilding] = useState(0)
@@ -117,26 +114,17 @@ export default function RainbowButtonHorizon() {
       className="isolate h-[52px] w-[184px] max-w-full rounded-[16px] border-0 bg-none p-0 transition-[scale] duration-150 before:hidden focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 focus-visible:outline-solid active:opacity-100! motion-safe:active:scale-[.97] motion-reduce:transition-none dark:bg-none"
     >
       <motion.span
-        className="absolute inset-0 rounded-[inherit] text-[15px] font-semibold tracking-[-0.01em] text-white [--turn:calc(50%+(var(--sun)-50%)*.4)]"
+        className="absolute inset-0 rounded-[inherit] text-[15px] font-semibold tracking-[-0.01em] text-white"
         style={{ "--sun": sun } as MotionStyle}
         variants={poses}
         initial={false}
         animate={current}
       >
-        <span aria-hidden="true" className="absolute inset-0 -z-20">
-          <span
-            className="absolute -inset-x-6 -bottom-8 h-16 px-8 pt-5 pb-6"
-            style={{ maskImage: beam, opacity: "var(--glow)" }}
-          >
-            <span className="block size-full bg-[linear-gradient(90deg,#6a3dff,#e02bd0,#ff4d4d,#ffb13d,#ff4d4d,#e02bd0,#6a3dff)] blur-[10px]" />
-          </span>
-          <span className="absolute inset-0 blur-[9px]">
-            <span
-              className="absolute -inset-x-8 -top-10 bottom-0"
-              style={{ background: halo, maskImage: beam }}
-            />
-          </span>
-        </span>
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-1.5 inset-y-1 -z-20 translate-y-(--lift) rounded-[inherit] bg-[radial-gradient(70%_140%_at_var(--sun)_50%,#ffb13d,#ff4d4d_30%,#d026c9_60%,#6a3dff)] blur-[11px]"
+          style={{ opacity: "var(--glow)" }}
+        />
         <span
           aria-hidden="true"
           className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] bg-[linear-gradient(#1a1824,#060509)] shadow-[0_1px_3px_#0006]"
@@ -145,10 +133,12 @@ export default function RainbowButtonHorizon() {
             className="absolute inset-0"
             style={{ background: limb, maskImage: beam }}
           />
-          <span
-            className="absolute top-(--apex) left-(--sun) h-9 w-24 -translate-1/2 bg-[radial-gradient(closest-side,#fff_12%,#ffe9b0_24%,#ff7a3dcc_42%,#e02bd066_66%,transparent)] mix-blend-screen"
-            style={{ opacity: "var(--heat)" }}
-          />
+          <span className="absolute inset-0" style={{ maskImage: day }}>
+            <span
+              className="absolute top-(--apex) left-(--sun) h-7 w-28 -translate-1/2 bg-[radial-gradient(closest-side,#fff_10%,#fff3cfdd_22%,#ffb13d88_48%,transparent)]"
+              style={{ opacity: "var(--heat)" }}
+            />
+          </span>
           <span className="absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_#ffffff1f,inset_0_1px_0_#ffffff59]" />
         </span>
         <span
