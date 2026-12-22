@@ -2128,42 +2128,6 @@
       "type": "registry:example"
     },
     {
-      "name": "globe-aurora",
-      "title": "Aurora Globe",
-      "description": "A night view from orbit where going off call sets aurora curtains alight over the pole.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@magicui/globe"
-      ],
-      "files": [
-        {
-          "path": "registry/example/globe-aurora.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
-      "name": "globe-orders",
-      "title": "Orders Globe",
-      "description": "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@magicui/globe"
-      ],
-      "files": [
-        {
-          "path": "registry/example/globe-orders.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
       "name": "globe-payments",
       "title": "Payments Globe",
       "description": "A payments hero where money travels between two countries and lands in the local currency.",

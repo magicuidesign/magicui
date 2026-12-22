@@ -2157,40 +2157,6 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "globe-aurora": {
-    name: "globe-aurora",
-    description: "A night view from orbit where going off call sets aurora curtains alight over the pole.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-aurora.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-aurora.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
-  "globe-orders": {
-    name: "globe-orders",
-    description: "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/globe"],
-    files: [{
-      path: "registry/example/globe-orders.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/globe-orders.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
   "globe-payments": {
     name: "globe-payments",
     description: "A payments hero where money travels between two countries and lands in the local currency.",

@@ -627,36 +627,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "globe-aurora",
-    type: "registry:example",
-    title: "Aurora Globe",
-    description:
-      "A night view from orbit where going off call sets aurora curtains alight over the pole.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-aurora.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "globe-orders",
-    type: "registry:example",
-    title: "Orders Globe",
-    description:
-      "A store dashboard where every sale flashes on a planet at night and a running total counts up.",
-    registryDependencies: ["@magicui/globe"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/globe-orders.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "globe-payments",
     type: "registry:example",
     title: "Payments Globe",
