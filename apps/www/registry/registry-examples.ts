@@ -612,6 +612,51 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "globe-horizon",
+    type: "registry:example",
+    title: "Horizon Globe",
+    description:
+      "A landing page hero where pressing deploy breaks a sunrise and sweeps daylight across the planet.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-horizon.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-payments",
+    type: "registry:example",
+    title: "Payments Globe",
+    description:
+      "A payments hero where money travels between two countries and lands in the local currency.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-payments.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-destinations",
+    type: "registry:example",
+    title: "Destinations Globe",
+    description:
+      "A travel picker where the planet flies to a city and shows the light at your landing time.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-destinations.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "glyph-matrix-demo",
     type: "registry:example",
     title: "Glyph Matrix Demo",

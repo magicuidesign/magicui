@@ -90,6 +90,7 @@ export function Globe({
       onRender: (state) => {
         if (!pointerInteracting.current) phiRef.current += 0.005
         state.phi = phiRef.current + rs.get()
+        config.onRender(state)
         state.width = widthRef.current * 2
         state.height = widthRef.current * 2
       },

@@ -2110,6 +2110,60 @@
       "type": "registry:example"
     },
     {
+      "name": "globe-horizon",
+      "title": "Horizon Globe",
+      "description": "A landing page hero where pressing deploy breaks a sunrise and sweeps daylight across the planet.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-horizon.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "globe-payments",
+      "title": "Payments Globe",
+      "description": "A payments hero where money travels between two countries and lands in the local currency.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-payments.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "globe-destinations",
+      "title": "Destinations Globe",
+      "description": "A travel picker where the planet flies to a city and shows the light at your landing time.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/globe"
+      ],
+      "files": [
+        {
+          "path": "registry/example/globe-destinations.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "glyph-matrix-demo",
       "title": "Glyph Matrix Demo",
       "description": "Example showing an animated grid of subtly shifting glyphs.",

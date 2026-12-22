@@ -2140,6 +2140,57 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "globe-horizon": {
+    name: "globe-horizon",
+    description: "A landing page hero where pressing deploy breaks a sunrise and sweeps daylight across the planet.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-horizon.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-horizon.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-payments": {
+    name: "globe-payments",
+    description: "A payments hero where money travels between two countries and lands in the local currency.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-payments.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-payments.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "globe-destinations": {
+    name: "globe-destinations",
+    description: "A travel picker where the planet flies to a city and shows the light at your landing time.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/globe"],
+    files: [{
+      path: "registry/example/globe-destinations.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/globe-destinations.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "glyph-matrix-demo": {
     name: "glyph-matrix-demo",
     description: "Example showing an animated grid of subtly shifting glyphs.",
