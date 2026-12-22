@@ -155,9 +155,9 @@ export default function RainbowButtonOilSlick() {
       }
       if (!reduceMotion) frame = requestAnimationFrame(draw)
     }
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
       cancelAnimationFrame(frame)
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw)
+      if (entries.at(-1)?.isIntersecting) frame = requestAnimationFrame(draw)
     })
     observer.observe(canvas)
     return () => {

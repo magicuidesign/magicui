@@ -303,8 +303,8 @@ export function Floating3DParticles({
     // IntersectionObserver (built-in performance pause off-screen)
     if (typeof IntersectionObserver !== "undefined") {
       ioRef.current = new IntersectionObserver(
-        ([entry]) => {
-          if (entry) s.paused = document.hidden || !entry.isIntersecting
+        (entries) => {
+          s.paused = document.hidden || !entries.at(-1)?.isIntersecting
         },
         { threshold: 0 }
       )
