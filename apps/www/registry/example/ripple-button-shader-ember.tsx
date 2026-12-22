@@ -2,7 +2,7 @@
 
 import { Zap } from "lucide-react"
 
-import { RippleButton } from "@/registry/magicui/ripple-button"
+import { RippleButtonShader } from "@/registry/magicui/ripple-button-shader"
 
 const SURFACE = `
 vec3 surface(vec2 p) {
@@ -26,9 +26,9 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonEmber() {
+export default function RippleButtonShaderEmber() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="h-[52px] w-[176px] max-w-full rounded-[16px] border-0 bg-[linear-gradient(#1c0f0c,#3a0f04)] p-0 text-[15px] font-semibold tracking-tight text-[#fff4e8] shadow-[0_1px_2px_#2a0a0088,0_14px_26px_-10px_#ff5a1fa6] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_0_3px_#1a0500,0_1px_4px_#1a0500] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
@@ -37,6 +37,6 @@ export default function RippleButtonEmber() {
         <Zap aria-hidden="true" size={16} fill="currentColor" />
         Run agent
       </span>
-    </RippleButton>
+    </RippleButtonShader>
   )
 }

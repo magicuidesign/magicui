@@ -74,6 +74,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Retro Grid](https://magicui.design/docs/components/retro-grid): An animated scrolling retro grid effect
 - [Ripple](https://magicui.design/docs/components/ripple): An animated ripple effect typically used behind elements to emphasize them.
 - [Ripple Button](https://magicui.design/docs/components/ripple-button): An animated button with ripple useful for user engagement.
+- [Ripple Button Shader](https://magicui.design/docs/components/ripple-button-shader): A ripple button that paints its surface and waves with your own GLSL shader.
 - [Safari](https://magicui.design/docs/components/safari): A safari browser mockup to showcase your website.
 - [Scroll Based Velocity](https://magicui.design/docs/components/scroll-based-velocity): Scrolling text whose speed changes based on scroll speed
 - [Scroll Progress](https://magicui.design/docs/components/scroll-progress): Animated Scroll Progress for your pages
@@ -244,12 +245,12 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Pulsating Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/pulsating-button-demo.tsx): Example usage
 - [Pulsating Button Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/pulsating-button-demo-2.tsx): Example usage
 - [Ripple Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-demo.tsx): Example usage
-- [Prism Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-prism.tsx): Example usage
-- [Mercury Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-mercury.tsx): Example usage
-- [Ember Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-ember.tsx): Example usage
-- [Contour Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-contour.tsx): Example usage
-- [Liquid Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-liquid.tsx): Example usage
-- [Matrix Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-matrix.tsx): Example usage
+- [Prism Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-prism.tsx): Example usage
+- [Mercury Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-mercury.tsx): Example usage
+- [Ember Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-ember.tsx): Example usage
+- [Contour Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-contour.tsx): Example usage
+- [Liquid Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-liquid.tsx): Example usage
+- [Matrix Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-matrix.tsx): Example usage
 - [Arcade Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-arcade.tsx): Example usage
 - [File Tree Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/file-tree-demo.tsx): Example usage
 - [Blur Fade Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/blur-fade-demo.tsx): Example usage

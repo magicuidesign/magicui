@@ -70,85 +70,11 @@ import { RippleButton } from "@/components/ui/ripple-button"
 <RippleButton>Ripple Button</RippleButton>
 ```
 
-## Custom surface
-
-Set `shader` to paint the button yourself. Write one GLSL function, `vec3 surface(vec2 p)`, that returns the color at `p`. The component supplies the canvas, the presses and the waves.
-
-```tsx showLineNumbers
-const SURFACE = `
-vec3 surface(vec2 p) {
-  vec3 color = mix(vec3(.35, .2, .95), vec3(.12, .04, .4), p.y / size.y);
-  return color + vec3(.5, .7, 1.) * (ring(p, 4.) + .5 * wake(p, 30.));
-}`
-
-export function SendButton() {
-  return (
-    <RippleButton
-      shader={SURFACE}
-      className="border-0 bg-indigo-700 px-6 py-3 text-white"
-    >
-      Send
-    </RippleButton>
-  )
-}
-```
-
-All distances are in CSS pixels. `p` starts at the top left. Your function can use these helpers:
-
-| Helper                   | Result                                                             |
-| ------------------------ | ------------------------------------------------------------------ |
-| `size`                   | The width and height of the button.                                |
-| `ring(p, width)`         | The glow of the wave front. Add an offset to move it ahead.        |
-| `wake(p, reach)`         | The glow that trails behind the front.                             |
-| `wave(p, wavelength)`    | The height of damped water waves, from -1 to 1.                    |
-| `normal(p, bevel, lift)` | The surface normal of a domed button with waves. Use it for glass. |
-| `edge(p)`                | The distance to the rounded edge.                                  |
-| `label(p)`               | 1 behind the label, 0 away from it.                                |
-| `noise(p)`               | Smooth random values from 0 to 1.                                  |
-
-The component adjusts the surface behind the label so the text stays readable. Set the text color on the button itself, because the component reads it there.
-
-Set a background color too. If WebGL2 is unavailable or the shader has an error, the button shows that background and the CSS ripple. Shader errors appear in the console.
+To paint the button with your own GLSL, use [Ripple Button Shader](/docs/components/ripple-button-shader).
 
 ## Examples
 
 Tap anywhere on a button to start a ripple there. Press Enter or Space to start it in the center.
-
-### Prism
-
-Press black glass to send out a ring of light that splits into color at its edge.
-
-<ComponentPreview name="ripple-button-prism" compact />
-
-### Mercury
-
-Press liquid metal to roll waves through its reflections.
-
-<ComponentPreview name="ripple-button-mercury" compact />
-
-### Ember
-
-Press to send a heat front across glowing embers.
-
-<ComponentPreview name="ripple-button-ember" compact />
-
-### Contour
-
-Press to bend the engraved lines as a wave passes under them.
-
-<ComponentPreview name="ripple-button-contour" compact />
-
-### Liquid
-
-Press blue glass to spread damped waves across its surface.
-
-<ComponentPreview name="ripple-button-liquid" compact />
-
-### Matrix
-
-Press to light and swell a grid of LEDs in an expanding ring.
-
-<ComponentPreview name="ripple-button-matrix" compact />
 
 ### Arcade
 

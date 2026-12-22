@@ -1075,6 +1075,20 @@ export const ui: Registry["items"] = [
     },
   },
   {
+    name: "ripple-button-shader",
+    type: "registry:ui",
+    title: "Ripple Button Shader",
+    description:
+      "A ripple button that paints its surface and waves with your own GLSL shader.",
+    registryDependencies: ["@magicui/ripple-button"],
+    files: [
+      {
+        path: "magicui/ripple-button-shader.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "file-tree",
     type: "registry:ui",
     title: "File Tree",

@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react"
 
-import { RippleButton } from "@/registry/magicui/ripple-button"
+import { RippleButtonShader } from "@/registry/magicui/ripple-button-shader"
 
 const SURFACE = `
 vec3 spectrum(float x) {
@@ -30,9 +30,9 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonPrism() {
+export default function RippleButtonShaderPrism() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="group h-[52px] w-[172px] max-w-full rounded-full border-0 bg-[#0b0b0f] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[0_1px_1px_#0005,0_14px_26px_-12px_#7a4dff99,-26px_12px_24px_-18px_#19d3ff80,26px_12px_24px_-18px_#ff4d8d80] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_1px_3px_#000a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
@@ -46,6 +46,6 @@ export default function RippleButtonPrism() {
           className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
         />
       </span>
-    </RippleButton>
+    </RippleButtonShader>
   )
 }

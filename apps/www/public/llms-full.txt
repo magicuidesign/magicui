@@ -19029,9 +19029,8 @@ Description: An animated button with ripple useful for user engagement.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `rippleColor` | `string` | `"#ffffff"` | The color of the rippling waves. With `shader`, it colors the fallback ripple. |
-| `duration` | `string` | `"600ms"` | The time span of one ripple. A shader wave slows down in proportion. |
-| `shader` | `string` | - | A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves. See "Custom surface" for the helpers it can call. |
+| `rippleColor` | `string` | `"#ffffff"` | The color of the rippling waves. |
+| `duration` | `string` | `"600ms"` | The time span of one ripple. |
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `React.ReactNode` | - | Content rendered inside the component. |
 | `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
@@ -19051,15 +19050,10 @@ import React, {
 import { cn } from "@/lib/utils"
 
 interface RippleButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** The color of the rippling waves. With `shader`, it colors the fallback ripple. */
+  /** The color of the rippling waves. */
   rippleColor?: string
-  /** The time span of one ripple. A shader wave slows down in proportion. */
+  /** The time span of one ripple. */
   duration?: string
-  /**
-   * A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves.
-   * See "Custom surface" for the helpers it can call.
-   */
-  shader?: string
 }
 
 type RippleItem = {
@@ -19068,8 +19062,6 @@ type RippleItem = {
   size: number
   key: number
 }
-
-const DEFAULT_DURATION = "600ms"
 
 function toMilliseconds(duration: string) {
   const value = parseFloat(duration) || 0
@@ -19116,6 +19108,522 @@ function ButtonRipple({
       }
     />
   )
+}
+
+export const RippleButton = React.forwardRef<
+  HTMLButtonElement,
+  RippleButtonProps
+>(
+  (
+    {
+      className,
+      children,
+      rippleColor = "#ffffff",
+      duration = "600ms",
+      onClick,
+      ...props
+    },
+    ref
+  ) => {
+    const [buttonRipples, setButtonRipples] = useState<Array<RippleItem>>([])
+    const nextKeyRef = useRef(0)
+
+    const removeRipple = useCallback((key: number) => {
+      setButtonRipples((prevRipples) =>
+        prevRipples.filter((ripple) => ripple.key !== key)
+      )
+    }, [])
+
+    const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+      createRipple(event)
+      onClick?.(event)
+    }
+
+    const createRipple = (event: MouseEvent<HTMLButtonElement>) => {
+      const button = event.currentTarget
+      const rect = button.getBoundingClientRect()
+      // The keyframes double this size, so the wave outruns the farthest corner
+      // from any tap, and every tap on the button travels at the same speed.
+      const size = Math.hypot(rect.width, rect.height) * 1.05
+      const center = event.detail === 0
+      const x =
+        (center ? rect.width / 2 : event.clientX - rect.left) -
+        button.clientLeft -
+        size / 2
+      const y =
+        (center ? rect.height / 2 : event.clientY - rect.top) -
+        button.clientTop -
+        size / 2
+
+      nextKeyRef.current += 1
+      const newRipple = { x, y, size, key: nextKeyRef.current }
+      setButtonRipples((prevRipples) => [...prevRipples, newRipple])
+    }
+
+    return (
+      <button
+        className={cn(
+          "bg-background text-primary relative flex cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 px-4 py-2 text-center",
+          className
+        )}
+        onClick={handleClick}
+        ref={ref}
+        {...props}
+      >
+        <div className="relative z-10">{children}</div>
+        <span className="pointer-events-none absolute inset-0">
+          {buttonRipples.map((ripple) => (
+            <ButtonRipple
+              key={ripple.key}
+              duration={duration}
+              onDone={removeRipple}
+              ripple={ripple}
+              rippleColor={rippleColor}
+            />
+          ))}
+        </span>
+      </button>
+    )
+  }
+)
+
+RippleButton.displayName = "RippleButton"
+
+
+===== EXAMPLE: ripple-button-demo =====
+Title: Ripple Button Demo
+
+--- file: components/ripple-button-demo.tsx ---
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export default function RippleButtonDemo() {
+  return <RippleButton rippleColor="#ADD8E6">Click me</RippleButton>
+}
+
+
+===== EXAMPLE: ripple-button-shader-prism =====
+Title: Prism Ripple Button Shader
+
+--- file: components/ripple-button-shader-prism.tsx ---
+"use client"
+
+import { ArrowUpRight } from "lucide-react"
+
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
+
+const SURFACE = `
+vec3 spectrum(float x) {
+  return exp(-pow((x - vec3(.76, .5, .24)) * 3.6, vec3(2)));
+}
+
+vec3 surface(vec2 p) {
+  float y = p.y / size.y;
+  float rim = edge(p);
+  float lens = ring(p, 8., -8.) - ring(p, 8., 8.);
+
+  // Black glass that splits light along its lower edge.
+  float bent = y + lens * .2;
+  vec3 c = mix(vec3(.17, .17, .2), vec3(.035, .035, .05), smoothstep(0., .5, bent));
+  c *= bent < .46 ? 1. : .55;
+  vec3 light = .28 + spectrum(clamp(p.x / size.x + lens * .06, 0., 1.));
+  c += light * exp(-rim * .8) * smoothstep(.45, 1., y) * 1.3;
+  c += light * exp(-rim / 7.) * smoothstep(.4, 1., y) * .5;
+  c += exp(-abs(rim - .8) * 1.6) * (1. - smoothstep(0., .55, y)) * .6;
+
+  // Red leads the wave and blue trails it, around a white crest.
+  vec3 light_wave = vec3(ring(p, 6., 5.), ring(p, 6.), ring(p, 6., -5.));
+  light_wave += .8 * ring(p, 2.) + vec3(.22, .16, .52) * wake(p, 28.);
+  return c + light_wave * mix(1., .6, label(p));
+}
+`
+
+export default function RippleButtonShaderPrism() {
+  return (
+    <RippleButtonShader
+      type="button"
+      shader={SURFACE}
+      className="group h-[52px] w-[172px] max-w-full rounded-full border-0 bg-[#0b0b0f] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[0_1px_1px_#0005,0_14px_26px_-12px_#7a4dff99,-26px_12px_24px_-18px_#19d3ff80,26px_12px_24px_-18px_#ff4d8d80] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_1px_3px_#000a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
+    >
+      <span className="flex items-center gap-2">
+        Send
+        <ArrowUpRight
+          aria-hidden="true"
+          size={17}
+          strokeWidth={2.4}
+          className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+        />
+      </span>
+    </RippleButtonShader>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-shader-mercury =====
+Title: Mercury Ripple Button Shader
+
+--- file: components/ripple-button-shader-mercury.tsx ---
+"use client"
+
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
+
+const SURFACE = `
+float studio(float up) {
+  float tone = mix(.1, .82, smoothstep(-.75, -.1, up));
+  tone = mix(tone, .98, smoothstep(-.05, .2, up));
+  tone = mix(tone, .5, smoothstep(.35, .62, up));
+  tone = mix(tone, 1.06, smoothstep(.7, .8, up));
+  return mix(tone, .72, smoothstep(.9, 1., up));
+}
+
+vec3 surface(vec2 p) {
+  // A slow swell keeps the metal liquid at rest.
+  float a = cos(p.x * .045 + p.y * .07), b = cos(p.x * .03 - p.y * .11 + .6);
+  vec3 n = normal(p, 13., 2.4);
+  n = normalize(n - vec3(.036 * a + .024 * b, .056 * a - .088 * b, 0));
+
+  // Each color bends a little differently in the reflected studio light.
+  float up = -2. * n.z * n.y - .5 * n.x;
+  vec3 c = vec3(studio(up), studio(up + .02), studio(up + .045));
+  c *= mix(vec3(1.02, 1., .97), vec3(.93, .98, 1.06), smoothstep(-.5, .5, up));
+  return mix(c, max(c, .7), label(p));
+}
+`
+
+export default function RippleButtonShaderMercury() {
+  return (
+    <RippleButtonShader
+      type="button"
+      shader={SURFACE}
+      className="h-[54px] w-[180px] max-w-full rounded-full border-0 bg-linear-to-b from-white to-[#aab0bb] p-0 text-[15px] font-semibold tracking-tight text-[#0c0f16] shadow-[0_0_0_1px_#2b303b59,0_2px_3px_#0f172a40,0_14px_22px_-10px_#0f172a73] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
+    >
+      Get started
+    </RippleButtonShader>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-shader-ember =====
+Title: Ember Ripple Button Shader
+
+--- file: components/ripple-button-shader-ember.tsx ---
+"use client"
+
+import { Zap } from "lucide-react"
+
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
+
+const SURFACE = `
+vec3 surface(vec2 p) {
+  float y = p.y / size.y;
+  float grain = .6 * noise(p * .06) + .3 * noise(p * .14) + .1 * noise(p * .35);
+
+  // Embers glow under the lower edge.
+  vec2 core = (p / size - vec2(.5, 1.15)) * vec2(1.5, 1.6);
+  float heat = 1.05 * exp(-2. * dot(core, core)) * (.55 + .75 * grain);
+  heat += .4 * exp(-edge(p) / 1.2) * smoothstep(.2, 1., y);
+
+  // The grain breaks the heat front into a ragged flame.
+  vec2 q = p + 12. * (grain - .5);
+  heat += (.8 * ring(q, 3.8) + wake(q, 30.) * (.3 + .6 * grain)) * mix(1., .45, label(p));
+
+  heat = 1.4 * (1. - exp(-heat * 1.05));
+  vec3 c = vec3(.075, .04, .035);
+  c += vec3(1.25, .3, .05) * smoothstep(0., .75, heat) * heat;
+  c += vec3(.3, .62, .3) * smoothstep(.55, 1.3, heat);
+  return c + vec3(.35, .28, .23) * exp(-abs(edge(p) - .7) * 1.8) * (1. - smoothstep(0., .5, y));
+}
+`
+
+export default function RippleButtonShaderEmber() {
+  return (
+    <RippleButtonShader
+      type="button"
+      shader={SURFACE}
+      className="h-[52px] w-[176px] max-w-full rounded-[16px] border-0 bg-[linear-gradient(#1c0f0c,#3a0f04)] p-0 text-[15px] font-semibold tracking-tight text-[#fff4e8] shadow-[0_1px_2px_#2a0a0088,0_14px_26px_-10px_#ff5a1fa6] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_0_3px_#1a0500,0_1px_4px_#1a0500] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
+    >
+      <span className="flex items-center gap-2">
+        <Zap aria-hidden="true" size={16} fill="currentColor" />
+        Run agent
+      </span>
+    </RippleButtonShader>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-shader-contour =====
+Title: Contour Ripple Button Shader
+
+--- file: components/ripple-button-shader-contour.tsx ---
+"use client"
+
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
+
+const SURFACE = `
+float line(float phase) {
+  float width = fwidth(phase);
+  return 1. - smoothstep(.1, .1 + width, abs(fract(phase) - .5));
+}
+
+vec3 surface(vec2 p) {
+  float y = p.y / size.y;
+  float w = wave(p, 31.);
+
+  // Engraved lines follow the edge, and the wave pushes them apart.
+  vec2 q = max(abs(p - size / 2.) - vec2(size.x - size.y, 0) / 2., 0.);
+  float depth = size.y / 2. - pow(pow(q.x, 3.) + pow(q.y, 3.), 1. / 3.);
+  float lines = line(depth / 3.25 + 1.3 * w);
+  float angle = atan(p.y - size.y * .5, (p.x - size.x * .5) * .3);
+  lines *= (.55 + .45 * cos(angle * 4. + 1.2)) * mix(1., .16, label(p));
+
+  vec3 c = mix(vec3(.05, .4, .29), vec3(.02, .2, .15), y);
+  c += vec3(.35, .95, .7) * lines * (.5 + max(w, 0.));
+  c += vec3(.3, .9, .65) * (.2 * max(w, 0.) + .16 * ring(p, 7.));
+  return c + vec3(.41, .55, .5) * exp(-abs(edge(p) - .7) * 1.8) * (1. - smoothstep(0., .7, y));
+}
+`
+
+export default function RippleButtonShaderContour() {
+  return (
+    <RippleButtonShader
+      type="button"
+      shader={SURFACE}
+      className="h-[52px] w-[200px] max-w-full rounded-[16px] border-0 bg-[#0b4a37] p-0 text-[15px] font-semibold tracking-tight text-[#f3fff9] shadow-[0_1px_2px_#04271c66,0_14px_24px_-10px_#0b7a5599] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_0_4px_#063a2a,0_0_8px_#063a2a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
+    >
+      Pay $49.00
+    </RippleButtonShader>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-shader-liquid =====
+Title: Liquid Ripple Button Shader
+
+--- file: components/ripple-button-shader-liquid.tsx ---
+"use client"
+
+import { ArrowRight } from "lucide-react"
+
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
+
+const SURFACE = `
+vec3 surface(vec2 p) {
+  vec3 n = normal(p, 15., 4.6);
+  vec2 q = (p + n.xy * 18.) / size; // The surface refracts the color below it.
+  float rim = edge(p);
+  float open = 1. - label(p);
+
+  vec3 c = mix(vec3(.2, .36, 1.), vec3(.03, .07, .72), smoothstep(.1, .6, q.y));
+  c = mix(c, vec3(.2, .66, 1.), smoothstep(.62, 1.25, q.y + .12 * sin(q.x * 5.)));
+
+  // Light gathers in the crest and in the pool behind it.
+  c += vec3(.2, .55, 1.) * max(wave(p, 20.), 0.) * mix(.3, .6, open);
+  c += mix(vec3(.1, .22, .5), vec3(.35, .6, .6), open) * ring(p, 3.) + vec3(.02, .12, .2) * wake(p, 40.);
+
+  float sky = max(dot(n, normalize(vec3(-.25, -.8, .55))), 0.);
+  c += vec3(.72, .83, .9) * smoothstep(.8, .99, sky) * smoothstep(1.5, 3.5, rim) * mix(.25, 1., open);
+  c += vec3(.44, .6, .8) * exp(-abs(rim - .7) * 1.6) * (1. - p.y / size.y);
+  float bounce = max(dot(n, normalize(vec3(.2, .8, .5))), 0.);
+  return c + vec3(.2, .4, .5) * pow(bounce, 6.);
+}
+`
+
+export default function RippleButtonShaderLiquid() {
+  return (
+    <RippleButtonShader
+      type="button"
+      shader={SURFACE}
+      className="group h-[54px] w-[188px] max-w-full rounded-full border-0 bg-linear-to-b from-[#3b66ff] to-[#0a1fc4] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[0_1px_2px_#0a1a8066,0_14px_26px_-10px_#1d4bffb3] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_1px_2px_#04127a99] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
+    >
+      <span className="flex items-center gap-2">
+        Continue
+        <ArrowRight
+          aria-hidden="true"
+          size={17}
+          strokeWidth={2.4}
+          className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+        />
+      </span>
+    </RippleButtonShader>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-shader-matrix =====
+Title: Matrix Ripple Button Shader
+
+--- file: components/ripple-button-shader-matrix.tsx ---
+"use client"
+
+import { ArrowUp } from "lucide-react"
+
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
+
+const SURFACE = `
+const float PITCH = 5.;
+
+vec3 surface(vec2 p) {
+  vec2 margin = mod(size, PITCH) / 2.;
+  vec2 cell = floor((p - margin) / PITCH);
+  vec2 led = (cell + .5) * PITCH + margin;
+  float dim = mix(1., .22, label(led));
+
+  // At rest the columns stand like a level meter, tallest at the sides.
+  float side = pow(abs(led.x / size.x - .5) * 2., 1.5);
+  float level = .22 + .5 * side * (.45 + .55 * noise(vec2(cell.x * .45, 3))) + .16 * noise(vec2(cell.x, 7));
+  float above = level - 1. + led.y / size.y;
+  float lit = smoothstep(-.06, .06, above);
+  float peak = lit * (1. - smoothstep(0., .22, above));
+
+  float front = min(ring(led, 7.), 1.);
+  float trail = wake(led, 34.) * (.5 + .5 * noise(cell + 9.));
+  float glow = min(front + trail * .6, 1.4);
+
+  vec3 tint = mix(vec3(.44, .2, 1.), vec3(1., .4, .86), clamp(peak + trail * 1.4, 0., 1.));
+  tint = mix(tint, vec3(1., .95, 1.), front);
+  float radius = min(.85 + .75 * lit + 1.25 * glow, 2.2);
+  float bulb = 1. - smoothstep(-.35, .35, distance(p, led) - radius);
+  bulb *= step(2.4, edge(led)) * min(.28 + .75 * lit + 1.6 * glow, 1.5);
+
+  vec3 c = mix(vec3(.06, .05, .08), vec3(.028, .018, .045), p.y / size.y);
+  c += vec3(.24, .06, .55) * (.45 * pow(p.y / size.y, 3.) + .35 * glow * dim);
+  return c + tint * bulb * dim;
+}
+`
+
+export default function RippleButtonShaderMatrix() {
+  return (
+    <RippleButtonShader
+      type="button"
+      shader={SURFACE}
+      className="group h-[52px] w-[184px] max-w-full rounded-[14px] border-0 bg-[#0a0710] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[inset_0_0_0_1px_#ffffff1f,0_0_0_1px_#05060a,0_1px_2px_#0006,0_12px_24px_-10px_#8b3dff99] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
+    >
+      <span className="flex items-center gap-2">
+        Deploy
+        <ArrowUp
+          aria-hidden="true"
+          size={16}
+          strokeWidth={2.5}
+          className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"
+        />
+      </span>
+    </RippleButtonShader>
+  )
+}
+
+
+===== EXAMPLE: ripple-button-arcade =====
+Title: Arcade Ripple Button
+
+--- file: components/ripple-button-arcade.tsx ---
+"use client"
+
+import { useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export default function RippleButtonArcade() {
+  const [coins, setCoins] = useState(0)
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <div className="relative">
+      <RippleButton
+        type="button"
+        rippleColor="transparent"
+        duration="650ms"
+        onClick={() => setCoins((count) => count + 1)}
+        className="h-12 w-48 max-w-[calc(100vw-2rem)] rounded-none border-0 bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_4px_0_#ffd34f,inset_-4px_0_#ff9a24,inset_0_-4px_#ff8c22,0_4px_#c14a28,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,-4px_4px_#391443,4px_4px_#391443,0_8px_#391443,0_18px_16px_-4px_#39144459] [-webkit-text-stroke:0.6px] hover:bg-[#ffc940] focus-visible:outline-2 focus-visible:outline-offset-[12px] focus-visible:outline-amber-500 active:shadow-[inset_0_4px_#e07a1c,inset_4px_0_#ffa52e,inset_-4px_0_#ffa52e,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,0_4px_#391443] motion-safe:active:translate-y-1 [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none [&_.animate-rippling]:border-[12px] [&_.animate-rippling]:border-[#fffbd6] [&_.animate-rippling]:shadow-[inset_0_0_0_10px_#ffe066,inset_0_0_0_18px_#ffd23f80] [&_.animate-rippling]:[animation-timing-function:steps(12)]"
+      >
+        <span className="flex items-center gap-2">
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="size-7"
+            shapeRendering="crispEdges"
+            animate={reduceMotion ? undefined : { rotateY: coins * 360 }}
+            transition={{ duration: 0.45 }}
+          >
+            <title>Coin</title>
+            <path
+              fill="currentColor"
+              d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z"
+            />
+            <path
+              fill="#ffef58"
+              d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"
+            />
+            <path fill="#f77b13" d="M7 4h2v8H7zM3 11h2v2H3zM5 13h6v1H5z" />
+            <path fill="white" d="M4 4h2v2H4zM6 3h4v1H6z" />
+          </motion.svg>
+          <span aria-live="polite">
+            {coins ? `Coins ×${coins}` : "Coin up"}
+          </span>
+        </span>
+      </RippleButton>
+      {coins > 0 && !reduceMotion && (
+        <motion.span
+          key={coins}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [text-shadow:-2px_0_#391443,2px_0_#391443,0_-2px_#391443,0_2px_#391443,0_4px_#391443]"
+          initial={{ opacity: 0 }}
+          animate={{ y: [0, -40, -36, -36], opacity: [0, 1, 1, 0] }}
+          transition={{ duration: 0.75 }}
+        >
+          +1
+        </motion.span>
+      )}
+    </div>
+  )
+}
+
+
+
+===== COMPONENT: ripple-button-shader =====
+Title: Ripple Button Shader
+Description: A ripple button that paints its surface and waves with your own GLSL shader.
+
+### RippleButtonShader props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shader` | `string` | Required | A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves. See [Custom surface](#custom-surface) for the helpers it can call. |
+| `rippleColor` | `string` | `"#ffffff"` | The color of the CSS ripple that stands in when the shader cannot draw. |
+| `duration` | `string` | `"600ms"` | The time span of one CSS ripple. A shader wave slows down in proportion. |
+| `className` | `string` | - | Additional CSS classes for the component. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` | - | Called when the element is clicked. |
+| `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
+
+--- file: components/ui/ripple-button-shader.tsx ---
+"use client"
+
+import React, {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react"
+
+import { RippleButton } from "@/components/ui/ripple-button"
+
+export interface RippleButtonShaderProps extends React.ComponentPropsWithoutRef<
+  typeof RippleButton
+> {
+  /**
+   * A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves.
+   * See [Custom surface](#custom-surface) for the helpers it can call.
+   */
+  shader: string
+  /** The color of the CSS ripple that stands in when the shader cannot draw. */
+  rippleColor?: string
+  /** The time span of one CSS ripple. A shader wave slows down in proportion. */
+  duration?: string
+}
+
+function toMilliseconds(duration: string) {
+  const value = parseFloat(duration) || 0
+  return /[\d.]s\s*$/.test(duration) ? value * 1000 : value
 }
 
 const MAX_TAPS = 8
@@ -19298,7 +19806,7 @@ function createRenderer() {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       if (!gl.isContextLost()) {
         console.error(
-          `RippleButton: the shader did not compile.\n${log || gl.getProgramInfoLog(program)}`
+          `RippleButtonShader: the shader did not compile.\n${log || gl.getProgramInfoLog(program)}`
         )
       }
       gl.deleteProgram(program)
@@ -19391,19 +19899,26 @@ type Tap = {
   phase: "held" | "cancelled" | "released"
 }
 
+/** Paints `shader` between the background of a RippleButton and its label. */
 function createSurface(
-  canvas: HTMLCanvasElement,
-  label: HTMLElement,
+  button: HTMLButtonElement,
   shader: string,
-  speed: number
+  duration: string
 ) {
-  const button = canvas.parentElement
+  const label = button.firstElementChild
+  const canvas = document.createElement("canvas")
   const target = canvas.getContext("2d")
   renderer ??= createRenderer()
   const shared = renderer
-  if (!button || !target || !shared) {
+  if (!(label instanceof HTMLElement) || !target || !shared) {
     return null
   }
+
+  canvas.ariaHidden = "true"
+  canvas.className = "pointer-events-none absolute inset-0 size-full"
+  button.prepend(canvas)
+
+  const speed = 600 / (toMilliseconds(duration) || 1)
 
   let taps: Tap[] = []
   let request = 0
@@ -19413,10 +19928,7 @@ function createSurface(
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
 
-  function measure() {
-    if (!button) {
-      return
-    }
+  const measure = () => {
     const { clientWidth: width, clientHeight: height } = button
     const density = Math.min(Math.max(2, devicePixelRatio), 3)
     const style = getComputedStyle(button)
@@ -19446,8 +19958,8 @@ function createSurface(
     }
   }
 
-  function draw() {
-    if (!frame || !target || !shared || !canvas.width || !canvas.height) {
+  const draw = () => {
+    if (!frame || !canvas.width || !canvas.height) {
       return
     }
     const data = new Float32Array(MAX_TAPS * 4)
@@ -19488,7 +20000,7 @@ function createSurface(
     phase: Tap["phase"],
     event?: { clientX: number; clientY: number }
   ) {
-    if (!button || !frame) {
+    if (!frame) {
       return
     }
     measure()
@@ -19569,45 +20081,31 @@ function createSurface(
       listeners.abort()
       observer.disconnect()
       cancelAnimationFrame(request)
+      canvas.remove()
       shared.release(refresh)
     },
   }
 }
 
-export const RippleButton = React.forwardRef<
+export const RippleButtonShader = React.forwardRef<
   HTMLButtonElement,
-  RippleButtonProps
+  RippleButtonShaderProps
 >(
   (
-    {
-      className,
-      children,
-      rippleColor = "#ffffff",
-      duration = DEFAULT_DURATION,
-      shader,
-      onClick,
-      ...props
-    },
+    { shader, rippleColor = "#ffffff", duration = "600ms", onClick, ...props },
     ref
   ) => {
-    const [buttonRipples, setButtonRipples] = useState<Array<RippleItem>>([])
-    const nextKeyRef = useRef(0)
-    const canvasRef = useRef<HTMLCanvasElement>(null)
-    const labelRef = useRef<HTMLDivElement>(null)
+    const buttonRef = useRef<HTMLButtonElement>(null)
     const surfaceRef = useRef<ReturnType<typeof createSurface>>(null)
+    const [painted, setPainted] = useState(false)
+
+    useImperativeHandle(ref, () => buttonRef.current as HTMLButtonElement, [])
 
     useEffect(() => {
-      if (!shader || !canvasRef.current || !labelRef.current) {
+      if (!buttonRef.current) {
         return
       }
-      const speed =
-        toMilliseconds(DEFAULT_DURATION) / (toMilliseconds(duration) || 1)
-      const surface = createSurface(
-        canvasRef.current,
-        labelRef.current,
-        shader,
-        speed
-      )
+      const surface = createSurface(buttonRef.current, shader, duration)
       surfaceRef.current = surface
       return () => {
         surfaceRef.current = null
@@ -19615,99 +20113,37 @@ export const RippleButton = React.forwardRef<
       }
     }, [shader, duration])
 
-    const removeRipple = useCallback((key: number) => {
-      setButtonRipples((prevRipples) =>
-        prevRipples.filter((ripple) => ripple.key !== key)
-      )
-    }, [])
-
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-      if (!surfaceRef.current?.ripple(event)) {
-        createRipple(event)
-      }
+      // RippleButton adds its ripple in this same update, so it never shows
+      // on top of a shader wave.
+      setPainted(surfaceRef.current?.ripple(event) ?? false)
       onClick?.(event)
     }
 
-    const createRipple = (event: MouseEvent<HTMLButtonElement>) => {
-      const button = event.currentTarget
-      const rect = button.getBoundingClientRect()
-      // The keyframes double this size, so the wave outruns the farthest corner
-      // from any tap, and every tap on the button travels at the same speed.
-      const size = Math.hypot(rect.width, rect.height) * 1.05
-      const center = event.detail === 0
-      const x =
-        (center ? rect.width / 2 : event.clientX - rect.left) -
-        button.clientLeft -
-        size / 2
-      const y =
-        (center ? rect.height / 2 : event.clientY - rect.top) -
-        button.clientTop -
-        size / 2
-
-      nextKeyRef.current += 1
-      const newRipple = { x, y, size, key: nextKeyRef.current }
-      setButtonRipples((prevRipples) => [...prevRipples, newRipple])
-    }
-
     return (
-      <button
-        className={cn(
-          "bg-background text-primary relative flex cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 px-4 py-2 text-center",
-          className
-        )}
+      <RippleButton
+        duration={duration}
         onClick={handleClick}
-        ref={ref}
+        ref={buttonRef}
+        rippleColor={painted ? "transparent" : rippleColor}
         {...props}
-      >
-        {shader && (
-          <canvas
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 size-full"
-            ref={canvasRef}
-          />
-        )}
-        <div className="relative z-10" ref={labelRef}>
-          {children}
-        </div>
-        <span className="pointer-events-none absolute inset-0">
-          {buttonRipples.map((ripple) => (
-            <ButtonRipple
-              key={ripple.key}
-              duration={duration}
-              onDone={removeRipple}
-              ripple={ripple}
-              rippleColor={rippleColor}
-            />
-          ))}
-        </span>
-      </button>
+      />
     )
   }
 )
 
-RippleButton.displayName = "RippleButton"
+RippleButtonShader.displayName = "RippleButtonShader"
 
 
-===== EXAMPLE: ripple-button-demo =====
-Title: Ripple Button Demo
+===== EXAMPLE: ripple-button-shader-prism =====
+Title: Prism Ripple Button Shader
 
---- file: components/ripple-button-demo.tsx ---
-import { RippleButton } from "@/components/ui/ripple-button"
-
-export default function RippleButtonDemo() {
-  return <RippleButton rippleColor="#ADD8E6">Click me</RippleButton>
-}
-
-
-===== EXAMPLE: ripple-button-prism =====
-Title: Prism Ripple Button
-
---- file: components/ripple-button-prism.tsx ---
+--- file: components/ripple-button-shader-prism.tsx ---
 "use client"
 
 import { ArrowUpRight } from "lucide-react"
 
-import { RippleButton } from "@/components/ui/ripple-button"
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
 
 const SURFACE = `
 vec3 spectrum(float x) {
@@ -19735,9 +20171,9 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonPrism() {
+export default function RippleButtonShaderPrism() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="group h-[52px] w-[172px] max-w-full rounded-full border-0 bg-[#0b0b0f] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[0_1px_1px_#0005,0_14px_26px_-12px_#7a4dff99,-26px_12px_24px_-18px_#19d3ff80,26px_12px_24px_-18px_#ff4d8d80] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_1px_3px_#000a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
@@ -19751,18 +20187,18 @@ export default function RippleButtonPrism() {
           className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
         />
       </span>
-    </RippleButton>
+    </RippleButtonShader>
   )
 }
 
 
-===== EXAMPLE: ripple-button-mercury =====
-Title: Mercury Ripple Button
+===== EXAMPLE: ripple-button-shader-mercury =====
+Title: Mercury Ripple Button Shader
 
---- file: components/ripple-button-mercury.tsx ---
+--- file: components/ripple-button-shader-mercury.tsx ---
 "use client"
 
-import { RippleButton } from "@/components/ui/ripple-button"
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
 
 const SURFACE = `
 float studio(float up) {
@@ -19787,28 +20223,28 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonMercury() {
+export default function RippleButtonShaderMercury() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="h-[54px] w-[180px] max-w-full rounded-full border-0 bg-linear-to-b from-white to-[#aab0bb] p-0 text-[15px] font-semibold tracking-tight text-[#0c0f16] shadow-[0_0_0_1px_#2b303b59,0_2px_3px_#0f172a40,0_14px_22px_-10px_#0f172a73] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
     >
       Get started
-    </RippleButton>
+    </RippleButtonShader>
   )
 }
 
 
-===== EXAMPLE: ripple-button-ember =====
-Title: Ember Ripple Button
+===== EXAMPLE: ripple-button-shader-ember =====
+Title: Ember Ripple Button Shader
 
---- file: components/ripple-button-ember.tsx ---
+--- file: components/ripple-button-shader-ember.tsx ---
 "use client"
 
 import { Zap } from "lucide-react"
 
-import { RippleButton } from "@/components/ui/ripple-button"
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
 
 const SURFACE = `
 vec3 surface(vec2 p) {
@@ -19832,9 +20268,9 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonEmber() {
+export default function RippleButtonShaderEmber() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="h-[52px] w-[176px] max-w-full rounded-[16px] border-0 bg-[linear-gradient(#1c0f0c,#3a0f04)] p-0 text-[15px] font-semibold tracking-tight text-[#fff4e8] shadow-[0_1px_2px_#2a0a0088,0_14px_26px_-10px_#ff5a1fa6] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_0_3px_#1a0500,0_1px_4px_#1a0500] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
@@ -19843,18 +20279,18 @@ export default function RippleButtonEmber() {
         <Zap aria-hidden="true" size={16} fill="currentColor" />
         Run agent
       </span>
-    </RippleButton>
+    </RippleButtonShader>
   )
 }
 
 
-===== EXAMPLE: ripple-button-contour =====
-Title: Contour Ripple Button
+===== EXAMPLE: ripple-button-shader-contour =====
+Title: Contour Ripple Button Shader
 
---- file: components/ripple-button-contour.tsx ---
+--- file: components/ripple-button-shader-contour.tsx ---
 "use client"
 
-import { RippleButton } from "@/components/ui/ripple-button"
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
 
 const SURFACE = `
 float line(float phase) {
@@ -19880,28 +20316,28 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonContour() {
+export default function RippleButtonShaderContour() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="h-[52px] w-[200px] max-w-full rounded-[16px] border-0 bg-[#0b4a37] p-0 text-[15px] font-semibold tracking-tight text-[#f3fff9] shadow-[0_1px_2px_#04271c66,0_14px_24px_-10px_#0b7a5599] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_0_4px_#063a2a,0_0_8px_#063a2a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
     >
       Pay $49.00
-    </RippleButton>
+    </RippleButtonShader>
   )
 }
 
 
-===== EXAMPLE: ripple-button-liquid =====
-Title: Liquid Ripple Button
+===== EXAMPLE: ripple-button-shader-liquid =====
+Title: Liquid Ripple Button Shader
 
---- file: components/ripple-button-liquid.tsx ---
+--- file: components/ripple-button-shader-liquid.tsx ---
 "use client"
 
 import { ArrowRight } from "lucide-react"
 
-import { RippleButton } from "@/components/ui/ripple-button"
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
 
 const SURFACE = `
 vec3 surface(vec2 p) {
@@ -19925,9 +20361,9 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonLiquid() {
+export default function RippleButtonShaderLiquid() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="group h-[54px] w-[188px] max-w-full rounded-full border-0 bg-linear-to-b from-[#3b66ff] to-[#0a1fc4] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[0_1px_2px_#0a1a8066,0_14px_26px_-10px_#1d4bffb3] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_1px_2px_#04127a99] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
@@ -19941,20 +20377,20 @@ export default function RippleButtonLiquid() {
           className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
         />
       </span>
-    </RippleButton>
+    </RippleButtonShader>
   )
 }
 
 
-===== EXAMPLE: ripple-button-matrix =====
-Title: Matrix Ripple Button
+===== EXAMPLE: ripple-button-shader-matrix =====
+Title: Matrix Ripple Button Shader
 
---- file: components/ripple-button-matrix.tsx ---
+--- file: components/ripple-button-shader-matrix.tsx ---
 "use client"
 
 import { ArrowUp } from "lucide-react"
 
-import { RippleButton } from "@/components/ui/ripple-button"
+import { RippleButtonShader } from "@/components/ui/ripple-button-shader"
 
 const SURFACE = `
 const float PITCH = 5.;
@@ -19988,9 +20424,9 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonMatrix() {
+export default function RippleButtonShaderMatrix() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="group h-[52px] w-[184px] max-w-full rounded-[14px] border-0 bg-[#0a0710] p-0 text-[15px] font-semibold tracking-tight text-white shadow-[inset_0_0_0_1px_#ffffff1f,0_0_0_1px_#05060a,0_1px_2px_#0006,0_12px_24px_-10px_#8b3dff99] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
@@ -20004,74 +20440,7 @@ export default function RippleButtonMatrix() {
           className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"
         />
       </span>
-    </RippleButton>
-  )
-}
-
-
-===== EXAMPLE: ripple-button-arcade =====
-Title: Arcade Ripple Button
-
---- file: components/ripple-button-arcade.tsx ---
-"use client"
-
-import { useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
-
-import { RippleButton } from "@/components/ui/ripple-button"
-
-export default function RippleButtonArcade() {
-  const [coins, setCoins] = useState(0)
-  const reduceMotion = useReducedMotion()
-
-  return (
-    <div className="relative">
-      <RippleButton
-        type="button"
-        rippleColor="transparent"
-        duration="650ms"
-        onClick={() => setCoins((count) => count + 1)}
-        className="h-12 w-48 max-w-[calc(100vw-2rem)] rounded-none border-0 bg-[#ffb61d] font-mono text-lg font-black tracking-tight text-[#391443] uppercase shadow-[inset_0_4px_#fff09b,inset_4px_0_#ffd34f,inset_-4px_0_#ff9a24,inset_0_-4px_#ff8c22,0_4px_#c14a28,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,-4px_4px_#391443,4px_4px_#391443,0_8px_#391443,0_18px_16px_-4px_#39144459] [-webkit-text-stroke:0.6px] hover:bg-[#ffc940] focus-visible:outline-2 focus-visible:outline-offset-[12px] focus-visible:outline-amber-500 active:shadow-[inset_0_4px_#e07a1c,inset_4px_0_#ffa52e,inset_-4px_0_#ffa52e,-4px_0_#391443,4px_0_#391443,0_-4px_#391443,0_4px_#391443] motion-safe:active:translate-y-1 [&_.animate-rippling]:rotate-45 [&_.animate-rippling]:rounded-none [&_.animate-rippling]:border-[12px] [&_.animate-rippling]:border-[#fffbd6] [&_.animate-rippling]:shadow-[inset_0_0_0_10px_#ffe066,inset_0_0_0_18px_#ffd23f80] [&_.animate-rippling]:[animation-timing-function:steps(12)]"
-      >
-        <span className="flex items-center gap-2">
-          <motion.svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="size-7"
-            shapeRendering="crispEdges"
-            animate={reduceMotion ? undefined : { rotateY: coins * 360 }}
-            transition={{ duration: 0.45 }}
-          >
-            <title>Coin</title>
-            <path
-              fill="currentColor"
-              d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z"
-            />
-            <path
-              fill="#ffef58"
-              d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"
-            />
-            <path fill="#f77b13" d="M7 4h2v8H7zM3 11h2v2H3zM5 13h6v1H5z" />
-            <path fill="white" d="M4 4h2v2H4zM6 3h4v1H6z" />
-          </motion.svg>
-          <span aria-live="polite">
-            {coins ? `Coins ×${coins}` : "Coin up"}
-          </span>
-        </span>
-      </RippleButton>
-      {coins > 0 && !reduceMotion && (
-        <motion.span
-          key={coins}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-xl font-black text-[#ffdc32] [text-shadow:-2px_0_#391443,2px_0_#391443,0_-2px_#391443,0_2px_#391443,0_4px_#391443]"
-          initial={{ opacity: 0 }}
-          animate={{ y: [0, -40, -36, -36], opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 0.75 }}
-        >
-          +1
-        </motion.span>
-      )}
-    </div>
+    </RippleButtonShader>
   )
 }
 

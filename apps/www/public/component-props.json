@@ -3296,26 +3296,60 @@
       "description": "Inline styles for the component."
     }
   ],
-  "ripple-button.RippleButton": [
+  "ripple-button-shader.RippleButtonShader": [
+    {
+      "name": "shader",
+      "type": "string",
+      "required": true,
+      "description": "A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves. See [Custom surface](#custom-surface) for the helpers it can call."
+    },
     {
       "name": "rippleColor",
       "type": "string",
       "required": false,
-      "description": "The color of the rippling waves. With `shader`, it colors the fallback ripple.",
+      "description": "The color of the CSS ripple that stands in when the shader cannot draw.",
       "default": "\"#ffffff\""
     },
     {
       "name": "duration",
       "type": "string",
       "required": false,
-      "description": "The time span of one ripple. A shader wave slows down in proportion.",
+      "description": "The time span of one CSS ripple. A shader wave slows down in proportion.",
       "default": "\"600ms\""
     },
     {
-      "name": "shader",
+      "name": "className",
       "type": "string",
       "required": false,
-      "description": "A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves. See \"Custom surface\" for the helpers it can call."
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Called when the element is clicked."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
+    }
+  ],
+  "ripple-button.RippleButton": [
+    {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the rippling waves.",
+      "default": "\"#ffffff\""
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "required": false,
+      "description": "The time span of one ripple.",
+      "default": "\"600ms\""
     },
     {
       "name": "className",

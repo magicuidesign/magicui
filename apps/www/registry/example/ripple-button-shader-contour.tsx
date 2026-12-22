@@ -1,6 +1,6 @@
 "use client"
 
-import { RippleButton } from "@/registry/magicui/ripple-button"
+import { RippleButtonShader } from "@/registry/magicui/ripple-button-shader"
 
 const SURFACE = `
 float line(float phase) {
@@ -26,14 +26,14 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonContour() {
+export default function RippleButtonShaderContour() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="h-[52px] w-[200px] max-w-full rounded-[16px] border-0 bg-[#0b4a37] p-0 text-[15px] font-semibold tracking-tight text-[#f3fff9] shadow-[0_1px_2px_#04271c66,0_14px_24px_-10px_#0b7a5599] transition-[scale,translate,filter] duration-200 ease-out text-shadow-[0_0_4px_#063a2a,0_0_8px_#063a2a] hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
     >
       Pay $49.00
-    </RippleButton>
+    </RippleButtonShader>
   )
 }

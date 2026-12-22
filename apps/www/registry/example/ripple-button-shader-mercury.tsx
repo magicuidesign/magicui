@@ -1,6 +1,6 @@
 "use client"
 
-import { RippleButton } from "@/registry/magicui/ripple-button"
+import { RippleButtonShader } from "@/registry/magicui/ripple-button-shader"
 
 const SURFACE = `
 float studio(float up) {
@@ -25,14 +25,14 @@ vec3 surface(vec2 p) {
 }
 `
 
-export default function RippleButtonMercury() {
+export default function RippleButtonShaderMercury() {
   return (
-    <RippleButton
+    <RippleButtonShader
       type="button"
       shader={SURFACE}
       className="h-[54px] w-[180px] max-w-full rounded-full border-0 bg-linear-to-b from-white to-[#aab0bb] p-0 text-[15px] font-semibold tracking-tight text-[#0c0f16] shadow-[0_0_0_1px_#2b303b59,0_2px_3px_#0f172a40,0_14px_22px_-10px_#0f172a73] transition-[scale,translate,filter] duration-200 ease-out hover:brightness-108 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500 active:opacity-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.97]"
     >
       Get started
-    </RippleButton>
+    </RippleButtonShader>
   )
 }
