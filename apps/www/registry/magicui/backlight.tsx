@@ -2,12 +2,13 @@
 
 import {
   useEffect,
-  useId,
   useRef,
-  useState,
+  useSyncExternalStore,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react"
+
+import { cn } from "@/lib/utils"
 
 interface BacklightProps extends ComponentPropsWithoutRef<"div"> {
   /** The video, image, or SVG element to apply the backlight effect to. */
@@ -22,6 +23,38 @@ interface BacklightProps extends ComponentPropsWithoutRef<"div"> {
   opacity?: number
 }
 
+const VIDEO_EVENTS = ["play", "pause", "seeked", "ratechange"]
+const MAX_DRIFT_SECONDS = 0.2
+
+const subscribe = () => () => undefined
+
+/** Keeps the silent video in the glow in step with the visible one. */
+function mirrorVideo(
+  source: HTMLVideoElement,
+  mirror: HTMLVideoElement,
+  signal: AbortSignal
+) {
+  mirror.muted = true
+  mirror.controls = false
+
+  const sync = () => {
+    mirror.playbackRate = source.playbackRate
+    if (Math.abs(mirror.currentTime - source.currentTime) > MAX_DRIFT_SECONDS) {
+      mirror.currentTime = source.currentTime
+    }
+    if (source.paused) {
+      mirror.pause()
+    } else {
+      mirror.play().catch(() => undefined)
+    }
+  }
+
+  for (const event of VIDEO_EVENTS) {
+    source.addEventListener(event, sync, { signal })
+  }
+  sync()
+}
+
 export function Backlight({
   blur = 20,
   saturation = 2,
@@ -30,52 +63,50 @@ export function Backlight({
   className,
   ...props
 }: BacklightProps) {
-  const id = useId()
+  const glowRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState<{ width: number; height: number }>()
+  // The server HTML has only the content. The glow copy is added in the browser.
+  const isClient = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
 
   useEffect(() => {
+    const glow = glowRef.current
     const content = contentRef.current
-    if (!content) return
+    if (!isClient || !glow || !content) return
 
-    const observer = new ResizeObserver(() => {
-      setSize({ width: content.offsetWidth, height: content.offsetHeight })
-    })
-    observer.observe(content)
-    return () => observer.disconnect()
-  }, [])
+    // The copy must not take focus.
+    glow.inert = true
 
-  // A blur fades out after three deviations. A region based on that distance
-  // keeps the glow whole around small elements. The region uses fractions of the
-  // element, because Safari measures `userSpaceOnUse` from the page.
-  const spreadX = size?.width ? (blur * 3) / size.width : 0.5
-  const spreadY = size?.height ? (blur * 3) / size.height : 0.5
+    const controller = new AbortController()
+    const mirrors = glow.querySelectorAll("video")
+    for (const [index, source] of content.querySelectorAll("video").entries()) {
+      const mirror = mirrors[index]
+      if (mirror) mirrorVideo(source, mirror, controller.signal)
+    }
+    return () => controller.abort()
+  }, [isClient, children])
 
   return (
-    <div className={className} {...props}>
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        {/* sRGB keeps the dark tones of the content unchanged. */}
-        <filter
-          id={id}
-          colorInterpolationFilters="sRGB"
-          x={-spreadX}
-          y={-spreadY}
-          width={1 + spreadX * 2}
-          height={1 + spreadY * 2}
+    <div className={cn("relative", className)} {...props}>
+      {/* A blurred copy, because iOS Safari ignores SVG filters on videos and
+          animated content. */}
+      {isClient && (
+        <div
+          ref={glowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            filter: `blur(${blur}px) saturate(${saturation})`,
+            opacity,
+          }}
         >
-          <feGaussianBlur in="SourceGraphic" stdDeviation={blur} />
-          <feColorMatrix type="saturate" values={String(saturation)} />
-          <feComponentTransfer result="glow">
-            <feFuncA type="linear" slope={opacity} />
-          </feComponentTransfer>
-          <feMerge>
-            <feMergeNode in="glow" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </svg>
-
-      <div ref={contentRef} style={{ filter: `url(#${id})` }}>
+          {children}
+        </div>
+      )}
+      <div ref={contentRef} className="relative h-full">
         {children}
       </div>
     </div>

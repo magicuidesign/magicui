@@ -74,9 +74,12 @@ import { Backlight } from "@/components/ui/backlight"
 </Backlight>
 ```
 
-The glow follows the pixels of its child, so it moves with a playing video. It
-extends about three times the `blur` value past the edge. Leave that much space
-around it, and don't put it in a parent with `overflow-hidden`.
+The glow is a blurred copy of the child, so it moves with a playing video. The
+copy is silent and hidden from screen readers. Because the child renders twice,
+keep its state outside `Backlight`.
+
+The glow extends past the edge of the child. Leave space around it, and don't put
+it in a parent with `overflow-hidden`.
 
 ## Props
 
