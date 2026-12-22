@@ -485,7 +485,7 @@
   "backlight.Backlight": [
     {
       "name": "children",
-      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "type": "ReactNode",
       "required": false,
       "description": "The video, image, or SVG element to apply the backlight effect to."
     },
@@ -499,8 +499,22 @@
       "name": "blur",
       "type": "number",
       "required": false,
-      "description": "The blur intensity of the backlight glow effect.",
+      "description": "How far the glow spreads, in pixels.",
       "default": "20"
+    },
+    {
+      "name": "saturation",
+      "type": "number",
+      "required": false,
+      "description": "Color strength of the glow. `1` keeps the original colors.",
+      "default": "2"
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "required": false,
+      "description": "Opacity of the glow, from `0` to `1`.",
+      "default": "1"
     }
   ],
   "bento-grid.BentoCard": [

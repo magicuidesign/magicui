@@ -57,10 +57,14 @@ import { Backlight } from "@/components/ui/backlight"
 ```
 
 ```tsx showLineNumbers
-<Backlight>
-  <img src="https://some-url/image.png" />
+<Backlight blur={32} saturation={2} opacity={0.8}>
+  <img src="/image.png" alt="Product dashboard" className="rounded-xl" />
 </Backlight>
 ```
+
+The glow follows the pixels of its child, so it moves with a playing video. It
+extends about three times the `blur` value past the edge. Leave that much space
+around it, and don't put it in a parent with `overflow-hidden`.
 
 ## Props
 

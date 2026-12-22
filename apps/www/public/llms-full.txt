@@ -3234,44 +3234,95 @@ Description: A backlight glow effect for videos, images, and SVGs.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | - | The video, image, or SVG element to apply the backlight effect to. |
+| `children` | `ReactNode` | - | The video, image, or SVG element to apply the backlight effect to. |
 | `className` | `string` | - | Additional class names for the wrapper div. |
-| `blur` | `number` | `20` | The blur intensity of the backlight glow effect. |
+| `blur` | `number` | `20` | How far the glow spreads, in pixels. |
+| `saturation` | `number` | `2` | Color strength of the glow. `1` keeps the original colors. |
+| `opacity` | `number` | `1` | Opacity of the glow, from `0` to `1`. |
 
 --- file: components/ui/backlight.tsx ---
-import { useId, type ReactElement } from "react"
+"use client"
 
-type BacklightProps = {
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react"
+
+interface BacklightProps extends ComponentPropsWithoutRef<"div"> {
   /** The video, image, or SVG element to apply the backlight effect to. */
-  children?: ReactElement
+  children?: ReactNode
   /** Additional class names for the wrapper div. */
   className?: string
-  /** The blur intensity of the backlight glow effect. */
+  /** How far the glow spreads, in pixels. */
   blur?: number
+  /** Color strength of the glow. `1` keeps the original colors. */
+  saturation?: number
+  /** Opacity of the glow, from `0` to `1`. */
+  opacity?: number
 }
 
-export function Backlight({ blur = 20, children, className }: BacklightProps) {
+export function Backlight({
+  blur = 20,
+  saturation = 2,
+  opacity = 1,
+  children,
+  className,
+  ...props
+}: BacklightProps) {
   const id = useId()
+  const contentRef = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState<{ width: number; height: number }>()
+
+  useEffect(() => {
+    const content = contentRef.current
+    if (!content) return
+
+    const observer = new ResizeObserver(() => {
+      setSize({ width: content.offsetWidth, height: content.offsetHeight })
+    })
+    observer.observe(content)
+    return () => observer.disconnect()
+  }, [])
+
+  // A blur fades out after three deviations. A region based on that distance
+  // keeps the glow whole around small elements.
+  const spread = blur * 3
+  const region = size
+    ? {
+        filterUnits: "userSpaceOnUse" as const,
+        x: -spread,
+        y: -spread,
+        width: size.width + spread * 2,
+        height: size.height + spread * 2,
+      }
+    : { x: "-50%", y: "-50%", width: "200%", height: "200%" }
 
   return (
-    <div className={className}>
-      <svg width="0" height="0" aria-hidden="true">
-        <filter id={id} y="-50%" x="-50%" width="200%" height="200%">
-          <feGaussianBlur
-            in="SourceGraphic"
-            stdDeviation={blur}
-            result="blurred"
-          ></feGaussianBlur>
-          <feColorMatrix
-            type="saturate"
-            in="blurred"
-            values="4"
-          ></feColorMatrix>
-          <feComposite in="SourceGraphic" operator="over"></feComposite>
+    <div className={className} {...props}>
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        {/* sRGB keeps the dark tones of the content unchanged. */}
+        <filter id={id} colorInterpolationFilters="sRGB" {...region}>
+          <feGaussianBlur in="SourceGraphic" stdDeviation={blur} />
+          <feColorMatrix type="saturate" values={String(saturation)} />
+          <feComponentTransfer result="glow">
+            <feFuncA type="linear" slope={opacity} />
+          </feComponentTransfer>
+          {/* Two layers make the glow brighter at the edge of the content. */}
+          <feMerge>
+            <feMergeNode in="glow" />
+            <feMergeNode in="glow" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
         </filter>
       </svg>
 
-      <div style={{ filter: `url(#${id})` }}>{children}</div>
+      <div ref={contentRef} style={{ filter: `url(#${id})` }}>
+        {children}
+      </div>
     </div>
   )
 }
@@ -3285,15 +3336,17 @@ import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightVideoDemo() {
   return (
-    <Backlight blur={40} className="w-full">
-      <iframe
-        className="mx-auto aspect-video w-full max-w-lg"
-        src="https://www.youtube.com/embed/9CJLtzzUphU"
-        title="Gradient Loop Background"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-      ></iframe>
+    <Backlight blur={32} saturation={3} className="mx-auto w-full max-w-lg">
+      <video
+        className="aspect-video w-full rounded-xl object-cover"
+        src="https://videos.pexels.com/video-files/3163534/3163534-sd_960_540_30fps.mp4"
+        aria-label="Purple and blue particles that move in waves"
+        autoPlay
+        controls
+        loop
+        muted
+        playsInline
+      />
     </Backlight>
   )
 }
@@ -3307,13 +3360,13 @@ import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightImageDemo() {
   return (
-    <Backlight className="w-full">
+    <Backlight blur={32} className="mx-auto w-full max-w-lg">
       <img
-        className="mx-auto h-auto w-full max-w-lg rounded-xl"
+        className="h-auto w-full rounded-xl"
         src={
           "https://plus.unsplash.com/premium_photo-1672201106204-58e9af7a2888?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         }
-        alt="fancy gradient background"
+        alt="Blue, orange and pink gradient"
       />
     </Backlight>
   )
@@ -3328,7 +3381,7 @@ import { Backlight } from "@/components/ui/backlight"
 
 export default function BacklightSVGDemo() {
   return (
-    <Backlight blur={5}>
+    <Backlight blur={12}>
       <div className="flex max-w-lg gap-16">
         <svg className="h-16 w-16" viewBox="0 0 256 256" fill="none">
           <rect

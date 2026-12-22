@@ -98,7 +98,7 @@ interface RecordingReport {
 const DEMO_OVERRIDES: Record<string, string> = {
   android: "android-demo-3",
   "animated-gradient-text": "animated-gradient-text-demo-2",
-  backlight: "backlight-image-demo",
+  backlight: "backlight-video-demo",
   "dot-pattern": "dot-pattern-with-glow-effect",
   "interactive-grid-pattern": "interactive-grid-pattern-demo-2",
   "noise-texture": "noise-texture-demo-2",
