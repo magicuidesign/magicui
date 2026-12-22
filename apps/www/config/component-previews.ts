@@ -60,6 +60,7 @@ export const COMPONENT_PREVIEW_SLUGS = [
   "retro-grid",
   "ripple",
   "ripple-button",
+  "ripple-button-shader",
   "safari",
   "scroll-based-velocity",
   "scroll-progress",
@@ -114,7 +115,10 @@ const PREVIEW_VERSIONS = new Map<string, number>([
   ["border-beam", 4],
   ["dither", 4],
   ["hero-video-dialog", 4],
+  ["rainbow-button", 3],
+  ["ripple-button", 3],
   ["scroll-progress", 5],
+  ["shimmer-button", 3],
   ["shine-border", 5],
 ])
 
