@@ -4446,6 +4446,8 @@ export function CodeComparison({
   const hasRightFocus = highlightedAfter.includes('class="line focused"')
 
   useEffect(() => {
+    let isStale = false
+
     async function highlightCode() {
       try {
         const { codeToHtml } = await import("shiki")
@@ -4470,15 +4472,21 @@ export function CodeComparison({
             transformerNotationFocus({ matchAlgorithm: "v3" }),
           ],
         })
+        if (isStale) return
         setHighlightedBefore(before)
         setHighlightedAfter(after)
       } catch (error) {
+        if (isStale) return
         console.error("Error highlighting code:", error)
-        setHighlightedBefore(`<pre>${beforeCode}</pre>`)
-        setHighlightedAfter(`<pre>${afterCode}</pre>`)
+        setHighlightedBefore("")
+        setHighlightedAfter("")
       }
     }
     highlightCode()
+
+    return () => {
+      isStale = true
+    }
   }, [beforeCode, afterCode, language, lightTheme, darkTheme])
 
   const renderCode = (code: string, highlighted: string) => {
@@ -5026,11 +5034,21 @@ Title: Confetti Fireworks
 --- file: components/confetti-fireworks.tsx ---
 "use client"
 
+import { useEffect, useRef } from "react"
 import confetti from "canvas-confetti"
 
 import { Button } from "@/components/ui/button"
 
 export default function ConfettiFireworks() {
+  const isMountedRef = useRef(false)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
+
   const handleClick = () => {
     const duration = 5 * 1000
     const animationEnd = Date.now() + duration
@@ -5042,7 +5060,7 @@ export default function ConfettiFireworks() {
     const interval = window.setInterval(() => {
       const timeLeft = animationEnd - Date.now()
 
-      if (timeLeft <= 0) {
+      if (timeLeft <= 0 || !isMountedRef.current) {
         return clearInterval(interval)
       }
 
@@ -5124,17 +5142,27 @@ Title: Confetti Side Cannons
 --- file: components/confetti-side-cannons.tsx ---
 "use client"
 
+import { useEffect, useRef } from "react"
 import confetti from "canvas-confetti"
 
 import { Button } from "@/components/ui/button"
 
 export default function ConfettiSideCannons() {
+  const isMountedRef = useRef(false)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
+
   const handleClick = () => {
     const end = Date.now() + 3 * 1000 // 3 seconds
     const colors = ["#a786ff", "#fd8bbc", "#eca184", "#f8deb1"]
 
     const frame = () => {
-      if (Date.now() > end) return
+      if (Date.now() > end || !isMountedRef.current) return
 
       confetti({
         particleCount: 2,
@@ -9610,7 +9638,9 @@ type TreeViewElement = {
 }
 
 type TreeSortMode =
-  "default" | "none" | ((a: TreeViewElement, b: TreeViewElement) => number)
+  | "default"
+  | "none"
+  | ((a: TreeViewElement, b: TreeViewElement) => number)
 
 type TreeContextProps = {
   selectedId: string | undefined
@@ -21989,12 +22019,12 @@ import { cn } from "@/lib/utils"
 
 const rainbowButtonVariants = cva(
   cn(
-    "relative cursor-pointer group transition-all animate-rainbow motion-reduce:animate-none",
-    "inline-flex items-center justify-center gap-2 shrink-0",
-    "rounded-sm outline-none focus-visible:ring-[3px] aria-invalid:border-destructive",
+    "group animate-rainbow relative cursor-pointer transition-all motion-reduce:animate-none",
+    "inline-flex shrink-0 items-center justify-center gap-2",
+    "aria-invalid:border-destructive rounded-sm outline-none focus-visible:ring-[3px]",
     "text-sm font-medium whitespace-nowrap",
     "disabled:pointer-events-none disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0"
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
   ),
   {
     variants: {
@@ -28324,7 +28354,7 @@ Description: A background striped pattern made with SVGs, fully customizable usi
 | `width` | `string \| number` | `10` | Width of the pattern tile. |
 | `ref` | `React.Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
 
---- file: components/magicui/striped-pattern.tsx ---
+--- file: components/ui/striped-pattern.tsx ---
 import React, { useId } from "react"
 
 import { cn } from "@/lib/utils"
@@ -28386,7 +28416,7 @@ export function StripedPattern({
 Title: Striped Pattern Demo
 
 --- file: components/striped-pattern-demo.tsx ---
-import { StripedPattern } from "@/components/magicui/striped-pattern"
+import { StripedPattern } from "@/components/ui/striped-pattern"
 
 export default function StripedPatternDemo() {
   return (
@@ -28401,7 +28431,7 @@ export default function StripedPatternDemo() {
 Title: Striped Pattern (Dashed)
 
 --- file: components/striped-pattern-dashed.tsx ---
-import { StripedPattern } from "@/components/magicui/striped-pattern"
+import { StripedPattern } from "@/components/ui/striped-pattern"
 
 export default function Component() {
   return (
@@ -28416,7 +28446,7 @@ export default function Component() {
 Title: Striped Pattern (Right)
 
 --- file: components/striped-pattern-right.tsx ---
-import { StripedPattern } from "@/components/magicui/striped-pattern"
+import { StripedPattern } from "@/components/ui/striped-pattern"
 
 export default function StripedPatternRight() {
   return (

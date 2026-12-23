@@ -292,7 +292,6 @@ export const ui: Registry["items"] = [
       {
         path: "magicui/striped-pattern.tsx",
         type: "registry:ui",
-        target: "components/magicui/striped-pattern.tsx",
       },
     ],
   },
@@ -315,6 +314,7 @@ export const ui: Registry["items"] = [
     title: "Dot Pattern",
     description:
       "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+    dependencies: ["motion"],
     files: [
       {
         path: "magicui/dot-pattern.tsx",
@@ -340,7 +340,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Hero Video Dialog",
     description: "A hero video dialog component.",
-    dependencies: ["motion"],
+    dependencies: ["motion", "lucide-react"],
     files: [
       {
         path: "magicui/hero-video-dialog.tsx",
@@ -353,7 +353,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Code Comparison",
     description: "A component which compares two code snippets.",
-    dependencies: ["shiki", "@shikijs/transformers"],
+    dependencies: ["shiki", "@shikijs/transformers", "lucide-react"],
     files: [
       {
         path: "magicui/code-comparison.tsx",
@@ -502,6 +502,7 @@ export const ui: Registry["items"] = [
     description:
       "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
     dependencies: ["react-tweet"],
+    registryDependencies: ["@magicui/tweet-card"],
     files: [
       {
         path: "magicui/client-tweet-card.tsx",
@@ -778,7 +779,7 @@ export const ui: Registry["items"] = [
     title: "Dock",
     description:
       "An implementation of the MacOS dock using react + tailwindcss + motion",
-    dependencies: ["motion"],
+    dependencies: ["motion", "class-variance-authority"],
     files: [
       {
         path: "magicui/dock.tsx",
@@ -1095,6 +1096,8 @@ export const ui: Registry["items"] = [
     title: "File Tree",
     description:
       "A component used to showcase the folder and file structure of a directory.",
+    dependencies: ["@radix-ui/react-accordion", "lucide-react"],
+    registryDependencies: ["button", "scroll-area"],
     files: [
       {
         path: "magicui/file-tree.tsx",
@@ -1146,6 +1149,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Rainbow Button",
     description: "An animated button with a rainbow effect.",
+    dependencies: ["@radix-ui/react-slot", "class-variance-authority"],
     files: [
       {
         path: "magicui/rainbow-button.tsx",
@@ -1182,6 +1186,7 @@ export const ui: Registry["items"] = [
   {
     name: "interactive-hover-button",
     type: "registry:ui",
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "magicui/interactive-hover-button.tsx",
@@ -1194,6 +1199,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Terminal",
     description: "A terminal component",
+    dependencies: ["motion"],
     files: [
       {
         path: "magicui/terminal.tsx",

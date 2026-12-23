@@ -34,14 +34,7 @@ function useActiveItem(itemIds: string[]) {
       }
     }
 
-    return () => {
-      for (const id of itemIds ?? []) {
-        const element = document.getElementById(id)
-        if (element) {
-          observer.unobserve(element)
-        }
-      }
-    }
+    return () => observer.disconnect()
   }, [itemIds])
 
   return activeId

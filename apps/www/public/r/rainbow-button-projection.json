@@ -3,6 +3,9 @@
   "name": "rainbow-button-projection",
   "title": "Projection Rainbow Button",
   "description": "A light slit ignites under the pointer and casts color below the button.",
+  "dependencies": [
+    "motion"
+  ],
   "registryDependencies": [
     "@magicui/rainbow-button"
   ],

@@ -14,13 +14,13 @@ import { Icons } from "@/components/icons"
 
 export function LogoButton() {
   function copyLogoAsSVG(path: string) {
-    fetch(path)
+    void fetch(path)
       .then((response) => response.blob())
       .then((blob) => {
         const reader = new FileReader()
         reader.onload = function (event) {
           const svgContent = event.target?.result
-          navigator.clipboard.writeText(svgContent as string)
+          void navigator.clipboard.writeText(svgContent as string)
         }
         reader.readAsText(blob)
         toast.success("Logo copied to clipboard")
@@ -28,11 +28,11 @@ export function LogoButton() {
   }
 
   function copyLogoAsPNG(path: string) {
-    fetch(path)
+    void fetch(path)
       .then((response) => response.blob())
       .then((blob) => {
         const item = new ClipboardItem({ "image/png": blob })
-        navigator.clipboard.write([item])
+        void navigator.clipboard.write([item])
         toast.success("Logo copied to clipboard")
       })
   }

@@ -1,0 +1,16 @@
+name: Setup
+description: Install pnpm, Node.js and the dependencies
+
+runs:
+  using: composite
+  steps:
+    # Reads the version from `packageManager` in package.json.
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    # The pnpm store is not cached. A restore takes as long as the download.
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash

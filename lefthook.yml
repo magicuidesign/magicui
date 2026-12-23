@@ -1,34 +1,46 @@
+# Hooks fix and stage what you commit. CI runs the same checks on the whole repo.
 pre-commit:
-  parallel: true
-  commands:
-    build:registry:
-      glob: "**/registry/**/*.{ts,tsx}"
-      # Same regeneration-only command as the root build:registry script and
-      # CI's registry-drift job. Stage generated artifacts by explicit path —
-      # never `git add --all`. CI's registry-drift job checks these same paths.
-      run: >
-        pnpm --filter=www build:registry &&
-        git add registry.json apps/www/registry.json apps/www/registry/__index__.tsx
-        apps/www/public/registry.json apps/www/public/r apps/www/public/component-props.json
-        apps/www/public/llms.txt apps/www/public/llms-full.txt
-    lint:fix:
-      root: "apps/www/"
-      glob: "*.{js,ts,cjs,mjs,jsx,tsx}"
-      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
-      stage_fixed: true
-    format:fix:
-      root: "apps/www/"
-      glob: "*.{js,ts,cjs,mjs,jsx,tsx,json,jsonc,mdx}"
-      exclude: '(^|/)public/(r/|component-props\.json$)'
-      run: pnpm exec prettier --log-level silent --write --cache {staged_files}
+  # In order, not in parallel. Each job runs `git add`, and the registry
+  # artifacts copy the source text, so formatting must finish first.
+  piped: true
+  jobs:
+    - name: lint
+      glob: "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}"
+      run: node_modules/.bin/oxlint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
+    - name: format
+      glob: "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx,json,jsonc,css,md,mdx,yml,yaml}"
+      run: node_modules/.bin/oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    # Every input of scripts/build-registry.mts. Stage the artifacts by path,
+    # never with `git add --all`. CI's drift check uses the same paths.
+    - name: registry
+      glob:
+        - "apps/www/registry/*.{ts,tsx}"
+        - "apps/www/content/docs/components/*.mdx"
+        - "apps/www/config/site.ts"
+        - "apps/www/lib/prop-reference.ts"
+        - "apps/www/scripts/*{registry,props}*"
+      # The build reads the files on disk, so unstaged edits would get into the
+      # commit. Stop and let the author choose.
+      run: >
+        { git diff --quiet -- apps/www/registry ":!apps/www/registry/__index__.tsx"
+        apps/www/content/docs/components apps/www/config/site.ts ||
+        { echo "Stage or stash your other registry and docs edits, then commit again."; exit 1; }; } &&
+        pnpm --filter=www build:registry &&
+        git add registry.json apps/www/registry.json apps/www/registry/__index__.tsx
+        apps/www/registry/registry-examples.ts
+        apps/www/public/registry.json apps/www/public/r apps/www/public/component-props.json
+        apps/www/public/llms.txt apps/www/public/llms-full.txt
+
 pre-push:
-  commands:
-    typecheck:
+  jobs:
+    - name: typecheck
       run: pnpm typecheck
 
 commit-msg:
-  commands:
-    "lint commit message":
-      run: npx --no -- commitlint --edit "$1"
+  jobs:
+    - name: commitlint
+      run: node_modules/.bin/commitlint --edit {1}

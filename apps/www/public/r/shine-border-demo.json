@@ -4,7 +4,11 @@
   "title": "Shine Border Demo",
   "description": "Example showing an animated shining border effect.",
   "registryDependencies": [
-    "@magicui/shine-border"
+    "@magicui/shine-border",
+    "button",
+    "card",
+    "input",
+    "label"
   ],
   "files": [
     {

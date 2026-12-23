@@ -316,8 +316,7 @@
       "files": [
         {
           "path": "registry/magicui/striped-pattern.tsx",
-          "type": "registry:ui",
-          "target": "components/magicui/striped-pattern.tsx"
+          "type": "registry:ui"
         }
       ],
       "type": "registry:ui"
@@ -338,6 +337,9 @@
       "name": "dot-pattern",
       "title": "Dot Pattern",
       "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "registry/magicui/dot-pattern.tsx",
@@ -363,7 +365,8 @@
       "title": "Hero Video Dialog",
       "description": "A hero video dialog component.",
       "dependencies": [
-        "motion"
+        "motion",
+        "lucide-react"
       ],
       "files": [
         {
@@ -379,7 +382,8 @@
       "description": "A component which compares two code snippets.",
       "dependencies": [
         "shiki",
-        "@shikijs/transformers"
+        "@shikijs/transformers",
+        "lucide-react"
       ],
       "files": [
         {
@@ -525,6 +529,9 @@
       "description": "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
       "dependencies": [
         "react-tweet"
+      ],
+      "registryDependencies": [
+        "@magicui/tweet-card"
       ],
       "files": [
         {
@@ -806,7 +813,8 @@
       "title": "Dock",
       "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
       "dependencies": [
-        "motion"
+        "motion",
+        "class-variance-authority"
       ],
       "files": [
         {
@@ -1137,6 +1145,14 @@
       "name": "file-tree",
       "title": "File Tree",
       "description": "A component used to showcase the folder and file structure of a directory.",
+      "dependencies": [
+        "@radix-ui/react-accordion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "scroll-area"
+      ],
       "files": [
         {
           "path": "registry/magicui/file-tree.tsx",
@@ -1188,6 +1204,10 @@
       "name": "rainbow-button",
       "title": "Rainbow Button",
       "description": "An animated button with a rainbow effect.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/magicui/rainbow-button.tsx",
@@ -1227,6 +1247,9 @@
     },
     {
       "name": "interactive-hover-button",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/magicui/interactive-hover-button.tsx",
@@ -1239,6 +1262,9 @@
       "name": "terminal",
       "title": "Terminal",
       "description": "A terminal component",
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "registry/magicui/terminal.tsx",
@@ -1417,7 +1443,11 @@
         "next-themes"
       ],
       "registryDependencies": [
-        "@magicui/magic-card"
+        "@magicui/magic-card",
+        "button",
+        "card",
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -1436,7 +1466,9 @@
       ],
       "registryDependencies": [
         "@magicui/magic-card",
-        "@magicui/avatar-circles"
+        "@magicui/avatar-circles",
+        "button",
+        "card"
       ],
       "files": [
         {
@@ -1499,7 +1531,8 @@
       "title": "Warp Background Demo",
       "description": "Example showing a card with a time warping background effect.",
       "registryDependencies": [
-        "@magicui/warp-background"
+        "@magicui/warp-background",
+        "card"
       ],
       "files": [
         {
@@ -1513,6 +1546,9 @@
       "name": "line-shadow-text-demo",
       "title": "Line Shadow Text Demo",
       "description": "Example showing a text component with a moving line shadow.",
+      "dependencies": [
+        "next-themes"
+      ],
       "registryDependencies": [
         "@magicui/line-shadow-text"
       ],
@@ -1654,7 +1690,8 @@
       "title": "Progressive Blur Demo",
       "description": "Example showing progressive blur effect for scrollable content.",
       "registryDependencies": [
-        "@magicui/progressive-blur"
+        "@magicui/progressive-blur",
+        "scroll-area"
       ],
       "files": [
         {
@@ -2316,7 +2353,10 @@
       "title": "Glare Hover Demo",
       "description": "Pricing card with diagonal hover glare (duration 600ms).",
       "registryDependencies": [
-        "@magicui/glare-hover"
+        "@magicui/glare-hover",
+        "badge",
+        "button",
+        "card"
       ],
       "files": [
         {
@@ -2331,7 +2371,9 @@
       "title": "Glare Hover Demo — CTA",
       "description": "CTA card with hover glare (700ms).",
       "registryDependencies": [
-        "@magicui/glare-hover"
+        "@magicui/glare-hover",
+        "button",
+        "card"
       ],
       "files": [
         {
@@ -2345,8 +2387,12 @@
       "name": "glare-hover-demo-alert",
       "title": "Glare Hover Demo — Alerts",
       "description": "Three alerts with custom glare colors and opacity.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "@magicui/glare-hover"
+        "@magicui/glare-hover",
+        "alert"
       ],
       "files": [
         {
@@ -2553,7 +2599,8 @@
       "title": "Bento Demo",
       "description": "Example showing a bento grid layout for showcasing features.",
       "dependencies": [
-        "@radix-ui/react-icons"
+        "@radix-ui/react-icons",
+        "lucide-react"
       ],
       "registryDependencies": [
         "button",
@@ -2767,7 +2814,11 @@
       "title": "Border Beam Demo",
       "description": "Example showing an animated border beam effect.",
       "registryDependencies": [
-        "@magicui/border-beam"
+        "@magicui/border-beam",
+        "button",
+        "card",
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -2781,6 +2832,9 @@
       "name": "border-beam-demo-2",
       "title": "Border Beam Demo",
       "description": "Example showing an animated border beam effect.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "button",
         "card",
@@ -3176,11 +3230,14 @@
       "title": "Dock Demo",
       "description": "Example showing a MacOS-style dock implementation.",
       "dependencies": [
-        "next-themes"
+        "next-themes",
+        "lucide-react"
       ],
       "registryDependencies": [
         "button",
-        "@magicui/dock"
+        "@magicui/dock",
+        "separator",
+        "tooltip"
       ],
       "files": [
         {
@@ -3690,7 +3747,11 @@
       "title": "Shine Border Demo",
       "description": "Example showing an animated shining border effect.",
       "registryDependencies": [
-        "@magicui/shine-border"
+        "@magicui/shine-border",
+        "button",
+        "card",
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -3704,8 +3765,15 @@
       "name": "shine-border-demo-2",
       "title": "Shine Border Demo 2",
       "description": "Second example showing an animated shining border effect.",
+      "dependencies": [
+        "next-themes"
+      ],
       "registryDependencies": [
-        "@magicui/shine-border"
+        "@magicui/shine-border",
+        "button",
+        "card",
+        "input",
+        "label"
       ],
       "files": [
         {
@@ -3765,7 +3833,8 @@
       "title": "Confetti Fireworks",
       "description": "Example showing fireworks-style confetti animation.",
       "registryDependencies": [
-        "@magicui/confetti"
+        "@magicui/confetti",
+        "button"
       ],
       "files": [
         {
@@ -3780,7 +3849,8 @@
       "title": "Confetti Stars",
       "description": "Example showing star-shaped confetti animation.",
       "registryDependencies": [
-        "@magicui/confetti"
+        "@magicui/confetti",
+        "button"
       ],
       "files": [
         {
@@ -3795,7 +3865,8 @@
       "title": "Confetti Side Cannons",
       "description": "Example showing side-mounted confetti cannons.",
       "registryDependencies": [
-        "@magicui/confetti"
+        "@magicui/confetti",
+        "button"
       ],
       "files": [
         {
@@ -3810,7 +3881,8 @@
       "title": "Confetti Custom Shapes",
       "description": "Example showing confetti with custom shape particles.",
       "registryDependencies": [
-        "@magicui/confetti"
+        "@magicui/confetti",
+        "button"
       ],
       "files": [
         {
@@ -3825,7 +3897,8 @@
       "title": "Confetti Emoji",
       "description": "Example showing confetti with emoji particles.",
       "registryDependencies": [
-        "@magicui/confetti"
+        "@magicui/confetti",
+        "button"
       ],
       "files": [
         {
@@ -3840,7 +3913,8 @@
       "title": "Cool Mode Demo",
       "description": "Example showing cool mode effect for buttons and links.",
       "registryDependencies": [
-        "@magicui/cool-mode"
+        "@magicui/cool-mode",
+        "button"
       ],
       "files": [
         {
@@ -3855,7 +3929,8 @@
       "title": "Cool Mode Custom",
       "description": "Example showing customized cool mode effects.",
       "registryDependencies": [
-        "@magicui/cool-mode"
+        "@magicui/cool-mode",
+        "button"
       ],
       "files": [
         {
@@ -4242,7 +4317,8 @@
       "title": "Dispersion Rainbow Button",
       "description": "A smoked glass lens that splits light into color as it bends around the edge.",
       "dependencies": [
-        "motion"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@magicui/rainbow-button"
@@ -4260,7 +4336,8 @@
       "title": "Oil Slick Rainbow Button",
       "description": "An iridescent film dents under the pointer and changes color when you upgrade.",
       "dependencies": [
-        "motion"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@magicui/rainbow-button"
@@ -4296,7 +4373,8 @@
       "title": "Grain Mesh Rainbow Button",
       "description": "A grainy mesh gradient floods from the pointer to confirm a subscription.",
       "dependencies": [
-        "motion"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@magicui/rainbow-button"
@@ -4313,6 +4391,9 @@
       "name": "rainbow-button-projection",
       "title": "Projection Rainbow Button",
       "description": "A light slit ignites under the pointer and casts color below the button.",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "@magicui/rainbow-button"
       ],

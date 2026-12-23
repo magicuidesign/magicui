@@ -3,6 +3,9 @@
   "name": "border-beam-demo-2",
   "title": "Border Beam Demo",
   "description": "Example showing an animated border beam effect.",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "button",
     "card",

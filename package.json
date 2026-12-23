@@ -3,43 +3,40 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "packageManager": "pnpm@9.15.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "turbo watch dev",
     "build": "turbo run build",
     "start": "turbo run start",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint:fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "typecheck": "turbo run typecheck",
-    "format:fix": "turbo run format:fix",
-    "format:check": "turbo run format:check",
+    "format:fix": "oxfmt",
+    "format:check": "oxfmt --check",
     "registry-deps:check": "pnpm --filter=www registry-deps:check",
     "registry-deps:fix": "pnpm --filter=www registry-deps:fix",
     "build:registry": "pnpm --filter=www build:registry",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check"
+    "check": "pnpm run \"/^(lint|typecheck|format:check|registry-deps:check|check:dead-code|check:react|test)$/\"",
+    "check:dead-code": "fallow dead-code",
+    "check:react": "pnpm --filter=www check:react",
+    "test": "pnpm --filter=www test",
+    "test:browser": "pnpm --filter=www test:browser",
+    "new:component": "pnpm --filter=www new:component"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "js-yaml": "^4.1.0",
-    "lefthook": "^1.13.4",
-    "turbo": "^2.11.14",
-    "ultracite": "5.6.4"
-  },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion@1": "^1.1.21",
-      "cross-spawn@7": "^7.1.1",
-      "minimatch@11": "^11.0.10",
-      "postcss-selector-parser@6": "^6.1.5",
-      "semver@6": "^6.3.2",
-      "semver@7": "^7.8.6"
-    }
+    "fallow": "3.59.1",
+    "lefthook": "^2.3.3",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "turbo": "^2.11.14"
   },
   "engines": {
     "node": ">=22.14.0",
-    "pnpm": ">=9"
+    "pnpm": ">=11"
   },
   "commitlint": {
     "extends": [

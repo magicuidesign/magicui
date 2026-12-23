@@ -4,7 +4,8 @@
   "title": "Bento Demo",
   "description": "Example showing a bento grid layout for showcasing features.",
   "dependencies": [
-    "@radix-ui/react-icons"
+    "@radix-ui/react-icons",
+    "lucide-react"
   ],
   "registryDependencies": [
     "button",

@@ -3,8 +3,12 @@
   "name": "glare-hover-demo-alert",
   "title": "Glare Hover Demo — Alerts",
   "description": "Three alerts with custom glare colors and opacity.",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@magicui/glare-hover"
+    "@magicui/glare-hover",
+    "alert"
   ],
   "files": [
     {

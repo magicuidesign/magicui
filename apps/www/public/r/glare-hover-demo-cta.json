@@ -4,7 +4,9 @@
   "title": "Glare Hover Demo — CTA",
   "description": "CTA card with hover glare (700ms).",
   "registryDependencies": [
-    "@magicui/glare-hover"
+    "@magicui/glare-hover",
+    "button",
+    "card"
   ],
   "files": [
     {

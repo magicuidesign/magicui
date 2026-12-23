@@ -1,0 +1,247 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "react",
+    "nextjs",
+    "jsx-a11y"
+  ],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true,
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "node": true, "es2024": true },
+  "ignorePatterns": [
+    "**/.next/**",
+    "**/.source/**",
+    "**/build/**",
+    "**/next-env.d.ts",
+    "**/out/**"
+  ],
+  "settings": { "next": { "rootDir": "apps/www" } },
+  "rules": {
+    // Correctness rules that are wrong or too noisy for this codebase.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "nextjs/no-duplicate-head": "off",
+    "typescript/no-base-to-string": "off",
+    "typescript/restrict-template-expressions": "off",
+    "typescript/unbound-method": "off",
+    "unicorn/no-new-array": "off",
+
+    "default-case-last": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-array-constructor": "error",
+    "no-case-declarations": "error",
+    "no-constructor-return": "error",
+    "no-empty": "error",
+    "no-extend-native": "error",
+    "no-fallthrough": "error",
+    "no-implied-eval": "error",
+    "no-loop-func": "error",
+    "no-new-func": "error",
+    "no-prototype-builtins": "error",
+    "no-return-assign": "error",
+    "no-script-url": "error",
+    "no-self-compare": "error",
+    "no-template-curly-in-string": "error",
+    "no-unassigned-vars": "error",
+    "no-unneeded-ternary": "error",
+    "no-useless-concat": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "preserve-caught-error": "error",
+
+    "import/no-anonymous-default-export": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-self-import": "error",
+
+    "oxc/no-accumulating-spread": "error",
+
+    "react/button-has-type": "error",
+    "react/display-name": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-script-url": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-useless-fragment": ["error", { "allowExpressions": true }],
+    "react/no-unescaped-entities": "error",
+    "react/require-render-return": "error",
+    "react/rules-of-hooks": "error",
+    "react/unsupported-syntax": "error",
+
+    "typescript/ban-ts-comment": "error",
+    "typescript/consistent-type-imports": [
+      "error",
+      { "fixStyle": "inline-type-imports" }
+    ],
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-boolean-literal-compare": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/switch-exhaustiveness-check": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.cjs"],
+      "rules": { "typescript/no-require-imports": "off" }
+    },
+    {
+      "files": [
+        "apps/www/{app,components,lib}/**/*.{ts,tsx}",
+        "apps/www/mdx-components.tsx"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "typescript",
+                  "typescript/**",
+                  "typescript-api",
+                  "**/scripts/**"
+                ],
+                "message": "Keep build tools in scripts. Import generated data or shared helpers instead."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Not global: "node:" imports break files that reach the client bundle.
+      "files": ["apps/www/scripts/**"],
+      "rules": { "unicorn/prefer-node-protocol": "error" }
+    },
+    {
+      // These wrappers get their content and title from spread props.
+      "files": ["apps/www/mdx-components.tsx", "apps/www/components/ui/**"],
+      "rules": {
+        "jsx-a11y/anchor-has-content": "off",
+        "jsx-a11y/heading-has-content": "off",
+        "jsx-a11y/iframe-has-title": "off"
+      }
+    },
+    {
+      // Users copy these files into apps that may not use Next.js.
+      // Rules that would only churn published source are also off.
+      "files": ["apps/www/registry/**"],
+      "rules": {
+        "nextjs/no-img-element": "off",
+        "react/button-has-type": "off",
+        "typescript/consistent-type-imports": "off",
+        "typescript/no-unnecessary-type-assertion": "off"
+      }
+    },
+    {
+      // Demos fire confetti() without waiting and use sample alt text.
+      "files": ["apps/www/registry/example/**"],
+      "rules": {
+        "jsx-a11y/img-redundant-alt": "off",
+        "typescript/no-floating-promises": "off"
+      }
+    },
+
+    {
+      // node:test tracks these promises itself.
+      "files": ["apps/www/tests/unit/**"],
+      "rules": {
+        "typescript/no-floating-promises": [
+          "error",
+          {
+            "allowForKnownSafeCalls": [
+              {
+                "from": "package",
+                "name": "it",
+                "package": "node:test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    // Existing violations in published components. Each entry is debt.
+    // Remove a file when you fix it. Do not add files.
+    {
+      "files": [
+        "apps/www/registry/example/animated-circular-progress-bar-demo.tsx",
+        "apps/www/registry/example/magic-card-demo2.tsx",
+        "apps/www/registry/magicui/animated-grid-pattern.tsx",
+        "apps/www/registry/magicui/dither.tsx",
+        "apps/www/registry/magicui/icon-cloud.tsx",
+        "apps/www/registry/magicui/light-rays.tsx",
+        "apps/www/registry/magicui/meteors.tsx",
+        "apps/www/registry/magicui/pixel-image.tsx",
+        "apps/www/registry/magicui/terminal.tsx"
+      ],
+      "rules": { "react/set-state-in-effect": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/dia-text-reveal.tsx"],
+      "rules": { "react/exhaustive-deps": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/morphing-text.tsx"],
+      "rules": { "react/purity": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/lens.tsx"],
+      "rules": {
+        "jsx-a11y/no-noninteractive-element-interactions": "off",
+        "jsx-a11y/no-noninteractive-tabindex": "off"
+      }
+    },
+    {
+      "files": ["apps/www/registry/magicui/pixel-image.tsx"],
+      "rules": { "jsx-a11y/img-redundant-alt": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/video-text.tsx"],
+      "rules": { "jsx-a11y/media-has-caption": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/meteors.tsx"],
+      "rules": { "unicorn/no-useless-spread": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/code-comparison.tsx"],
+      "rules": { "typescript/no-floating-promises": "off" }
+    },
+    {
+      "files": [
+        "apps/www/registry/magicui/animated-theme-toggler.tsx",
+        "apps/www/registry/magicui/confetti.tsx"
+      ],
+      "rules": { "typescript/no-misused-promises": "off" }
+    },
+    {
+      "files": [
+        "apps/www/registry/example/shimmer-button-jackpot.tsx",
+        "apps/www/registry/magicui/text-animate.tsx"
+      ],
+      "rules": { "typescript/no-misused-spread": "off" }
+    },
+    {
+      "files": ["apps/www/registry/magicui/tweet-card.tsx"],
+      "rules": { "typescript/switch-exhaustiveness-check": "off" }
+    }
+  ]
+}

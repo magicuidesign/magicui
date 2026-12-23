@@ -4,7 +4,8 @@
   "title": "Oil Slick Rainbow Button",
   "description": "An iridescent film dents under the pointer and changes color when you upgrade.",
   "dependencies": [
-    "motion"
+    "motion",
+    "lucide-react"
   ],
   "registryDependencies": [
     "@magicui/rainbow-button"
