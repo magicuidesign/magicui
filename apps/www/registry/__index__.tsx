@@ -2242,23 +2242,6 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "marquee-ribbon": {
-    name: "marquee-ribbon",
-    description: "A sale ribbon that weaves through large type and ripples when you touch it.",
-    type: "registry:example",
-    registryDependencies: ["@magicui/marquee"],
-    files: [{
-      path: "registry/example/marquee-ribbon.tsx",
-      type: "registry:example",
-      target: ""
-    }],
-    component: React.lazy(async () => {
-      const mod = await import("@/registry/example/marquee-ribbon.tsx")
-      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
-      return { default: mod.default ?? mod[exportName] }
-    }),
-    meta: undefined,
-  },
   "globe-demo": {
     name: "globe-demo",
     description: "Example showing an autorotating, interactive WebGL globe.",

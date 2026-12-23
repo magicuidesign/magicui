@@ -70,13 +70,13 @@ function createDrum(
   const tracks = [
     ...stage.querySelectorAll("[data-slot=word]:first-child"),
   ].flatMap((slot) => slot.parentElement?.getAnimations() ?? [])
-  let [position, velocity, target, idle] = [0, 0, 0, 0]
-  let drag: { y: number; from: number; moved: boolean } | null = null
-  let shown = 0
+  let [position, velocity, target, idle, shown] = [0, 0, 0, 0, 0]
+  let drag: { y: number; time: number; from: number; moved: boolean } | null =
+    null
   let held = false
 
-  const radius = () => stage.clientHeight / 2
   const pitch = () => slots[0].offsetHeight
+  const radius = () => (stage.clientHeight / 2) * 0.94
 
   function move(dt: number) {
     if (drag) return
@@ -100,7 +100,8 @@ function createDrum(
       for (let i = 0; i < steps; i++) move(dt / steps)
 
       const item = pitch()
-      const middle = radius()
+      const middle = stage.clientHeight / 2
+      const reach = radius()
       const loop = item * COUNT
       const offset = wrap((position + 0.5) * item - middle, loop)
       for (const track of tracks) {
@@ -109,13 +110,13 @@ function createDrum(
       }
       for (const [i, slot] of slots.entries()) {
         const flat = (i + 0.5) * item - offset - middle
-        const angle = flat / (middle * 0.94)
+        const angle = flat / reach
         const hidden = Math.abs(angle) > Math.PI / 2
         slot.style.visibility = hidden ? "hidden" : "visible"
         if (hidden) continue
         const depth = Math.cos(angle)
         const scale = 900 / (900 + middle * (1 - depth))
-        const rise = Math.sin(angle) * middle * 0.94 * scale
+        const rise = Math.sin(angle) * reach * scale
         const near = Math.max(0, 1 - Math.abs(flat / item) * 1.4)
         slot.style.transform = `translateY(${rise - flat}px) scale(${scale}) perspective(900px) rotateX(${-angle}rad)`
         slot.style.opacity = `${near + (1 - near) * 0.5 * depth ** 1.3}`
@@ -136,27 +137,33 @@ function createDrum(
       held = next
       idle = 0
     },
-    grab(y: number) {
-      drag = { y, from: position, moved: false }
+    grab(y: number, time: number) {
+      drag = { y, time, from: position, moved: false }
       velocity = 0
     },
-    pull(y: number, seconds: number) {
+    pull(y: number, time: number) {
       if (!drag) return
+      const seconds = Math.max(4, time - drag.time) / 1000
+      drag.time = time
       if (Math.abs(y - drag.y) > 4) drag.moved = true
       if (!drag.moved) return
       const next = drag.from - (y - drag.y) / pitch()
-      velocity =
-        velocity * 0.6 + ((next - position) / Math.max(seconds, 0.004)) * 0.4
+      velocity = velocity * 0.6 + ((next - position) / seconds) * 0.4
       position = next
     },
     /** A flick keeps its speed and lands on a word. A tap rolls to that word. */
-    drop(fromMiddle: number, paused: boolean) {
+    drop(y: number, time: number) {
       if (!drag) return
-      if (paused) velocity = 0
-      const reach = Math.min(1, Math.max(-1, fromMiddle / (radius() * 0.94)))
-      target = drag.moved
-        ? Math.round(position + velocity * 0.32)
-        : Math.round(position + (Math.asin(reach) * radius() * 0.94) / pitch())
+      // A pause before release means that there is no flick.
+      if (time - drag.time > 80) velocity = 0
+      const box = stage.getBoundingClientRect()
+      const rise = (y - box.top - box.height / 2) / radius()
+      const angle = Math.asin(Math.min(1, Math.max(-1, rise)))
+      target = Math.round(
+        drag.moved
+          ? position + velocity * 0.32
+          : position + (angle * radius()) / pitch()
+      )
       drag = null
       idle = 0
     },
@@ -166,7 +173,6 @@ function createDrum(
 export default function MarqueeDrum() {
   const stage = useRef<HTMLDivElement>(null)
   const drum = useRef<ReturnType<typeof createDrum>>(null)
-  const stamp = useRef(0)
   const still = useReducedMotion() ?? false
   const [active, setActive] = useState(0)
   const { word, accent, line } = audiences[active]
@@ -175,8 +181,7 @@ export default function MarqueeDrum() {
     if (!stage.current) return
     const current = createDrum(stage.current, still, setActive)
     drum.current = current
-    let request = 0
-    let last = 0
+    let [request, last] = [0, 0]
     const loop = (now: number) => {
       request = requestAnimationFrame(loop)
       current.frame(Math.min(0.05, (now - last) / 1000))
@@ -193,12 +198,8 @@ export default function MarqueeDrum() {
     }
   }, [still])
 
-  function release(event: PointerEvent<HTMLDivElement>) {
-    const box = event.currentTarget.getBoundingClientRect()
-    // A pause before release means that there is no flick.
-    const paused = event.timeStamp - stamp.current > 80
-    drum.current?.drop(event.clientY - box.top - box.height / 2, paused)
-  }
+  const release = (event: PointerEvent) =>
+    drum.current?.drop(event.clientY, event.timeStamp)
 
   return (
     <div className="@container w-full max-w-[736px]">
@@ -217,10 +218,7 @@ export default function MarqueeDrum() {
         <div className="contents @lg:relative @lg:block @lg:w-[278px] @lg:shrink-0 @2xl:w-[338px]">
           <h2 className="text-[40px] leading-[52px] font-semibold tracking-[-0.055em] whitespace-nowrap @lg:absolute @lg:top-1/2 @lg:-translate-y-1/2 @lg:text-[46px] @lg:leading-[56px] @2xl:text-[56px] @2xl:leading-[66px]">
             Payments for
-            <span className="sr-only" aria-live="off">
-              {" "}
-              {word}
-            </span>
+            <span className="sr-only"> {word}</span>
           </h2>
           <div className="order-last mt-3 @lg:absolute @lg:top-[calc(50%+48px)] @lg:mt-0 @lg:w-[258px] @2xl:w-[290px]">
             <motion.p
@@ -262,16 +260,11 @@ export default function MarqueeDrum() {
           aria-hidden="true"
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId)
-            stamp.current = event.timeStamp
-            drum.current?.grab(event.clientY)
+            drum.current?.grab(event.clientY, event.timeStamp)
           }}
-          onPointerMove={(event) => {
-            drum.current?.pull(
-              event.clientY,
-              (event.timeStamp - stamp.current) / 1000
-            )
-            stamp.current = event.timeStamp
-          }}
+          onPointerMove={(event) =>
+            drum.current?.pull(event.clientY, event.timeStamp)
+          }
           onPointerUp={release}
           onPointerCancel={release}
           className="relative h-[210px] cursor-grab touch-none select-none active:cursor-grabbing @lg:h-full @lg:flex-1"

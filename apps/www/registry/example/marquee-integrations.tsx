@@ -105,6 +105,9 @@ const apps = [
 const COUNT = apps.length
 const REST = 2.2
 
+const circle =
+  "absolute top-[72px] left-1/2 size-[calc(var(--radius)*2px)] -translate-x-1/2 rounded-full border"
+
 const wrap = (value: number, size: number) => ((value % size) + size) % size
 
 /** Bends the flat marquee into an arch that you can turn. */
@@ -118,7 +121,8 @@ function createArch(
     ...stage.querySelectorAll("[data-slot=app]:first-child"),
   ].flatMap((slot) => slot.parentElement?.getAnimations() ?? [])
   let [position, velocity, target, idle, shown] = [0, 0, 0, 0, 0]
-  let drag: { x: number; from: number; moved: boolean } | null = null
+  let drag: { x: number; time: number; from: number; moved: boolean } | null =
+    null
   let held = false
 
   function move(dt: number) {
@@ -154,13 +158,13 @@ function createArch(
       }
       for (const [i, slot] of slots.entries()) {
         const flat = (i + 0.5) * item - offset - middle
-        const steps = flat / item
+        const away = flat / item
         // The tile at the top is larger, so its neighbors move aside.
-        const angle = (flat + item * 0.24 * Math.tanh(steps * 1.6)) / radius
+        const angle = (flat + item * 0.24 * Math.tanh(away * 1.6)) / radius
         const hidden = Math.abs(angle) > 1.45
         slot.style.visibility = hidden ? "hidden" : "visible"
         if (hidden) continue
-        const near = Math.exp(-((steps * 1.35) ** 2))
+        const near = Math.exp(-((away * 1.35) ** 2))
         const x = Math.sin(angle) * radius - flat
         const y = (1 - Math.cos(angle)) * radius
         slot.style.transform = `translate(${x}px, ${y}px) rotate(${angle}rad) scale(${0.86 + 0.56 * near})`
@@ -184,23 +188,27 @@ function createArch(
       held = next
       idle = 0
     },
-    grab(x: number) {
-      drag = { x, from: position, moved: false }
+    grab(x: number, time: number) {
+      drag = { x, time, from: position, moved: false }
       velocity = 0
     },
-    pull(x: number, seconds: number) {
+    pull(x: number, time: number) {
       if (!drag) return
+      const seconds = Math.max(4, time - drag.time) / 1000
+      drag.time = time
       if (Math.abs(x - drag.x) > 4) drag.moved = true
       if (!drag.moved) return
       const next = drag.from - (x - drag.x) / slots[0].offsetWidth
-      velocity =
-        velocity * 0.6 + ((next - position) / Math.max(seconds, 0.004)) * 0.4
+      velocity = velocity * 0.6 + ((next - position) / seconds) * 0.4
       position = next
     },
     /** A flick keeps its speed. A tap turns the arch to that app. */
-    drop(fromMiddle: number, paused: boolean) {
+    drop(x: number, time: number) {
       if (!drag) return
-      if (paused) velocity = 0
+      // A pause before release means that there is no flick.
+      if (time - drag.time > 80) velocity = 0
+      const box = stage.getBoundingClientRect()
+      const fromMiddle = x - box.left - box.width / 2
       target = Math.round(
         drag.moved
           ? position + velocity * 0.3
@@ -216,7 +224,6 @@ export default function MarqueeIntegrations() {
   const stage = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const arch = useRef<ReturnType<typeof createArch>>(null)
-  const stamp = useRef(0)
   const still = useReducedMotion() ?? false
   const [active, setActive] = useState(0)
   const [connected, setConnected] = useState<string[]>([])
@@ -246,25 +253,26 @@ export default function MarqueeIntegrations() {
 
   // Light runs from the connected app along the rail.
   useEffect(() => {
-    const line = rail.current
-    if (!line) return
-    const from = Number(line.style.getPropertyValue("--reach") || 0)
-    const run = animate(from, on ? 1 : 0, {
-      duration: still ? 0 : on ? 1.1 : 0.35,
+    const style = rail.current?.style
+    if (!style) return
+    const duration = on ? 1.1 : 0.35
+    const run = animate(Number(style.getPropertyValue("--reach")), Number(on), {
+      duration: still ? 0 : duration,
       ease: [0.2, 0.7, 0.2, 1],
-      onUpdate: (reach) => line.style.setProperty("--reach", String(reach)),
+      onUpdate: (reach) => style.setProperty("--reach", String(reach)),
     })
     return () => run.stop()
   }, [on, still])
 
-  function release(event: PointerEvent<HTMLDivElement>) {
-    const box = event.currentTarget.getBoundingClientRect()
-    const paused = event.timeStamp - stamp.current > 80
-    arch.current?.drop(event.clientX - box.left - box.width / 2, paused)
-  }
+  const release = (event: PointerEvent) =>
+    arch.current?.drop(event.clientX, event.timeStamp)
 
-  const circle =
-    "absolute top-[72px] left-1/2 size-[calc(var(--radius)*2px)] -translate-x-1/2 rounded-full border"
+  function toggle() {
+    arch.current?.show(active)
+    setConnected(
+      on ? connected.filter((item) => item !== name) : [...connected, name]
+    )
+  }
 
   return (
     <div className="@container w-full max-w-[760px]">
@@ -299,16 +307,11 @@ export default function MarqueeIntegrations() {
           aria-hidden="true"
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId)
-            stamp.current = event.timeStamp
-            arch.current?.grab(event.clientX)
+            arch.current?.grab(event.clientX, event.timeStamp)
           }}
-          onPointerMove={(event) => {
-            arch.current?.pull(
-              event.clientX,
-              (event.timeStamp - stamp.current) / 1000
-            )
-            stamp.current = event.timeStamp
-          }}
+          onPointerMove={(event) =>
+            arch.current?.pull(event.clientX, event.timeStamp)
+          }
           onPointerUp={release}
           onPointerCancel={release}
           className="absolute inset-x-0 top-0 h-[340px] cursor-grab touch-pan-y mask-x-from-80% mask-x-to-100% select-none active:cursor-grabbing"
@@ -375,14 +378,7 @@ export default function MarqueeIntegrations() {
           <button
             type="button"
             aria-pressed={on}
-            onClick={() => {
-              arch.current?.show(active)
-              setConnected(
-                on
-                  ? connected.filter((item) => item !== name)
-                  : [...connected, name]
-              )
-            }}
+            onClick={toggle}
             className="bg-foreground text-background pointer-events-auto mt-5 flex h-11 items-center gap-1.5 rounded-full px-5 text-[15px] font-medium transition-[background-color,color,scale] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--tone) aria-pressed:bg-[#16a34a] aria-pressed:text-white motion-safe:active:scale-[.97]"
           >
             {on && <IconCheck size={17} stroke={2.4} aria-hidden="true" />}

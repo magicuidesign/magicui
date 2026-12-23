@@ -704,21 +704,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "marquee-ribbon",
-    type: "registry:example",
-    title: "Ribbon Marquee",
-    description:
-      "A sale ribbon that weaves through large type and ripples when you touch it.",
-    registryDependencies: ["@magicui/marquee"],
-    dependencies: ["motion", "lucide-react"],
-    files: [
-      {
-        path: "example/marquee-ribbon.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "globe-demo",
     type: "registry:example",
     title: "Globe Demo",

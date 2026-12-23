@@ -7,12 +7,13 @@ import { useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Marquee } from "@/registry/magicui/marquee"
 
-const languages = ["Spanish", "French", "German"] as const
-type Language = (typeof languages)[number]
-
 const codes = { English: "en", Spanish: "es", French: "fr", German: "de" }
+type Language = keyof typeof codes
 
-const speech: Record<Language | "English", string>[] = [
+const translations = ["Spanish", "French", "German"] as const
+const languages = ["English", ...translations] as const
+
+const speech: Record<Language, string>[] = [
   {
     English: "Good morning,",
     Spanish: "Buenos días,",
@@ -65,6 +66,17 @@ const hash = (n: number) => {
   return x - Math.floor(x)
 }
 
+/** Loudness at a point in the speech. Each phrase swells, fades and dips. */
+function voice(at: number, bar: number, phrases: HTMLElement[]) {
+  const index = phrases.findIndex((el) => at < el.offsetLeft + el.offsetWidth)
+  if (index < 0) return 0
+  const { offsetLeft, offsetWidth } = phrases[index]
+  const share = Math.max(0, (at - offsetLeft) / offsetWidth)
+  const breath = Math.sin(Math.PI * share) ** 0.6
+  const syllable = 0.55 + 0.45 * Math.abs(Math.sin(at / 19 + index))
+  return breath * syllable * (0.35 + 0.65 * hash(bar + 3))
+}
+
 /** Moves the speech past the playhead and draws its sound. */
 function createPlayer(stage: HTMLElement, canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d")
@@ -102,7 +114,6 @@ function createPlayer(stage: HTMLElement, canvas: HTMLCanvasElement) {
     const count = Math.round(loop / PITCH)
     const pitch = loop / count
     const start = progress * loop
-    const ends = phrases.map((el) => el.offsetLeft + el.offsetWidth)
     const origin = phrases[0].offsetLeft
     const head = width / 2
 
@@ -111,20 +122,10 @@ function createPlayer(stage: HTMLElement, canvas: HTMLCanvasElement) {
       if (x > width) break
       const bar = ((k % count) + count) % count
       const at = origin + (bar + 0.5) * pitch
-      const phrase = Math.max(
-        0,
-        ends.findIndex((end) => at < end)
-      )
-      const { offsetLeft, offsetWidth } = phrases[phrase]
-      const share = (at - offsetLeft) / offsetWidth
-      // Each phrase swells and fades, with a dip for every syllable.
-      const breath = Math.sin(Math.PI * Math.min(1, Math.max(0, share))) ** 0.6
-      const syllable = 0.55 + 0.45 * Math.abs(Math.sin(at / 19 + phrase))
-      const voice = breath * syllable * (0.35 + 0.65 * hash(bar + 3))
       const near = Math.exp(-(((x - head) / 46) ** 2))
       const shake = 1 + 0.35 * near * Math.sin(time * 17 + bar * 1.9)
-      const tall = voice * (0.68 + 0.5 * near) * shake * energy * height * 0.86
-      const length = Math.max(3, tall)
+      const swell = (0.68 + 0.5 * near) * shake * energy * 0.86
+      const length = Math.max(3, voice(at, bar, phrases) * swell * height)
       context.fillStyle = x < head ? spoken : style.color
       context.globalAlpha = x < head ? 1 : 0.22
       context.beginPath()
@@ -133,6 +134,37 @@ function createPlayer(stage: HTMLElement, canvas: HTMLCanvasElement) {
     }
     context.globalAlpha = 1
   }
+}
+
+function Track({ language }: { language: Language }) {
+  return (
+    <Marquee
+      data-track
+      repeat={3}
+      className="*:animate-marquee! p-0 [--duration:20s] [--gap:0px] *:[animation-play-state:paused]!"
+    >
+      {speech.map((phrase) => (
+        // Every language is in the cell, so its width never changes.
+        <span
+          key={phrase.English}
+          className="grid shrink-0 justify-items-center px-3 *:col-start-1 *:row-start-1"
+        >
+          {languages.map((item) => (
+            <span
+              key={item}
+              lang={codes[item]}
+              className={cn(
+                "whitespace-nowrap transition-[opacity,filter] duration-500",
+                item !== language && "opacity-0 blur-[5px]"
+              )}
+            >
+              {phrase[item]}
+            </span>
+          ))}
+        </span>
+      ))}
+    </Marquee>
+  )
 }
 
 export default function MarqueeCaptions() {
@@ -174,35 +206,6 @@ export default function MarqueeCaptions() {
     }
   }, [])
 
-  const row = (shown: Language | "English") => (
-    <Marquee
-      data-track
-      repeat={3}
-      className="*:animate-marquee! p-0 [--duration:20s] [--gap:0px] *:[animation-play-state:paused]!"
-    >
-      {speech.map((phrase) => (
-        // Every language is in the cell, so its width never changes.
-        <span
-          key={phrase.English}
-          className="grid shrink-0 justify-items-center px-3 *:col-start-1 *:row-start-1"
-        >
-          {(["English", ...languages] as const).map((item) => (
-            <span
-              key={item}
-              lang={codes[item]}
-              className={cn(
-                "whitespace-nowrap transition-[opacity,filter] duration-500",
-                item !== shown && "opacity-0 blur-[5px]"
-              )}
-            >
-              {phrase[item]}
-            </span>
-          ))}
-        </span>
-      ))}
-    </Marquee>
-  )
-
   return (
     <div className="@container w-full max-w-[760px]">
       <section className="flex flex-col items-center text-center">
@@ -228,10 +231,10 @@ export default function MarqueeCaptions() {
           <canvas ref={canvas} className="text-foreground h-[112px] w-full" />
           <div className="relative mt-4">
             <div className="text-muted-foreground/70 [clip-path:inset(0_0_0_50%)]">
-              {row("English")}
+              <Track language="English" />
             </div>
             <div className="absolute inset-0 [clip-path:inset(0_50%_0_0)]">
-              {row(language)}
+              <Track language={language} />
             </div>
           </div>
           <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-[#6d5cff] shadow-[0_0_14px_#6d5cff66]" />
@@ -251,7 +254,7 @@ export default function MarqueeCaptions() {
             )}
           </button>
           <div className="flex rounded-full bg-black/5 p-1 dark:bg-white/10">
-            {languages.map((item) => (
+            {translations.map((item) => (
               <button
                 key={item}
                 type="button"

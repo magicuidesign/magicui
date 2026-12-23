@@ -212,6 +212,24 @@ const docs: Doc[] = [
 const formats = ["JSON", "Fields", "Table"] as const
 type Format = (typeof formats)[number]
 
+const styles: Record<Format, { page: string; row: string; key: string }> = {
+  JSON: {
+    page: "bg-[#0e1016] text-[#7e869c] shadow-[inset_0_0_0_1px_#ffffff14]",
+    row: "left-6",
+    key: "text-[#8fb0ff]",
+  },
+  Fields: {
+    page: "bg-[#eef2ff] dark:bg-[#10152a]",
+    row: "inset-x-2.5 rounded-[5px] bg-white px-1.5 shadow-[0_1px_2px_#1e3a8a26] dark:bg-[#1d2547]",
+    key: "text-[#3d6bff] dark:text-[#8fa9ff]",
+  },
+  Table: {
+    page: "bg-white shadow-[inset_0_0_0_1px_#e4e4e7] dark:bg-[#17171a] dark:shadow-[inset_0_0_0_1px_#2e2e33]",
+    row: "inset-x-0 h-[22px] border-b border-zinc-200 px-3 dark:border-[#2e2e33]",
+    key: "text-zinc-500",
+  },
+}
+
 const line = "absolute flex h-5 items-center justify-between whitespace-nowrap"
 
 function Paper({ doc }: { doc: Doc }) {
@@ -251,8 +269,10 @@ function Detection({ doc }: { doc: Doc }) {
         <div
           key={key}
           style={{ top: y }}
-          data-size={size}
-          className="absolute inset-x-2.5 h-5 rounded-[4px] bg-[#3d6bff]/14 shadow-[inset_0_0_0_1px_#3d6bffb3] data-[size=graphic]:h-[68px]"
+          className={cn(
+            "absolute inset-x-2.5 h-5 rounded-[4px] bg-[#3d6bff]/14 shadow-[inset_0_0_0_1px_#3d6bffb3]",
+            size === "graphic" && "h-[68px]"
+          )}
         />
       ))}
     </div>
@@ -264,11 +284,7 @@ function Output({ doc, format }: { doc: Doc; format: Format }) {
     <div
       className={cn(
         "relative h-full overflow-hidden rounded-[10px] font-mono text-[11.5px] tracking-[-0.03em]",
-        format === "JSON" &&
-          "bg-[#0e1016] text-[#7e869c] shadow-[inset_0_0_0_1px_#ffffff14]",
-        format === "Fields" && "bg-[#eef2ff] dark:bg-[#10152a]",
-        format === "Table" &&
-          "bg-white shadow-[inset_0_0_0_1px_#e4e4e7] dark:bg-[#17171a] dark:shadow-[inset_0_0_0_1px_#2e2e33]"
+        styles[format].page
       )}
     >
       {format === "JSON" && (
@@ -281,22 +297,9 @@ function Output({ doc, format }: { doc: Doc; format: Format }) {
         <div
           key={key}
           style={{ top: y }}
-          className={cn(
-            line,
-            format === "JSON" && "left-6",
-            format === "Fields" &&
-              "inset-x-2.5 rounded-[5px] bg-white px-1.5 shadow-[0_1px_2px_#1e3a8a26] dark:bg-[#1d2547]",
-            format === "Table" &&
-              "inset-x-0 h-[22px] border-b border-zinc-200 px-3 dark:border-[#2e2e33]"
-          )}
+          className={cn(line, styles[format].row)}
         >
-          <span
-            className={cn(
-              format === "JSON" && "text-[#8fb0ff]",
-              format === "Fields" && "text-[#3d6bff] dark:text-[#8fa9ff]",
-              format === "Table" && "text-zinc-500"
-            )}
-          >
+          <span className={styles[format].key}>
             {format === "JSON" ? `"${key}"` : key}
           </span>
           {format === "JSON" ? (

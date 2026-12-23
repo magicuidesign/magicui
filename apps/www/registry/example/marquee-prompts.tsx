@@ -30,11 +30,21 @@ import {
 import { cn } from "@/lib/utils"
 import { Marquee } from "@/registry/magicui/marquee"
 
-interface Prompt {
-  icon: LucideIcon
-  tone: string
+interface Message {
   text: string
   reply: string
+}
+
+interface Prompt extends Message {
+  icon: LucideIcon
+  tone: string
+}
+
+interface Flight {
+  text: string
+  from: [number, number]
+  to: [number, number]
+  width: number
 }
 
 const write = { icon: PenLine, tone: "text-[#c2688f] dark:text-[#e59bbb]" }
@@ -154,14 +164,10 @@ export default function MarqueePrompts() {
   const pacing = useRef<AnimationPlaybackControls>(null)
   const still = useReducedMotion()
   const [draft, setDraft] = useState("")
-  const [sent, setSent] = useState<{ text: string; reply: string } | null>(null)
-  const [flight, setFlight] = useState<{
-    text: string
-    from: [number, number]
-    to: [number, number]
-    width: number
-  } | null>(null)
+  const [sent, setSent] = useState<Message | null>(null)
+  const [flight, setFlight] = useState<Flight | null>(null)
   const calm = Boolean(draft || flight)
+  const hint = sent ? "Ask a follow-up" : "Ask anything"
 
   // Copies are hidden from screen readers, so the Tab key must skip them too.
   useEffect(() => {
@@ -303,9 +309,7 @@ export default function MarqueePrompts() {
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             aria-label="Message"
-            placeholder={
-              flight ? "" : sent ? "Ask a follow-up" : "Ask anything"
-            }
+            placeholder={flight ? "" : hint}
             className="placeholder:text-muted-foreground mx-2 h-11 w-[calc(100%-16px)] bg-transparent text-[16px] tracking-[-0.01em] caret-[#a990ff] outline-none"
           />
           <div className="mt-1 flex items-center justify-between">

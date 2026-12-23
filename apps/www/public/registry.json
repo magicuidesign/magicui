@@ -2225,25 +2225,6 @@
       "type": "registry:example"
     },
     {
-      "name": "marquee-ribbon",
-      "title": "Ribbon Marquee",
-      "description": "A sale ribbon that weaves through large type and ripples when you touch it.",
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@magicui/marquee"
-      ],
-      "files": [
-        {
-          "path": "registry/example/marquee-ribbon.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
       "name": "globe-demo",
       "title": "Globe Demo",
       "description": "Example showing an autorotating, interactive WebGL globe.",

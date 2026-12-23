@@ -192,6 +192,9 @@ const channels = [
 const LENS = 212
 const ZOOM = 1.6
 const FIELD = Math.round(LENS * ZOOM)
+const SPRING = { stiffness: 260, damping: 28, mass: 0.7 }
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value))
 
 /** Bends the rim until it meets the wall outside, so the glass has no seam. */
 function drawRefraction() {
@@ -259,9 +262,8 @@ export default function MarqueeLens() {
   const still = useReducedMotion() ?? false
   const filter = useId()
   const [refraction, setRefraction] = useState("")
-  const spring = { stiffness: 260, damping: 28, mass: 0.7 }
-  const x = useSpring(0.5, spring)
-  const y = useSpring(0.5, spring)
+  const x = useSpring(0.5, SPRING)
+  const y = useSpring(0.5, SPRING)
 
   useMotionValueEvent(x, "change", (value) =>
     glass.current?.style.setProperty("--x", `${value}`)
@@ -276,14 +278,9 @@ export default function MarqueeLens() {
   }, [])
 
   function move(nextX: number, nextY: number) {
-    const [toX, toY] = [nextX, nextY].map((v) => Math.min(1, Math.max(0, v)))
-    if (still) {
-      x.jump(toX)
-      y.jump(toY)
-    } else {
-      x.set(toX)
-      y.set(toY)
-    }
+    const how = still ? "jump" : "set"
+    x[how](clamp(nextX))
+    y[how](clamp(nextY))
   }
 
   // Every track gets the same rate in the same frame, so both walls stay aligned.

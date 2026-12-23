@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState } from "react"
 import { animate, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -117,6 +117,12 @@ const columns: Review[][] = [
   ],
 ]
 
+const layout = [
+  "[--duration:34s]",
+  "hidden [--duration:40s] @md:flex",
+  "hidden [--duration:37s] @xl:flex",
+]
+
 const wrap = (value: number) => ((value % 1) + 1) % 1
 
 /** Spins a column until the review about `topic` is in the middle. */
@@ -128,21 +134,22 @@ function land(
 ) {
   const tracks = [...column.children]
   const runs = tracks.flatMap((track) => track.getAnimations())
-  const card = column.querySelector(`[data-topic=${topic}]`)
-  const { duration, direction } = runs[0]?.effect?.getComputedTiming() ?? {}
-  const length = Number(duration)
-  const now = Number(runs[0]?.currentTime)
   // A column that is hidden on a small screen has no animations.
-  if (!runs.length || !column.clientHeight) return
+  if (!runs.length) return
   const setRate = (rate: number) => {
     for (const run of runs) run.playbackRate = rate
   }
+  const card = column.querySelector(`[data-topic=${topic}]`)
   if (!card) {
-    if (still) return
-    return animate(0, 1, { duration: 1.4, onUpdate: setRate })
+    return still
+      ? undefined
+      : animate(0, 1, { duration: 1.4, onUpdate: setRate })
   }
 
   setRate(0)
+  const { duration, direction } = runs[0].effect?.getComputedTiming() ?? {}
+  const length = Number(duration)
+  const now = Number(runs[0].currentTime)
   const track = tracks[0].getBoundingClientRect()
   const box = card.getBoundingClientRect()
   const loop = tracks[1].getBoundingClientRect().top - track.top
@@ -263,10 +270,9 @@ export default function MarqueeReviews() {
             pauseOnHover
             repeat={3}
             reverse={i === 1}
-            style={{ "--duration": `${[34, 40, 37][i]}s` } as CSSProperties}
             className={cn(
               "motion-reduce:*:animate-marquee-vertical! h-[340px] px-1 py-0 [--gap:12px] motion-reduce:*:[animation-play-state:paused]!",
-              ["", "hidden @md:flex", "hidden @xl:flex"][i]
+              layout[i]
             )}
           >
             {column.map((review) => (
