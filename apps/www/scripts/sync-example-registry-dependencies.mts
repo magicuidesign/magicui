@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs"
 import path from "node:path"
 import process from "node:process"
 import { fileURLToPath } from "node:url"
-import { CodeBlockWriter, Node, Project, SyntaxKind } from "ts-morph"
+import { type CodeBlockWriter, Node, Project, SyntaxKind } from "ts-morph"
 
 const MAGICUI_IMPORT_PREFIX = "@/registry/magicui/"
 const MAGICUI_PACKAGE_PREFIX = "@magicui/"
@@ -644,7 +644,7 @@ export async function syncExampleRegistryDependencies({
     }
   }
 
-  if (mode === "fix" && registryExamplesSourceFile.isSaved() === false) {
+  if (mode === "fix" && !registryExamplesSourceFile.isSaved()) {
     await registryExamplesSourceFile.save()
   }
 

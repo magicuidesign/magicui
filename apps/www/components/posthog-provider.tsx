@@ -32,7 +32,7 @@ export function PostHogPageview(): React.ReactNode {
     })
   }, [pathname, searchParams])
 
-  return <></>
+  return null
 }
 
 export function PHProvider({ children }: { children: React.ReactNode }) {

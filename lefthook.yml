@@ -12,9 +12,8 @@ pre-commit:
         apps/www/public/registry.json apps/www/public/r apps/www/public/component-props.json
         apps/www/public/llms.txt apps/www/public/llms-full.txt
     lint:fix:
-      root: "apps/www/"
-      glob: "*.{js,ts,cjs,mjs,jsx,tsx}"
-      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+      glob: "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}"
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     format:fix:
       glob: "*.{js,ts,cjs,mjs,mts,jsx,tsx,json,jsonc,css,md,mdx,yml,yaml}"

@@ -1,8 +1,8 @@
-import { exec } from "child_process"
-import { promises as fs } from "fs"
-import path from "path"
+import { exec } from "node:child_process"
+import { promises as fs } from "node:fs"
+import path from "node:path"
 import { rimraf } from "rimraf"
-import { Registry } from "shadcn/schema"
+import { type Registry } from "shadcn/schema"
 import { Project } from "ts-morph"
 
 import { siteConfig } from "../config/site"
@@ -198,7 +198,7 @@ async function readRegistryFilesContents(
   const paths = item.files
     .map((f: FileEntry) => (typeof f === "string" ? f : f?.path))
     .filter(Boolean)
-    .sort() as string[]
+    .sort()
 
   // Read all files in parallel
   const contents = await Promise.all(

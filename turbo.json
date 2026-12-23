@@ -18,8 +18,6 @@
     "start": {
       "dependsOn": ["^build"]
     },
-    "lint": { "cache": false, "outputs": [] },
-    "lint:fix": { "cache": false, "outputs": [] },
     "typecheck": { "cache": false, "outputs": [] },
     "dev": { "cache": false, "persistent": true, "dependsOn": ["build:props"] },
     "build:props": {

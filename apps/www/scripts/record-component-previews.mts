@@ -374,7 +374,7 @@ async function runFfmpeg(args: string[]): Promise<void> {
       err && typeof err === "object" && "stderr" in err
         ? String((err as { stderr?: unknown }).stderr ?? "").slice(-600)
         : String(err)
-    throw new Error(`ffmpeg failed: ${stderr}`)
+    throw new Error(`ffmpeg failed: ${stderr}`, { cause: err })
   }
 }
 
@@ -867,7 +867,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(60)
@@ -888,7 +888,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(65)
@@ -904,7 +904,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(55)
@@ -924,7 +924,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(70)

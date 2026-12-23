@@ -12,8 +12,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export async function copyToClipboardWithMeta(value: string, event?: Event) {
-  navigator.clipboard.writeText(value)
+export function copyToClipboardWithMeta(value: string, event?: Event) {
+  void navigator.clipboard.writeText(value)
   if (event) {
     trackEvent(event)
   }
