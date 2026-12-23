@@ -76,7 +76,8 @@
     "shadcn": "4.24.1",
     "shiki": "^4.6.1",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.2"
+    "typescript": "^7.1.2",
+    "typescript-api": "npm:typescript@5.9.3"
   },
   "engines": {
     "node": ">=22.14.0",
