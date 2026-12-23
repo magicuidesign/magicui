@@ -4,7 +4,8 @@
   "title": "Dock",
   "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
   "dependencies": [
-    "motion"
+    "motion",
+    "class-variance-authority"
   ],
   "files": [
     {

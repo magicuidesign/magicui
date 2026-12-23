@@ -5,7 +5,8 @@
   "description": "A component which compares two code snippets.",
   "dependencies": [
     "shiki",
-    "@shikijs/transformers"
+    "@shikijs/transformers",
+    "lucide-react"
   ],
   "files": [
     {

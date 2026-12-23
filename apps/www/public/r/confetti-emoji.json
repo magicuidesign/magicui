@@ -4,7 +4,8 @@
   "title": "Confetti Emoji",
   "description": "Example showing confetti with emoji particles.",
   "registryDependencies": [
-    "@magicui/confetti"
+    "@magicui/confetti",
+    "button"
   ],
   "files": [
     {

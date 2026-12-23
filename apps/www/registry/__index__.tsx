@@ -295,7 +295,7 @@ export const Index: Record<string, any> = {
     files: [{
       path: "registry/magicui/striped-pattern.tsx",
       type: "registry:ui",
-      target: "components/magicui/striped-pattern.tsx"
+      target: ""
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/magicui/striped-pattern.tsx")
@@ -495,7 +495,7 @@ export const Index: Record<string, any> = {
     name: "client-tweet-card",
     description: "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["@magicui/tweet-card"],
     files: [{
       path: "registry/magicui/client-tweet-card.tsx",
       type: "registry:ui",
@@ -1073,7 +1073,7 @@ export const Index: Record<string, any> = {
     name: "file-tree",
     description: "A component used to showcase the folder and file structure of a directory.",
     type: "registry:ui",
-    registryDependencies: undefined,
+    registryDependencies: ["button","scroll-area"],
     files: [{
       path: "registry/magicui/file-tree.tsx",
       type: "registry:ui",
@@ -1379,7 +1379,7 @@ export const Index: Record<string, any> = {
     name: "magic-card-demo",
     description: "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
     type: "registry:example",
-    registryDependencies: ["@magicui/magic-card"],
+    registryDependencies: ["@magicui/magic-card","button","card","input","label"],
     files: [{
       path: "registry/example/magic-card-demo.tsx",
       type: "registry:example",
@@ -1396,7 +1396,7 @@ export const Index: Record<string, any> = {
     name: "magic-card-demo-2",
     description: "Example showing a magic card with an orb effect.",
     type: "registry:example",
-    registryDependencies: ["@magicui/magic-card","@magicui/avatar-circles"],
+    registryDependencies: ["@magicui/magic-card","@magicui/avatar-circles","button","card"],
     files: [{
       path: "registry/example/magic-card-demo2.tsx",
       type: "registry:example",
@@ -1464,7 +1464,7 @@ export const Index: Record<string, any> = {
     name: "warp-background-demo",
     description: "Example showing a card with a time warping background effect.",
     type: "registry:example",
-    registryDependencies: ["@magicui/warp-background"],
+    registryDependencies: ["@magicui/warp-background","card"],
     files: [{
       path: "registry/example/warp-background-demo.tsx",
       type: "registry:example",
@@ -1634,7 +1634,7 @@ export const Index: Record<string, any> = {
     name: "progressive-blur-demo",
     description: "Example showing progressive blur effect for scrollable content.",
     type: "registry:example",
-    registryDependencies: ["@magicui/progressive-blur"],
+    registryDependencies: ["@magicui/progressive-blur","scroll-area"],
     files: [{
       path: "registry/example/progressive-blur-demo.tsx",
       type: "registry:example",
@@ -2331,7 +2331,7 @@ export const Index: Record<string, any> = {
     name: "glare-hover-demo",
     description: "Pricing card with diagonal hover glare (duration 600ms).",
     type: "registry:example",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover","badge","button","card"],
     files: [{
       path: "registry/example/glare-hover-demo.tsx",
       type: "registry:example",
@@ -2348,7 +2348,7 @@ export const Index: Record<string, any> = {
     name: "glare-hover-demo-cta",
     description: "CTA card with hover glare (700ms).",
     type: "registry:example",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover","button","card"],
     files: [{
       path: "registry/example/glare-hover-demo-cta.tsx",
       type: "registry:example",
@@ -2365,7 +2365,7 @@ export const Index: Record<string, any> = {
     name: "glare-hover-demo-alert",
     description: "Three alerts with custom glare colors and opacity.",
     type: "registry:example",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover","alert"],
     files: [{
       path: "registry/example/glare-hover-demo-alert.tsx",
       type: "registry:example",
@@ -2790,7 +2790,7 @@ export const Index: Record<string, any> = {
     name: "border-beam-demo",
     description: "Example showing an animated border beam effect.",
     type: "registry:example",
-    registryDependencies: ["@magicui/border-beam"],
+    registryDependencies: ["@magicui/border-beam","button","card","input","label"],
     files: [{
       path: "registry/example/border-beam-demo.tsx",
       type: "registry:example",
@@ -3232,7 +3232,7 @@ export const Index: Record<string, any> = {
     name: "dock-demo",
     description: "Example showing a MacOS-style dock implementation.",
     type: "registry:example",
-    registryDependencies: ["button","@magicui/dock"],
+    registryDependencies: ["button","@magicui/dock","separator","tooltip"],
     files: [{
       path: "registry/example/dock-demo.tsx",
       type: "registry:example",
@@ -3810,7 +3810,7 @@ export const Index: Record<string, any> = {
     name: "shine-border-demo",
     description: "Example showing an animated shining border effect.",
     type: "registry:example",
-    registryDependencies: ["@magicui/shine-border"],
+    registryDependencies: ["@magicui/shine-border","button","card","input","label"],
     files: [{
       path: "registry/example/shine-border-demo.tsx",
       type: "registry:example",
@@ -3827,7 +3827,7 @@ export const Index: Record<string, any> = {
     name: "shine-border-demo-2",
     description: "Second example showing an animated shining border effect.",
     type: "registry:example",
-    registryDependencies: ["@magicui/shine-border"],
+    registryDependencies: ["@magicui/shine-border","button","card","input","label"],
     files: [{
       path: "registry/example/shine-border-demo-2.tsx",
       type: "registry:example",
@@ -3895,7 +3895,7 @@ export const Index: Record<string, any> = {
     name: "confetti-fireworks",
     description: "Example showing fireworks-style confetti animation.",
     type: "registry:example",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti","button"],
     files: [{
       path: "registry/example/confetti-fireworks.tsx",
       type: "registry:example",
@@ -3912,7 +3912,7 @@ export const Index: Record<string, any> = {
     name: "confetti-stars",
     description: "Example showing star-shaped confetti animation.",
     type: "registry:example",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti","button"],
     files: [{
       path: "registry/example/confetti-stars.tsx",
       type: "registry:example",
@@ -3929,7 +3929,7 @@ export const Index: Record<string, any> = {
     name: "confetti-side-cannons",
     description: "Example showing side-mounted confetti cannons.",
     type: "registry:example",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti","button"],
     files: [{
       path: "registry/example/confetti-side-cannons.tsx",
       type: "registry:example",
@@ -3946,7 +3946,7 @@ export const Index: Record<string, any> = {
     name: "confetti-custom-shapes",
     description: "Example showing confetti with custom shape particles.",
     type: "registry:example",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti","button"],
     files: [{
       path: "registry/example/confetti-custom-shapes.tsx",
       type: "registry:example",
@@ -3963,7 +3963,7 @@ export const Index: Record<string, any> = {
     name: "confetti-emoji",
     description: "Example showing confetti with emoji particles.",
     type: "registry:example",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti","button"],
     files: [{
       path: "registry/example/confetti-emoji.tsx",
       type: "registry:example",
@@ -3980,7 +3980,7 @@ export const Index: Record<string, any> = {
     name: "cool-mode-demo",
     description: "Example showing cool mode effect for buttons and links.",
     type: "registry:example",
-    registryDependencies: ["@magicui/cool-mode"],
+    registryDependencies: ["@magicui/cool-mode","button"],
     files: [{
       path: "registry/example/cool-mode-demo.tsx",
       type: "registry:example",
@@ -3997,7 +3997,7 @@ export const Index: Record<string, any> = {
     name: "cool-mode-custom",
     description: "Example showing customized cool mode effects.",
     type: "registry:example",
-    registryDependencies: ["@magicui/cool-mode"],
+    registryDependencies: ["@magicui/cool-mode","button"],
     files: [{
       path: "registry/example/cool-mode-custom.tsx",
       type: "registry:example",

@@ -4,7 +4,8 @@
   "title": "Dispersion Rainbow Button",
   "description": "A smoked glass lens that splits light into color as it bends around the edge.",
   "dependencies": [
-    "motion"
+    "motion",
+    "lucide-react"
   ],
   "registryDependencies": [
     "@magicui/rainbow-button"

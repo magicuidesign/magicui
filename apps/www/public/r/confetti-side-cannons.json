@@ -4,7 +4,8 @@
   "title": "Confetti Side Cannons",
   "description": "Example showing side-mounted confetti cannons.",
   "registryDependencies": [
-    "@magicui/confetti"
+    "@magicui/confetti",
+    "button"
   ],
   "files": [
     {

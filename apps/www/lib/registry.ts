@@ -20,6 +20,8 @@ interface RegistryItemFileWithContent extends RegistryItemFile {
 const registryImportPattern =
   /@\/(.+?)\/((?:.*?\/)?(?:components|ui|hooks|lib))\/([\w-]+)/g
 
+const magicuiImportPattern = /@\/registry\/(magicui|example)\/([\w-]+)/g
+
 const getCachedFileContent = cache(
   async (filePath: string, fileType: RegistryItem["type"] | undefined) => {
     let code = await fs.readFile(filePath, "utf-8")
@@ -162,7 +164,13 @@ export function fixImport(content: string) {
     return match
   }
 
-  return content.replace(registryImportPattern, replacement)
+  return content
+    .replace(magicuiImportPattern, (_, source: string, component: string) =>
+      source === "magicui"
+        ? `@/components/ui/${component}`
+        : `@/components/${component}`
+    )
+    .replace(registryImportPattern, replacement)
 }
 
 export type FileTree = {
