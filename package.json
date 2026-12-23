@@ -17,11 +17,12 @@
     "registry-deps:check": "pnpm --filter=www registry-deps:check",
     "registry-deps:fix": "pnpm --filter=www registry-deps:fix",
     "build:registry": "pnpm --filter=www build:registry",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check && pnpm check:dead-code && pnpm check:react && pnpm test",
+    "check": "pnpm run \"/^(lint|typecheck|format:check|registry-deps:check|check:dead-code|check:react|test)$/\"",
     "check:dead-code": "fallow dead-code",
     "check:react": "pnpm --filter=www check:react",
     "test": "pnpm --filter=www test",
-    "test:browser": "pnpm --filter=www test:browser"
+    "test:browser": "pnpm --filter=www test:browser",
+    "new:component": "pnpm --filter=www new:component"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
