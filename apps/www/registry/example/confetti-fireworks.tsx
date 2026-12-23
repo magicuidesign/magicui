@@ -1,10 +1,20 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import confetti from "canvas-confetti"
 
 import { Button } from "@/components/ui/button"
 
 export default function ConfettiFireworks() {
+  const isMountedRef = useRef(false)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
+
   const handleClick = () => {
     const duration = 5 * 1000
     const animationEnd = Date.now() + duration
@@ -16,7 +26,7 @@ export default function ConfettiFireworks() {
     const interval = window.setInterval(() => {
       const timeLeft = animationEnd - Date.now()
 
-      if (timeLeft <= 0) {
+      if (timeLeft <= 0 || !isMountedRef.current) {
         return clearInterval(interval)
       }
 

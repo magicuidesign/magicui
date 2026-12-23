@@ -41,6 +41,8 @@ export function CodeComparison({
   const hasRightFocus = highlightedAfter.includes('class="line focused"')
 
   useEffect(() => {
+    let isStale = false
+
     async function highlightCode() {
       try {
         const { codeToHtml } = await import("shiki")
@@ -65,15 +67,21 @@ export function CodeComparison({
             transformerNotationFocus({ matchAlgorithm: "v3" }),
           ],
         })
+        if (isStale) return
         setHighlightedBefore(before)
         setHighlightedAfter(after)
       } catch (error) {
+        if (isStale) return
         console.error("Error highlighting code:", error)
-        setHighlightedBefore(`<pre>${beforeCode}</pre>`)
-        setHighlightedAfter(`<pre>${afterCode}</pre>`)
+        setHighlightedBefore("")
+        setHighlightedAfter("")
       }
     }
     highlightCode()
+
+    return () => {
+      isStale = true
+    }
   }, [beforeCode, afterCode, language, lightTheme, darkTheme])
 
   const renderCode = (code: string, highlighted: string) => {
