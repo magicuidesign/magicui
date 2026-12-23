@@ -3,6 +3,8 @@
   // Roots that nothing imports. The rest is detected: Next.js, fumadocs MDX,
   // package.json scripts, workflows, and registry/__index__.tsx.
   "entry": [
+    // Read by React Doctor.
+    "apps/www/doctor.config.ts",
     // Checked by `tsc` through @ts-expect-error.
     "apps/www/registry/**/*.type-test.tsx",
     // Run by hand with `pnpm --filter=www exec tsx <path>`.

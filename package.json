@@ -17,8 +17,9 @@
     "registry-deps:check": "pnpm --filter=www registry-deps:check",
     "registry-deps:fix": "pnpm --filter=www registry-deps:fix",
     "build:registry": "pnpm --filter=www build:registry",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check && pnpm check:dead-code",
-    "check:dead-code": "fallow dead-code"
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check && pnpm check:dead-code && pnpm check:react",
+    "check:dead-code": "fallow dead-code",
+    "check:react": "pnpm --filter=www check:react"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
