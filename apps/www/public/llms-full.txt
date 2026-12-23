@@ -27878,7 +27878,6 @@ export function SmoothCursor({
       })
     }
 
-    const previousCursor = document.body.style.cursor
     document.body.style.cursor = "none"
     window.addEventListener("pointermove", throttledPointerMove, {
       passive: true,
@@ -27886,7 +27885,7 @@ export function SmoothCursor({
 
     return () => {
       window.removeEventListener("pointermove", throttledPointerMove)
-      document.body.style.cursor = previousCursor
+      document.body.style.cursor = "auto"
       if (rafId) cancelAnimationFrame(rafId)
       if (timeout !== null) {
         clearTimeout(timeout)
