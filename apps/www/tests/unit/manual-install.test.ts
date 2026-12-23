@@ -1,9 +1,90 @@
 import assert from "node:assert/strict"
+import { readdirSync, readFileSync } from "node:fs"
+import path from "node:path"
 import { it } from "node:test"
 
 import { getDocsMarkdown } from "@/lib/docs"
+import { ui } from "@/registry/registry-ui"
 
+const docsDir = path.join(import.meta.dirname, "../../content/docs/components")
+const manualTab =
+  /<TabsContent\s+value=["']manual["']\s*>([\s\S]*?)<\/TabsContent>/
 const sourceTag = /<ComponentSource\s+name=["']([\w-]+)["']/g
+const installTag = /<InstallDependencies\s*\/>/g
+const handwrittenInstall =
+  /^(?:npm install|(?:pnpm|yarn|bun) add)\b|\bshadcn\S* add\b/m
+const command = /^(npm install|npx shadcn@latest add) (.+)$/gm
+const items = new Map(ui.map((item) => [item.name, item]))
+
+function manual(slug: string) {
+  const raw = readFileSync(path.join(docsDir, `${slug}.mdx`), "utf8")
+  const section = manualTab.exec(raw)?.at(1)
+  assert.ok(section, `Missing Manual tab in ${slug}`)
+  return section
+}
+
+for (const page of readdirSync(docsDir).filter(
+  (file) => file.endsWith(".mdx") && file !== "index.mdx"
+)) {
+  const slug = path.parse(page).name
+  it(`lists dependencies before the source in the ${slug} Manual tab`, async () => {
+    const section = manual(slug)
+    const sources = [...section.matchAll(sourceTag)].map(([, name]) => name)
+    assert.ok(sources.includes(slug), "Missing component source")
+    assert.doesNotMatch(
+      section,
+      handwrittenInstall,
+      "Use <InstallDependencies />"
+    )
+    assert.ok(
+      (section.match(installTag)?.length ?? 0) <= 1,
+      "Duplicate install step"
+    )
+
+    const output = await getDocsMarkdown(section, slug)
+    assert.doesNotMatch(output, installTag)
+    const firstSource = output.indexOf("```tsx")
+    assert.ok(firstSource >= 0, "Missing source code in copied Markdown")
+    const packages: string[] = []
+    const components = sources.map((name) => `@magicui/${name}`)
+    for (const [, tool, deps] of output
+      .slice(0, firstSource)
+      .matchAll(command)) {
+      const target = tool === "npm install" ? packages : components
+      target.push(...deps.split(" "))
+    }
+    for (const installed of [packages, components]) {
+      assert.equal(
+        new Set(installed).size,
+        installed.length,
+        "Duplicate dependency"
+      )
+    }
+    for (const name of sources) {
+      const item = items.get(name)
+      assert.ok(item, `Unknown component: ${name}`)
+      for (const dep of item.dependencies ?? []) {
+        assert.ok(
+          packages.includes(dep),
+          `Missing npm package ${dep} for ${name}`
+        )
+      }
+      for (const dep of item.registryDependencies ?? []) {
+        assert.ok(
+          components.includes(dep),
+          `Missing registry item ${dep} for ${name}`
+        )
+      }
+    }
+  })
+}
+
+it("installs react-tweet once for both Tweet Card sources", async () => {
+  const section = manual("tweet-card")
+  assert.ok(section.includes('name="client-tweet-card"'))
+  const output = await getDocsMarkdown(section, "tweet-card")
+  assert.deepEqual(output.match(command), ["npm install react-tweet"])
+})
 
 it("expands adjacent installation steps without blank lines", async () => {
   const section = [
