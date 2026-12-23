@@ -40,9 +40,10 @@ for (const page of readdirSync(docsDir).filter(
       handwrittenInstall,
       "Use <InstallDependencies />"
     )
-    assert.ok(
-      (section.match(installTag)?.length ?? 0) <= 1,
-      "Duplicate install step"
+    assert.equal(
+      section.match(installTag)?.length,
+      1,
+      "Expected one <InstallDependencies />"
     )
 
     const output = await getDocsMarkdown(section, slug)
