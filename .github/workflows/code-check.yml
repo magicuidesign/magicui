@@ -76,6 +76,10 @@ jobs:
             exit 1
           }
 
+      - name: pnpm test
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm test
+
       # Keep this last. It rewrites files that the checks above read.
       # build:registry must stay regeneration-only: repo-wide lint/format fixes
       # here could fail on unrelated errors and mask the real drift result.
