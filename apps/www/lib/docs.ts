@@ -26,7 +26,9 @@ async function sourceMarkdown(name: string, tag: string) {
 
 export async function getDocsMarkdown(markdown: string, slug: string) {
   const content = expandPropTables(markdown, catalog, slug)
+  // Keep unchanged text and tag replacements in document order.
   const parts: Promise<string>[] = []
+  // Track where to resume copying the original text after each replaced tag.
   let offset = 0
 
   // Code fences and inline code are examples, not installation steps.
