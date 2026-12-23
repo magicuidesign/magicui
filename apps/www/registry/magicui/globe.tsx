@@ -103,8 +103,11 @@ export function Globe({
       },
     })
 
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0)
+    const revealTimer = setTimeout(() => {
+      canvas.style.opacity = "1"
+    }, 0)
     return () => {
+      clearTimeout(revealTimer)
       globe.destroy()
       window.removeEventListener("resize", onResize)
     }
