@@ -17,10 +17,8 @@ pre-commit:
       run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
       stage_fixed: true
     format:fix:
-      root: "apps/www/"
-      glob: "*.{js,ts,cjs,mjs,jsx,tsx,json,jsonc,mdx}"
-      exclude: '(^|/)public/(r/|component-props\.json$)'
-      run: pnpm exec prettier --log-level silent --write --cache {staged_files}
+      glob: "*.{js,ts,cjs,mjs,mts,jsx,tsx,json,jsonc,css,md,mdx,yml,yaml}"
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
 pre-push:

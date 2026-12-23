@@ -80,7 +80,6 @@
       "matchPackageNames": [
         "tailwindcss",
         "/^@tailwindcss\\//",
-        "prettier-plugin-tailwindcss",
         "tailwind-merge",
         "tw-animate-css"
       ],

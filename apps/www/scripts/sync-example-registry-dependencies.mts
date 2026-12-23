@@ -2,7 +2,6 @@ import { promises as fs } from "node:fs"
 import path from "node:path"
 import process from "node:process"
 import { fileURLToPath } from "node:url"
-
 import { CodeBlockWriter, Node, Project, SyntaxKind } from "ts-morph"
 
 const MAGICUI_IMPORT_PREFIX = "@/registry/magicui/"
@@ -32,9 +31,7 @@ type ExampleIssue = {
 
 // Detect direct CLI execution so this module can also be imported by builds.
 function isMainModule() {
-  return process.argv[1]
-    ? path.resolve(process.argv[1]) === scriptPath
-    : false
+  return process.argv[1] ? path.resolve(process.argv[1]) === scriptPath : false
 }
 
 // Read plain string values from string literals and template literals.
@@ -81,12 +78,10 @@ function getStringArrayValues(node: Node | undefined) {
     return []
   }
 
-  return initializer
-    .getElements()
-    .flatMap((element) => {
-      const value = getStringLiteralValue(element)
-      return value ? [value] : []
-    })
+  return initializer.getElements().flatMap((element) => {
+    const value = getStringLiteralValue(element)
+    return value ? [value] : []
+  })
 }
 
 // Collect referenced .tsx files from an example's files array.
@@ -145,7 +140,10 @@ function getRegistryItemType(node: Node) {
 }
 
 // Read a registry array declaration like examples/ui so items can be inspected.
-function getRegistryItemsDeclaration(sourceFile: Node, declarationName: string) {
+function getRegistryItemsDeclaration(
+  sourceFile: Node,
+  declarationName: string
+) {
   if (!Node.isSourceFile(sourceFile)) {
     return null
   }
@@ -209,9 +207,7 @@ function getRegistryDependencyNameFromFilePath(filePath: string) {
 
   const relativePath = path.relative(matchingRoot, filePath)
 
-  if (
-    !/\.(ts|tsx)$/.test(relativePath)
-  ) {
+  if (!/\.(ts|tsx)$/.test(relativePath)) {
     return null
   }
 
@@ -237,7 +233,9 @@ function inferRegistryDependenciesFromExampleName(
     .filter((uiName) => {
       return exampleName === uiName || exampleName.startsWith(`${uiName}-`)
     })
-    .sort((left, right) => right.length - left.length || left.localeCompare(right))
+    .sort(
+      (left, right) => right.length - left.length || left.localeCompare(right)
+    )
 
   const longestMatch = matchingUiNames.at(0)
   if (!longestMatch) {
@@ -256,7 +254,9 @@ function collectModuleSpecifiersFromSourceFile(sourceFile: Node) {
   const dynamicImportSpecifiers = sourceFile
     .getDescendantsOfKind(SyntaxKind.CallExpression)
     .flatMap((callExpression) => {
-      if (callExpression.getExpression().getKind() !== SyntaxKind.ImportKeyword) {
+      if (
+        callExpression.getExpression().getKind() !== SyntaxKind.ImportKeyword
+      ) {
         return []
       }
 
@@ -273,7 +273,10 @@ function getRegistryImportBasePath(
   moduleSpecifier: string
 ) {
   if (moduleSpecifier.startsWith(REGISTRY_IMPORT_PREFIX)) {
-    return path.join(registryRoot, moduleSpecifier.slice(REGISTRY_IMPORT_PREFIX.length))
+    return path.join(
+      registryRoot,
+      moduleSpecifier.slice(REGISTRY_IMPORT_PREFIX.length)
+    )
   }
 
   if (!moduleSpecifier.startsWith(".")) {
@@ -354,7 +357,9 @@ async function collectRegistryDependenciesFromFile(
     dependencies.add(fileDependency)
   }
 
-  for (const moduleSpecifier of collectModuleSpecifiersFromSourceFile(sourceFile)) {
+  for (const moduleSpecifier of collectModuleSpecifiersFromSourceFile(
+    sourceFile
+  )) {
     const directDependency = getRegistryDependencyName(moduleSpecifier)
     if (directDependency && !excludedDependencies.has(directDependency)) {
       dependencies.add(directDependency)
@@ -399,7 +404,9 @@ async function collectExampleRegistryDependencies(
     filePaths
       .filter((filePath) => filePath.startsWith("example/"))
       .map((filePath) => {
-        return getRegistryDependencyNameFromFilePath(path.join(registryRoot, filePath))
+        return getRegistryDependencyNameFromFilePath(
+          path.join(registryRoot, filePath)
+        )
       })
       .filter((dependency): dependency is string => dependency !== null)
   )
@@ -443,11 +450,9 @@ function setRegistryDependencies(node: Node, dependencies: string[]) {
     node,
     "registryDependencies"
   )
-  const filesPropertyIndex = node
-    .getProperties()
-    .findIndex((property) => {
-      return Node.isPropertyAssignment(property) && property.getName() === "files"
-    })
+  const filesPropertyIndex = node.getProperties().findIndex((property) => {
+    return Node.isPropertyAssignment(property) && property.getName() === "files"
+  })
 
   const initializer = (writer: CodeBlockWriter) => {
     writer.write("[")
@@ -516,7 +521,9 @@ function hasWarningIssue(issue: ExampleIssue) {
 
 // Raise a hard failure when an example points at files that cannot be read.
 export function assertNoMissingExampleFiles(issues: ExampleIssue[]) {
-  const missingFileIssues = issues.filter((issue) => issue.missingFiles.length > 0)
+  const missingFileIssues = issues.filter(
+    (issue) => issue.missingFiles.length > 0
+  )
   if (missingFileIssues.length === 0) {
     return
   }
@@ -548,7 +555,9 @@ export async function syncExampleRegistryDependencies({
   const uiInitializer = getRegistryItemsDeclaration(registryUiSourceFile, "ui")
 
   if (!initializer) {
-    throw new Error("Could not find the examples array in registry-examples.ts.")
+    throw new Error(
+      "Could not find the examples array in registry-examples.ts."
+    )
   }
 
   if (!uiInitializer) {
@@ -568,7 +577,9 @@ export async function syncExampleRegistryDependencies({
 
       return [getRegistryItemName(item)]
     })
-    .sort((left, right) => right.length - left.length || left.localeCompare(right))
+    .sort(
+      (left, right) => right.length - left.length || left.localeCompare(right)
+    )
 
   const issues: ExampleIssue[] = []
 
@@ -598,16 +609,20 @@ export async function syncExampleRegistryDependencies({
     ]).sort((left, right) => left.localeCompare(right))
 
     const normalizedCurrentDependencies = dedupe(currentDependencies)
-    const currentMagicUiDependencies = normalizedCurrentDependencies.filter(
-      isMagicUiPackage
+    const currentMagicUiDependencies =
+      normalizedCurrentDependencies.filter(isMagicUiPackage)
+    const extraDependencies = currentMagicUiDependencies.filter(
+      (dependency) => {
+        return !expectedDependencies.includes(dependency)
+      }
     )
-    const extraDependencies = currentMagicUiDependencies.filter((dependency) => {
-      return !expectedDependencies.includes(dependency)
-    })
     const missingDependencies = expectedDependencies.filter((dependency) => {
       return !currentMagicUiDependencies.includes(dependency)
     })
-    const nextDependencies = [...normalizedCurrentDependencies, ...missingDependencies]
+    const nextDependencies = [
+      ...normalizedCurrentDependencies,
+      ...missingDependencies,
+    ]
     const dependenciesChanged =
       nextDependencies.length !== currentDependencies.length ||
       nextDependencies.some(
@@ -668,7 +683,9 @@ async function main() {
   try {
     assertNoMissingExampleFiles(issues)
   } catch (error) {
-    console.error("registry example dependency sync completed with missing files:")
+    console.error(
+      "registry example dependency sync completed with missing files:"
+    )
     console.error(error instanceof Error ? error.message : error)
     process.exit(1)
   }

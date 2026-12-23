@@ -211,7 +211,7 @@ export const ui: Registry = [
       },
     },
   },
-];
+]
 ```
 
 In `registry/registry-examples.ts`:
@@ -231,7 +231,7 @@ export const examples: Registry = [
       },
     ],
   },
-];
+]
 ```
 
 Make sure to add any necessary dependencies, tailwind configurations, or other properties as needed for your specific component.
