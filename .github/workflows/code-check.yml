@@ -137,3 +137,49 @@ jobs:
         with:
           path: apps/www/.next/cache
           key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+
+  # Three jobs that each build are faster than one long test run.
+  browser:
+    name: browser (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - name: Restore Next.js build cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/www/.next/cache
+          key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - name: next build
+        run: pnpm --filter=www exec next build
+        env:
+          NEXT_PUBLIC_APP_URL: https://magicui.design
+
+      - name: Get the Playwright version
+        id: playwright
+        run: echo "version=$(pnpm --filter=www exec playwright --version | cut -d" " -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the test browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      # The runner image already has the system libraries that Chromium needs.
+      - name: Install the test browser
+        run: pnpm --filter=www exec playwright install --only-shell chromium
+
+      - name: pnpm test:browser
+        run: pnpm test:browser --shard=${{ matrix.shard }}/3
