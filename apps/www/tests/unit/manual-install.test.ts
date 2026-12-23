@@ -4,6 +4,7 @@ import path from "node:path"
 import { it } from "node:test"
 
 import { getDocsMarkdown } from "@/lib/docs"
+import { packageManagerCommands } from "@/lib/package-manager"
 import { ui } from "@/registry/registry-ui"
 
 const docsDir = path.join(import.meta.dirname, "../../content/docs/components")
@@ -130,4 +131,9 @@ it("omits an empty step and keeps tags inside code examples intact", async () =>
     '```mdx\n<InstallDependencies />\n<ComponentSource name="globe" />\n```'
   const raw = `<InstallDependencies />\n\n${example}`
   assert.equal((await getDocsMarkdown(raw, "marquee")).trim(), example)
+})
+
+it("runs shadcn through yarn dlx in typed and generated commands", () => {
+  const typed = packageManagerCommands("npx shadcn@latest add @magicui/marquee")
+  assert.equal(typed?.__yarn__, "yarn dlx shadcn@latest add @magicui/marquee")
 })
