@@ -4437,6 +4437,8 @@ export function CodeComparison({
   const hasRightFocus = highlightedAfter.includes('class="line focused"')
 
   useEffect(() => {
+    let isStale = false
+
     async function highlightCode() {
       try {
         const { codeToHtml } = await import("shiki")
@@ -4461,15 +4463,21 @@ export function CodeComparison({
             transformerNotationFocus({ matchAlgorithm: "v3" }),
           ],
         })
+        if (isStale) return
         setHighlightedBefore(before)
         setHighlightedAfter(after)
       } catch (error) {
+        if (isStale) return
         console.error("Error highlighting code:", error)
-        setHighlightedBefore(`<pre>${beforeCode}</pre>`)
-        setHighlightedAfter(`<pre>${afterCode}</pre>`)
+        setHighlightedBefore("")
+        setHighlightedAfter("")
       }
     }
     highlightCode()
+
+    return () => {
+      isStale = true
+    }
   }, [beforeCode, afterCode, language, lightTheme, darkTheme])
 
   const renderCode = (code: string, highlighted: string) => {
@@ -5017,11 +5025,21 @@ Title: Confetti Fireworks
 --- file: components/confetti-fireworks.tsx ---
 "use client"
 
+import { useEffect, useRef } from "react"
 import confetti from "canvas-confetti"
 
 import { Button } from "@/components/ui/button"
 
 export default function ConfettiFireworks() {
+  const isMountedRef = useRef(false)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
+
   const handleClick = () => {
     const duration = 5 * 1000
     const animationEnd = Date.now() + duration
@@ -5033,7 +5051,7 @@ export default function ConfettiFireworks() {
     const interval = window.setInterval(() => {
       const timeLeft = animationEnd - Date.now()
 
-      if (timeLeft <= 0) {
+      if (timeLeft <= 0 || !isMountedRef.current) {
         return clearInterval(interval)
       }
 
@@ -5115,17 +5133,27 @@ Title: Confetti Side Cannons
 --- file: components/confetti-side-cannons.tsx ---
 "use client"
 
+import { useEffect, useRef } from "react"
 import confetti from "canvas-confetti"
 
 import { Button } from "@/components/ui/button"
 
 export default function ConfettiSideCannons() {
+  const isMountedRef = useRef(false)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
+
   const handleClick = () => {
     const end = Date.now() + 3 * 1000 // 3 seconds
     const colors = ["#a786ff", "#fd8bbc", "#eca184", "#f8deb1"]
 
     const frame = () => {
-      if (Date.now() > end) return
+      if (Date.now() > end || !isMountedRef.current) return
 
       confetti({
         particleCount: 2,

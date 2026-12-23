@@ -33,10 +33,12 @@ export function CopyButton({
   const [hasCopied, setHasCopied] = React.useState(false)
 
   React.useEffect(() => {
-    setTimeout(() => {
+    if (!hasCopied) return
+    const timeoutId = setTimeout(() => {
       setHasCopied(false)
     }, 2000)
-  }, [])
+    return () => clearTimeout(timeoutId)
+  }, [hasCopied])
 
   return (
     <Tooltip>
