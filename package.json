@@ -28,7 +28,6 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "fallow": "3.59.1",
-    "js-yaml": "^4.1.0",
     "lefthook": "^2.3.3",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
