@@ -13,11 +13,7 @@
     "build": {
       "dependsOn": ["^build"],
       "env": ["NEXT_PUBLIC_APP_URL"],
-      "outputs": ["dist/**", ".next/**"]
-    },
-    "preview": {
-      "env": ["NEXT_PUBLIC_APP_URL"],
-      "outputs": [".next/**"]
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "start": {
       "dependsOn": ["^build"]
@@ -26,7 +22,7 @@
     "lint:fix": { "cache": false, "outputs": [] },
     "format:check": { "cache": false, "outputs": [] },
     "format:fix": { "cache": false, "outputs": [] },
-    "typecheck": {},
+    "typecheck": { "cache": false, "outputs": [] },
     "dev": { "cache": false, "persistent": true, "dependsOn": ["build:props"] },
     "build:props": {
       "cache": false,
@@ -40,7 +36,6 @@
       ]
     },
     "check": { "cache": false },
-    "test": { "cache": false, "outputs": [] },
     "build:registry": {
       "cache": false,
       "outputs": []
