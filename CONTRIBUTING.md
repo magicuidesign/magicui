@@ -35,7 +35,7 @@ Once done, open a pull request from your forked repo to the main repo [here](htt
 
 5. **Install dependencies**
 
-   Requires Node 22 (see `.nvmrc`) and pnpm 9.
+   Requires Node 22 (see `.nvmrc`) and pnpm 11.
 
    ```bash
    pnpm i

@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "preinstall": "npx only-allow pnpm",
     "postinstall": "fumadocs-mdx",
     "build:props": "tsx scripts/props.mts",
     "dev": "next dev",
@@ -87,6 +86,6 @@
   },
   "engines": {
     "node": ">=22.14.0",
-    "pnpm": ">=9"
+    "pnpm": ">=11"
   }
 }
