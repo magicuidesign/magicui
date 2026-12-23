@@ -5,6 +5,7 @@ import type { Tweet } from "react-tweet/api"
 
 import docsTweetsData from "@/config/docs-tweets.json" with { type: "json" }
 import testimonialsTweetsData from "@/config/testimonials-tweets.json" with { type: "json" }
+import { getInstallCommands, installHeading } from "@/lib/manual-install"
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -391,6 +392,22 @@ export const mdxComponents = {
 export function getDocComponents(slug: string) {
   return {
     ...mdxComponents,
+    InstallDependencies: () => {
+      const commands = getInstallCommands(slug)
+      if (!commands.length) return null
+      return (
+        <>
+          <mdxComponents.Step>{installHeading}</mdxComponents.Step>
+          {commands.map((command) => (
+            <figure key={command.__npm__} data-rehype-pretty-code-figure="">
+              <mdxComponents.pre>
+                <CodeBlockCommand {...command} />
+              </mdxComponents.pre>
+            </figure>
+          ))}
+        </>
+      )
+    },
     PropsTable: ({ name = slug }: { name?: string }) => (
       <PropsTable name={name} />
     ),

@@ -88,6 +88,8 @@ npx shadcn@latest add @magicui/${name}
 
 <Steps>
 
+<InstallDependencies />
+
 <Step>Copy and paste the following code into your project.</Step>
 
 <ComponentSource name="${name}" />
