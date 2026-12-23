@@ -112,7 +112,12 @@
           {
             "patterns": [
               {
-                "group": ["typescript", "typescript/**", "**/scripts/**"],
+                "group": [
+                  "typescript",
+                  "typescript/**",
+                  "typescript-api",
+                  "**/scripts/**"
+                ],
                 "message": "Keep build tools in scripts. Import generated data or shared helpers instead."
               }
             ]

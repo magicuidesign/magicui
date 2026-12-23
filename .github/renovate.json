@@ -104,6 +104,12 @@
       "groupName": "commitlint"
     },
     {
+      "description": "Keep the scripts on a TypeScript version that still has the JavaScript compiler API",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["typescript-api"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "Keep major updates on separate branches",
       "matchUpdateTypes": ["major"],
       "additionalBranchPrefix": "major-",

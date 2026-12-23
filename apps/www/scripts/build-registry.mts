@@ -5,7 +5,7 @@ import path from "node:path"
 import { promisify } from "node:util"
 import { rimraf } from "rimraf"
 import { type Registry } from "shadcn/schema"
-import ts from "typescript"
+import ts from "typescript-api"
 
 import { siteConfig } from "../config/site"
 import { propsMarkdown, type PropCatalog } from "../lib/prop-reference"

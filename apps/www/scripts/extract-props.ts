@@ -1,4 +1,4 @@
-import ts from "typescript"
+import ts from "typescript-api"
 
 import type { PropInfo } from "../lib/prop-reference"
 
