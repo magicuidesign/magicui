@@ -159,6 +159,25 @@
       }
     },
 
+    {
+      // node:test tracks these promises itself.
+      "files": ["apps/www/tests/unit/**"],
+      "rules": {
+        "typescript/no-floating-promises": [
+          "error",
+          {
+            "allowForKnownSafeCalls": [
+              {
+                "from": "package",
+                "name": "it",
+                "package": "node:test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+
     // Existing violations in published components. Each entry is debt.
     // Remove a file when you fix it. Do not add files.
     {
