@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  // Roots that nothing imports. The rest is detected: Next.js, fumadocs MDX,
+  // package.json scripts, workflows, and registry/__index__.tsx.
+  "entry": [
+    // Checked by `tsc` through @ts-expect-error.
+    "apps/www/registry/**/*.type-test.tsx",
+    // Run by hand with `pnpm --filter=www exec tsx <path>`.
+    "apps/www/scripts/record-component-previews.mts",
+    "apps/www/scripts/refresh-testimonials.mts",
+  ],
+  "ignoreDependencies": [
+    // submit-sitemap.yml installs these with `npm install --no-save`.
+    "google-auth-library",
+    "googleapis",
+  ],
+  "ignoreExports": [
+    // Copied shadcn/ui files keep their full export list.
+    { "file": "apps/www/components/ui/**", "exports": ["*"] },
+    // Users install these files, so each export is public.
+    { "file": "apps/www/registry/{magicui,example}/**", "exports": ["*"] },
+  ],
+  "ignoreExportsUsedInFile": true,
+  "rules": {
+    "unused-files": "error",
+    "unused-dependencies": "error",
+    "unused-dev-dependencies": "error",
+    "unlisted-dependencies": "error",
+    "unresolved-imports": "error",
+    "unused-exports": "warn",
+    "unused-types": "warn",
+  },
+}
