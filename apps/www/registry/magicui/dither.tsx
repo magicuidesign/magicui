@@ -1514,7 +1514,7 @@ export function Dither({
     const root = rootRef.current
     if (!root) return
     const observer = new IntersectionObserver(
-      ([entry]) => setNear(entry.isIntersecting),
+      (entries) => setNear(entries.at(-1)?.isIntersecting ?? false),
       { rootMargin: "100px" }
     )
     observer.observe(root)

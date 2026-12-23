@@ -741,8 +741,8 @@ export function RetroGrid({
       syncScene()
     }
 
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isVisible = entry?.isIntersecting ?? false
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      isVisible = entries.at(-1)?.isIntersecting ?? false
 
       if (isVisible) {
         syncScene()

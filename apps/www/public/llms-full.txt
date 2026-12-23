@@ -74,8 +74,8 @@ function ScreenVideo({
       })
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false
       syncPlayback()
     })
     observer.observe(video)
@@ -7559,7 +7559,7 @@ export function Dither({
     const root = rootRef.current
     if (!root) return
     const observer = new IntersectionObserver(
-      ([entry]) => setNear(entry.isIntersecting),
+      (entries) => setNear(entries.at(-1)?.isIntersecting ?? false),
       { rootMargin: "100px" }
     )
     observer.observe(root)
@@ -10375,8 +10375,8 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       resizeObserver.observe(container)
 
       intersectionObserver = new IntersectionObserver(
-        ([entry]) => {
-          setIsInView(entry.isIntersecting)
+        (entries) => {
+          setIsInView(entries.at(-1)?.isIntersecting ?? false)
         },
         { threshold: 0 }
       )
@@ -10791,8 +10791,8 @@ export function Floating3DParticles({
     // IntersectionObserver (built-in performance pause off-screen)
     if (typeof IntersectionObserver !== "undefined") {
       ioRef.current = new IntersectionObserver(
-        ([entry]) => {
-          if (entry) s.paused = document.hidden || !entry.isIntersecting
+        (entries) => {
+          s.paused = document.hidden || !entries.at(-1)?.isIntersecting
         },
         { threshold: 0 }
       )
@@ -14049,8 +14049,8 @@ export function HyperText({
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        if (entries.at(-1)?.isIntersecting) {
           setTimeout(() => {
             setIsAnimating(true)
           }, delay)
@@ -15115,8 +15115,8 @@ function ScreenVideo({
       })
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false
       syncPlayback()
     })
     observer.observe(video)
@@ -19776,9 +19776,9 @@ export default function RainbowButtonDispersion() {
       }
       if (!reduceMotion) frame = requestAnimationFrame(draw)
     }
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
       cancelAnimationFrame(frame)
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw)
+      if (entries.at(-1)?.isIntersecting) frame = requestAnimationFrame(draw)
     })
     observer.observe(canvas)
     return () => {
@@ -20008,9 +20008,9 @@ export default function RainbowButtonOilSlick() {
       }
       if (!reduceMotion) frame = requestAnimationFrame(draw)
     }
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
       cancelAnimationFrame(frame)
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw)
+      if (entries.at(-1)?.isIntersecting) frame = requestAnimationFrame(draw)
     })
     observer.observe(canvas)
     return () => {
@@ -20284,9 +20284,9 @@ function paint(
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver((entries) => {
     cancelAnimationFrame(request)
-    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+    if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(draw)
   })
   observer.observe(canvas)
   return () => {
@@ -20561,9 +20561,9 @@ function paint(
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver((entries) => {
     cancelAnimationFrame(request)
-    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+    if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(draw)
   })
   observer.observe(canvas)
   return () => {
@@ -20820,9 +20820,9 @@ function paint(
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver((entries) => {
     cancelAnimationFrame(request)
-    if (entry.isIntersecting) request = requestAnimationFrame(draw)
+    if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(draw)
   })
   observer.observe(canvas)
   return () => {
@@ -21650,8 +21650,8 @@ export function RetroGrid({
       syncScene()
     }
 
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isVisible = entry?.isIntersecting ?? false
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      isVisible = entries.at(-1)?.isIntersecting ?? false
 
       if (isVisible) {
         syncScene()
@@ -23804,8 +23804,8 @@ function ScrollVelocityRowImpl({
       ro.observe(container)
       ro.observe(block)
 
-      io = new IntersectionObserver(([entry]) => {
-        isInViewRef.current = entry.isIntersecting
+      io = new IntersectionObserver((entries) => {
+        isInViewRef.current = entries.at(-1)?.isIntersecting ?? false
       })
       io.observe(container)
 

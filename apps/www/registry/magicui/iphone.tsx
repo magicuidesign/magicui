@@ -99,8 +99,8 @@ function ScreenVideo({
       })
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false
       syncPlayback()
     })
     observer.observe(video)
