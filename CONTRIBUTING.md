@@ -127,7 +127,7 @@ Run `pnpm build:registry` once so the docs site knows the new demo. Then run `pn
 
 ### 4. Write the docs page
 
-The scaffold creates this page. If the component needs CSS animations, add them to the manual steps as shown here
+The scaffold includes `<InstallDependencies />` in the Manual tab. It uses the page slug to look up `dependencies` and `registryDependencies` in `registry-ui.ts`. Keep the tag even when the component has no dependencies. It renders nothing in that case. Add any CSS steps below the source.
 
 ````md
 ---
@@ -159,6 +159,8 @@ npx shadcn@latest add @magicui/example-component
 <TabsContent value="manual">
 
 <Steps>
+
+<InstallDependencies />
 
 <Step>Copy and paste the following code into your project.</Step>
 
