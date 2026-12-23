@@ -20,7 +20,8 @@ export interface SmoothCursorProps {
   }
 }
 
-const DESKTOP_POINTER_QUERY = "(any-hover: hover) and (any-pointer: fine)"
+const DESKTOP_POINTER_QUERY =
+  "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)"
 
 function isTrackablePointer(pointerType: string) {
   return pointerType !== "touch"
@@ -219,6 +220,7 @@ export function SmoothCursor({
       })
     }
 
+    const previousCursor = document.body.style.cursor
     document.body.style.cursor = "none"
     window.addEventListener("pointermove", throttledPointerMove, {
       passive: true,
@@ -226,7 +228,7 @@ export function SmoothCursor({
 
     return () => {
       window.removeEventListener("pointermove", throttledPointerMove)
-      document.body.style.cursor = "auto"
+      document.body.style.cursor = previousCursor
       if (rafId) cancelAnimationFrame(rafId)
       if (timeout !== null) {
         clearTimeout(timeout)
