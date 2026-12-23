@@ -4,11 +4,9 @@ description: Learn how to use the Model Context Protocol with Magic UI.
 date: 2025-04-16
 ---
 
-Magic UI now has an official MCP server 🎉.
+The official Magic UI [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server lets your coding agent browse components, read source code, and find installation commands.
 
-[MCP](https://modelcontextprotocol.io/) is an open protocol that standardizes how applications provide context to LLMs.
-
-This is useful for Magic UI because you can now give your AI-assisted IDE or coding agent direct access to all Magic UI components so that it can generate code with minimal errors.
+`@magicuidesign/mcp` v3 requires Node.js 22 or later. Make sure your MCP client uses a compatible Node.js version when it runs `npx`.
 
 <Tabs defaultValue="cli">
 
@@ -169,13 +167,33 @@ args = ["-y", "@magicuidesign/mcp@latest"]
 
 ## Available Tools
 
-The `@magicuidesign/mcp` server reads directly from the live Magic UI registry and exposes three read-only tools:
+The Magic UI MCP server provides two read-only tools for the live registry.
 
-| Tool                  | Description                                                                                                                                   | Optional Parameters                                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `listRegistryItems`   | Lists Magic UI registry items across all kinds with pagination (default `limit`: 25, max: 150).                                               | `kind` (`component`, `example`, `style`, or raw registry type such as `registry:ui`), `query`, `limit`, `offset` |
-| `searchRegistryItems` | Searches Magic UI registry names, titles, descriptions, and registry types with ranked paginated results (requires `query`).                  | `kind`, `limit`, `offset`                                                                                        |
-| `getRegistryItem`     | Returns install instructions and details for a single registry item by `name` (e.g., `marquee`, `@magicui/marquee`, or an item registry URL). | `includeSource`, `includeExamples`, `includeRelated`                                                             |
+### `listRegistryItems`
+
+Call `listRegistryItems` without arguments to get all components. Each item includes a `name` and an optional `description`.
+
+The `kind` parameter defaults to `component`. You can pass any value from `availableKinds` in the response or a registry type such as `registry:ui`.
+
+To list the first ten examples, pass the following arguments.
+
+```json
+{ "kind": "example", "limit": 10 }
+```
+
+`offset` defaults to `0`. If `hasMore` is `true`, use `nextOffset` as the next `offset` and keep the same `kind` and `limit`. Omit `limit` to get all remaining items.
+
+### `getRegistryItem`
+
+Pass a `name` from the list to get the item's install command and dependencies. You can also use a name like `@magicui/marquee` or the item's registry URL.
+
+To include the source code for Marquee, set `includeSource` to `true`.
+
+```json
+{ "name": "marquee", "includeSource": true }
+```
+
+Set `includeExamples` to `true` to get example code for a component. Set `includeRelated` to `true` to see related registry items.
 
 ## Use the shadcn MCP server
 
