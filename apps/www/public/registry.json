@@ -2131,42 +2131,6 @@
       "type": "registry:example"
     },
     {
-      "name": "marquee-led",
-      "title": "LED Marquee",
-      "description": "A dot matrix market ticker that rewrites every lamp when you change the market.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@magicui/marquee"
-      ],
-      "files": [
-        {
-          "path": "registry/example/marquee-led.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
-      "name": "marquee-records",
-      "title": "Records Marquee",
-      "description": "A shelf of 3D album sleeves that colors the whole scene to match the record you pick.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@magicui/marquee"
-      ],
-      "files": [
-        {
-          "path": "registry/example/marquee-records.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "type": "registry:example"
-    },
-    {
       "name": "marquee-prompts",
       "title": "Prompts Marquee",
       "description": "An AI chat start screen where a suggestion flies into the composer and the rows go quiet.",
@@ -2199,6 +2163,81 @@
       "files": [
         {
           "path": "registry/example/marquee-drum.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-reviews",
+      "title": "Reviews Marquee",
+      "description": "A wall of customer reviews that spins to the ones that answer your question.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-reviews.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-integrations",
+      "title": "Integrations Marquee",
+      "description": "An arch of app icons that turns to the app you want to connect.",
+      "dependencies": [
+        "motion",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-integrations.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-captions",
+      "title": "Captions Marquee",
+      "description": "Speech that passes a playhead and comes out as translated captions.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-captions.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "marquee-ribbon",
+      "title": "Ribbon Marquee",
+      "description": "A sale ribbon that weaves through large type and ripples when you touch it.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/example/marquee-ribbon.tsx",
           "type": "registry:example"
         }
       ],

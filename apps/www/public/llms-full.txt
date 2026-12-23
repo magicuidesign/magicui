@@ -16733,897 +16733,6 @@ export default function MarqueeScanner() {
 }
 
 
-===== EXAMPLE: marquee-led =====
-Title: LED Marquee
-
---- file: components/marquee-led.tsx ---
-"use client"
-
-import {
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react"
-import { useReducedMotion } from "motion/react"
-
-import { Marquee } from "@/components/ui/marquee"
-
-/** Size of one lamp cell in px. Everything on the panel sits on this grid. */
-const PITCH = 5
-const UP = "#3dff8f"
-const DOWN = "#ff4b3e"
-
-type Bitmap = boolean[][]
-
-/** A 5x7 font. Each pair of hex digits is one column, with the top lamp first. */
-const font: Record<string, string> = {
-  "0": "3E5149453E",
-  "1": "00427F4000",
-  "2": "4261514946",
-  "3": "2141454B31",
-  "4": "1814127F10",
-  "5": "2745454539",
-  "6": "3C4A494930",
-  "7": "0171090503",
-  "8": "3649494936",
-  "9": "064949291E",
-  A: "7E1111117E",
-  B: "7F49494936",
-  C: "3E41414122",
-  D: "7F4141221C",
-  E: "7F49494941",
-  F: "7F09090901",
-  G: "3E4149497A",
-  H: "7F0808087F",
-  I: "00417F4100",
-  J: "2040413F01",
-  K: "7F08142241",
-  L: "7F40404040",
-  M: "7F020C027F",
-  N: "7F0408107F",
-  O: "3E4141413E",
-  P: "7F09090906",
-  Q: "3E4151215E",
-  R: "7F09192946",
-  S: "4649494931",
-  T: "01017F0101",
-  U: "3F4040403F",
-  V: "1F2040201F",
-  W: "3F4038403F",
-  X: "6314081463",
-  Y: "0708700807",
-  Z: "6151494543",
-  ".": "6060",
-  ",": "5030",
-  "-": "080808",
-  "/": "2010080402",
-  "%": "2313086462",
-  "+": "08083E0808",
-  "^": "2030383020",
-  v: "040C1C0C04",
-  " ": "0000",
-}
-
-function write(text: string): Bitmap {
-  const columns = [...text].flatMap((letter) => [
-    ...(font[letter].match(/../g) ?? [])
-      .map((pair) => Number.parseInt(pair, 16))
-      .filter((column) => column || letter === " "),
-    0,
-  ])
-  return Array.from({ length: 7 }, (_, y) =>
-    columns.map((column) => Math.floor(column / 2 ** y) % 2 === 1)
-  )
-}
-
-/** Doubles a bitmap and rounds its diagonals (the Scale2x rule). */
-function double(source: Bitmap): Bitmap {
-  const at = (x: number, y: number) => source[y]?.[x] ?? false
-  return Array.from({ length: source.length * 2 }, (_, y) =>
-    Array.from({ length: source[0].length * 2 }, (_, x) => {
-      const [cx, cy] = [Math.floor(x / 2), Math.floor(y / 2)]
-      const near = at(cx + (x % 2 ? 1 : -1), cy)
-      const far = at(cx + (x % 2 ? -1 : 1), cy)
-      const beside = at(cx, cy + (y % 2 ? 1 : -1))
-      const opposite = at(cx, cy + (y % 2 ? -1 : 1))
-      return near === beside && near !== opposite && beside !== far
-        ? near
-        : at(cx, cy)
-    })
-  )
-}
-
-function trace(bitmap: Bitmap, left = 0, top = 0) {
-  return bitmap
-    .flatMap((row, y) =>
-      row.map((lit, x) => (lit ? `M${left + x} ${top + y}h1v1h-1z` : ""))
-    )
-    .join("")
-}
-
-interface Quote {
-  symbol: string
-  price: string
-  change: number
-}
-
-function layOut({ symbol, price, change }: Quote) {
-  const rising = change >= 0
-  const name = write(symbol)
-  const move = write(`${rising ? "^" : "v"} ${Math.abs(change).toFixed(2)}%`)
-  const big = double(write(price))
-  const priceAt = Math.max(name[0].length, move[0].length) + 4
-  const chartAt = priceAt + big[0].length + 3
-  const seed = symbol.charCodeAt(0) + symbol.charCodeAt(1) * 3
-  const heights = Array.from({ length: 30 }, (_, i) =>
-    Math.round(
-      7 +
-        (rising ? 1 : -1) * (i / 29 - 0.5) * 8 +
-        Math.sin(i * 0.55 + seed) * 2 +
-        Math.sin(i * 1.7 + seed * 2) * 1.2
-    )
-  )
-  return {
-    tint: rising ? UP : DOWN,
-    width: chartAt + heights.length + 14,
-    name: trace(name),
-    move: trace(move, 0, 9),
-    price: trace(big, priceAt, 1),
-    line: heights.map((h, i) => `M${chartAt + i} ${15 - h}h1v2h-1z`).join(""),
-    fill: heights.map((h, i) => `M${chartAt + i} ${17 - h}h1V16h-1z`).join(""),
-  }
-}
-
-const boards = [
-  {
-    name: "Commodities",
-    tone: "#ffb224",
-    quotes: [
-      { symbol: "GOLD", price: "2,384.10", change: 0.42 },
-      { symbol: "BRENT", price: "81.36", change: -1.18 },
-      { symbol: "COFFEE", price: "241.75", change: 3.06 },
-      { symbol: "SILVER", price: "29.48", change: 0.87 },
-      { symbol: "WHEAT", price: "566.25", change: -0.54 },
-      { symbol: "COPPER", price: "4.512", change: 1.33 },
-    ],
-    news: "COFFEE AT A FOUR YEAR HIGH ON DRY BRAZIL FORECAST   -   GOLD HOLDS NEAR RECORD   -   ",
-  },
-  {
-    name: "Crypto",
-    tone: "#74c7ff",
-    quotes: [
-      { symbol: "BTC", price: "97,410", change: 2.14 },
-      { symbol: "ETH", price: "3,462.8", change: 1.67 },
-      { symbol: "SOL", price: "188.92", change: -2.35 },
-      { symbol: "LINK", price: "23.07", change: 4.48 },
-      { symbol: "AVAX", price: "38.64", change: -0.91 },
-      { symbol: "ADA", price: "0.8817", change: 0.36 },
-    ],
-    news: "NETWORK FEES FALL TO A TWO YEAR LOW   -   STAKED ETH PASSES 34 MILLION   -   ",
-  },
-  {
-    name: "Currencies",
-    tone: "#c3a6ff",
-    quotes: [
-      { symbol: "EUR/USD", price: "1.0842", change: 0.12 },
-      { symbol: "USD/JPY", price: "154.31", change: -0.66 },
-      { symbol: "GBP/USD", price: "1.2716", change: 0.28 },
-      { symbol: "USD/CHF", price: "0.8893", change: -0.09 },
-      { symbol: "AUD/USD", price: "0.6634", change: 0.51 },
-      { symbol: "USD/SEK", price: "10.472", change: -0.37 },
-    ],
-    news: "YEN GAINS AS TOKYO SIGNALS HIGHER RATES   -   EURO STEADY BEFORE INFLATION DATA   -   ",
-  },
-].map(({ quotes, news, ...board }) => {
-  const headline = write(news)
-  const cells = quotes.map((quote) => ({ ...quote, ...layOut(quote) }))
-  return {
-    ...board,
-    rows: [cells.slice(0, 3), cells.slice(3)],
-    news: { text: news, path: trace(headline), width: headline[0].length },
-  }
-})
-
-type Board = (typeof boards)[number]
-
-/** Moves one lamp per step, so a character never lands between two lamps. */
-function stepBy(lamps: number, perSecond: number) {
-  return {
-    "--gap": "0px",
-    "--duration": `${lamps / perSecond}s`,
-    "--steps": `steps(${lamps})`,
-  } as CSSProperties
-}
-
-const track =
-  "p-0 *:[animation-timing-function:var(--steps)] motion-reduce:*:[animation:none]"
-
-function Screen({ tone, rows, news }: Board) {
-  return (
-    <div
-      className="flex flex-col bg-[#2f2a25]"
-      style={{ gap: PITCH * 4, paddingBlock: PITCH * 3 }}
-    >
-      {rows.map((row, i) => {
-        const lamps = row.reduce((sum, { width }) => sum + width, 0)
-        return (
-          <Marquee
-            key={row[0].symbol}
-            pauseOnHover
-            className={track}
-            style={stepBy(lamps, i ? 20 : 27)}
-          >
-            {row.map((quote) => (
-              <svg
-                key={quote.symbol}
-                role="img"
-                aria-label={`${quote.symbol} ${quote.price}, ${quote.change}%`}
-                width={quote.width * PITCH}
-                height={16 * PITCH}
-                viewBox={`0 0 ${quote.width} 16`}
-                shapeRendering="crispEdges"
-                className="shrink-0"
-              >
-                <path d={quote.name} fill={tone} />
-                <path d={quote.price} fill="#fff4e2" />
-                <path d={quote.move + quote.line} fill={quote.tint} />
-                <path d={quote.fill} fill={quote.tint} opacity=".3" />
-              </svg>
-            ))}
-          </Marquee>
-        )
-      })}
-      <Marquee pauseOnHover className={track} style={stepBy(news.width, 34)}>
-        <svg
-          role="img"
-          aria-label={news.text}
-          width={news.width * PITCH}
-          height={7 * PITCH}
-          viewBox={`0 0 ${news.width} 7`}
-          shapeRendering="crispEdges"
-          className="shrink-0"
-        >
-          <path d={news.path} fill={tone} />
-        </svg>
-      </Marquee>
-    </div>
-  )
-}
-
-export default function MarqueeLed() {
-  const panel = useRef<HTMLDivElement>(null)
-  const name = useId()
-  const still = useReducedMotion()
-  const [shown, setShown] = useState([boards[0]])
-  const board = shown[shown.length - 1]
-
-  // A bar of lit lamps crosses the panel and leaves the new board behind it.
-  useLayoutEffect(() => {
-    if (shown.length < 2 || still || !panel.current) return
-    const timing = {
-      duration: 850,
-      easing: `steps(${Math.round(panel.current.offsetWidth / PITCH)})`,
-    }
-    const wipe = panel.current
-      .querySelector("[data-top=true]")
-      ?.animate(
-        [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
-        timing
-      )
-    const bar = panel.current.querySelector("[data-bar]")?.animate(
-      [
-        { transform: "translateX(0)", opacity: 1 },
-        { transform: "translateX(100%)", opacity: 1 },
-      ],
-      timing
-    )
-    return () => {
-      wipe?.cancel()
-      bar?.cancel()
-    }
-  }, [shown, still])
-
-  return (
-    <div
-      className="w-full max-w-[740px]"
-      style={{ "--tone": board.tone } as CSSProperties}
-    >
-      <div className="relative isolate rounded-[16px] bg-[linear-gradient(#3a3a3e,#141416_12%,#0c0c0e_88%,#2a2a2d)] p-2.5 shadow-[0_0_0_1px_#000,0_1px_0_1px_#ffffff33,0_24px_40px_-18px_#00000080] dark:shadow-[0_0_0_1px_#000,inset_0_1px_0_#ffffff40,inset_0_0_0_1px_#ffffff1f]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-10 -bottom-7 -z-10 h-14 rounded-full bg-(--tone) opacity-35 blur-2xl transition-colors duration-700 dark:opacity-25"
-        />
-        <div
-          ref={panel}
-          className="relative mx-auto overflow-hidden rounded-[3px] bg-[#2f2a25]"
-          style={{ width: `round(down, 100%, ${PITCH}px)` }}
-        >
-          <div className="grid *:col-start-1 *:row-start-1 *:min-w-0">
-            {shown.map((item) => (
-              <div
-                key={item.name}
-                data-top={item === board}
-                aria-hidden={item !== board}
-                className="isolate"
-              >
-                <Screen {...item} />
-              </div>
-            ))}
-          </div>
-          <div
-            data-bar
-            aria-hidden="true"
-            className="absolute inset-0 opacity-0"
-          >
-            <div className="absolute inset-y-0 -left-[90px] w-[95px] bg-[linear-gradient(90deg,transparent,var(--tone)_85%,#fff_95%)]" />
-          </div>
-          {/* The mask over the lamps. It stays a little clear, so light bleeds. */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundSize: `${PITCH}px ${PITCH}px`,
-              backgroundImage:
-                "radial-gradient(circle,transparent 1.7px,#09090ac7 2.15px,#09090aeb 3.5px)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,#ffffff12,#ffffff05_32%,transparent_32.2%)] shadow-[inset_0_2px_10px_#000]"
-          />
-        </div>
-      </div>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 px-1">
-        <fieldset className="flex gap-5">
-          <legend className="sr-only">Market</legend>
-          {boards.map((item) => (
-            <label
-              key={item.name}
-              className="text-muted-foreground has-checked:text-foreground cursor-pointer rounded-[4px] py-1 text-[14px] font-medium tracking-[-0.01em] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#ffb224]"
-            >
-              <input
-                type="radio"
-                name={name}
-                className="sr-only"
-                checked={item === board}
-                onChange={() => setShown([board, item])}
-              />
-              {item.name}
-            </label>
-          ))}
-        </fieldset>
-        <span className="text-muted-foreground text-[13px]">
-          Delayed 15 min
-        </span>
-      </div>
-    </div>
-  )
-}
-
-
-===== EXAMPLE: marquee-records =====
-Title: Records Marquee
-
---- file: components/marquee-records.tsx ---
-"use client"
-
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react"
-import { motion, useReducedMotion } from "motion/react"
-
-import { cn } from "@/lib/utils"
-import { Marquee } from "@/components/ui/marquee"
-
-interface Album {
-  title: string
-  artist: string
-  length: string
-  /** Colours that flood the scene, from the wall to the floor. */
-  scene: [string, string, string]
-  ink?: "dark"
-  art: ReactNode
-}
-
-const albums: Album[] = [
-  {
-    title: "Low Tide Radio",
-    artist: "Mara Vell",
-    length: "11 songs, 42 min",
-    scene: ["#ffb07c", "#e8645a", "#5b2150"],
-    art: (
-      <>
-        <linearGradient id="tide-sky" x2="0" y2="1">
-          <stop stopColor="#f2545b" />
-          <stop offset=".6" stopColor="#ffc48a" />
-        </linearGradient>
-        <linearGradient id="tide-sun" x2="0" y2="1">
-          <stop stopColor="#fff3cf" />
-          <stop offset="1" stopColor="#ff8f5e" />
-        </linearGradient>
-        <path fill="url(#tide-sky)" d="M0 0h200v200H0z" />
-        <circle cx="100" cy="96" r="54" fill="url(#tide-sun)" />
-        {["#e0606a", "#b23f66", "#7c2a5e", "#491c4d", "#250f33"].map(
-          (fill, i) => (
-            <path
-              key={fill}
-              fill={fill}
-              d={`M0 ${104 + i * 20}q25-${14 - i} 50 0t50 0 50 0 50 0V200H0z`}
-              transform={`translate(${i % 2 ? -18 : 0}) scale(1.1 1)`}
-            />
-          )
-        )}
-      </>
-    ),
-  },
-  {
-    title: "Second Weather",
-    artist: "Juno Arrow",
-    length: "8 songs, 36 min",
-    scene: ["#3f63ff", "#1a34d6", "#070f52"],
-    art: (
-      <>
-        <path fill="#1f3dff" d="M0 0h200v200H0z" />
-        {[70, 130].map((x) => (
-          <g key={x} fill="none" stroke="#eef1ff" strokeWidth="2.2">
-            {Array.from({ length: 22 }, (_, i) => (
-              <circle key={i} cx={x} cy="106" r={4 + i * 5.6} />
-            ))}
-          </g>
-        ))}
-      </>
-    ),
-  },
-  {
-    title: "Paper Suns",
-    artist: "Ines Okoro",
-    length: "10 songs, 39 min",
-    scene: ["#fbf3df", "#f3dcae", "#e2a86f"],
-    ink: "dark",
-    art: (
-      <>
-        <path fill="#f8f0dc" d="M0 0h200v200H0z" />
-        <g style={{ mixBlendMode: "multiply" }}>
-          <circle cx="78" cy="84" r="50" fill="#f6402d" />
-        </g>
-        <g style={{ mixBlendMode: "multiply" }}>
-          <circle cx="128" cy="96" r="50" fill="#ffc21f" />
-        </g>
-        <g style={{ mixBlendMode: "multiply" }}>
-          <circle cx="94" cy="132" r="50" fill="#2f7fe0" />
-        </g>
-      </>
-    ),
-  },
-  {
-    title: "Static Bloom",
-    artist: "Veda Rae",
-    length: "12 songs, 47 min",
-    scene: ["#c04bff", "#6a1fc4", "#1b0740"],
-    art: (
-      <>
-        <radialGradient id="bloom" cy="1" r="1">
-          <stop stopColor="#ffe3a6" />
-          <stop offset=".35" stopColor="#ff4f9a" />
-          <stop offset="1" stopColor="#5a19d6" />
-        </radialGradient>
-        <path fill="#14052e" d="M0 0h200v200H0z" />
-        {[
-          [16, 92, 0.75],
-          [11, 62, 0.9],
-        ].map(([count, height, opacity]) =>
-          Array.from({ length: count }, (_, i) => (
-            <ellipse
-              key={`${count}-${i}`}
-              cx="100"
-              cy={104 - height / 2}
-              rx={height / 5}
-              ry={height / 2}
-              fill="url(#bloom)"
-              opacity={opacity}
-              style={{ mixBlendMode: "screen" }}
-              transform={`rotate(${(i * 360) / count} 100 104)`}
-            />
-          ))
-        )}
-        <circle cx="100" cy="104" r="9" fill="#fff0c4" />
-      </>
-    ),
-  },
-  {
-    title: "Slow Machines",
-    artist: "Kit Harlow",
-    length: "9 songs, 41 min",
-    scene: ["#ff7a33", "#f04e12", "#571803"],
-    art: (
-      <>
-        <path fill="#f4ede1" d="M0 0h200v200H0z" />
-        {[
-          "0#161412",
-          "1#ff5a1f",
-          "2#161412",
-          "3#f7a8b8",
-          "1#f7a8b8",
-          "3#161412",
-          "0#ff5a1f",
-          "2#1c6b57",
-          "2#ff5a1f",
-          "0#1c6b57",
-          "3#f7a8b8",
-          "1#161412",
-          "3#161412",
-          "2#f7a8b8",
-          "1#161412",
-          "0#ff5a1f",
-        ].map((tile, i) => (
-          <path
-            key={i}
-            d="M0 0h50a50 50 0 0 1-50 50z"
-            fill={tile.slice(1)}
-            transform={`translate(${(i % 4) * 50} ${Math.floor(i / 4) * 50}) rotate(${Number(tile[0]) * 90} 25 25)`}
-          />
-        ))}
-      </>
-    ),
-  },
-  {
-    title: "Night Ferry",
-    artist: "Adem & Lio",
-    length: "7 songs, 33 min",
-    scene: ["#2b4a68", "#12263d", "#040a14"],
-    art: (
-      <>
-        <linearGradient id="ferry-sky" x2="0" y2="1">
-          <stop stopColor="#050b18" />
-          <stop offset="1" stopColor="#28506f" />
-        </linearGradient>
-        <path fill="url(#ferry-sky)" d="M0 0h200v118H0z" />
-        <path fill="#081321" d="M0 118h200v82H0z" />
-        <circle cx="138" cy="62" r="25" fill="#fdf0cf" />
-        {Array.from({ length: 13 }, (_, i) => (
-          <rect
-            key={i}
-            x={138 - (30 - i * 1.3) + Math.sin(i * 2.1) * 6}
-            y={122 + i * 5.8}
-            width={60 - i * 2.6}
-            height={3 - i * 0.12}
-            rx="1.5"
-            fill="#fdf0cf"
-            opacity={0.95 - i * 0.065}
-          />
-        ))}
-        <path
-          fill="#02060d"
-          d="M24 110h62l-7 10H31zM36 102h34v8H36zM54 94h6v8h-6z"
-        />
-        <path
-          stroke="#ffc861"
-          strokeWidth="2.5"
-          strokeDasharray="3 3"
-          d="M39 106h28"
-        />
-      </>
-    ),
-  },
-  {
-    title: "Glasshouse",
-    artist: "Nilo Park",
-    length: "10 songs, 44 min",
-    scene: ["#a9e36b", "#2f9a5b", "#062f26"],
-    art: (
-      <>
-        <linearGradient id="flute">
-          <stop stopColor="#fbffd6" />
-          <stop offset=".35" stopColor="#a6e84f" />
-          <stop offset=".75" stopColor="#1c9257" />
-          <stop offset="1" stopColor="#053b2e" />
-        </linearGradient>
-        <path fill="#0a4b39" d="M0 0h200v200H0z" />
-        {Array.from({ length: 10 }, (_, i) => (
-          <rect
-            key={i}
-            x={i * 20}
-            y={100 - 92 * Math.sin(((i + 0.8) / 10.5) * Math.PI)}
-            width="20"
-            height="200"
-            fill="url(#flute)"
-          />
-        ))}
-      </>
-    ),
-  },
-  {
-    title: "Soft Errors",
-    artist: "Oda Lind",
-    length: "13 songs, 51 min",
-    scene: ["#ffc9dc", "#ff8fb4", "#9c3c86"],
-    ink: "dark",
-    art: (
-      <>
-        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="20" />
-        </filter>
-        <path fill="#ffd3e0" d="M0 0h200v200H0z" />
-        <g filter="url(#soft)">
-          <circle cx="40" cy="40" r="55" fill="#8fd3ff" />
-          <circle cx="165" cy="60" r="50" fill="#ff6aa2" />
-          <circle cx="60" cy="170" r="60" fill="#ff9a5a" />
-          <circle cx="160" cy="170" r="45" fill="#a77bff" />
-        </g>
-        <path fill="#fff" d="M60 98h80v4H60z" />
-      </>
-    ),
-  },
-]
-
-const SLOT = 104
-const SLEEVE = 184
-const LOOP = SLOT * albums.length
-const SPEED = 34
-/** The album that faces the viewer first. */
-const FIRST = 4
-
-const wrap = (value: number) => ((value % LOOP) + LOOP) % LOOP
-
-/** Moves the marquee and turns each sleeve by its distance from the centre. */
-function createShelf(
-  stage: HTMLElement,
-  still: boolean,
-  onCenter: (index: number) => void
-) {
-  const tracks = [
-    ...stage.querySelectorAll("[data-slot=record]:first-child"),
-  ].flatMap((slot) => slot.parentElement?.getAnimations() ?? [])
-  let centered = -1
-
-  const slots = [...stage.querySelectorAll<HTMLElement>("[data-slot=record]")]
-  let offset = wrap((FIRST + 0.5) * SLOT - stage.clientWidth / 2)
-  let speed = still ? 0 : SPEED
-  let open = 0
-  let target: number | null = null
-  let opened = false
-
-  function frame(dt: number) {
-    const follow = still ? 1 : 1 - Math.exp(-dt * 6)
-    if (target === null) {
-      speed += ((still ? 0 : SPEED) - speed) * follow * 0.4
-      // Drifts slowly while a sleeve faces the viewer, faster between two.
-      const phase = (offset + stage.clientWidth / 2) / SLOT
-      offset = wrap(
-        offset + speed * dt * (1 + 0.8 * Math.cos(phase * Math.PI * 2))
-      )
-    } else {
-      speed = 0
-      offset += (target - offset) * follow
-    }
-    open += (Number(opened) - open) * follow
-
-    for (const track of tracks) {
-      const { duration } = track.effect?.getComputedTiming() ?? {}
-      track.currentTime = (wrap(offset) / LOOP) * Number(duration)
-    }
-    const middle = (wrap(offset) + stage.clientWidth / 2) / SLOT
-    const facing = Math.floor(middle) % albums.length
-    if (facing !== centered) {
-      centered = facing
-      onCenter(facing)
-    }
-    const roomy = Math.min(1, stage.clientWidth / 640)
-    for (const [i, slot] of slots.entries()) {
-      const far = i + 0.5 - middle
-      const turn = Math.sin((Math.min(1, Math.max(-1, far)) * Math.PI) / 2)
-      const near = 1 - Math.abs(turn)
-      slot.style.zIndex = `${100 - Math.round(Math.abs(far) * 10)}`
-      slot.style.setProperty("--open", `${(near * open).toFixed(3)}`)
-      slot.style.setProperty("--shade", `${(Math.abs(turn) * 0.35).toFixed(3)}`)
-      slot.style.setProperty(
-        "--pose",
-        `perspective(900px) translate3d(${turn * (56 + open * (far > 0 ? 112 : 66)) - near * open * 26}px,0,${near * (50 + open * 170 * roomy) - 70}px) rotateY(${turn * -58}deg)`
-      )
-    }
-  }
-
-  return {
-    frame,
-    center(index: number) {
-      const base = (index + 0.5) * SLOT - stage.clientWidth / 2
-      target = base + Math.round((offset - base) / LOOP) * LOOP
-    },
-    open(next: boolean) {
-      opened = next
-    },
-    release() {
-      if (target !== null) offset = wrap(offset)
-      target = null
-    },
-  }
-}
-
-function Sleeve({ album }: { album: Album }) {
-  return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className="block size-full">
-      {album.art}
-    </svg>
-  )
-}
-
-export default function MarqueeRecords() {
-  const stage = useRef<HTMLDivElement>(null)
-  const shelf = useRef<ReturnType<typeof createShelf>>(null)
-  const still = useReducedMotion() ?? false
-  const [selected, setSelected] = useState<number | null>(null)
-  const [facing, setFacing] = useState(FIRST)
-  const [focused, setFocused] = useState<number | null>(null)
-  const album = selected === null ? null : albums[selected]
-  const caption = album ?? albums[facing]
-
-  useEffect(() => {
-    if (!stage.current) return
-    const current = createShelf(stage.current, still, setFacing)
-    shelf.current = current
-    // Copies are hidden from screen readers, so the Tab key must skip them too.
-    for (const button of stage.current.querySelectorAll<HTMLElement>(
-      "[aria-hidden=true] button"
-    )) {
-      button.tabIndex = -1
-    }
-    let request = 0
-    let last = 0
-    const loop = (now: number) => {
-      request = requestAnimationFrame(loop)
-      current.frame(Math.min(0.05, (now - last) / 1000))
-      last = now
-    }
-    const observer = new IntersectionObserver((entries) => {
-      cancelAnimationFrame(request)
-      if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(loop)
-    })
-    observer.observe(stage.current)
-    return () => {
-      cancelAnimationFrame(request)
-      observer.disconnect()
-    }
-  }, [still])
-
-  function select(index: number | null) {
-    setSelected(index)
-    shelf.current?.open(index !== null)
-    if (index === null) shelf.current?.release()
-    else shelf.current?.center(index)
-  }
-
-  return (
-    <section
-      aria-label="New releases"
-      onKeyDown={(event) => event.key === "Escape" && select(null)}
-      className="relative isolate h-[436px] w-full max-w-[736px] overflow-hidden rounded-[24px] bg-[linear-gradient(#f6f6f7,#ececee_66%,#dcdce0_66.2%,#f4f4f5)] shadow-[inset_0_0_0_1px_#0000000d] dark:bg-[linear-gradient(#1b1b1e,#121214_66%,#0a0a0b_66.2%,#151517)] dark:shadow-[inset_0_0_0_1px_#ffffff14]"
-    >
-      {albums.map(({ title, scene: [wall, low, floor] }) => (
-        <div
-          key={title}
-          aria-hidden="true"
-          style={{
-            background: `radial-gradient(70% 60% at 50% 38%, ${wall}, transparent), linear-gradient(${low}, color-mix(in oklab, ${low}, ${floor} 35%) 66%, color-mix(in oklab, ${low}, ${floor} 75%) 66.2%, ${floor})`,
-          }}
-          className={cn(
-            "absolute inset-0 -z-10 opacity-0 transition-opacity duration-700",
-            album?.title === title && "opacity-100"
-          )}
-        />
-      ))}
-
-      <div
-        className={cn(
-          "absolute inset-x-6 top-5 flex justify-between text-[15px] font-medium tracking-[-0.01em] transition-colors duration-500",
-          album && (album.ink ? "text-black/80" : "text-white/90")
-        )}
-      >
-        <span>New releases</span>
-        <span className="opacity-60">Friday</span>
-      </div>
-
-      <div ref={stage} className="absolute inset-0">
-        <Marquee
-          repeat={3}
-          style={{ "--duration": `${LOOP / SPEED}s` } as CSSProperties}
-          className="*:animate-marquee! h-full items-start overflow-clip p-0 pt-[82px] [--gap:0px] *:[animation-play-state:paused]!"
-        >
-          {albums.map((item, i) => (
-            <button
-              key={item.title}
-              type="button"
-              data-slot="record"
-              aria-pressed={selected === i}
-              aria-label={`${item.title} by ${item.artist}`}
-              onClick={() => select(selected === i ? null : i)}
-              onFocus={(event) => {
-                if (event.target.matches(":focus-visible")) {
-                  shelf.current?.center(i)
-                  setFocused(i)
-                }
-              }}
-              onBlur={() => {
-                setFocused(null)
-                if (selected === null) shelf.current?.release()
-              }}
-              style={{ width: SLOT, height: SLEEVE }}
-              className="relative cursor-pointer outline-none"
-            >
-              <span
-                style={{ width: SLEEVE, height: SLEEVE }}
-                className="absolute top-0 left-1/2 -ml-[92px] block [transform:var(--pose)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-[3px] block translate-x-[calc(var(--open,0)*44%)] rounded-full opacity-[min(1,calc(var(--open,0)*4))]"
-                >
-                  <span className="block size-full rounded-full bg-[repeating-radial-gradient(circle,#1b1b1d_0_1px,#0c0c0d_1px_2.5px)] shadow-[0_6px_16px_#0006] motion-safe:animate-[spin_6s_linear_infinite]">
-                    <span
-                      className="absolute inset-[34%] rounded-full shadow-[0_0_0_2px_#0c0c0d]"
-                      style={{
-                        background: `linear-gradient(120deg, ${item.scene[0]} 50%, ${item.scene[1]} 50%)`,
-                      }}
-                    />
-                    <span className="absolute inset-[48%] rounded-full bg-[#0c0c0d]" />
-                  </span>
-                  <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_20deg,transparent_4%,#ffffff40_10%,transparent_17%_53%,#ffffff33_60%,transparent_67%)]" />
-                </span>
-                <span
-                  className={cn(
-                    "absolute inset-0 block overflow-hidden rounded-[3px] shadow-[0_10px_24px_-6px_#00000073]",
-                    // The copy at the center can differ from the one with focus.
-                    focused === i &&
-                      "outline-3 outline-offset-3 outline-current"
-                  )}
-                >
-                  <Sleeve album={item} />
-                  <span className="absolute inset-0 rounded-[3px] bg-[linear-gradient(100deg,#ffffff40,#ffffff00_6%,#ffffff1f_40%,#ffffff00_60%)] shadow-[inset_0_0_0_1px_#ffffff26]" />
-                  <span className="absolute inset-0 bg-black opacity-(--shade)" />
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-[calc(100%+3px)] block h-full -scale-y-100 overflow-hidden rounded-[3px] [mask-image:linear-gradient(transparent_52%,#000)] opacity-35"
-                >
-                  <Sleeve album={item} />
-                </span>
-              </span>
-            </button>
-          ))}
-        </Marquee>
-      </div>
-
-      <div
-        aria-live={album ? "polite" : "off"}
-        className={cn(
-          "pointer-events-none absolute inset-x-6 bottom-6 z-10 text-center transition-colors duration-500",
-          album && (album.ink ? "text-black/85" : "text-white")
-        )}
-      >
-        <motion.div
-          key={caption.title}
-          initial={{ opacity: 0, filter: "blur(4px)" }}
-          animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.4 }}
-        >
-          <p className="text-[26px] leading-8 font-semibold tracking-[-0.035em]">
-            {caption.title}
-          </p>
-          <p className="text-[14px] opacity-70">
-            {caption.artist}, {caption.length}
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-
 ===== EXAMPLE: marquee-prompts =====
 Title: Prompts Marquee
 
@@ -18339,6 +17448,1279 @@ export default function MarqueeDrum() {
             ))}
           </Marquee>
         </div>
+      </section>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-reviews =====
+Title: Reviews Marquee
+
+--- file: components/marquee-reviews.tsx ---
+"use client"
+
+import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { animate, useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+type Topic = "speed" | "help" | "price" | "setup"
+
+interface Review {
+  topic: Topic
+  /** The answer is between the asterisks. */
+  text: string
+  name: string
+  role: string
+  tone: string
+}
+
+const questions: { topic: Topic; label: string }[] = [
+  { topic: "speed", label: "Is it fast?" },
+  { topic: "help", label: "Will someone help?" },
+  { topic: "price", label: "Is it worth it?" },
+  { topic: "setup", label: "Is it hard to start?" },
+]
+
+const columns: Review[][] = [
+  [
+    {
+      topic: "speed",
+      text: "Payday used to eat my Thursday. *Now it takes four minutes,* and I check it twice.",
+      name: "Maren Oduya",
+      role: "Bakery owner",
+      tone: "#e0703a",
+    },
+    {
+      topic: "price",
+      text: "We left a tool that *cost three times more* and did half of this.",
+      name: "Ines Kovač",
+      role: "Finance lead",
+      tone: "#3d7bd9",
+    },
+    {
+      topic: "help",
+      text: "I wrote at 11 pm about a tax letter. *A real person answered in six minutes.*",
+      name: "Jonas Weld",
+      role: "Café owner",
+      tone: "#2f9a78",
+    },
+    {
+      topic: "setup",
+      text: "I expected a project. *It was one spreadsheet and ten minutes.*",
+      name: "Dara Quinn",
+      role: "Gym owner",
+      tone: "#a05bd0",
+    },
+  ],
+  [
+    {
+      topic: "help",
+      text: "*They called the tax office for me.* I did not even ask.",
+      name: "Amara Diallo",
+      role: "Clinic director",
+      tone: "#cf4a74",
+    },
+    {
+      topic: "setup",
+      text: "*We moved 60 people in one afternoon,* and nobody was paid late.",
+      name: "Tom Achterberg",
+      role: "Head of people",
+      tone: "#4c8f2f",
+    },
+    {
+      topic: "speed",
+      text: "I ran payroll *from a train platform* before the doors closed.",
+      name: "Theo Lindqvist",
+      role: "Studio manager",
+      tone: "#5a63d8",
+    },
+    {
+      topic: "price",
+      text: "*One price for each person.* No surprise line for year-end forms.",
+      name: "Rosa Benítez",
+      role: "Florist",
+      tone: "#d18a1c",
+    },
+  ],
+  [
+    {
+      topic: "price",
+      text: "*The bill has not moved in two years.* I would like to frame it.",
+      name: "Hugh Calder",
+      role: "Brewery founder",
+      tone: "#0f8f9c",
+    },
+    {
+      topic: "speed",
+      text: "*Forty people paid before my coffee was cold.* That is the review.",
+      name: "Priya Raman",
+      role: "Operations lead",
+      tone: "#c2573f",
+    },
+    {
+      topic: "setup",
+      text: "*They imported five years of payslips* while I was at lunch.",
+      name: "Mei Tanaka",
+      role: "Office manager",
+      tone: "#7a6be0",
+    },
+    {
+      topic: "help",
+      text: "It is the same person every time. *She remembers our odd holiday rules.*",
+      name: "Luca Ferri",
+      role: "Restaurant owner",
+      tone: "#3b8a5a",
+    },
+  ],
+]
+
+const wrap = (value: number) => ((value % 1) + 1) % 1
+
+/** Spins a column until the review about `topic` is in the middle. */
+function land(
+  column: HTMLElement,
+  topic: Topic | null,
+  index: number,
+  still: boolean
+) {
+  const tracks = [...column.children]
+  const runs = tracks.flatMap((track) => track.getAnimations())
+  const card = column.querySelector(`[data-topic=${topic}]`)
+  const { duration, direction } = runs[0]?.effect?.getComputedTiming() ?? {}
+  const length = Number(duration)
+  const now = Number(runs[0]?.currentTime)
+  // A column that is hidden on a small screen has no animations.
+  if (!runs.length || !column.clientHeight) return
+  const setRate = (rate: number) => {
+    for (const run of runs) run.playbackRate = rate
+  }
+  if (!card) {
+    if (still) return
+    return animate(0, 1, { duration: 1.4, onUpdate: setRate })
+  }
+
+  setRate(0)
+  const track = tracks[0].getBoundingClientRect()
+  const box = card.getBoundingClientRect()
+  const loop = tracks[1].getBoundingClientRect().top - track.top
+  const middle = box.top - track.top + box.height / 2 - column.clientHeight / 2
+  const share = wrap(middle / loop)
+  const goal = direction === "reverse" ? 1 - share : share
+  let ahead = wrap(goal - now / length)
+  if (ahead < 0.45) ahead += 1
+  const seek = (time: number) => {
+    for (const run of runs) run.currentTime = time
+  }
+  if (still) return seek(now + ahead * length)
+  return animate(now, now + ahead * length, {
+    duration: 1.15 + index * 0.28,
+    ease: [0.18, 0.86, 0.22, 1],
+    onUpdate: seek,
+  })
+}
+
+function Card({ review, topic }: { review: Review; topic: Topic | null }) {
+  const [before, answer, after] = review.text.split("*")
+  const picked = topic === review.topic
+  return (
+    <figure
+      data-topic={review.topic}
+      className={cn(
+        "rounded-2xl bg-white p-4 shadow-[0_0_0_1px_#00000012,0_1px_2px_#0000000a] transition-[opacity,scale,box-shadow] duration-700 dark:bg-[#17171a] dark:shadow-[0_0_0_1px_#ffffff14]",
+        topic && !picked && "opacity-30 motion-safe:scale-[.97]",
+        picked &&
+          "shadow-[0_0_0_1px_#00000014,0_14px_32px_-14px_#00000040] dark:shadow-[0_0_0_1px_#ffffff2b,0_14px_32px_-10px_#000]"
+      )}
+    >
+      <blockquote className="text-[15px] leading-[22px] tracking-[-0.01em] text-pretty">
+        {before}
+        <mark
+          className={cn(
+            "bg-transparent bg-[linear-gradient(#ffd84d,#ffd84d)] bg-[length:0%_100%] bg-no-repeat text-inherit",
+            picked &&
+              "bg-[length:100%_100%] text-black transition-[background-size,color] delay-[950ms] duration-700 ease-[cubic-bezier(.3,.1,.2,1)] motion-reduce:transition-none"
+          )}
+        >
+          {answer}
+        </mark>
+        {after}
+      </blockquote>
+      <figcaption className="mt-3.5 flex items-center gap-2.5 text-[13px] leading-4">
+        <span
+          aria-hidden="true"
+          style={{ background: review.tone }}
+          className="grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-medium text-white"
+        >
+          {review.name
+            .split(" ")
+            .map((part) => part[0])
+            .join("")}
+        </span>
+        <span>
+          <span className="block font-medium">{review.name}</span>
+          <span className="text-muted-foreground block">{review.role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export default function MarqueeReviews() {
+  const wall = useRef<HTMLDivElement>(null)
+  const touched = useRef(false)
+  const still = useReducedMotion() ?? false
+  const [topic, setTopic] = useState<Topic | null>(null)
+
+  useEffect(() => {
+    if (!touched.current || !wall.current) return
+    const spins = [...wall.current.children].map((column, i) =>
+      land(column as HTMLElement, topic, i, still)
+    )
+    return () => {
+      for (const spin of spins) spin?.stop()
+    }
+  }, [topic, still])
+
+  return (
+    <div className="@container w-full max-w-[860px]">
+      <h2 className="text-center text-[34px] leading-[1.05] font-semibold tracking-[-0.045em] text-balance @xl:text-[44px]">
+        Ask our customers.
+      </h2>
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        {questions.map((item) => (
+          <button
+            key={item.topic}
+            type="button"
+            aria-pressed={item.topic === topic}
+            onClick={() => {
+              touched.current = true
+              setTopic(item.topic === topic ? null : item.topic)
+            }}
+            className="aria-pressed:bg-foreground aria-pressed:text-background h-10 rounded-full bg-black/5 px-3 text-[13px] font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,color,scale] duration-300 not-aria-pressed:hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0a800] motion-safe:active:scale-[.97] @md:px-4 @md:text-[14px] dark:not-aria-pressed:bg-white/10 dark:not-aria-pressed:hover:bg-white/15"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite" className="sr-only">
+        {columns
+          .flat()
+          .filter((review) => review.topic === topic)
+          .map((review) => `${review.name}: ${review.text.replaceAll("*", "")}`)
+          .join(" ")}
+      </p>
+      <div
+        ref={wall}
+        className="mt-5 grid h-[340px] grid-cols-1 gap-3 mask-y-from-72% mask-y-to-100% @md:grid-cols-2 @xl:grid-cols-3"
+      >
+        {columns.map((column, i) => (
+          <Marquee
+            key={column[0].name}
+            vertical
+            pauseOnHover
+            repeat={3}
+            reverse={i === 1}
+            style={{ "--duration": `${[34, 40, 37][i]}s` } as CSSProperties}
+            className={cn(
+              "motion-reduce:*:animate-marquee-vertical! h-[340px] px-1 py-0 [--gap:12px] motion-reduce:*:[animation-play-state:paused]!",
+              ["", "hidden @md:flex", "hidden @xl:flex"][i]
+            )}
+          >
+            {column.map((review) => (
+              <Card key={review.name} review={review} topic={topic} />
+            ))}
+          </Marquee>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-integrations =====
+Title: Integrations Marquee
+
+--- file: components/marquee-integrations.tsx ---
+"use client"
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react"
+import {
+  IconBrandAirtable,
+  IconBrandAsana,
+  IconBrandDiscord,
+  IconBrandDropbox,
+  IconBrandFigma,
+  IconBrandGithub,
+  IconBrandGoogleDrive,
+  IconBrandNotion,
+  IconBrandSlack,
+  IconBrandStripe,
+  IconBrandTrello,
+  IconBrandZoom,
+  IconCheck,
+} from "@tabler/icons-react"
+import { animate, motion, useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+const apps = [
+  {
+    name: "Slack",
+    Icon: IconBrandSlack,
+    tone: "#7c2d80",
+    line: "Tell the right channel when a deal closes.",
+  },
+  {
+    name: "Stripe",
+    Icon: IconBrandStripe,
+    tone: "#635bff",
+    line: "See every payment next to its customer.",
+  },
+  {
+    name: "Figma",
+    Icon: IconBrandFigma,
+    tone: "#f2552c",
+    line: "Keep each design beside the task it belongs to.",
+  },
+  {
+    name: "GitHub",
+    Icon: IconBrandGithub,
+    tone: "#24292f",
+    line: "Close the task when the pull request merges.",
+  },
+  {
+    name: "Drive",
+    Icon: IconBrandGoogleDrive,
+    tone: "#1a9c55",
+    line: "Find any shared file from the search bar.",
+  },
+  {
+    name: "Discord",
+    Icon: IconBrandDiscord,
+    tone: "#5865f2",
+    line: "Turn a question in your server into a ticket.",
+  },
+  {
+    name: "Notion",
+    Icon: IconBrandNotion,
+    tone: "#37352f",
+    line: "Write once and keep both pages in step.",
+  },
+  {
+    name: "Airtable",
+    Icon: IconBrandAirtable,
+    tone: "#d9930d",
+    line: "Send new rows straight to the team.",
+  },
+  {
+    name: "Zoom",
+    Icon: IconBrandZoom,
+    tone: "#0b5cff",
+    line: "Save the notes before the call ends.",
+  },
+  {
+    name: "Asana",
+    Icon: IconBrandAsana,
+    tone: "#e8505b",
+    line: "Move deadlines in one place, not in two.",
+  },
+  {
+    name: "Dropbox",
+    Icon: IconBrandDropbox,
+    tone: "#0061fe",
+    line: "Attach large files without a second upload.",
+  },
+  {
+    name: "Trello",
+    Icon: IconBrandTrello,
+    tone: "#0c7bb3",
+    line: "Bring your old boards with you.",
+  },
+]
+
+const COUNT = apps.length
+const REST = 2.2
+
+const wrap = (value: number, size: number) => ((value % size) + size) % size
+
+/** Bends the flat marquee into an arch that you can turn. */
+function createArch(
+  stage: HTMLElement,
+  still: boolean,
+  onSettle: (index: number) => void
+) {
+  const slots = [...stage.querySelectorAll<HTMLElement>("[data-slot=app]")]
+  const tracks = [
+    ...stage.querySelectorAll("[data-slot=app]:first-child"),
+  ].flatMap((slot) => slot.parentElement?.getAnimations() ?? [])
+  let [position, velocity, target, idle, shown] = [0, 0, 0, 0, 0]
+  let drag: { x: number; from: number; moved: boolean } | null = null
+  let held = false
+
+  function move(dt: number) {
+    if (drag) return
+    if (still) {
+      position = target
+      return
+    }
+    idle += dt
+    if (idle > REST && !held) {
+      target += 1
+      idle = 0
+    }
+    velocity += (62 * (target - position) - 12.5 * velocity) * dt
+    position += velocity * dt
+  }
+
+  return {
+    frame(dt: number) {
+      const steps = Math.max(1, Math.ceil(dt / 0.008))
+      for (let i = 0; i < steps; i++) move(dt / steps)
+
+      const item = slots[0].offsetWidth
+      const middle = stage.clientWidth / 2
+      const radius = Number.parseFloat(
+        getComputedStyle(stage).getPropertyValue("--radius")
+      )
+      const loop = item * COUNT
+      const offset = wrap((position + 0.5) * item - middle, loop)
+      for (const track of tracks) {
+        const { duration } = track.effect?.getComputedTiming() ?? {}
+        track.currentTime = (offset / loop) * Number(duration)
+      }
+      for (const [i, slot] of slots.entries()) {
+        const flat = (i + 0.5) * item - offset - middle
+        const steps = flat / item
+        // The tile at the top is larger, so its neighbors move aside.
+        const angle = (flat + item * 0.24 * Math.tanh(steps * 1.6)) / radius
+        const hidden = Math.abs(angle) > 1.45
+        slot.style.visibility = hidden ? "hidden" : "visible"
+        if (hidden) continue
+        const near = Math.exp(-((steps * 1.35) ** 2))
+        const x = Math.sin(angle) * radius - flat
+        const y = (1 - Math.cos(angle)) * radius
+        slot.style.transform = `translate(${x}px, ${y}px) rotate(${angle}rad) scale(${0.86 + 0.56 * near})`
+        slot.style.zIndex = near > 0.5 ? "1" : "0"
+        slot.style.setProperty("--near", near.toFixed(3))
+      }
+
+      const index = wrap(Math.round(position), COUNT)
+      if (index !== shown && Math.abs(velocity) < 3) {
+        shown = index
+        onSettle(index)
+      }
+    },
+    /** Turns the short way to an app. */
+    show(index: number) {
+      const away = wrap(index - Math.round(target), COUNT)
+      target = Math.round(target) + (away > COUNT / 2 ? away - COUNT : away)
+      idle = 0
+    },
+    hold(next: boolean) {
+      held = next
+      idle = 0
+    },
+    grab(x: number) {
+      drag = { x, from: position, moved: false }
+      velocity = 0
+    },
+    pull(x: number, seconds: number) {
+      if (!drag) return
+      if (Math.abs(x - drag.x) > 4) drag.moved = true
+      if (!drag.moved) return
+      const next = drag.from - (x - drag.x) / slots[0].offsetWidth
+      velocity =
+        velocity * 0.6 + ((next - position) / Math.max(seconds, 0.004)) * 0.4
+      position = next
+    },
+    /** A flick keeps its speed. A tap turns the arch to that app. */
+    drop(fromMiddle: number, paused: boolean) {
+      if (!drag) return
+      if (paused) velocity = 0
+      target = Math.round(
+        drag.moved
+          ? position + velocity * 0.3
+          : position + (fromMiddle / slots[0].offsetWidth) * 0.92
+      )
+      drag = null
+      idle = 0
+    },
+  }
+}
+
+export default function MarqueeIntegrations() {
+  const stage = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLDivElement>(null)
+  const arch = useRef<ReturnType<typeof createArch>>(null)
+  const stamp = useRef(0)
+  const still = useReducedMotion() ?? false
+  const [active, setActive] = useState(0)
+  const [connected, setConnected] = useState<string[]>([])
+  const { name, tone, line } = apps[active]
+  const on = connected.includes(name)
+
+  useEffect(() => {
+    if (!stage.current) return
+    const current = createArch(stage.current, still, setActive)
+    arch.current = current
+    let [request, last] = [0, 0]
+    const loop = (now: number) => {
+      request = requestAnimationFrame(loop)
+      current.frame(Math.min(0.05, (now - last) / 1000))
+      last = now
+    }
+    const observer = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(request)
+      if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(loop)
+    })
+    observer.observe(stage.current)
+    return () => {
+      cancelAnimationFrame(request)
+      observer.disconnect()
+    }
+  }, [still])
+
+  // Light runs from the connected app along the rail.
+  useEffect(() => {
+    const line = rail.current
+    if (!line) return
+    const from = Number(line.style.getPropertyValue("--reach") || 0)
+    const run = animate(from, on ? 1 : 0, {
+      duration: still ? 0 : on ? 1.1 : 0.35,
+      ease: [0.2, 0.7, 0.2, 1],
+      onUpdate: (reach) => line.style.setProperty("--reach", String(reach)),
+    })
+    return () => run.stop()
+  }, [on, still])
+
+  function release(event: PointerEvent<HTMLDivElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    const paused = event.timeStamp - stamp.current > 80
+    arch.current?.drop(event.clientX - box.left - box.width / 2, paused)
+  }
+
+  const circle =
+    "absolute top-[72px] left-1/2 size-[calc(var(--radius)*2px)] -translate-x-1/2 rounded-full border"
+
+  return (
+    <div className="@container w-full max-w-[760px]">
+      <section
+        style={{ "--tone": tone } as CSSProperties}
+        onPointerEnter={() => arch.current?.hold(true)}
+        onPointerLeave={() => arch.current?.hold(false)}
+        onFocus={() => arch.current?.hold(true)}
+        onBlur={() => arch.current?.hold(false)}
+        className="relative isolate h-[420px] overflow-x-clip [--radius:230] @lg:[--radius:330]"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 overflow-hidden mask-x-from-55% mask-x-to-86% mask-b-from-40% mask-b-to-72%"
+        >
+          <div className={cn(circle, "border-black/10 dark:border-white/12")} />
+          <div
+            ref={rail}
+            className={cn(
+              circle,
+              "border-2 border-(--tone) mask-[conic-gradient(from_calc(var(--reach,0)*-80deg),#000_calc(var(--reach,0)*160deg),#0000_0)] dark:border-[color-mix(in_oklab,var(--tone)_60%,white)]"
+            )}
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute top-[72px] left-1/2 -z-10 size-[260px] -translate-1/2 bg-[radial-gradient(closest-side,var(--tone),transparent)] opacity-16 transition-colors duration-700 dark:opacity-30"
+        />
+
+        <div
+          ref={stage}
+          aria-hidden="true"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId)
+            stamp.current = event.timeStamp
+            arch.current?.grab(event.clientX)
+          }}
+          onPointerMove={(event) => {
+            arch.current?.pull(
+              event.clientX,
+              (event.timeStamp - stamp.current) / 1000
+            )
+            stamp.current = event.timeStamp
+          }}
+          onPointerUp={release}
+          onPointerCancel={release}
+          className="absolute inset-x-0 top-0 h-[340px] cursor-grab touch-pan-y mask-x-from-80% mask-x-to-100% select-none active:cursor-grabbing"
+        >
+          <Marquee
+            repeat={3}
+            className="*:animate-marquee! overflow-visible p-0 pt-[34px] [--duration:20s] [--gap:0px] *:[animation-play-state:paused]!"
+          >
+            {apps.map((app) => (
+              <div
+                key={app.name}
+                data-slot="app"
+                className="relative grid h-[76px] w-[84px] shrink-0 place-items-center will-change-transform @lg:w-[96px]"
+              >
+                <div
+                  style={{ "--app": app.tone } as CSSProperties}
+                  className="relative grid size-16 place-items-center rounded-[18px] bg-white text-(--app) shadow-[0_0_0_1px_#00000012,0_6px_16px_-8px_#00000040] dark:bg-[#1b1b1f] dark:text-white dark:shadow-[0_0_0_1px_#ffffff1a]"
+                >
+                  <span className="absolute inset-0 rounded-[inherit] bg-(--app) opacity-[var(--near,0)] shadow-[inset_0_1px_0_#ffffff40]" />
+                  <app.Icon size={36} stroke={1.6} />
+                  <app.Icon
+                    size={36}
+                    stroke={1.6}
+                    className="absolute text-white opacity-[var(--near,0)]"
+                  />
+                  <span
+                    className={cn(
+                      "absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-[#16a34a] text-white shadow-[0_0_0_2px_var(--background)] transition-[opacity,scale] duration-300",
+                      !connected.includes(app.name) && "scale-50 opacity-0"
+                    )}
+                  >
+                    <IconCheck size={13} stroke={3} />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </Marquee>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-[186px] flex flex-col items-center px-4 text-center">
+          <h2 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.045em] @lg:text-[46px]">
+            Works with
+            <motion.span
+              key={name}
+              initial={
+                still ? false : { opacity: 0, y: 14, filter: "blur(6px)" }
+              }
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+              className="block text-(--tone) dark:text-[color-mix(in_oklab,var(--tone)_55%,white)]"
+            >
+              {name}
+            </motion.span>
+          </h2>
+          <motion.p
+            key={line}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="text-muted-foreground mt-3 h-12 max-w-[30ch] text-[16px] leading-6 tracking-[-0.01em] text-balance @lg:h-6 @lg:max-w-none"
+          >
+            {line}
+          </motion.p>
+          <button
+            type="button"
+            aria-pressed={on}
+            onClick={() => {
+              arch.current?.show(active)
+              setConnected(
+                on
+                  ? connected.filter((item) => item !== name)
+                  : [...connected, name]
+              )
+            }}
+            className="bg-foreground text-background pointer-events-auto mt-5 flex h-11 items-center gap-1.5 rounded-full px-5 text-[15px] font-medium transition-[background-color,color,scale] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--tone) aria-pressed:bg-[#16a34a] aria-pressed:text-white motion-safe:active:scale-[.97]"
+          >
+            {on && <IconCheck size={17} stroke={2.4} aria-hidden="true" />}
+            {on ? "Connected" : `Connect ${name}`}
+          </button>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-captions =====
+Title: Captions Marquee
+
+--- file: components/marquee-captions.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Pause, Play } from "lucide-react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+const languages = ["Spanish", "French", "German"] as const
+type Language = (typeof languages)[number]
+
+const codes = { English: "en", Spanish: "es", French: "fr", German: "de" }
+
+const speech: Record<Language | "English", string>[] = [
+  {
+    English: "Good morning,",
+    Spanish: "Buenos días,",
+    French: "Bonjour,",
+    German: "Guten Morgen,",
+  },
+  {
+    English: "your table",
+    Spanish: "su mesa",
+    French: "votre table",
+    German: "Ihr Tisch",
+  },
+  {
+    English: "is ready",
+    Spanish: "está lista",
+    French: "est prête",
+    German: "steht bereit,",
+  },
+  {
+    English: "by the window.",
+    Spanish: "junto a la ventana.",
+    French: "près de la fenêtre.",
+    German: "direkt am Fenster.",
+  },
+  {
+    English: "Would you like",
+    Spanish: "¿Le apetece",
+    French: "Voulez-vous",
+    German: "Möchten Sie",
+  },
+  {
+    English: "coffee first,",
+    Spanish: "un café primero",
+    French: "d'abord un café",
+    German: "zuerst Kaffee",
+  },
+  {
+    English: "or breakfast?",
+    Spanish: "o el desayuno?",
+    French: "ou un petit-déjeuner ?",
+    German: "oder Frühstück?",
+  },
+]
+
+const SPEED = 74
+const PITCH = 7
+
+const hash = (n: number) => {
+  const x = Math.sin(n * 127.1) * 43758.5453
+  return x - Math.floor(x)
+}
+
+/** Moves the speech past the playhead and draws its sound. */
+function createPlayer(stage: HTMLElement, canvas: HTMLCanvasElement) {
+  const context = canvas.getContext("2d")
+  const tracks = [...stage.querySelectorAll<HTMLElement>("[data-track] > *")]
+  const phrases = [...tracks[0].children] as HTMLElement[]
+  const runs = tracks.flatMap((track) => track.getAnimations())
+  let [progress, energy, time] = [0.02, 0, 0]
+
+  return (dt: number, playing: boolean) => {
+    if (!context) return
+    time += dt
+    energy += (Number(playing) - energy) * (1 - Math.exp(-dt * 5))
+    if (!playing && energy < 0.01) energy = 0
+    const loop = tracks[0].offsetWidth
+    progress = (progress + (SPEED * energy * dt) / loop) % 1
+    for (const run of runs) {
+      const { duration } = run.effect?.getComputedTiming() ?? {}
+      run.currentTime = progress * Number(duration)
+    }
+
+    const [width, height] = [canvas.clientWidth, canvas.clientHeight]
+    const ratio = Math.min(devicePixelRatio, 2)
+    if (canvas.width !== Math.round(width * ratio)) {
+      canvas.width = Math.round(width * ratio)
+      canvas.height = Math.round(height * ratio)
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0)
+    context.clearRect(0, 0, width, height)
+
+    const style = getComputedStyle(canvas)
+    const spoken = context.createLinearGradient(0, 0, width / 2, 0)
+    spoken.addColorStop(0, "#ff8a5c")
+    spoken.addColorStop(0.5, "#f0509a")
+    spoken.addColorStop(1, "#6d5cff")
+    const count = Math.round(loop / PITCH)
+    const pitch = loop / count
+    const start = progress * loop
+    const ends = phrases.map((el) => el.offsetLeft + el.offsetWidth)
+    const origin = phrases[0].offsetLeft
+    const head = width / 2
+
+    for (let k = Math.floor(start / pitch); ; k++) {
+      const x = k * pitch - start + pitch / 2
+      if (x > width) break
+      const bar = ((k % count) + count) % count
+      const at = origin + (bar + 0.5) * pitch
+      const phrase = Math.max(
+        0,
+        ends.findIndex((end) => at < end)
+      )
+      const { offsetLeft, offsetWidth } = phrases[phrase]
+      const share = (at - offsetLeft) / offsetWidth
+      // Each phrase swells and fades, with a dip for every syllable.
+      const breath = Math.sin(Math.PI * Math.min(1, Math.max(0, share))) ** 0.6
+      const syllable = 0.55 + 0.45 * Math.abs(Math.sin(at / 19 + phrase))
+      const voice = breath * syllable * (0.35 + 0.65 * hash(bar + 3))
+      const near = Math.exp(-(((x - head) / 46) ** 2))
+      const shake = 1 + 0.35 * near * Math.sin(time * 17 + bar * 1.9)
+      const tall = voice * (0.68 + 0.5 * near) * shake * energy * height * 0.86
+      const length = Math.max(3, tall)
+      context.fillStyle = x < head ? spoken : style.color
+      context.globalAlpha = x < head ? 1 : 0.22
+      context.beginPath()
+      context.roundRect(x - 1.5, (height - length) / 2, 3, length, 1.5)
+      context.fill()
+    }
+    context.globalAlpha = 1
+  }
+}
+
+export default function MarqueeCaptions() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const live = useRef(true)
+  const still = useReducedMotion() ?? false
+  const [playing, setPlaying] = useState(true)
+  const [language, setLanguage] = useState<Language>("Spanish")
+
+  useEffect(() => {
+    live.current = playing
+  }, [playing])
+
+  // Speech starts paused for people who prefer less motion.
+  useEffect(() => {
+    if (!still) return
+    const wait = requestAnimationFrame(() => setPlaying(false))
+    return () => cancelAnimationFrame(wait)
+  }, [still])
+
+  useEffect(() => {
+    if (!stage.current || !canvas.current) return
+    const frame = createPlayer(stage.current, canvas.current)
+    let [request, last] = [0, 0]
+    const loop = (now: number) => {
+      request = requestAnimationFrame(loop)
+      frame(Math.min(0.05, (now - last) / 1000), live.current)
+      last = now
+    }
+    const observer = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(request)
+      if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(loop)
+    })
+    observer.observe(stage.current)
+    return () => {
+      cancelAnimationFrame(request)
+      observer.disconnect()
+    }
+  }, [])
+
+  const row = (shown: Language | "English") => (
+    <Marquee
+      data-track
+      repeat={3}
+      className="*:animate-marquee! p-0 [--duration:20s] [--gap:0px] *:[animation-play-state:paused]!"
+    >
+      {speech.map((phrase) => (
+        // Every language is in the cell, so its width never changes.
+        <span
+          key={phrase.English}
+          className="grid shrink-0 justify-items-center px-3 *:col-start-1 *:row-start-1"
+        >
+          {(["English", ...languages] as const).map((item) => (
+            <span
+              key={item}
+              lang={codes[item]}
+              className={cn(
+                "whitespace-nowrap transition-[opacity,filter] duration-500",
+                item !== shown && "opacity-0 blur-[5px]"
+              )}
+            >
+              {phrase[item]}
+            </span>
+          ))}
+        </span>
+      ))}
+    </Marquee>
+  )
+
+  return (
+    <div className="@container w-full max-w-[760px]">
+      <section className="flex flex-col items-center text-center">
+        <h2 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.045em] text-balance @lg:text-[46px]">
+          <span className="inline-block">Speak once.</span>{" "}
+          <span className="inline-block">Reach everyone.</span>
+        </h2>
+        <p className="text-muted-foreground mt-3 px-4 text-[16px] leading-6 tracking-[-0.01em] text-balance">
+          Live captions in the language of each guest.
+        </p>
+
+        <p className="sr-only">
+          {speech.map((phrase) => phrase.English).join(" ")}
+        </p>
+        <p className="sr-only" lang={codes[language]} aria-live="polite">
+          {speech.map((phrase) => phrase[language]).join(" ")}
+        </p>
+        <div
+          ref={stage}
+          aria-hidden="true"
+          className="relative mt-7 w-full mask-x-from-78% mask-x-to-100% text-[24px] leading-8 font-medium tracking-[-0.03em] @lg:text-[30px] @lg:leading-10"
+        >
+          <canvas ref={canvas} className="text-foreground h-[112px] w-full" />
+          <div className="relative mt-4">
+            <div className="text-muted-foreground/70 [clip-path:inset(0_0_0_50%)]">
+              {row("English")}
+            </div>
+            <div className="absolute inset-0 [clip-path:inset(0_50%_0_0)]">
+              {row(language)}
+            </div>
+          </div>
+          <div className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-[#6d5cff] shadow-[0_0_14px_#6d5cff66]" />
+        </div>
+
+        <div className="mt-7 flex items-center gap-2">
+          <button
+            type="button"
+            aria-label={playing ? "Pause" : "Play"}
+            onClick={() => setPlaying(!playing)}
+            className="bg-foreground text-background grid size-11 shrink-0 place-items-center rounded-full transition-[scale] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5cff] motion-safe:active:scale-95"
+          >
+            {playing ? (
+              <Pause size={17} fill="currentColor" strokeWidth={0} />
+            ) : (
+              <Play size={17} fill="currentColor" strokeWidth={0} />
+            )}
+          </button>
+          <div className="flex rounded-full bg-black/5 p-1 dark:bg-white/10">
+            {languages.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={item === language}
+                onClick={() => setLanguage(item)}
+                className="text-muted-foreground aria-pressed:text-foreground h-9 rounded-full px-3 text-[14px] font-medium transition-[background-color,color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-[#6d5cff] aria-pressed:bg-white aria-pressed:shadow-[0_1px_3px_#00000026] @lg:px-4 dark:aria-pressed:bg-white/15"
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+
+===== EXAMPLE: marquee-ribbon =====
+Title: Ribbon Marquee
+
+--- file: components/marquee-ribbon.tsx ---
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { Check, Copy } from "lucide-react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/lib/utils"
+import { Marquee } from "@/components/ui/marquee"
+
+const CODE = "WINTER40"
+const messages = [
+  "WINTER SALE  ✦  EVERYTHING MUST SNOW  ✦  ",
+  "WINTER40 COPIED  ✓  SEE YOU AT CHECKOUT  ✓  ",
+]
+
+const NODES = 90
+const SPEED = 62
+const sale = [255, 62, 28]
+const copied = [18, 150, 84]
+
+const wrap = (value: number, size: number) => ((value % size) + size) % size
+
+/** A ribbon that carries the marquee. It is a string with weight and waves. */
+function createRibbon(
+  stage: HTMLElement,
+  canvas: HTMLCanvasElement,
+  still: boolean
+) {
+  const context = canvas.getContext("2d")
+  const height = new Float32Array(NODES)
+  const speed = new Float32Array(NODES)
+  const rows = [...stage.querySelectorAll<HTMLElement>("[data-row]")].map(
+    (row) => ({
+      letters: [...row.querySelectorAll<HTMLElement>("[data-letter]")].map(
+        (el) => ({ el, home: 0, size: 0 })
+      ),
+      track: row.children[0] as HTMLElement,
+      loop: 1,
+    })
+  )
+  let [time, travel, front, goal, measured] = [0, 0, 0, 0, 0]
+
+  function measure() {
+    measured = stage.clientWidth
+    for (const row of rows) {
+      row.loop = row.track.offsetWidth
+      for (const letter of row.letters) {
+        letter.size = letter.el.offsetWidth
+        letter.home = letter.el.offsetLeft
+      }
+    }
+  }
+  document.fonts.ready.then(measure)
+
+  const rest = (x: number) => {
+    const u = x / stage.clientWidth
+    const size = Math.min(1, stage.clientWidth / 700)
+    return (
+      stage.clientHeight / 2 +
+      size * 30 * Math.sin(u * 5.6 - 0.7 + time * 0.35) +
+      size * 10 * Math.sin(u * 11 - time * 0.6) +
+      (0.5 - u) * 34 * size
+    )
+  }
+  const at = (x: number) => {
+    const u = Math.min(1, Math.max(0, x / stage.clientWidth)) * (NODES - 1)
+    const i = Math.min(NODES - 2, Math.floor(u))
+    return rest(x) + height[i] + (height[i + 1] - height[i]) * (u - i)
+  }
+  const slope = (x: number) => (at(x + 9) - at(x - 9)) / 18
+
+  function wave(dt: number) {
+    for (let i = 0; i < NODES; i++) {
+      const left = height[Math.max(0, i - 1)]
+      const right = height[Math.min(NODES - 1, i + 1)]
+      const pull = 5200 * (left + right - 2 * height[i])
+      speed[i] += (pull - 46 * height[i] - 3.1 * speed[i]) * dt
+    }
+    for (let i = 0; i < NODES; i++) height[i] += speed[i] * dt
+  }
+
+  function band(width: number) {
+    if (!context) return
+    const ratio = Math.min(devicePixelRatio, 2)
+    const tall = canvas.clientHeight
+    if (canvas.width !== Math.round(width * ratio)) {
+      canvas.width = Math.round(width * ratio)
+      canvas.height = Math.round(tall * ratio)
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0)
+    context.clearRect(0, 0, width, tall)
+    const half =
+      Number.parseFloat(getComputedStyle(stage).getPropertyValue("--band")) / 2
+    const paint = context.createLinearGradient(-20, 0, width + 20, 0)
+    const top: [number, number][] = []
+    const bottom: [number, number][] = []
+    for (let i = 0; i <= 80; i++) {
+      const x = -20 + ((width + 40) * i) / 80
+      const y = at(x)
+      const tilt = slope(x)
+      const angle = Math.atan(tilt)
+      const [dx, dy] = [Math.sin(angle) * half, Math.cos(angle) * half]
+      top.push([x + dx, y - dy])
+      bottom.push([x - dx, y + dy])
+      // The satin is bright where it climbs and dark where it falls.
+      const light = Math.max(-0.34, Math.min(0.3, -tilt * 0.62))
+      const base = Math.abs(x - width / 2) < front ? copied : sale
+      const color = base.map((part) =>
+        Math.round(light > 0 ? part + (255 - part) * light : part * (1 + light))
+      )
+      paint.addColorStop(i / 80, `rgb(${color})`)
+    }
+    context.beginPath()
+    for (const [x, y] of [...top, ...bottom.reverse()]) context.lineTo(x, y)
+    context.closePath()
+    context.shadowColor = "#00000038"
+    context.shadowBlur = 22 * ratio
+    context.shadowOffsetY = 12 * ratio
+    context.fillStyle = paint
+    context.fill()
+    context.shadowColor = "transparent"
+  }
+
+  return {
+    frame(dt: number) {
+      const width = stage.clientWidth
+      if (width !== measured) measure()
+      if (!still) {
+        time += dt
+        travel += SPEED * dt
+        const steps = Math.ceil(dt / 0.004)
+        for (let i = 0; i < steps; i++) wave(dt / steps)
+      }
+      const reach = goal * (width / 2 + 40)
+      const stride = (width / 2) * dt * 2.1
+      front = still
+        ? reach
+        : front + Math.max(-stride, Math.min(stride, reach - front))
+      band(width)
+
+      for (const [r, { letters, loop }] of rows.entries()) {
+        const offset = wrap(travel, loop)
+        for (const { el, home, size } of letters) {
+          const x = home - offset + size / 2
+          const inside = Math.abs(x - width / 2) < front
+          const hidden = x < -40 || x > width + 40 || inside !== (r === 1)
+          el.style.visibility = hidden ? "hidden" : "visible"
+          if (hidden) continue
+          el.style.transform = `translate(${x - home - size / 2}px, ${at(x)}px) translateY(-50%) rotate(${Math.atan(slope(x))}rad)`
+        }
+      }
+    },
+    /** Pushes the ribbon near `x`. */
+    push(x: number, force: number, spread = 5) {
+      const middle = (x / stage.clientWidth) * (NODES - 1)
+      for (let i = 0; i < NODES; i++) {
+        speed[i] += force * Math.exp(-(((i - middle) / spread) ** 2))
+      }
+    },
+    distance: (x: number, y: number) => Math.abs(y - at(x)),
+    message(next: number) {
+      goal = next
+    },
+  }
+}
+
+export default function MarqueeRibbon() {
+  const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const ribbon = useRef<ReturnType<typeof createRibbon>>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const still = useReducedMotion() ?? false
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    if (!stage.current || !canvas.current) return
+    const current = createRibbon(stage.current, canvas.current, still)
+    ribbon.current = current
+    let [request, last] = [0, 0]
+    const loop = (now: number) => {
+      request = requestAnimationFrame(loop)
+      current.frame(Math.min(0.04, (now - last) / 1000))
+      last = now
+    }
+    const observer = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(request)
+      if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(loop)
+    })
+    observer.observe(stage.current)
+    return () => {
+      cancelAnimationFrame(request)
+      observer.disconnect()
+      clearTimeout(timer.current)
+    }
+  }, [still])
+
+  async function copy() {
+    const middle = (stage.current?.clientWidth ?? 0) / 2
+    try {
+      await navigator.clipboard.writeText(CODE)
+    } catch {
+      return
+    }
+    setDone(true)
+    ribbon.current?.message(1)
+    ribbon.current?.push(middle, middle * 4, 4)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => {
+      setDone(false)
+      ribbon.current?.message(0)
+    }, 3400)
+  }
+
+  const digits = (front: boolean) => (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 grid place-items-center text-[min(46cqw,300px)] leading-none font-bold tracking-[-0.075em] select-none",
+        front && "z-20"
+      )}
+    >
+      {/* The ribbon goes behind the 4 and the %, and in front of the 0. */}
+      <span className="-translate-x-[0.03em]">
+        4<span className={cn(front && "invisible")}>0</span>%
+      </span>
+    </span>
+  )
+
+  return (
+    <div className="@container w-full max-w-[760px]">
+      <section className="flex flex-col items-center text-center">
+        <h2 className="sr-only">40% off everything in the winter sale</h2>
+        <div
+          onPointerMove={(event) => {
+            const box = event.currentTarget.getBoundingClientRect()
+            const [x, y] = [event.clientX - box.left, event.clientY - box.top]
+            if (!ribbon.current || ribbon.current.distance(x, y) > 70) return
+            const force = Math.max(-40, Math.min(40, event.movementY)) * 9
+            ribbon.current.push(x, force)
+          }}
+          onPointerDown={(event) => {
+            const box = event.currentTarget.getBoundingClientRect()
+            ribbon.current?.push(event.clientX - box.left, 800)
+          }}
+          className="relative isolate h-[190px] w-full [--band:32] @lg:h-[310px] @lg:[--band:58]"
+        >
+          {digits(false)}
+          <div
+            ref={stage}
+            aria-hidden="true"
+            className="absolute inset-0 z-10 overflow-hidden mask-x-from-92% mask-x-to-100% text-[17px] leading-none font-bold tracking-[0.01em] text-white @lg:text-[30px]"
+          >
+            <canvas ref={canvas} className="absolute inset-0 size-full" />
+            {messages.map((message) => (
+              <Marquee
+                key={message}
+                data-row
+                repeat={4}
+                className="absolute inset-0 items-start p-0 [--gap:0px] *:animate-none!"
+              >
+                {[...message].map((letter, i) => (
+                  <span
+                    key={`${letter}-${i}`}
+                    data-letter
+                    className="invisible shrink-0 whitespace-pre"
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </Marquee>
+            ))}
+          </div>
+          {digits(true)}
+        </div>
+
+        <p className="mt-3 text-[22px] leading-7 font-semibold tracking-[-0.03em] @lg:text-[28px] @lg:leading-9">
+          Off everything until Sunday.
+        </p>
+        <button
+          type="button"
+          onClick={copy}
+          className="bg-foreground text-background mt-5 grid h-11 place-items-center rounded-full px-5 text-[15px] font-medium transition-[scale] *:col-start-1 *:row-start-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff3e1c] motion-safe:active:scale-[.97]"
+        >
+          {[
+            { on: !done, Icon: Copy, label: `Copy code ${CODE}` },
+            { on: done, Icon: Check, label: "Copied" },
+          ].map(({ on, Icon, label }) => (
+            <span
+              key={label}
+              aria-hidden={!on}
+              className={cn(
+                "flex items-center gap-2 transition-[opacity,filter,translate] duration-300",
+                !on && "opacity-0 blur-[3px] motion-safe:translate-y-1.5"
+              )}
+            >
+              <Icon size={16} aria-hidden="true" />
+              {label}
+            </span>
+          ))}
+        </button>
       </section>
     </div>
   )

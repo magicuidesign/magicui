@@ -629,36 +629,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "marquee-led",
-    type: "registry:example",
-    title: "LED Marquee",
-    description:
-      "A dot matrix market ticker that rewrites every lamp when you change the market.",
-    registryDependencies: ["@magicui/marquee"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/marquee-led.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "marquee-records",
-    type: "registry:example",
-    title: "Records Marquee",
-    description:
-      "A shelf of 3D album sleeves that colors the whole scene to match the record you pick.",
-    registryDependencies: ["@magicui/marquee"],
-    dependencies: ["motion"],
-    files: [
-      {
-        path: "example/marquee-records.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "marquee-prompts",
     type: "registry:example",
     title: "Prompts Marquee",
@@ -684,6 +654,66 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "example/marquee-drum.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-reviews",
+    type: "registry:example",
+    title: "Reviews Marquee",
+    description:
+      "A wall of customer reviews that spins to the ones that answer your question.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-reviews.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-integrations",
+    type: "registry:example",
+    title: "Integrations Marquee",
+    description:
+      "An arch of app icons that turns to the app you want to connect.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "@tabler/icons-react"],
+    files: [
+      {
+        path: "example/marquee-integrations.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-captions",
+    type: "registry:example",
+    title: "Captions Marquee",
+    description:
+      "Speech that passes a playhead and comes out as translated captions.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-captions.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-ribbon",
+    type: "registry:example",
+    title: "Ribbon Marquee",
+    description:
+      "A sale ribbon that weaves through large type and ripples when you touch it.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-ribbon.tsx",
         type: "registry:example",
       },
     ],
