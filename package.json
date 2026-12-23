@@ -9,8 +9,8 @@
     "dev": "turbo watch dev",
     "build": "turbo run build",
     "start": "turbo run start",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint:fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "typecheck": "turbo run typecheck",
     "format:fix": "oxfmt",
     "format:check": "oxfmt --check",
@@ -25,8 +25,9 @@
     "js-yaml": "^4.1.0",
     "lefthook": "^1.13.4",
     "oxfmt": "0.84.0",
-    "turbo": "^2.11.14",
-    "ultracite": "5.6.4"
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "turbo": "^2.11.14"
   },
   "pnpm": {
     "overrides": {

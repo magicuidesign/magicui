@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto"
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse, type NextRequest } from "next/server"
 
 const REPO_OWNER = "magicuidesign"
 const REPO_NAME = "magicui"

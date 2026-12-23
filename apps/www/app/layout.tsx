@@ -1,5 +1,4 @@
-import type { Viewport } from "next"
-import { type Metadata } from "next"
+import { type Metadata, type Viewport } from "next"
 import { Provider as JotaiProvider } from "jotai"
 
 import { fontVariables } from "@/lib/fonts"

@@ -54,7 +54,7 @@
     {
       "description": "Group Next.js packages together",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["next", "eslint-config-next", "/^@next\\//"],
+      "matchPackageNames": ["next", "/^@next\\//"],
       "groupName": "next"
     },
     {

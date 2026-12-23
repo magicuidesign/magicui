@@ -24,7 +24,7 @@ google.options({ auth: client })
 
 const searchconsole = google.searchconsole("v1")
 
-;(async () => {
+await (async () => {
   try {
     await searchconsole.sitemaps.submit({
       feedpath: SITEMAP_URL,
