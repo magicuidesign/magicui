@@ -23,7 +23,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "js-yaml": "^4.1.0",
-    "lefthook": "^1.13.4",
+    "lefthook": "^2.3.3",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",

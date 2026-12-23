@@ -300,7 +300,7 @@ Running the checks below locally first saves you a round trip with CI:
    Commit messages are validated by [commitlint](https://commitlint.js.org/) (e.g., `feat(marquee): add reverse prop`, `fix(globe): prevent crash on resize`). Use the same format for your PR title.
 
 > [!NOTE]
-> Git hooks (installed automatically with `pnpm i` via lefthook) run lint/format fixes on staged files and regenerate registry artifacts when you commit files under `registry/`, plus `typecheck` on push. They do not cover `registry-deps:check`, the production build, or a `config/site.ts`-only change — run `pnpm build:registry` yourself in that case.
+> `pnpm i` installs the git hooks with lefthook. If a commit runs no hooks, run `pnpm exec lefthook install`. The hooks fix staged files, rebuild the registry files when you commit a component, its docs or `config/site.ts`, and run `typecheck` on push. They do not run the other checks or the production build.
 
 ## Ask for Help
 
