@@ -400,7 +400,9 @@ export function getDocComponents(slug: string) {
           <mdxComponents.Step>{installHeading}</mdxComponents.Step>
           {commands.map((command) => (
             <figure key={command.__npm__} data-rehype-pretty-code-figure="">
-              <CodeBlockCommand {...command} />
+              <mdxComponents.pre>
+                <CodeBlockCommand {...command} />
+              </mdxComponents.pre>
             </figure>
           ))}
         </>
