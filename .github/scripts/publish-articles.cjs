@@ -12,7 +12,13 @@ if (!Array.isArray(articles) || articles.length === 0) process.exit(0);
 const folder = path.join("apps", "www", "content", "blog");
 fs.mkdirSync(folder, { recursive: true });
 
+// The slug comes from a webhook. Reject anything that could leave the blog folder.
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 for (const a of articles) {
+  if (typeof a.slug !== "string" || !slugPattern.test(a.slug)) {
+    throw new Error(`Invalid article slug: ${JSON.stringify(a.slug)}`);
+  }
   const fmObj = {
     title: a.title || "",
     description: a.meta_description || "",
