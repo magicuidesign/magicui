@@ -19,5 +19,3 @@ export const siteConfig = {
     "Next.js",
   ],
 }
-
-export type SiteConfig = typeof siteConfig
