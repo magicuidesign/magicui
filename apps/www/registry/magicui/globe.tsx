@@ -74,16 +74,23 @@ export function Globe({
   }
 
   useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const gl =
+      canvas.getContext("webgl2") ||
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl")
+    if (!gl) return
+
     const onResize = () => {
-      if (canvasRef.current) {
-        widthRef.current = canvasRef.current.offsetWidth
-      }
+      widthRef.current = canvas.offsetWidth
     }
 
     window.addEventListener("resize", onResize)
     onResize()
 
-    const globe = createGlobe(canvasRef.current!, {
+    const globe = createGlobe(canvas, {
       ...config,
       width: widthRef.current * 2,
       height: widthRef.current * 2,
@@ -96,8 +103,11 @@ export function Globe({
       },
     })
 
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0)
+    const revealTimer = setTimeout(() => {
+      canvas.style.opacity = "1"
+    }, 0)
     return () => {
+      clearTimeout(revealTimer)
       globe.destroy()
       window.removeEventListener("resize", onResize)
     }
