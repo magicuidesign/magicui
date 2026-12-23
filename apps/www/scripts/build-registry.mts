@@ -1,9 +1,11 @@
-import { exec } from "node:child_process"
+import { execFile } from "node:child_process"
 import { promises as fs } from "node:fs"
+import { createRequire } from "node:module"
 import path from "node:path"
+import { promisify } from "node:util"
 import { rimraf } from "rimraf"
 import { type Registry } from "shadcn/schema"
-import { Project } from "ts-morph"
+import ts from "typescript"
 
 import { siteConfig } from "../config/site"
 import { propsMarkdown, type PropCatalog } from "../lib/prop-reference"
@@ -43,32 +45,25 @@ function buildInstallPaths(registry: Registry): InstallPaths {
 }
 
 // Splices only module specifiers so every other byte of the source is kept.
-function rewriteRegistryImports(
-  filePath: string,
-  source: string,
-  installPaths: InstallPaths
-) {
-  const sourceFile = new Project({
-    useInMemoryFileSystem: true,
-    compilerOptions: { noLib: true },
-  }).createSourceFile(filePath, source)
+function rewriteRegistryImports(source: string, installPaths: InstallPaths) {
   // Rewrite from the end so earlier offsets stay valid when paths change length.
-  const specifiers = sourceFile
-    .getImportStringLiterals()
-    .sort((a, b) => b.getStart() - a.getStart())
+  const specifiers = ts
+    .preProcessFile(source)
+    .importedFiles.sort((a, b) => b.pos - a.pos)
 
   let content = source
-  for (const specifier of specifiers) {
-    const value = specifier.getLiteralText()
+  for (const { fileName: value, pos } of specifiers) {
     if (!value.startsWith(registryAlias)) {
       continue
     }
+    // `pos` is the opening quote.
+    const start = pos + 1
     const sourcePath = value.slice(registryAlias.length)
     const installPath =
       installPaths.get(`${sourcePath}.tsx`) ??
       installPaths.get(`${sourcePath}.ts`)
     if (installPath) {
-      content = `${content.slice(0, specifier.getStart() + 1)}@/${installPath.replace(sourceExtensionRegex, "")}${content.slice(specifier.getEnd() - 1)}`
+      content = `${content.slice(0, start)}@/${installPath.replace(sourceExtensionRegex, "")}${content.slice(start + value.length)}`
     }
   }
   return content
@@ -209,7 +204,7 @@ async function readRegistryFilesContents(
       if (source === null) {
         return null
       }
-      const content = rewriteRegistryImports(filePath, source, installPaths)
+      const content = rewriteRegistryImports(source, installPaths)
       const installPath = installPaths.get(filePath) ?? filePath
       return `--- file: ${installPath} ---\n${content.endsWith("\n") ? content : content + "\n"}`
     })
@@ -370,17 +365,18 @@ async function buildLlmsFiles(registry: Registry) {
 }
 
 async function buildRegistry() {
-  return new Promise((resolve, reject) => {
-    const process = exec(`pnpm shadcn:build`)
-
-    process.on("exit", (code) => {
-      if (code === 0) {
-        resolve(undefined)
-      } else {
-        reject(new Error(`Process exited with code ${code}`))
-      }
-    })
-  })
+  const shadcn = path.join(
+    path.dirname(createRequire(import.meta.url).resolve("shadcn")),
+    "index.js"
+  )
+  // Call Node directly. A nested `pnpm` script adds a package manager start.
+  await promisify(execFile)(process.execPath, [
+    shadcn,
+    "build",
+    "registry.json",
+    "--output",
+    "public/r",
+  ])
 }
 
 try {
@@ -399,12 +395,9 @@ try {
   await buildRegistryJsonFile(registry)
   console.log("✅ Registry JSON file built successfully")
 
-  console.log("🧠 Building llms files...")
-  await buildLlmsFiles(registry)
-  console.log("✅ llms-min.txt and llms.txt built successfully")
-
-  console.log("🏗️ Building registry...")
-  await buildRegistry()
+  // The two steps write different files, so they can run together.
+  console.log("🧠 Building llms files and registry items...")
+  await Promise.all([buildLlmsFiles(registry), buildRegistry()])
   console.log("✅ Registry build completed")
 } catch (error) {
   console.error("❌ Build failed with error:")

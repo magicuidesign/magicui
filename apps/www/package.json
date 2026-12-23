@@ -13,7 +13,6 @@
     "prebuild": "pnpm build:registry",
     "build": "next build",
     "build:registry": "oxfmt \"registry/**/*.{ts,tsx}\" && tsx ./scripts/build-registry.mts && oxfmt registry/registry-examples.ts",
-    "shadcn:build": "shadcn build registry.json --output ../www/public/r",
     "typecheck": "tsc --noEmit",
     "start": "next start"
   },
