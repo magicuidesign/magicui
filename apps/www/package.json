@@ -12,15 +12,12 @@
     "registry-deps:fix": "tsx ./scripts/sync-example-registry-dependencies.mts --fix",
     "prebuild": "pnpm build:registry",
     "build": "next build",
-    "build:registry": "prettier --log-level silent --write \"registry/**/*.{ts,tsx,mdx}\" --cache && tsx ./scripts/build-registry.mts && prettier --log-level silent --write \"registry/registry-examples.ts\" --cache",
+    "build:registry": "oxfmt \"registry/**/*.{ts,tsx}\" && tsx ./scripts/build-registry.mts && oxfmt registry/registry-examples.ts",
     "shadcn:build": "shadcn build registry.json --output ../www/public/r",
     "typecheck": "tsc --noEmit",
     "start": "next start",
     "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "format:fix": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
-    "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check"
+    "lint:fix": "eslint --fix ."
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.4",
@@ -70,7 +67,6 @@
     "zod": "^4.1.11"
   },
   "devDependencies": {
-    "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
     "@shikijs/transformers": "^4.6.1",
     "@types/canvas-confetti": "^1.9.0",
     "@types/mdx": "^2.0.13",
@@ -79,8 +75,6 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.36.0",
     "eslint-config-next": "16.5.1",
-    "prettier": "^3.10.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "rehype-pretty-code": "^0.14.6",
     "remark": "^15.0.1",
     "rimraf": "^6.1.4",
@@ -92,42 +86,5 @@
   "engines": {
     "node": ">=22.14.0",
     "pnpm": ">=9"
-  },
-  "prettier": {
-    "endOfLine": "lf",
-    "semi": false,
-    "singleQuote": false,
-    "tabWidth": 2,
-    "trailingComma": "es5",
-    "importOrder": [
-      "^(react/(.*)$)|^(react$)",
-      "^(next/(.*)$)|^(next$)",
-      "<THIRD_PARTY_MODULES>",
-      "",
-      "^@workspace/(.*)$",
-      "",
-      "^types$",
-      "^@/types/(.*)$",
-      "^@/config/(.*)$",
-      "^@/lib/(.*)$",
-      "^@/hooks/(.*)$",
-      "^@/components/ui/(.*)$",
-      "^@/components/(.*)$",
-      "^@/registry/(.*)$",
-      "^@/styles/(.*)$",
-      "^@/app/(.*)$",
-      "^@/www/(.*)$",
-      "",
-      "^[./]"
-    ],
-    "importOrderParserPlugins": [
-      "typescript",
-      "jsx",
-      "decorators-legacy"
-    ],
-    "plugins": [
-      "@ianvs/prettier-plugin-sort-imports",
-      "prettier-plugin-tailwindcss"
-    ]
   }
 }

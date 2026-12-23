@@ -1,0 +1,89 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "functions": ["cn"]
+  },
+  "sortImports": {
+    "newlinesBetween": false,
+    "customGroups": [
+      {
+        "groupName": "side-effects",
+        "selector": "side_effect"
+      },
+      {
+        "groupName": "react",
+        "elementNamePattern": ["react", "react/**"]
+      },
+      {
+        "groupName": "next",
+        "elementNamePattern": ["next", "next/**"]
+      },
+      {
+        "groupName": "app-types",
+        "elementNamePattern": ["@/types/**"]
+      },
+      {
+        "groupName": "config",
+        "elementNamePattern": ["@/config/**"]
+      },
+      {
+        "groupName": "lib",
+        "elementNamePattern": ["@/lib/**"]
+      },
+      {
+        "groupName": "hooks",
+        "elementNamePattern": ["@/hooks/**"]
+      },
+      {
+        "groupName": "ui",
+        "elementNamePattern": ["@/components/ui/**"]
+      },
+      {
+        "groupName": "components",
+        "elementNamePattern": ["@/components/**"]
+      },
+      {
+        "groupName": "registry",
+        "elementNamePattern": ["@/registry/**"]
+      }
+    ],
+    "groups": [
+      "builtin",
+      "react",
+      "next",
+      ["external", "internal", "subpath", "unknown"],
+      {
+        "newlinesBetween": true
+      },
+      "app-types",
+      "config",
+      "lib",
+      "hooks",
+      "ui",
+      "components",
+      "registry",
+      {
+        "newlinesBetween": true
+      },
+      ["parent", "sibling", "index"],
+      {
+        "newlinesBetween": true
+      },
+      "side-effects"
+    ]
+  },
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "apps/www/app/og/*.json",
+    "/registry.json",
+    "apps/www/registry.json",
+    "apps/www/registry/__index__.tsx",
+    "apps/www/public/registry.json",
+    "apps/www/public/component-props.json",
+    "apps/www/public/r/**"
+  ]
+}

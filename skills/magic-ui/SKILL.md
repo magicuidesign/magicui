@@ -21,17 +21,22 @@ Apply this skill when users ask to:
 ## Core Workflow
 
 1. Define the UI outcome first.
-  - Identify section type, tone, motion intensity, and responsive behavior.
-  - Keep motion intentional; avoid stacking many high-motion effects in one viewport.
+
+- Identify section type, tone, motion intensity, and responsive behavior.
+- Keep motion intentional; avoid stacking many high-motion effects in one viewport.
 
 2. Confirm project prerequisites.
-  - Project should be React/Next.js with Tailwind CSS.
-  - Prefer the project's local `shadcn` binary (for example `pnpm exec shadcn` or `npx --no-install shadcn`) when installed; otherwise pin an explicit version instead of `@latest`.
-  - shadcn must be initialized before adding registry components:
+
+- Project should be React/Next.js with Tailwind CSS.
+- Prefer the project's local `shadcn` binary (for example `pnpm exec shadcn` or `npx --no-install shadcn`) when installed; otherwise pin an explicit version instead of `@latest`.
+- shadcn must be initialized before adding registry components:
+
 ```bash
 npx shadcn@4.24.1 init
 ```
-  - Ensure the `@magicui` registry is configured in `components.json`:
+
+- Ensure the `@magicui` registry is configured in `components.json`:
+
 ```json
 {
   "registries": {
@@ -41,31 +46,40 @@ npx shadcn@4.24.1 init
 ```
 
 3. Inspect and install the selected component(s).
-  - Preview registry files or changes before writing to the project:
+
+- Preview registry files or changes before writing to the project:
+
 ```bash
 npx shadcn@4.24.1 view @magicui/<component-slug>
 npx shadcn@4.24.1 add @magicui/<component-slug> --dry-run
 ```
-  - Install with the local `shadcn` binary or the pinned CLI version:
+
+- Install with the local `shadcn` binary or the pinned CLI version:
+
 ```bash
 npx shadcn@4.24.1 add @magicui/<component-slug>
 ```
+
 Example:
+
 ```bash
 npx shadcn@4.24.1 add @magicui/magic-card
 ```
-  - Review fetched component files and diffs (for example via `git status` and `git diff`) to verify generated code, dependency changes, and CSS updates before integrating.
+
+- Review fetched component files and diffs (for example via `git status` and `git diff`) to verify generated code, dependency changes, and CSS updates before integrating.
 
 4. Integrate into the target section.
-  - Import from the generated path (typically `@/components/ui/<component-slug>`).
-  - Keep component APIs intact; prefer prop/className customization over rewriting internals.
-  - If docs mention extra dependencies or CSS keyframes, add them during integration.
+
+- Import from the generated path (typically `@/components/ui/<component-slug>`).
+- Keep component APIs intact; prefer prop/className customization over rewriting internals.
+- If docs mention extra dependencies or CSS keyframes, add them during integration.
 
 5. Validate quality before finishing.
-  - Accessibility: semantic HTML, keyboard access, meaningful labels/text.
-  - Responsiveness: check mobile layout and overflow behavior.
-  - Performance: avoid unnecessary client-only wrappers and heavy animation stacking.
-  - Maintainability: keep new code modular and consistent with existing project conventions.
+
+- Accessibility: semantic HTML, keyboard access, meaningful labels/text.
+- Responsiveness: check mobile layout and overflow behavior.
+- Performance: avoid unnecessary client-only wrappers and heavy animation stacking.
+- Maintainability: keep new code modular and consistent with existing project conventions.
 
 ## References To Load On Demand
 

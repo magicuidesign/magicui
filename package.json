@@ -12,8 +12,8 @@
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "typecheck": "turbo run typecheck",
-    "format:fix": "turbo run format:fix",
-    "format:check": "turbo run format:check",
+    "format:fix": "oxfmt",
+    "format:check": "oxfmt --check",
     "registry-deps:check": "pnpm --filter=www registry-deps:check",
     "registry-deps:fix": "pnpm --filter=www registry-deps:fix",
     "build:registry": "pnpm --filter=www build:registry",
@@ -24,6 +24,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "js-yaml": "^4.1.0",
     "lefthook": "^1.13.4",
+    "oxfmt": "0.84.0",
     "turbo": "^2.11.14",
     "ultracite": "5.6.4"
   },
