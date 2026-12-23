@@ -4,7 +4,8 @@
   "title": "Grain Mesh Rainbow Button",
   "description": "A grainy mesh gradient floods from the pointer to confirm a subscription.",
   "dependencies": [
-    "motion"
+    "motion",
+    "lucide-react"
   ],
   "registryDependencies": [
     "@magicui/rainbow-button"

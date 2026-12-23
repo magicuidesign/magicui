@@ -8,7 +8,9 @@
   ],
   "registryDependencies": [
     "@magicui/magic-card",
-    "@magicui/avatar-circles"
+    "@magicui/avatar-circles",
+    "button",
+    "card"
   ],
   "files": [
     {

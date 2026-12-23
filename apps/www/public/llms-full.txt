@@ -28301,7 +28301,7 @@ Description: A background striped pattern made with SVGs, fully customizable usi
 | `width` | `string \| number` | `10` | Width of the pattern tile. |
 | `ref` | `React.Ref<SVGSVGElement>` | - | Ref forwarded to the component. |
 
---- file: components/magicui/striped-pattern.tsx ---
+--- file: components/ui/striped-pattern.tsx ---
 import React, { useId } from "react"
 
 import { cn } from "@/lib/utils"
@@ -28363,7 +28363,7 @@ export function StripedPattern({
 Title: Striped Pattern Demo
 
 --- file: components/striped-pattern-demo.tsx ---
-import { StripedPattern } from "@/components/magicui/striped-pattern"
+import { StripedPattern } from "@/components/ui/striped-pattern"
 
 export default function StripedPatternDemo() {
   return (
@@ -28378,7 +28378,7 @@ export default function StripedPatternDemo() {
 Title: Striped Pattern (Dashed)
 
 --- file: components/striped-pattern-dashed.tsx ---
-import { StripedPattern } from "@/components/magicui/striped-pattern"
+import { StripedPattern } from "@/components/ui/striped-pattern"
 
 export default function Component() {
   return (
@@ -28393,7 +28393,7 @@ export default function Component() {
 Title: Striped Pattern (Right)
 
 --- file: components/striped-pattern-right.tsx ---
-import { StripedPattern } from "@/components/magicui/striped-pattern"
+import { StripedPattern } from "@/components/ui/striped-pattern"
 
 export default function StripedPatternRight() {
   return (

@@ -3,6 +3,9 @@
   "name": "line-shadow-text-demo",
   "title": "Line Shadow Text Demo",
   "description": "Example showing a text component with a moving line shadow.",
+  "dependencies": [
+    "next-themes"
+  ],
   "registryDependencies": [
     "@magicui/line-shadow-text"
   ],

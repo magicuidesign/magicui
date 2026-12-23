@@ -4,7 +4,8 @@
   "title": "Confetti Fireworks",
   "description": "Example showing fireworks-style confetti animation.",
   "registryDependencies": [
-    "@magicui/confetti"
+    "@magicui/confetti",
+    "button"
   ],
   "files": [
     {

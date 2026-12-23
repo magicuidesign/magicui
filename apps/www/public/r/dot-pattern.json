@@ -3,6 +3,9 @@
   "name": "dot-pattern",
   "title": "Dot Pattern",
   "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+  "dependencies": [
+    "motion"
+  ],
   "files": [
     {
       "path": "registry/magicui/dot-pattern.tsx",

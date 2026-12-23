@@ -4,7 +4,8 @@
   "title": "Confetti Stars",
   "description": "Example showing star-shaped confetti animation.",
   "registryDependencies": [
-    "@magicui/confetti"
+    "@magicui/confetti",
+    "button"
   ],
   "files": [
     {

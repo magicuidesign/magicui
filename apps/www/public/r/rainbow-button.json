@@ -3,6 +3,10 @@
   "name": "rainbow-button",
   "title": "Rainbow Button",
   "description": "An animated button with a rainbow effect.",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
   "files": [
     {
       "path": "registry/magicui/rainbow-button.tsx",

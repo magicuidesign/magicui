@@ -3,6 +3,14 @@
   "name": "file-tree",
   "title": "File Tree",
   "description": "A component used to showcase the folder and file structure of a directory.",
+  "dependencies": [
+    "@radix-ui/react-accordion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "scroll-area"
+  ],
   "files": [
     {
       "path": "registry/magicui/file-tree.tsx",

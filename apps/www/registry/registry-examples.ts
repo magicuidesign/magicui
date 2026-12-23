@@ -7,7 +7,13 @@ export const examples: Registry["items"] = [
     title: "Magic Card Demo",
     description:
       "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
-    registryDependencies: ["@magicui/magic-card"],
+    registryDependencies: [
+      "@magicui/magic-card",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
     dependencies: ["next-themes"],
     files: [
       {
@@ -21,7 +27,12 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Magic Card Demo 2",
     description: "Example showing a magic card with an orb effect.",
-    registryDependencies: ["@magicui/magic-card", "@magicui/avatar-circles"],
+    registryDependencies: [
+      "@magicui/magic-card",
+      "@magicui/avatar-circles",
+      "button",
+      "card",
+    ],
     dependencies: ["next-themes"],
     files: [
       {
@@ -76,7 +87,7 @@ export const examples: Registry["items"] = [
     title: "Warp Background Demo",
     description:
       "Example showing a card with a time warping background effect.",
-    registryDependencies: ["@magicui/warp-background"],
+    registryDependencies: ["@magicui/warp-background", "card"],
     files: [
       {
         path: "example/warp-background-demo.tsx",
@@ -90,6 +101,7 @@ export const examples: Registry["items"] = [
     title: "Line Shadow Text Demo",
     description: "Example showing a text component with a moving line shadow.",
     registryDependencies: ["@magicui/line-shadow-text"],
+    dependencies: ["next-themes"],
     files: [
       {
         path: "example/line-shadow-text-demo.tsx",
@@ -206,7 +218,7 @@ export const examples: Registry["items"] = [
     title: "Progressive Blur Demo",
     description:
       "Example showing progressive blur effect for scrollable content.",
-    registryDependencies: ["@magicui/progressive-blur"],
+    registryDependencies: ["@magicui/progressive-blur", "scroll-area"],
     files: [
       {
         path: "example/progressive-blur-demo.tsx",
@@ -780,7 +792,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Glare Hover Demo",
     description: "Pricing card with diagonal hover glare (duration 600ms).",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover", "badge", "button", "card"],
     files: [
       {
         path: "example/glare-hover-demo.tsx",
@@ -793,7 +805,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Glare Hover Demo — CTA",
     description: "CTA card with hover glare (700ms).",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover", "button", "card"],
     files: [
       {
         path: "example/glare-hover-demo-cta.tsx",
@@ -806,7 +818,8 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Glare Hover Demo — Alerts",
     description: "Three alerts with custom glare colors and opacity.",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover", "alert"],
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "example/glare-hover-demo-alert.tsx",
@@ -974,7 +987,7 @@ export const examples: Registry["items"] = [
       "@magicui/animated-beam-multiple-outputs",
       "@magicui/animated-list-demo",
     ],
-    dependencies: ["@radix-ui/react-icons"],
+    dependencies: ["@radix-ui/react-icons", "lucide-react"],
     files: [
       {
         path: "example/bento-demo.tsx",
@@ -1147,7 +1160,13 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Border Beam Demo",
     description: "Example showing an animated border beam effect.",
-    registryDependencies: ["@magicui/border-beam"],
+    registryDependencies: [
+      "@magicui/border-beam",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
     files: [
       {
         path: "example/border-beam-demo.tsx",
@@ -1161,6 +1180,7 @@ export const examples: Registry["items"] = [
     title: "Border Beam Demo",
     description: "Example showing an animated border beam effect.",
     registryDependencies: ["button", "card", "@magicui/border-beam"],
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "example/border-beam-demo-2.tsx",
@@ -1499,8 +1519,8 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Dock Demo",
     description: "Example showing a MacOS-style dock implementation.",
-    dependencies: ["next-themes"],
-    registryDependencies: ["button", "@magicui/dock"],
+    dependencies: ["next-themes", "lucide-react"],
+    registryDependencies: ["button", "@magicui/dock", "separator", "tooltip"],
     files: [
       {
         path: "example/dock-demo.tsx",
@@ -1944,7 +1964,13 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Shine Border Demo",
     description: "Example showing an animated shining border effect.",
-    registryDependencies: ["@magicui/shine-border"],
+    registryDependencies: [
+      "@magicui/shine-border",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
     files: [
       {
         path: "example/shine-border-demo.tsx",
@@ -1957,7 +1983,14 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Shine Border Demo 2",
     description: "Second example showing an animated shining border effect.",
-    registryDependencies: ["@magicui/shine-border"],
+    registryDependencies: [
+      "@magicui/shine-border",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
+    dependencies: ["next-themes"],
     files: [
       {
         path: "example/shine-border-demo-2.tsx",
@@ -2009,7 +2042,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Fireworks",
     description: "Example showing fireworks-style confetti animation.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-fireworks.tsx",
@@ -2022,7 +2055,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Stars",
     description: "Example showing star-shaped confetti animation.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-stars.tsx",
@@ -2035,7 +2068,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Side Cannons",
     description: "Example showing side-mounted confetti cannons.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-side-cannons.tsx",
@@ -2048,7 +2081,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Custom Shapes",
     description: "Example showing confetti with custom shape particles.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-custom-shapes.tsx",
@@ -2061,7 +2094,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Emoji",
     description: "Example showing confetti with emoji particles.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-emoji.tsx",
@@ -2074,7 +2107,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Cool Mode Demo",
     description: "Example showing cool mode effect for buttons and links.",
-    registryDependencies: ["@magicui/cool-mode"],
+    registryDependencies: ["@magicui/cool-mode", "button"],
     files: [
       {
         path: "example/cool-mode-demo.tsx",
@@ -2087,7 +2120,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Cool Mode Custom",
     description: "Example showing customized cool mode effects.",
-    registryDependencies: ["@magicui/cool-mode"],
+    registryDependencies: ["@magicui/cool-mode", "button"],
     files: [
       {
         path: "example/cool-mode-custom.tsx",
@@ -2433,7 +2466,7 @@ export const examples: Registry["items"] = [
     description:
       "A smoked glass lens that splits light into color as it bends around the edge.",
     registryDependencies: ["@magicui/rainbow-button"],
-    dependencies: ["motion"],
+    dependencies: ["motion", "lucide-react"],
     files: [
       {
         path: "example/rainbow-button-dispersion.tsx",
@@ -2448,7 +2481,7 @@ export const examples: Registry["items"] = [
     description:
       "An iridescent film dents under the pointer and changes color when you upgrade.",
     registryDependencies: ["@magicui/rainbow-button"],
-    dependencies: ["motion"],
+    dependencies: ["motion", "lucide-react"],
     files: [
       {
         path: "example/rainbow-button-oil-slick.tsx",
@@ -2475,7 +2508,7 @@ export const examples: Registry["items"] = [
     description:
       "A grainy mesh gradient floods from the pointer to confirm a subscription.",
     registryDependencies: ["@magicui/rainbow-button"],
-    dependencies: ["motion"],
+    dependencies: ["motion", "lucide-react"],
     files: [
       { path: "example/rainbow-button-mesh.tsx", type: "registry:example" },
     ],
@@ -2487,6 +2520,7 @@ export const examples: Registry["items"] = [
     description:
       "A light slit ignites under the pointer and casts color below the button.",
     registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
     files: [
       {
         path: "example/rainbow-button-projection.tsx",

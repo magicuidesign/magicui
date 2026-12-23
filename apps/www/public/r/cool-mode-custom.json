@@ -4,7 +4,8 @@
   "title": "Cool Mode Custom",
   "description": "Example showing customized cool mode effects.",
   "registryDependencies": [
-    "@magicui/cool-mode"
+    "@magicui/cool-mode",
+    "button"
   ],
   "files": [
     {

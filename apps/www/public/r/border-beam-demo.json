@@ -4,7 +4,11 @@
   "title": "Border Beam Demo",
   "description": "Example showing an animated border beam effect.",
   "registryDependencies": [
-    "@magicui/border-beam"
+    "@magicui/border-beam",
+    "button",
+    "card",
+    "input",
+    "label"
   ],
   "files": [
     {

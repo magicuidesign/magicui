@@ -3,6 +3,9 @@
   "name": "terminal",
   "title": "Terminal",
   "description": "A terminal component",
+  "dependencies": [
+    "motion"
+  ],
   "files": [
     {
       "path": "registry/magicui/terminal.tsx",

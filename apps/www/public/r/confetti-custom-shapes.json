@@ -4,7 +4,8 @@
   "title": "Confetti Custom Shapes",
   "description": "Example showing confetti with custom shape particles.",
   "registryDependencies": [
-    "@magicui/confetti"
+    "@magicui/confetti",
+    "button"
   ],
   "files": [
     {
