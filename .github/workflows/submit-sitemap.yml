@@ -24,15 +24,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-save googleapis google-auth-library
+        run: npm install --no-save --ignore-scripts googleapis@191.0.0 google-auth-library@11.4.1
 
       - name: Publish Sitemap
         run: node .github/scripts/submit-sitemap.mjs

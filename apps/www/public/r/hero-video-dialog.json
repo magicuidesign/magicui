@@ -4,7 +4,8 @@
   "title": "Hero Video Dialog",
   "description": "A hero video dialog component.",
   "dependencies": [
-    "motion"
+    "motion",
+    "lucide-react"
   ],
   "files": [
     {

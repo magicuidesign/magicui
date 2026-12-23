@@ -135,8 +135,8 @@ function ScrollVelocityRowImpl({
       ro.observe(container)
       ro.observe(block)
 
-      io = new IntersectionObserver(([entry]) => {
-        isInViewRef.current = entry.isIntersecting
+      io = new IntersectionObserver((entries) => {
+        isInViewRef.current = entries.at(-1)?.isIntersecting ?? false
       })
       io.observe(container)
 

@@ -1,9 +1,11 @@
 import { Iphone } from "@/registry/magicui/iphone"
 
-export default function Demo() {
+export default function IphoneVideoDemo() {
   return (
-    <div className="w-[434px]">
-      <Iphone videoSrc="https://videos.pexels.com/video-files/8946986/8946986-uhd_1440_2732_25fps.mp4" />
-    </div>
+    <Iphone
+      className="max-w-[260px] drop-shadow-xl"
+      videoSrc="https://videos.pexels.com/video-files/8946986/8946986-sd_506_960_25fps.mp4"
+      aria-label="Sample screen recording"
+    />
   )
 }

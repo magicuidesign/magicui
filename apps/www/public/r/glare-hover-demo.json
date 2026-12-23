@@ -4,7 +4,10 @@
   "title": "Glare Hover Demo",
   "description": "Pricing card with diagonal hover glare (duration 600ms).",
   "registryDependencies": [
-    "@magicui/glare-hover"
+    "@magicui/glare-hover",
+    "badge",
+    "button",
+    "card"
   ],
   "files": [
     {

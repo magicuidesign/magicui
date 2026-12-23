@@ -14,7 +14,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 
 ## Components
 
-- [Android](https://magicui.design/docs/components/android): A mockup of an Android device.
+- [Android](https://magicui.design/docs/components/android): A responsive Android frame for screenshots, videos and live React content.
 - [Animated Beam](https://magicui.design/docs/components/animated-beam): An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
 - [Animated Circular Progress Bar](https://magicui.design/docs/components/animated-circular-progress-bar): Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
 - [Animated Gradient Text](https://magicui.design/docs/components/animated-gradient-text): An animated gradient background which transitions between colors for text.
@@ -52,7 +52,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Icon Cloud](https://magicui.design/docs/components/icon-cloud): An interactive 3D tag cloud component
 - [Interactive Grid Pattern](https://magicui.design/docs/components/interactive-grid-pattern): A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
 - [interactive-hover-button](https://magicui.design/docs/components/interactive-hover-button): The interactive-hover-button component.
-- [iPhone](https://magicui.design/docs/components/iphone): A mockup of the iPhone
+- [iPhone](https://magicui.design/docs/components/iphone): A responsive iPhone frame for screenshots, videos and live React content.
 - [Kinetic Text](https://magicui.design/docs/components/kinetic-text): A text component that animates font weight of characters on hover.
 - [Lens](https://magicui.design/docs/components/lens): A interactive component that enables zooming into images, videos and other elements.
 - [Light Rays](https://magicui.design/docs/components/light-rays): A component with animated light rays which shine down from above.
@@ -74,6 +74,7 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Retro Grid](https://magicui.design/docs/components/retro-grid): An animated scrolling retro grid effect
 - [Ripple](https://magicui.design/docs/components/ripple): An animated ripple effect typically used behind elements to emphasize them.
 - [Ripple Button](https://magicui.design/docs/components/ripple-button): An animated button with ripple useful for user engagement.
+- [Ripple Button Shader](https://magicui.design/docs/components/ripple-button-shader): A ripple button that paints its surface and waves with your own GLSL shader.
 - [Safari](https://magicui.design/docs/components/safari): A safari browser mockup to showcase your website.
 - [Scroll Based Velocity](https://magicui.design/docs/components/scroll-based-velocity): Scrolling text whose speed changes based on scroll speed
 - [Scroll Progress](https://magicui.design/docs/components/scroll-progress): Animated Scroll Progress for your pages
@@ -98,9 +99,9 @@ This file provides LLM-friendly entry points to documentation and examples.
 
 - [Magic Card Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/magic-card-demo.tsx): Example usage
 - [Magic Card Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/magic-card-demo2.tsx): Example usage
-- [Android Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo.tsx): Example usage
-- [Android Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-2.tsx): Example usage
-- [Android Demo 3](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-3.tsx): Example usage
+- [Android Lock Screen](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo.tsx): Example usage
+- [Android Image](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-2.tsx): Example usage
+- [Android Video](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/android-demo-3.tsx): Example usage
 - [Warp Background Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/warp-background-demo.tsx): Example usage
 - [Line Shadow Text Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/line-shadow-text-demo.tsx): Example usage
 - [Aurora Text Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/aurora-text-demo.tsx): Example usage
@@ -140,7 +141,17 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Marquee Vertical Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-demo-vertical.tsx): Example usage
 - [Marquee Logos](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-logos.tsx): Example usage
 - [Marquee 3D](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-3d.tsx): Example usage
+- [Lens Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-lens.tsx): Example usage
+- [Scanner Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-scanner.tsx): Example usage
+- [Prompts Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-prompts.tsx): Example usage
+- [Drum Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-drum.tsx): Example usage
+- [Reviews Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-reviews.tsx): Example usage
+- [Integrations Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-integrations.tsx): Example usage
+- [Captions Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-captions.tsx): Example usage
 - [Globe Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-demo.tsx): Example usage
+- [Horizon Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-horizon.tsx): Example usage
+- [Payments Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-payments.tsx): Example usage
+- [Destinations Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-destinations.tsx): Example usage
 - [Glyph Matrix Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glyph-matrix-demo.tsx): Example usage
 - [Glare Hover Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glare-hover-demo.tsx): Example usage
 - [Glare Hover Demo — CTA](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/glare-hover-demo-cta.tsx): Example usage
@@ -149,6 +160,13 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Tweet Card Images](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/tweet-card-images.tsx): Example usage
 - [Tweet Card Meta Preview](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/tweet-card-meta-preview.tsx): Example usage
 - [Shimmer Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-demo.tsx): Example usage
+- [Glossy Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-glossy.tsx): Example usage
+- [Aurora Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-aurora.tsx): Example usage
+- [Titanium Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-titanium.tsx): Example usage
+- [Afterburner Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-afterburner.tsx): Example usage
+- [Sonar Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-sonar.tsx): Example usage
+- [Bubblegum Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-bubblegum.tsx): Example usage
+- [Jackpot Shimmer Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/shimmer-button-jackpot.tsx): Example usage
 - [Bento Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/bento-demo.tsx): Example usage
 - [Bento Vertical Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/bento-demo-vertical.tsx): Example usage
 - [Number Ticker Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/number-ticker-demo.tsx): Example usage
@@ -237,6 +255,13 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Pulsating Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/pulsating-button-demo.tsx): Example usage
 - [Pulsating Button Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/pulsating-button-demo-2.tsx): Example usage
 - [Ripple Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-demo.tsx): Example usage
+- [Prism Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-prism.tsx): Example usage
+- [Mercury Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-mercury.tsx): Example usage
+- [Ember Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-ember.tsx): Example usage
+- [Contour Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-contour.tsx): Example usage
+- [Liquid Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-liquid.tsx): Example usage
+- [Matrix Ripple Button Shader](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-shader-matrix.tsx): Example usage
+- [Arcade Ripple Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/ripple-button-arcade.tsx): Example usage
 - [File Tree Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/file-tree-demo.tsx): Example usage
 - [Blur Fade Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/blur-fade-demo.tsx): Example usage
 - [Blur Fade Text Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/blur-fade-text-demo.tsx): Example usage
@@ -249,6 +274,12 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [iPhone Demo 3](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/iphone-demo-3.tsx): Example usage
 - [Rainbow Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-demo.tsx): Example usage
 - [Rainbow Button Demo 2](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-demo-2.tsx): Example usage
+- [Intelligence Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-intelligence.tsx): Example usage
+- [Dispersion Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-dispersion.tsx): Example usage
+- [Oil Slick Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-oil-slick.tsx): Example usage
+- [Fluted Glass Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-fluted.tsx): Example usage
+- [Grain Mesh Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-mesh.tsx): Example usage
+- [Projection Rainbow Button](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/rainbow-button-projection.tsx): Example usage
 - [Interactive Hover Button Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/interactive-hover-button-demo.tsx): Example usage
 - [Terminal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/terminal-demo.tsx): Example usage
 - [Terminal Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/terminal-demo-2.tsx): Example usage

@@ -1,178 +1,266 @@
-import type { HTMLAttributes } from "react"
+"use client"
 
-const PHONE_WIDTH = 433
-const PHONE_HEIGHT = 882
-const SCREEN_X = 21.25
-const SCREEN_Y = 19.25
-const SCREEN_WIDTH = 389.5
-const SCREEN_HEIGHT = 843.5
-const SCREEN_RADIUS = 55.75
+import {
+  useEffect,
+  useId,
+  useRef,
+  type HTMLAttributes,
+  type ReactNode,
+} from "react"
 
-// Calculated percentages
-const LEFT_PCT = (SCREEN_X / PHONE_WIDTH) * 100
-const TOP_PCT = (SCREEN_Y / PHONE_HEIGHT) * 100
-const WIDTH_PCT = (SCREEN_WIDTH / PHONE_WIDTH) * 100
-const HEIGHT_PCT = (SCREEN_HEIGHT / PHONE_HEIGHT) * 100
-const RADIUS_H = (SCREEN_RADIUS / SCREEN_WIDTH) * 100
-const RADIUS_V = (SCREEN_RADIUS / SCREEN_HEIGHT) * 100
+const device = { width: 436, height: 904 }
+const screen = { x: 17, y: 15, width: 402, height: 874 }
+// Tuck the screen under the bezel so rounding cannot open a gap.
+const bleed = 2
+
+const percent = (value: number, total: number) => `${(value / total) * 100}%`
+
+/** Rectangle with the continuous corners used on Apple hardware. */
+function roundedRect(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number
+) {
+  const right = x + width
+  const bottom = y + height
+  const [a, b, c, d, e, f, g, h] = [
+    1.5287, 1.0885, 0.8684, 0.6315, 0.3728, 0.1691, 0.0749, 0,
+  ].map((ratio) => ratio * radius)
+
+  return [
+    `M${x + a} ${y}H${right - a}`,
+    `C${right - b} ${y} ${right - c} ${y + h} ${right - d} ${y + g}`,
+    `C${right - e} ${y + f} ${right - f} ${y + e} ${right - g} ${y + d}`,
+    `C${right} ${y + c} ${right} ${y + b} ${right} ${y + a}V${bottom - a}`,
+    `C${right} ${bottom - b} ${right} ${bottom - c} ${right - g} ${bottom - d}`,
+    `C${right - f} ${bottom - e} ${right - e} ${bottom - f} ${right - d} ${bottom - g}`,
+    `C${right - c} ${bottom} ${right - b} ${bottom} ${right - a} ${bottom}H${x + a}`,
+    `C${x + b} ${bottom} ${x + c} ${bottom} ${x + d} ${bottom - g}`,
+    `C${x + e} ${bottom - f} ${x + f} ${bottom - e} ${x + g} ${bottom - d}`,
+    `C${x} ${bottom - c} ${x} ${bottom - b} ${x} ${bottom - a}V${y + a}`,
+    `C${x} ${y + b} ${x} ${y + c} ${x + g} ${y + d}`,
+    `C${x + f} ${y + e} ${x + e} ${y + f} ${x + d} ${y + g}`,
+    `C${x + c} ${y} ${x + b} ${y} ${x + a} ${y}Z`,
+  ].join("")
+}
+
+const screenPath = roundedRect(
+  screen.x,
+  screen.y,
+  screen.width,
+  screen.height,
+  62
+)
+// The rim ends under the bezel so its color cannot show at the screen edge.
+const rimPath =
+  roundedRect(2.5, 1.5, 431, 901, 76) + roundedRect(11, 10, 414, 884, 67.5)
+const bezelPath = roundedRect(7, 6, 422, 892, 71.5)
 
 export interface IphoneProps extends HTMLAttributes<HTMLDivElement> {
-  /** The source of the image to display. */
+  /** Image URL. Also serves as the poster when a video is present. */
   src?: string
-  /** The source of the video to display. */
+  /** URL of a muted, looping screen recording. */
   videoSrc?: string
+  /** Play the video in view unless the viewer prefers reduced motion. */
+  autoPlay?: boolean
+  /** HTML content to layer over the 402 × 874 screen. */
+  children?: ReactNode
+}
+
+function ScreenVideo({
+  src,
+  poster,
+  label,
+  autoPlay,
+}: {
+  src: string
+  poster?: string
+  label?: string
+  autoPlay: boolean
+}) {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video || !autoPlay) return
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let visible = false
+    const syncPlayback = () => {
+      video.controls = motion.matches
+      if (!visible || motion.matches) {
+        video.pause()
+        return
+      }
+      video.play().catch(() => {
+        if (visible) video.controls = true
+      })
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false
+      syncPlayback()
+    })
+    observer.observe(video)
+    motion.addEventListener("change", syncPlayback)
+    return () => {
+      visible = false
+      observer.disconnect()
+      motion.removeEventListener("change", syncPlayback)
+      video.pause()
+    }
+  }, [autoPlay, src])
+
+  return (
+    <video
+      ref={ref}
+      aria-label={label}
+      className="absolute inset-0 block size-full object-cover"
+      src={src}
+      poster={poster}
+      preload="metadata"
+      controls={!autoPlay}
+      loop
+      muted
+      playsInline
+    />
+  )
 }
 
 export function Iphone({
   src,
   videoSrc,
+  autoPlay = true,
+  children,
   className,
   style,
+  "aria-label": label,
   ...props
 }: IphoneProps) {
-  const hasVideo = !!videoSrc
-  const hasMedia = hasVideo || !!src
+  const id = useId()
 
   return (
     <div
-      className={`relative inline-block w-full align-middle leading-none ${className}`}
-      style={{
-        aspectRatio: `${PHONE_WIDTH}/${PHONE_HEIGHT}`,
-        ...style,
-      }}
+      className={`relative isolate inline-block w-full align-middle ${className ?? ""}`}
+      style={{ aspectRatio: `${device.width} / ${device.height}`, ...style }}
+      aria-label={videoSrc ? undefined : label}
       {...props}
     >
-      {hasVideo && (
-        <div
-          className="pointer-events-none absolute z-0 overflow-hidden"
-          style={{
-            left: `${LEFT_PCT}%`,
-            top: `${TOP_PCT}%`,
-            width: `${WIDTH_PCT}%`,
-            height: `${HEIGHT_PCT}%`,
-            borderRadius: `${RADIUS_H}% / ${RADIUS_V}%`,
-          }}
-        >
-          <video
-            className="block size-full object-cover"
+      <div
+        className="absolute overflow-hidden bg-neutral-100 dark:bg-neutral-900"
+        style={{
+          left: percent(screen.x - bleed, device.width),
+          top: percent(screen.y - bleed, device.height),
+          width: percent(screen.width + bleed * 2, device.width),
+          height: percent(screen.height + bleed * 2, device.height),
+          borderRadius: `${percent(60, screen.width + bleed * 2)} / ${percent(60, screen.height + bleed * 2)}`,
+        }}
+      >
+        {videoSrc ? (
+          <ScreenVideo
             src={videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
+            poster={src}
+            label={label}
+            autoPlay={autoPlay}
           />
-        </div>
-      )}
+        ) : (
+          src && (
+            <img
+              src={src}
+              alt=""
+              className="absolute inset-0 block size-full max-w-none object-cover object-top"
+            />
+          )
+        )}
+      </div>
 
-      {!hasVideo && src && (
+      {children != null && (
         <div
-          className="pointer-events-none absolute z-0 overflow-hidden"
+          className="[container-type:size] pointer-events-none absolute"
           style={{
-            left: `${LEFT_PCT}%`,
-            top: `${TOP_PCT}%`,
-            width: `${WIDTH_PCT}%`,
-            height: `${HEIGHT_PCT}%`,
-            borderRadius: `${RADIUS_H}% / ${RADIUS_V}%`,
+            left: percent(screen.x, device.width),
+            top: percent(screen.y, device.height),
+            width: percent(screen.width, device.width),
+            height: percent(screen.height, device.height),
           }}
         >
-          <img
-            src={src}
-            alt=""
-            className="block size-full object-cover object-top"
-          />
+          <div
+            className="pointer-events-auto absolute top-0 left-0 origin-top-left overflow-hidden"
+            style={{
+              width: screen.width,
+              height: screen.height,
+              borderRadius: 60,
+              // tan(atan2()) divides two lengths, which gives a unitless scale.
+              transform: `scale(tan(atan2(100cqw, ${screen.width}px)))`,
+            }}
+          >
+            {children}
+          </div>
         </div>
       )}
 
       <svg
-        viewBox={`0 0 ${PHONE_WIDTH} ${PHONE_HEIGHT}`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 block size-full"
+        viewBox={`0 0 ${device.width} ${device.height}`}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="absolute inset-0 size-full"
-        style={{ transform: "translateZ(0)" }}
       >
-        <g mask={hasMedia ? "url(#screenPunch)" : undefined}>
-          <path
-            d="M2 73C2 32.6832 34.6832 0 75 0H357C397.317 0 430 32.6832 430 73V809C430 849.317 397.317 882 357 882H75C34.6832 882 2 849.317 2 809V73Z"
-            className="fill-[#E5E5E5] dark:fill-[#404040]"
-          />
-          <path
-            d="M0 171C0 170.448 0.447715 170 1 170H3V204H1C0.447715 204 0 203.552 0 203V171Z"
-            className="fill-[#E5E5E5] dark:fill-[#404040]"
-          />
-          <path
-            d="M1 234C1 233.448 1.44772 233 2 233H3.5V300H2C1.44772 300 1 299.552 1 299V234Z"
-            className="fill-[#E5E5E5] dark:fill-[#404040]"
-          />
-          <path
-            d="M1 319C1 318.448 1.44772 318 2 318H3.5V385H2C1.44772 385 1 384.552 1 384V319Z"
-            className="fill-[#E5E5E5] dark:fill-[#404040]"
-          />
-          <path
-            d="M430 279H432C432.552 279 433 279.448 433 280V384C433 384.552 432.552 385 432 385H430V279Z"
-            className="fill-[#E5E5E5] dark:fill-[#404040]"
-          />
-          <path
-            d="M6 74C6 35.3401 37.3401 4 76 4H356C394.66 4 426 35.3401 426 74V808C426 846.66 394.66 878 356 878H76C37.3401 878 6 846.66 6 808V74Z"
-            className="fill-white dark:fill-[#262626]"
+        <defs>
+          <linearGradient id={`${id}-rim`} x2="0" y2="1">
+            <stop stopColor="#c9c5bd" />
+            <stop offset=".02" stopColor="#8b8780" />
+            <stop offset=".055" stopColor="#efece6" />
+            <stop offset=".15" stopColor="#a8a49c" />
+            <stop offset=".5" stopColor="#8f8b83" />
+            <stop offset=".88" stopColor="#aeaaa2" />
+            <stop offset=".95" stopColor="#e6e3dc" />
+            <stop offset=".985" stopColor="#7d7972" />
+            <stop offset="1" stopColor="#b9b5ad" />
+          </linearGradient>
+          <linearGradient id={`${id}-key`}>
+            <stop stopColor="#d6d2ca" />
+            <stop offset=".4" stopColor="#a5a199" />
+            <stop offset="1" stopColor="#66635d" />
+          </linearGradient>
+        </defs>
+
+        <g fill={`url(#${id}-key)`} stroke="#6d6a64" strokeWidth=".6">
+          <rect x=".5" y="164" width="5" height="33" rx="1.5" />
+          <rect x=".5" y="231" width="5" height="64" rx="1.5" />
+          <rect x=".5" y="312" width="5" height="64" rx="1.5" />
+          <rect
+            x="430.5"
+            y="262"
+            width="5"
+            height="104"
+            rx="1.5"
+            transform="rotate(180 433 314)"
           />
         </g>
+        <path
+          d={rimPath}
+          fill={`url(#${id}-rim)`}
+          fillRule="evenodd"
+          stroke="#77736c"
+          strokeWidth=".8"
+        />
+        <path
+          d="M2.5 92h6M427.5 92h6M2.5 812h6M427.5 812h6"
+          stroke="#6b6861"
+          strokeWidth="4"
+          strokeOpacity=".7"
+        />
+        <path d={bezelPath + screenPath} fill="#050506" fillRule="evenodd" />
+        <path d={bezelPath} stroke="#2c2b29" strokeWidth="1.5" />
+        <rect x="189" y="8" width="58" height="2" rx="1" fill="#1c1c1e" />
 
-        <path
-          opacity="0.5"
-          d="M174 5H258V5.5C258 6.60457 257.105 7.5 256 7.5H176C174.895 7.5 174 6.60457 174 5.5V5Z"
-          className="fill-[#E5E5E5] dark:fill-[#404040]"
-        />
-
-        <path
-          d={`M${SCREEN_X} 75C${SCREEN_X} 44.2101 46.2101 ${SCREEN_Y} 77 ${SCREEN_Y}H355C385.79 ${SCREEN_Y} 410.75 44.2101 410.75 75V807C410.75 837.79 385.79 862.75 355 862.75H77C46.2101 862.75 ${SCREEN_X} 837.79 ${SCREEN_X} 807V75Z`}
-          className="fill-[#E5E5E5] stroke-[#E5E5E5] stroke-[0.5] dark:fill-[#404040] dark:stroke-[#404040]"
-          mask={hasMedia ? "url(#screenPunch)" : undefined}
-        />
-
-        <path
-          d="M154 48.5C154 38.2827 162.283 30 172.5 30H259.5C269.717 30 278 38.2827 278 48.5C278 58.7173 269.717 67 259.5 67H172.5C162.283 67 154 58.7173 154 48.5Z"
-          className="fill-[#F5F5F5] dark:fill-[#262626]"
-        />
-        <path
-          d="M249 48.5C249 42.701 253.701 38 259.5 38C265.299 38 270 42.701 270 48.5C270 54.299 265.299 59 259.5 59C253.701 59 249 54.299 249 48.5Z"
-          className="fill-[#F5F5F5] dark:fill-[#262626]"
-        />
-        <path
-          d="M254 48.5C254 45.4624 256.462 43 259.5 43C262.538 43 265 45.4624 265 48.5C265 51.5376 262.538 54 259.5 54C256.462 54 254 51.5376 254 48.5Z"
-          className="fill-[#E5E5E5] dark:fill-[#404040]"
-        />
-
-        <defs>
-          <mask id="screenPunch" maskUnits="userSpaceOnUse">
-            <rect
-              x="0"
-              y="0"
-              width={PHONE_WIDTH}
-              height={PHONE_HEIGHT}
-              fill="white"
-            />
-            <rect
-              x={SCREEN_X}
-              y={SCREEN_Y}
-              width={SCREEN_WIDTH}
-              height={SCREEN_HEIGHT}
-              rx={SCREEN_RADIUS}
-              ry={SCREEN_RADIUS}
-              fill="black"
-            />
-          </mask>
-          <clipPath id="roundedCorners">
-            <rect
-              x={SCREEN_X}
-              y={SCREEN_Y}
-              width={SCREEN_WIDTH}
-              height={SCREEN_HEIGHT}
-              rx={SCREEN_RADIUS}
-              ry={SCREEN_RADIUS}
-            />
-          </clipPath>
-        </defs>
+        <rect x="155" y="29" width="126" height="37" rx="18.5" fill="#000" />
+        <circle cx="262" cy="47.5" r="7" fill="#0b0c13" />
+        <circle cx="262" cy="47.5" r="4" fill="#121a2e" />
+        <circle cx="260.6" cy="46" r="1.4" fill="#41517c" />
       </svg>
     </div>
   )

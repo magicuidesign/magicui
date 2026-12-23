@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "timezone": "America/New_York",
   "dependencyDashboard": {
     "enabled": true
@@ -54,7 +54,7 @@
     {
       "description": "Group Next.js packages together",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["next", "eslint-config-next", "/^@next\\//"],
+      "matchPackageNames": ["next", "/^@next\\//"],
       "groupName": "next"
     },
     {
@@ -80,7 +80,6 @@
       "matchPackageNames": [
         "tailwindcss",
         "/^@tailwindcss\\//",
-        "prettier-plugin-tailwindcss",
         "tailwind-merge",
         "tw-animate-css"
       ],
@@ -103,6 +102,12 @@
       "matchManagers": ["npm"],
       "matchPackageNames": ["/^@commitlint\\//"],
       "groupName": "commitlint"
+    },
+    {
+      "description": "Keep the scripts on a TypeScript version that still has the JavaScript compiler API",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["typescript-api"],
+      "allowedVersions": "<7"
     },
     {
       "description": "Keep major updates on separate branches",

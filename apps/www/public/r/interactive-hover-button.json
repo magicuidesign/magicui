@@ -1,6 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interactive-hover-button",
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "registry/magicui/interactive-hover-button.tsx",

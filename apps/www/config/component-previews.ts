@@ -60,6 +60,7 @@ export const COMPONENT_PREVIEW_SLUGS = [
   "retro-grid",
   "ripple",
   "ripple-button",
+  "ripple-button-shader",
   "safari",
   "scroll-based-velocity",
   "scroll-progress",
@@ -108,13 +109,18 @@ export function isStaticComponentPreview(slug: string): boolean {
 }
 
 const PREVIEW_VERSIONS = new Map<string, number>([
+  ["android", 3],
   ["animated-beam", 4],
   ["backlight", 4],
   ["blur-fade", 3],
   ["border-beam", 4],
   ["dither", 4],
   ["hero-video-dialog", 4],
+  ["iphone", 3],
+  ["rainbow-button", 3],
+  ["ripple-button", 3],
   ["scroll-progress", 5],
+  ["shimmer-button", 3],
   ["shine-border", 5],
 ])
 

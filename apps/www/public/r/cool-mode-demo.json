@@ -4,7 +4,8 @@
   "title": "Cool Mode Demo",
   "description": "Example showing cool mode effect for buttons and links.",
   "registryDependencies": [
-    "@magicui/cool-mode"
+    "@magicui/cool-mode",
+    "button"
   ],
   "files": [
     {

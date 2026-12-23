@@ -24,6 +24,11 @@ type RippleItem = {
   key: number
 }
 
+function toMilliseconds(duration: string) {
+  const value = parseFloat(duration) || 0
+  return /[\d.]s\s*$/.test(duration) ? value * 1000 : value
+}
+
 function ButtonRipple({
   ripple,
   duration,
@@ -36,28 +41,28 @@ function ButtonRipple({
   onDone: (key: number) => void
 }) {
   useEffect(() => {
-    const timeout = setTimeout(
-      () => {
-        onDone(ripple.key)
-      },
-      parseInt(duration, 10)
-    )
+    const timeout = setTimeout(() => {
+      onDone(ripple.key)
+    }, toMilliseconds(duration))
 
     return () => {
       clearTimeout(timeout)
     }
   }, [duration, onDone, ripple.key])
 
+  const tint = (percent: number) =>
+    `color-mix(in srgb, ${rippleColor} ${percent}%, transparent)`
+
   return (
     <span
-      className="animate-rippling bg-background absolute rounded-full opacity-30"
+      className="animate-rippling absolute rounded-full drop-shadow-[0_0_2px_#0003] motion-reduce:animate-none"
       style={
         {
           width: `${ripple.size}px`,
           height: `${ripple.size}px`,
           top: `${ripple.y}px`,
           left: `${ripple.x}px`,
-          backgroundColor: rippleColor,
+          backgroundImage: `radial-gradient(closest-side, ${tint(16)}, ${tint(34)} 62%, ${tint(50)} 80%, ${tint(95)} 92%, ${tint(60)} 96%, transparent)`,
           transform: `scale(0)`,
           "--duration": duration,
         } as React.CSSProperties
@@ -98,9 +103,18 @@ export const RippleButton = React.forwardRef<
     const createRipple = (event: MouseEvent<HTMLButtonElement>) => {
       const button = event.currentTarget
       const rect = button.getBoundingClientRect()
-      const size = Math.max(rect.width, rect.height)
-      const x = event.clientX - rect.left - size / 2
-      const y = event.clientY - rect.top - size / 2
+      // The keyframes double this size, so the wave outruns the farthest corner
+      // from any tap, and every tap on the button travels at the same speed.
+      const size = Math.hypot(rect.width, rect.height) * 1.05
+      const center = event.detail === 0
+      const x =
+        (center ? rect.width / 2 : event.clientX - rect.left) -
+        button.clientLeft -
+        size / 2
+      const y =
+        (center ? rect.height / 2 : event.clientY - rect.top) -
+        button.clientTop -
+        size / 2
 
       nextKeyRef.current += 1
       const newRipple = { x, y, size, key: nextKeyRef.current }

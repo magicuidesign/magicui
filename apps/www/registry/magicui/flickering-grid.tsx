@@ -162,8 +162,8 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
       resizeObserver.observe(container)
 
       intersectionObserver = new IntersectionObserver(
-        ([entry]) => {
-          setIsInView(entry.isIntersecting)
+        (entries) => {
+          setIsInView(entries.at(-1)?.isIntersecting ?? false)
         },
         { threshold: 0 }
       )

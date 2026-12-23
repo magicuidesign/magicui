@@ -3,8 +3,15 @@
   "name": "shine-border-demo-2",
   "title": "Shine Border Demo 2",
   "description": "Second example showing an animated shining border effect.",
+  "dependencies": [
+    "next-themes"
+  ],
   "registryDependencies": [
-    "@magicui/shine-border"
+    "@magicui/shine-border",
+    "button",
+    "card",
+    "input",
+    "label"
   ],
   "files": [
     {

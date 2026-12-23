@@ -33,26 +33,55 @@ export function WordRotate({
   className,
 }: WordRotateProps) {
   const [index, setIndex] = useState(0)
+  const [isDocumentVisible, setIsDocumentVisible] = useState(true)
 
   useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsDocumentVisible(!document.hidden)
+    }
+
+    handleVisibilityChange()
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (
+      !isDocumentVisible ||
+      words.length <= 1 ||
+      !Number.isFinite(duration) ||
+      duration <= 0
+    ) {
+      return
+    }
+
     const interval = setInterval(() => {
       setIndex((prevIndex) => (prevIndex + 1) % words.length)
     }, duration)
 
     // Clean up interval on unmount
     return () => clearInterval(interval)
-  }, [words, duration])
+  }, [words.length, duration, isDocumentVisible])
+
+  if (words.length === 0) {
+    return null
+  }
+
+  const currentIndex = index % words.length
 
   return (
     <div className="overflow-hidden py-2">
       <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
           <motion.h1
-            key={words[index]}
+            key={words[currentIndex]}
             className={cn(className)}
             {...motionProps}
           >
-            {words[index]}
+            {words[currentIndex]}
           </motion.h1>
         </AnimatePresence>
       </MotionConfig>

@@ -7,7 +7,13 @@ export const examples: Registry["items"] = [
     title: "Magic Card Demo",
     description:
       "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
-    registryDependencies: ["@magicui/magic-card"],
+    registryDependencies: [
+      "@magicui/magic-card",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
     dependencies: ["next-themes"],
     files: [
       {
@@ -21,7 +27,12 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Magic Card Demo 2",
     description: "Example showing a magic card with an orb effect.",
-    registryDependencies: ["@magicui/magic-card", "@magicui/avatar-circles"],
+    registryDependencies: [
+      "@magicui/magic-card",
+      "@magicui/avatar-circles",
+      "button",
+      "card",
+    ],
     dependencies: ["next-themes"],
     files: [
       {
@@ -33,8 +44,9 @@ export const examples: Registry["items"] = [
   {
     name: "android-demo",
     type: "registry:example",
-    title: "Android Demo",
-    description: "Example showing a mockup of an Android device.",
+    title: "Android Lock Screen",
+    description: "A lock screen with React content over a wallpaper.",
+    dependencies: ["lucide-react"],
     registryDependencies: ["@magicui/android"],
     files: [
       {
@@ -46,8 +58,8 @@ export const examples: Registry["items"] = [
   {
     name: "android-demo-2",
     type: "registry:example",
-    title: "Android Demo 2",
-    description: "Second example showing a mockup of an Android device.",
+    title: "Android Image",
+    description: "A photo cropped to the Android screen.",
     registryDependencies: ["@magicui/android"],
     files: [
       {
@@ -59,8 +71,8 @@ export const examples: Registry["items"] = [
   {
     name: "android-demo-3",
     type: "registry:example",
-    title: "Android Demo 3",
-    description: "Third example showing a mockup of an Android device.",
+    title: "Android Video",
+    description: "A muted video inside the Android frame.",
     registryDependencies: ["@magicui/android"],
     files: [
       {
@@ -75,7 +87,7 @@ export const examples: Registry["items"] = [
     title: "Warp Background Demo",
     description:
       "Example showing a card with a time warping background effect.",
-    registryDependencies: ["@magicui/warp-background"],
+    registryDependencies: ["@magicui/warp-background", "card"],
     files: [
       {
         path: "example/warp-background-demo.tsx",
@@ -89,6 +101,7 @@ export const examples: Registry["items"] = [
     title: "Line Shadow Text Demo",
     description: "Example showing a text component with a moving line shadow.",
     registryDependencies: ["@magicui/line-shadow-text"],
+    dependencies: ["next-themes"],
     files: [
       {
         path: "example/line-shadow-text-demo.tsx",
@@ -205,7 +218,7 @@ export const examples: Registry["items"] = [
     title: "Progressive Blur Demo",
     description:
       "Example showing progressive blur effect for scrollable content.",
-    registryDependencies: ["@magicui/progressive-blur"],
+    registryDependencies: ["@magicui/progressive-blur", "scroll-area"],
     files: [
       {
         path: "example/progressive-blur-demo.tsx",
@@ -598,6 +611,111 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "marquee-lens",
+    type: "registry:example",
+    title: "Lens Marquee",
+    description:
+      "A customer logo wall with a glass lens that magnifies and colors the logos under your pointer.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-lens.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-scanner",
+    type: "registry:example",
+    title: "Scanner Marquee",
+    description:
+      "Documents pass through a light beam and come out as JSON, fields or a table.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-scanner.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-prompts",
+    type: "registry:example",
+    title: "Prompts Marquee",
+    description:
+      "An AI chat start screen where a suggestion flies into the composer and the rows go quiet.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-prompts.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-drum",
+    type: "registry:example",
+    title: "Drum Marquee",
+    description:
+      "A hero headline with a 3D word cylinder that you can flick, tap or step to change the audience.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-drum.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-reviews",
+    type: "registry:example",
+    title: "Reviews Marquee",
+    description:
+      "A wall of customer reviews that spins to the ones that answer your question.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/marquee-reviews.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-integrations",
+    type: "registry:example",
+    title: "Integrations Marquee",
+    description:
+      "An arch of app icons that turns to the app you want to connect.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "@tabler/icons-react"],
+    files: [
+      {
+        path: "example/marquee-integrations.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "marquee-captions",
+    type: "registry:example",
+    title: "Captions Marquee",
+    description:
+      "Speech that passes a playhead and comes out as translated captions.",
+    registryDependencies: ["@magicui/marquee"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/marquee-captions.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "globe-demo",
     type: "registry:example",
     title: "Globe Demo",
@@ -606,6 +724,51 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "example/globe-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-horizon",
+    type: "registry:example",
+    title: "Horizon Globe",
+    description:
+      "A landing page hero where pressing deploy breaks a sunrise and sweeps daylight across the planet.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-horizon.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-payments",
+    type: "registry:example",
+    title: "Payments Globe",
+    description:
+      "A payments hero where money travels between two countries and lands in the local currency.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-payments.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "globe-destinations",
+    type: "registry:example",
+    title: "Destinations Globe",
+    description:
+      "A travel picker where the planet flies to a city and shows the light at your landing time.",
+    registryDependencies: ["@magicui/globe"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/globe-destinations.tsx",
         type: "registry:example",
       },
     ],
@@ -629,7 +792,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Glare Hover Demo",
     description: "Pricing card with diagonal hover glare (duration 600ms).",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover", "badge", "button", "card"],
     files: [
       {
         path: "example/glare-hover-demo.tsx",
@@ -642,7 +805,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Glare Hover Demo — CTA",
     description: "CTA card with hover glare (700ms).",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover", "button", "card"],
     files: [
       {
         path: "example/glare-hover-demo-cta.tsx",
@@ -655,7 +818,8 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Glare Hover Demo — Alerts",
     description: "Three alerts with custom glare colors and opacity.",
-    registryDependencies: ["@magicui/glare-hover"],
+    registryDependencies: ["@magicui/glare-hover", "alert"],
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "example/glare-hover-demo-alert.tsx",
@@ -716,6 +880,99 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "shimmer-button-glossy",
+    type: "registry:example",
+    title: "Glossy Shimmer Button",
+    description:
+      "A glossy violet button with a rotating highlight and a soft outer glow.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/shimmer-button-glossy.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shimmer-button-aurora",
+    type: "registry:example",
+    title: "Aurora Shimmer Button",
+    description:
+      "Tap anywhere to reveal a new sky from that point. Keyboard activation starts the reveal in the center.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      { path: "example/shimmer-button-aurora.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "shimmer-button-titanium",
+    type: "registry:example",
+    title: "Titanium Shimmer Button",
+    description:
+      "Toggle the bookmark to switch between brushed silver and dark steel.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      { path: "example/shimmer-button-titanium.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "shimmer-button-afterburner",
+    type: "registry:example",
+    title: "Afterburner Shimmer Button",
+    description:
+      "Press Boost to send the label across the button. The chevrons light up in sequence.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/shimmer-button-afterburner.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shimmer-button-sonar",
+    type: "registry:example",
+    title: "Sonar Shimmer Button",
+    description:
+      "Toggle the connection to change the sweep speed and signal strength. The indicator simulates a connection locally.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/shimmer-button-sonar.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "shimmer-button-bubblegum",
+    type: "registry:example",
+    title: "Bubblegum Shimmer Button",
+    description:
+      "Tap Like to send a burst of hearts above the button. Tap again to undo it.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["lucide-react", "motion"],
+    files: [
+      {
+        path: "example/shimmer-button-bubblegum.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "shimmer-button-jackpot",
+    type: "registry:example",
+    title: "Jackpot Shimmer Button",
+    description:
+      "Spin the reels to see staggered stops and a burst of confetti. The results follow a fixed sequence.",
+    registryDependencies: ["@magicui/shimmer-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/shimmer-button-jackpot.tsx", type: "registry:example" },
+    ],
+  },
+  {
     name: "bento-demo",
     type: "registry:example",
     title: "Bento Demo",
@@ -730,7 +987,7 @@ export const examples: Registry["items"] = [
       "@magicui/animated-beam-multiple-outputs",
       "@magicui/animated-list-demo",
     ],
-    dependencies: ["@radix-ui/react-icons"],
+    dependencies: ["@radix-ui/react-icons", "lucide-react"],
     files: [
       {
         path: "example/bento-demo.tsx",
@@ -903,7 +1160,13 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Border Beam Demo",
     description: "Example showing an animated border beam effect.",
-    registryDependencies: ["@magicui/border-beam"],
+    registryDependencies: [
+      "@magicui/border-beam",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
     files: [
       {
         path: "example/border-beam-demo.tsx",
@@ -917,6 +1180,7 @@ export const examples: Registry["items"] = [
     title: "Border Beam Demo",
     description: "Example showing an animated border beam effect.",
     registryDependencies: ["button", "card", "@magicui/border-beam"],
+    dependencies: ["lucide-react"],
     files: [
       {
         path: "example/border-beam-demo-2.tsx",
@@ -1255,8 +1519,8 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Dock Demo",
     description: "Example showing a MacOS-style dock implementation.",
-    dependencies: ["next-themes"],
-    registryDependencies: ["button", "@magicui/dock"],
+    dependencies: ["next-themes", "lucide-react"],
+    registryDependencies: ["button", "@magicui/dock", "separator", "tooltip"],
     files: [
       {
         path: "example/dock-demo.tsx",
@@ -1700,7 +1964,13 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Shine Border Demo",
     description: "Example showing an animated shining border effect.",
-    registryDependencies: ["@magicui/shine-border"],
+    registryDependencies: [
+      "@magicui/shine-border",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
     files: [
       {
         path: "example/shine-border-demo.tsx",
@@ -1713,7 +1983,14 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Shine Border Demo 2",
     description: "Second example showing an animated shining border effect.",
-    registryDependencies: ["@magicui/shine-border"],
+    registryDependencies: [
+      "@magicui/shine-border",
+      "button",
+      "card",
+      "input",
+      "label",
+    ],
+    dependencies: ["next-themes"],
     files: [
       {
         path: "example/shine-border-demo-2.tsx",
@@ -1765,7 +2042,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Fireworks",
     description: "Example showing fireworks-style confetti animation.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-fireworks.tsx",
@@ -1778,7 +2055,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Stars",
     description: "Example showing star-shaped confetti animation.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-stars.tsx",
@@ -1791,7 +2068,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Side Cannons",
     description: "Example showing side-mounted confetti cannons.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-side-cannons.tsx",
@@ -1804,7 +2081,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Custom Shapes",
     description: "Example showing confetti with custom shape particles.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-custom-shapes.tsx",
@@ -1817,7 +2094,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Confetti Emoji",
     description: "Example showing confetti with emoji particles.",
-    registryDependencies: ["@magicui/confetti"],
+    registryDependencies: ["@magicui/confetti", "button"],
     files: [
       {
         path: "example/confetti-emoji.tsx",
@@ -1830,7 +2107,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Cool Mode Demo",
     description: "Example showing cool mode effect for buttons and links.",
-    registryDependencies: ["@magicui/cool-mode"],
+    registryDependencies: ["@magicui/cool-mode", "button"],
     files: [
       {
         path: "example/cool-mode-demo.tsx",
@@ -1843,7 +2120,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "Cool Mode Custom",
     description: "Example showing customized cool mode effects.",
-    registryDependencies: ["@magicui/cool-mode"],
+    registryDependencies: ["@magicui/cool-mode", "button"],
     files: [
       {
         path: "example/cool-mode-custom.tsx",
@@ -1887,6 +2164,124 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "example/ripple-button-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-prism",
+    type: "registry:example",
+    title: "Prism Ripple Button Shader",
+    description:
+      "Press black glass to send out a ring of light that splits into color at its edge.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-prism.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-mercury",
+    type: "registry:example",
+    title: "Mercury Ripple Button Shader",
+    description: "Press liquid metal to roll waves through its reflections.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    files: [
+      {
+        path: "example/ripple-button-shader-mercury.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-ember",
+    type: "registry:example",
+    title: "Ember Ripple Button Shader",
+    description: "Press to send a heat front across glowing embers.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-ember.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-contour",
+    type: "registry:example",
+    title: "Contour Ripple Button Shader",
+    description:
+      "Press to bend the engraved lines as a wave passes under them.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    files: [
+      {
+        path: "example/ripple-button-shader-contour.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-liquid",
+    type: "registry:example",
+    title: "Liquid Ripple Button Shader",
+    description: "Press blue glass to spread damped waves across its surface.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-liquid.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-shader-matrix",
+    type: "registry:example",
+    title: "Matrix Ripple Button Shader",
+    description:
+      "Press to light and swell a grid of LEDs in an expanding ring.",
+    registryDependencies: [
+      "@magicui/ripple-button-shader",
+      "@magicui/ripple-button",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/ripple-button-shader-matrix.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "ripple-button-arcade",
+    type: "registry:example",
+    title: "Arcade Ripple Button",
+    description:
+      "Collect a coin with each press. A diamond ripple spreads behind the score.",
+    registryDependencies: ["@magicui/ripple-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/ripple-button-arcade.tsx",
         type: "registry:example",
       },
     ],
@@ -1988,6 +2383,7 @@ export const examples: Registry["items"] = [
     type: "registry:example",
     title: "iPhone Demo",
     description: "Example showing an iPhone mockup.",
+    dependencies: ["lucide-react"],
     registryDependencies: ["@magicui/iphone"],
     files: [
       {
@@ -2044,6 +2440,90 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "example/rainbow-button-demo-2.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-intelligence",
+    type: "registry:example",
+    title: "Intelligence Rainbow Button",
+    description:
+      "Spectral light circles a black glass pill and speeds up while it thinks.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/rainbow-button-intelligence.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-dispersion",
+    type: "registry:example",
+    title: "Dispersion Rainbow Button",
+    description:
+      "A smoked glass lens that splits light into color as it bends around the edge.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/rainbow-button-dispersion.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-oil-slick",
+    type: "registry:example",
+    title: "Oil Slick Rainbow Button",
+    description:
+      "An iridescent film dents under the pointer and changes color when you upgrade.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      {
+        path: "example/rainbow-button-oil-slick.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "rainbow-button-fluted",
+    type: "registry:example",
+    title: "Fluted Glass Rainbow Button",
+    description:
+      "Ribs of fluted glass compress in a wave and bend the spectrum behind them.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      { path: "example/rainbow-button-fluted.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-mesh",
+    type: "registry:example",
+    title: "Grain Mesh Rainbow Button",
+    description:
+      "A grainy mesh gradient floods from the pointer to confirm a subscription.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion", "lucide-react"],
+    files: [
+      { path: "example/rainbow-button-mesh.tsx", type: "registry:example" },
+    ],
+  },
+  {
+    name: "rainbow-button-projection",
+    type: "registry:example",
+    title: "Projection Rainbow Button",
+    description:
+      "A light slit ignites under the pointer and casts color below the button.",
+    registryDependencies: ["@magicui/rainbow-button"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/rainbow-button-projection.tsx",
         type: "registry:example",
       },
     ],

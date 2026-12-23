@@ -3,13 +3,16 @@
   "name": "iphone-demo",
   "title": "iPhone Demo",
   "description": "Example showing an iPhone mockup.",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@magicui/iphone"
   ],
   "files": [
     {
       "path": "registry/example/iphone-demo.tsx",
-      "content": "import { Iphone } from \"@/registry/magicui/iphone\"\n\nexport default function Demo() {\n  return (\n    <div className=\"w-[434px]\">\n      <Iphone />\n    </div>\n  )\n}\n",
+      "content": "import {\n  BatteryFull,\n  Camera,\n  Flashlight,\n  LockKeyhole,\n  Mountain,\n  Signal,\n  Wifi,\n} from \"lucide-react\"\n\nimport { Iphone } from \"@/registry/magicui/iphone\"\n\nexport default function IphoneDemo() {\n  return (\n    <Iphone\n      className=\"max-w-[260px] drop-shadow-xl\"\n      src=\"https://images.unsplash.com/photo-1519681393784-d120267933ba?fit=crop&w=804&h=1748&q=85\"\n      role=\"img\"\n      aria-label=\"iPhone lock screen at 9:41 with a starry mountain wallpaper\"\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"flex size-full flex-col items-center text-white\"\n      >\n        <div className=\"flex h-[66px] w-full items-center gap-1.5 pt-3 pr-8 pl-10\">\n          <span className=\"mr-auto text-[17px] font-semibold\">Magic</span>\n          <Signal className=\"size-[18px]\" strokeWidth={2.5} />\n          <Wifi className=\"size-[18px]\" strokeWidth={2.5} />\n          <BatteryFull className=\"size-6\" />\n        </div>\n        <LockKeyhole className=\"mt-3 size-5\" strokeWidth={2.5} />\n        <div className=\"mt-4 text-[22px] font-semibold\">Tuesday, May 20</div>\n        <div className=\"text-[104px] leading-none font-semibold tracking-[-0.05em] tabular-nums\">\n          9:41\n        </div>\n        <div className=\"mt-auto flex w-[366px] items-center gap-3 rounded-3xl bg-white/20 p-3.5 ring-1 ring-white/20 backdrop-blur-xl ring-inset\">\n          <div className=\"flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-b from-indigo-400 to-indigo-600\">\n            <Mountain className=\"size-6\" />\n          </div>\n          <div className=\"min-w-0 flex-1 text-[15px] leading-5\">\n            <div className=\"flex justify-between\">\n              <span className=\"font-semibold\">Trails</span>\n              <span className=\"text-[13px] text-white/70\">now</span>\n            </div>\n            Clear skies at the summit tonight\n          </div>\n        </div>\n        <div className=\"mt-8 flex w-full justify-between px-12\">\n          <Flashlight className=\"size-[50px] rounded-full bg-white/20 p-3.5\" />\n          <Camera className=\"size-[50px] rounded-full bg-white/20 p-3.5\" />\n        </div>\n        <div className=\"mt-6 mb-2 h-[5px] w-[140px] rounded-full bg-white\" />\n      </div>\n    </Iphone>\n  )\n}\n",
       "type": "registry:example"
     }
   ],

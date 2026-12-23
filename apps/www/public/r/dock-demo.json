@@ -4,11 +4,14 @@
   "title": "Dock Demo",
   "description": "Example showing a MacOS-style dock implementation.",
   "dependencies": [
-    "next-themes"
+    "next-themes",
+    "lucide-react"
   ],
   "registryDependencies": [
     "button",
-    "@magicui/dock"
+    "@magicui/dock",
+    "separator",
+    "tooltip"
   ],
   "files": [
     {

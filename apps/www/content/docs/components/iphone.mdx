@@ -1,12 +1,12 @@
 ---
 title: iPhone
 date: 2024-09-01
-description: A mockup of the iPhone
+description: A responsive iPhone frame for screenshots, videos and live React content.
 author: dillionverma, Yeom-JinHo
 published: true
 ---
 
-<ComponentPreview name="iphone-demo" />
+<ComponentPreview name="iphone-demo" compact />
 
 ## Installation
 
@@ -32,23 +32,11 @@ npx shadcn@latest add @magicui/iphone
 
 <ComponentSource name="iphone" />
 
-<Step>Update the import paths to match your project setup.</Step>
-
 </Steps>
 
 </TabsContent>
 
 </Tabs>
-
-## Examples
-
-### With Image
-
-<ComponentPreview name="iphone-demo-2" />
-
-### With Video
-
-<ComponentPreview name="iphone-demo-3" />
 
 ## Usage
 
@@ -57,16 +45,44 @@ import { Iphone } from "@/components/ui/iphone"
 ```
 
 ```tsx showLineNumbers
-<Iphone />
+<Iphone
+  className="max-w-xs"
+  src="/screenshot.png"
+  role="img"
+  aria-label="App home screen"
+/>
+```
+
+The frame fills the width of its container and keeps its aspect ratio. Set a width or max width on the component or its parent.
+
+## Examples
+
+### Image
+
+The frame crops images to fill a 402 × 874 screen, aligned to the top. Use a screenshot from an iPhone 16 Pro to show the full image.
+
+<ComponentPreview name="iphone-demo-2" compact />
+
+### Video
+
+Use `videoSrc` for a muted loop. Set `src` to supply a poster. With autoplay enabled, the video pauses offscreen. Viewers who prefer reduced motion can start playback with the video controls. Set `autoPlay={false}` to show controls for everyone.
+
+<ComponentPreview name="iphone-demo-3" compact />
+
+### Live content
+
+Pass children to render HTML over the image or video. The content scales with the device. Leave 66 pixels at the top for the Dynamic Island.
+
+```tsx showLineNumbers
+<Iphone className="max-w-[260px]">
+  <div className="size-full bg-white px-6 pt-20 text-black">
+    <h1 className="text-3xl font-bold">Your library</h1>
+  </div>
+</Iphone>
 ```
 
 ## Props
 
 <PropsTable />
 
-## Notes
-
-- Sizing: width and height props have been removed. The size is controlled by the wrapper `<div>`. The component enforces the aspect ratio 433/882.
-- Masking: The screen area is only masked when media (src or videoSrc) is provided. Without media, only the frame is rendered.
-- HTML Attributes: The Iphone component accepts all standard HTMLDivElement props.
-- iOS Compatibility: Video is rendered as a DOM overlay instead of foreignObject to avoid Safari/iOS masking issues.
+The frame accepts standard `div` props.

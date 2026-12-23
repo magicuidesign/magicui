@@ -104,8 +104,8 @@ export function HyperText({
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        if (entries.at(-1)?.isIntersecting) {
           setTimeout(() => {
             setIsAnimating(true)
           }, delay)

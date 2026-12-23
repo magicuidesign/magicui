@@ -20,7 +20,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Icons } from "@/components/icons"
-import { Android } from "@/registry/magicui/android"
 import { AnimatedBeam } from "@/registry/magicui/animated-beam"
 import { AnimatedCircularProgressBar } from "@/registry/magicui/animated-circular-progress-bar"
 import { AnimatedGradientText } from "@/registry/magicui/animated-gradient-text"
@@ -1003,6 +1002,84 @@ const ANIMATED_LIST_ITEMS = [
   },
 ]
 
+const IPHONE_NOTIFICATIONS = [
+  {
+    app: "Trails",
+    text: "Clear skies at the summit tonight",
+    emoji: "🏔️",
+    color: "#6366f1",
+  },
+  {
+    app: "Messages",
+    text: "Bring the telescope!",
+    emoji: "💬",
+    color: "#22c55e",
+  },
+  {
+    app: "Calendar",
+    text: "Stargazing starts at 10 PM",
+    emoji: "🗓️",
+    color: "#f43f5e",
+  },
+]
+
+/** Notifications arrive and clear on a 4 s loop, the length of one recorded clip. */
+function IphonePreview() {
+  return (
+    <Iphone
+      className="max-w-[262px] drop-shadow-xl"
+      src="https://images.unsplash.com/photo-1519681393784-d120267933ba?fit=crop&w=804&h=1748&q=85"
+    >
+      <div className="flex size-full flex-col items-center pt-[92px] pb-16 text-white">
+        <div className="text-[24px] font-semibold">Tuesday, May 20</div>
+        <div className="text-[108px] leading-none font-semibold tracking-[-0.05em]">
+          9:41
+        </div>
+        <div className="mt-auto flex flex-col gap-2.5">
+          {IPHONE_NOTIFICATIONS.map((item, index) => {
+            const start = 0.06 + index * 0.13
+            return (
+              <motion.div
+                key={item.app}
+                className="flex w-[370px] items-center gap-3.5 rounded-[26px] bg-slate-500/60 p-4 ring-1 ring-white/20 ring-inset"
+                initial={{ opacity: 0 }}
+                animate={{
+                  opacity: [0, 0, 1, 1, 0, 0],
+                  transform: [
+                    "translateY(48px) scale(0.94)",
+                    "translateY(48px) scale(0.94)",
+                    "translateY(0px) scale(1)",
+                    "translateY(0px) scale(1)",
+                    "translateY(0px) scale(0.97)",
+                    "translateY(0px) scale(0.97)",
+                  ],
+                }}
+                transition={{
+                  duration: 4,
+                  times: [0, start, start + 0.12, 0.88, 0.95, 1],
+                  ease: ["linear", "circOut", "linear", "easeIn", "linear"],
+                  repeat: Number.POSITIVE_INFINITY,
+                }}
+              >
+                <span
+                  className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl"
+                  style={{ backgroundColor: item.color }}
+                >
+                  {item.emoji}
+                </span>
+                <span className="text-[18px] leading-6">
+                  <span className="block font-semibold">{item.app}</span>
+                  {item.text}
+                </span>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </Iphone>
+  )
+}
+
 function AnimatedListPreview() {
   return (
     <div className="relative flex h-[450px] w-full max-w-[520px] flex-col justify-start overflow-hidden p-4">
@@ -1285,20 +1362,6 @@ export const PREVIEW_OVERRIDES: Record<string, PreviewOverrideConfig> = {
   "floating-3d-particles-demo": {
     render: (theme) => <Floating3DParticlesPreview theme={theme} />,
   },
-  "android-demo": {
-    render: () => (
-      <div className="relative h-[520px] w-[260px]">
-        <Android className="size-full" videoSrc={`${OCEAN_VIDEO_URL}#t=1.0`} />
-      </div>
-    ),
-  },
-  "android-demo-3": {
-    render: () => (
-      <div className="relative h-[520px] w-[260px]">
-        <Android className="size-full" videoSrc={`${OCEAN_VIDEO_URL}#t=1.0`} />
-      </div>
-    ),
-  },
   "animated-circular-progress-bar-demo": {
     render: (theme) => <AnimatedCircularProgressPreview theme={theme} />,
   },
@@ -1436,18 +1499,7 @@ export const PREVIEW_OVERRIDES: Record<string, PreviewOverrideConfig> = {
     ),
   },
   "iphone-demo": {
-    render: () => (
-      <div className="w-[265px]">
-        <Iphone videoSrc={`${OCEAN_VIDEO_URL}#t=1.0`} />
-      </div>
-    ),
-  },
-  "iphone-demo-3": {
-    render: () => (
-      <div className="w-[265px]">
-        <Iphone videoSrc={`${OCEAN_VIDEO_URL}#t=1.0`} />
-      </div>
-    ),
+    render: () => <IphonePreview />,
   },
   "light-rays-demo": {
     render: (theme) => <LightRaysPreview theme={theme} />,

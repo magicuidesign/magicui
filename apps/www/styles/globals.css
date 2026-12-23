@@ -169,7 +169,8 @@
     alternate;
   --animate-shine: shine var(--duration) infinite linear;
   --animate-pulse: pulse var(--duration) ease-out infinite;
-  --animate-pulse-ripple: pulse-ripple var(--duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  --animate-pulse-ripple: pulse-ripple var(--duration)
+    cubic-bezier(0.16, 1, 0.3, 1) infinite;
   --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
   --animate-line-shadow: line-shadow 15s linear infinite;
   --animate-aurora: aurora 8s ease-in-out infinite alternate;
@@ -372,7 +373,8 @@
       box-shadow: 0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
     }
     50% {
-      box-shadow: 0 0 0 var(--distance) var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
+      box-shadow: 0 0 0 var(--distance)
+        var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
     }
   }
 
@@ -381,7 +383,8 @@
       box-shadow: 0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1);
     }
     100% {
-      box-shadow: 0 0 0 var(--distance) oklch(from var(--pulse-color, var(--bg)) l c h / 0);
+      box-shadow: 0 0 0 var(--distance)
+        oklch(from var(--pulse-color, var(--bg)) l c h / 0);
     }
   }
 
@@ -520,7 +523,7 @@
 
   .steps > h3:before {
     @apply border-background bg-muted absolute inline-flex h-9 w-9 items-center justify-center rounded-full border-4 text-center -indent-px font-mono text-base font-medium;
-    @apply mt-[-4px] ml-[-50px] max-lg:ms-0 max-lg:-start-2;
+    @apply mt-[-4px] ml-[-50px] max-lg:-start-2 max-lg:ms-0;
     content: counter(steps);
   }
 
@@ -629,6 +632,6 @@
   }
 
   iframe {
-    @apply mt-6 rounded-lg overflow-hidden;
+    @apply mt-6 overflow-hidden rounded-lg;
   }
 }

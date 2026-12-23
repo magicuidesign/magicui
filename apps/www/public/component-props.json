@@ -4,33 +4,52 @@
       "name": "width",
       "type": "number",
       "required": false,
-      "description": "The width of the Android window.",
+      "description": "Frame width in pixels. Set one dimension to preserve the aspect ratio.",
       "default": "433"
     },
     {
       "name": "height",
       "type": "number",
       "required": false,
-      "description": "The height of the Android window.",
+      "description": "Frame height in pixels. Set one dimension to preserve the aspect ratio.",
       "default": "882"
     },
     {
       "name": "src",
       "type": "string",
       "required": false,
-      "description": "The source of the image to display."
+      "description": "Image URL. Also serves as the poster when a video is present."
     },
     {
       "name": "videoSrc",
       "type": "string",
       "required": false,
-      "description": "The source of the video to display."
+      "description": "URL of a muted, looping screen recording."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Play the video in view unless the viewer prefers reduced motion.",
+      "default": "true"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "HTML content to layer over the 360 × 800 screen."
     },
     {
       "name": "className",
       "type": "string",
       "required": false,
       "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
     },
     {
       "name": "ref",
@@ -2368,13 +2387,26 @@
       "name": "src",
       "type": "string",
       "required": false,
-      "description": "The source of the image to display."
+      "description": "Image URL. Also serves as the poster when a video is present."
     },
     {
       "name": "videoSrc",
       "type": "string",
       "required": false,
-      "description": "The source of the video to display."
+      "description": "URL of a muted, looping screen recording."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Play the video in view unless the viewer prefers reduced motion.",
+      "default": "true"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "HTML content to layer over the 402 × 874 screen."
     },
     {
       "name": "className",
@@ -3294,6 +3326,46 @@
       "type": "CSSProperties",
       "required": false,
       "description": "Inline styles for the component."
+    }
+  ],
+  "ripple-button-shader.RippleButtonShader": [
+    {
+      "name": "shader",
+      "type": "string",
+      "required": true,
+      "description": "A GLSL function, `vec3 surface(vec2 p)`, that paints the button and its waves. See [Custom surface](#custom-surface) for the helpers it can call."
+    },
+    {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "description": "The color of the CSS ripple that stands in when the shader cannot draw.",
+      "default": "\"#ffffff\""
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "required": false,
+      "description": "The time span of one CSS ripple. A shader wave slows down in proportion.",
+      "default": "\"600ms\""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Called when the element is clicked."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLButtonElement>",
+      "required": false,
+      "description": "Ref forwarded to the component."
     }
   ],
   "ripple-button.RippleButton": [

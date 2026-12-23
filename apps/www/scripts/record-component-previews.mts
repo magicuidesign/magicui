@@ -101,9 +101,10 @@ const DEMO_OVERRIDES: Record<string, string> = {
   backlight: "backlight-image-demo",
   "dot-pattern": "dot-pattern-with-glow-effect",
   "interactive-grid-pattern": "interactive-grid-pattern-demo-2",
-  iphone: "iphone-demo-3",
   "noise-texture": "noise-texture-demo-2",
+  "rainbow-button": "rainbow-button-intelligence",
   safari: "safari-demo-3",
+  "shimmer-button": "shimmer-button-aurora",
 }
 
 const ARMED_MOUNT_COMPONENTS = new Set([
@@ -138,6 +139,34 @@ const POINTER_SWEEP_COMPONENTS = new Set([
   "globe",
   "particles",
 ])
+
+/**
+ * Button examples that get a clip of their own. Each clip shows one example.
+ * The number is how many presses bring it back to its first state, so it loops.
+ */
+const PRESS_CLIPS: Record<string, number> = {
+  "rainbow-button-dispersion": 2,
+  "rainbow-button-fluted": 2,
+  "rainbow-button-intelligence": 1,
+  "rainbow-button-mesh": 2,
+  "rainbow-button-oil-slick": 2,
+  "rainbow-button-projection": 2,
+  "ripple-button-arcade": 2,
+  "ripple-button-shader-contour": 2,
+  "ripple-button-shader-ember": 2,
+  "ripple-button-shader-liquid": 2,
+  "ripple-button-shader-matrix": 2,
+  "ripple-button-shader-mercury": 2,
+  "ripple-button-shader-prism": 2,
+  "shimmer-button-afterburner": 2,
+  "shimmer-button-aurora": 4,
+  "shimmer-button-bubblegum": 2,
+  "shimmer-button-glossy": 2,
+  "shimmer-button-jackpot": 2,
+  "shimmer-button-sonar": 2,
+  "shimmer-button-titanium": 2,
+}
+const PRESS_VIEWPORT = { width: 480, height: 300 }
 
 const WIDE_VIEWPORT_COMPONENTS = new Set(["bento-grid"])
 
@@ -282,6 +311,11 @@ function discoverComponents(wwwRoot: string): ComponentTarget[] {
     const isStatic = isStaticComponentPreview(slug)
     targets.push({ slug, demoName, isStatic })
   }
+  for (const demoName of Object.keys(PRESS_CLIPS)) {
+    if (!targets.some((target) => target.demoName === demoName)) {
+      targets.push({ slug: demoName, demoName, isStatic: false })
+    }
+  }
 
   return targets
 }
@@ -340,7 +374,7 @@ async function runFfmpeg(args: string[]): Promise<void> {
       err && typeof err === "object" && "stderr" in err
         ? String((err as { stderr?: unknown }).stderr ?? "").slice(-600)
         : String(err)
-    throw new Error(`ffmpeg failed: ${stderr}`)
+    throw new Error(`ffmpeg failed: ${stderr}`, { cause: err })
   }
 }
 
@@ -757,6 +791,7 @@ interface PlaywrightVideo {
 }
 
 interface PlaywrightPage {
+  addStyleTag(options: { content: string }): Promise<unknown>
   goto(
     url: string,
     options: { waitUntil: string; timeout: number }
@@ -781,7 +816,22 @@ interface PlaywrightPage {
   }
 }
 
+interface ScreencastFrame {
+  data: string
+  metadata: { timestamp: number }
+  sessionId: number
+}
+
+interface PlaywrightCDPSession {
+  on(
+    event: "Page.screencastFrame",
+    listener: (frame: ScreencastFrame) => void
+  ): void
+  send(method: string, params?: Record<string, unknown>): Promise<unknown>
+}
+
 interface PlaywrightContext {
+  newCDPSession(page: PlaywrightPage): Promise<PlaywrightCDPSession>
   addInitScript<A>(fn: (arg: A) => void, arg: A): Promise<void>
   newPage(): Promise<PlaywrightPage>
   close(): Promise<void>
@@ -817,7 +867,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(60)
@@ -838,7 +888,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(65)
@@ -854,7 +904,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(55)
@@ -874,7 +924,7 @@ async function performInteractions(
         )
         window.scrollTo({
           top: maxY * p,
-          behavior: "instant" as ScrollBehavior,
+          behavior: "instant",
         })
       }, progress)
       await page.waitForTimeout(70)
@@ -1290,6 +1340,15 @@ async function performInteractions(
     return
   }
 
+  if (slug === "iphone") {
+    // Start the 4 s notification loop on the first frame of the clip.
+    await page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        animation.currentTime = 0
+      }
+    })
+  }
+
   // Passive / auto-animated component: let it play smoothly across the full 4.0s clip
   await page.waitForTimeout(4200)
 }
@@ -1507,6 +1566,122 @@ async function captureSingleClip(
   }
 }
 
+/** Films one button example, twice as large as in a normal clip. */
+async function capturePressClip(
+  browser: PlaywrightBrowser,
+  baseUrl: string,
+  target: ComponentTarget,
+  theme: Theme,
+  stageDir: string
+): Promise<CaptureJob> {
+  const url = `${baseUrl}/preview/${target.demoName}?theme=${theme}`
+  const presses = PRESS_CLIPS[target.demoName]
+  const rawDir = path.join(stageDir, `_raw_${theme}_${Date.now()}`)
+  fs.mkdirSync(rawDir, { recursive: true })
+  const context = await browser.newContext({
+    viewport: PRESS_VIEWPORT,
+    deviceScaleFactor: 2,
+    colorScheme: theme,
+    reducedMotion: "no-preference",
+  })
+  const frames: Array<{ file: string; time: number }> = []
+
+  try {
+    const page = await context.newPage()
+    const response = await page.goto(url, {
+      waitUntil: "domcontentloaded",
+      timeout: 30000,
+    })
+    if (response?.status() !== 200) {
+      throw new Error(`Preview route ${url} did not return HTTP 200`)
+    }
+    await page
+      .waitForLoadState("networkidle", { timeout: 8000 })
+      .catch(() => {})
+    await waitForPageAssets(page)
+    // The site dims pressed buttons at this width, but not on a desktop.
+    await page.addStyleTag({
+      content: "button:active { opacity: 1 !important }",
+    })
+    const box = await page
+      .locator("[data-preview-stage] button")
+      .first()
+      .boundingBox()
+    if (!box) {
+      throw new Error(`No button found on ${url}`)
+    }
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.55, {
+      steps: 6,
+    })
+    await page.waitForTimeout(1200)
+
+    const session = await context.newCDPSession(page)
+    session.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
+      const file = path.join(rawDir, `${frames.length}.png`)
+      fs.writeFileSync(file, Buffer.from(data, "base64"))
+      frames.push({ file, time: metadata.timestamp })
+      session.send("Page.screencastFrameAck", { sessionId }).catch(() => {})
+    })
+    await session.send("Page.startScreencast", {
+      format: "png",
+      everyNthFrame: 1,
+    })
+
+    const startedAt = Date.now()
+    const waitUntil = (seconds: number) =>
+      page.waitForTimeout(Math.max(0, startedAt + seconds * 1000 - Date.now()))
+    for (let press = 0; press < presses; press += 1) {
+      await waitUntil(0.4 + (press * CLIP_DURATION_SECONDS) / presses)
+      await page.mouse.down()
+      await page.waitForTimeout(140)
+      await page.mouse.up()
+    }
+    await waitUntil(CLIP_DURATION_SECONDS + 0.3)
+    await session.send("Page.stopScreencast")
+  } finally {
+    await context.close().catch(() => {})
+  }
+
+  if (frames.length < 30) {
+    throw new Error(`Only ${frames.length} frames captured on ${url}`)
+  }
+  const listPath = path.join(rawDir, "frames.txt")
+  const lines = frames.map(({ file, time }, index) => {
+    const next = frames[index + 1]?.time ?? time + 1
+    return `file '${path.basename(file)}'\nduration ${Math.max(next - time, 0.001).toFixed(4)}`
+  })
+  fs.writeFileSync(listPath, lines.join("\n"))
+  const rawVideoPath = path.join(rawDir, "shot.mkv")
+  await runFfmpeg([
+    "-y",
+    "-v",
+    "error",
+    "-f",
+    "concat",
+    "-i",
+    listPath,
+    "-vf",
+    `fps=${TARGET_FPS},tpad=stop=-1:stop_mode=clone,format=yuv444p`,
+    "-t",
+    (CLIP_DURATION_SECONDS + 0.2).toFixed(2),
+    "-c:v",
+    "libx264",
+    "-qp",
+    "0",
+    rawVideoPath,
+  ])
+
+  return {
+    target,
+    theme,
+    rawDir,
+    rawVideoPath,
+    trimStartSec: 0,
+    posterOffsetSec: POSTER_OFFSET_OVERRIDES[target.slug] ?? 0.85,
+    stageDir,
+  }
+}
+
 class CloudflareMcpClient {
   private child: ChildProcess
   private nextId = 1
@@ -1520,18 +1695,20 @@ class CloudflareMcpClient {
   constructor(config: R2UploadConfig) {
     this.config = config
     const windows = process.platform === "win32"
+    // mcp-remote drops the saved sign-in when the callback port changes, so
+    // use the same port as the shared MCP config.
     const command = windows ? "cmd.exe" : "npx"
     const args = windows
       ? [
           "/d",
           "/c",
-          'npx.cmd -y mcp-remote@0.15.2 "%R2_MCP_URL%" 33410 --auth-timeout 30',
+          'npx.cmd -y mcp-remote@0.15.2 "%R2_MCP_URL%" 33516 --auth-timeout 30',
         ]
       : [
           "-y",
           "mcp-remote@0.15.2",
           config.mcpUrl,
-          "33410",
+          "33516",
           "--auth-timeout",
           "30",
         ]
@@ -1822,14 +1999,17 @@ async function main() {
           fs.mkdirSync(stageDir, { recursive: true })
 
           try {
-            const lightJob = await captureSingleClip(
+            const capture = PRESS_CLIPS[target.demoName]
+              ? capturePressClip
+              : captureSingleClip
+            const lightJob = await capture(
               browser,
               options.baseUrl,
               target,
               "light",
               stageDir
             )
-            const darkJob = await captureSingleClip(
+            const darkJob = await capture(
               browser,
               options.baseUrl,
               target,

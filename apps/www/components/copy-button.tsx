@@ -12,8 +12,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export async function copyToClipboardWithMeta(value: string, event?: Event) {
-  navigator.clipboard.writeText(value)
+export function copyToClipboardWithMeta(value: string, event?: Event) {
+  void navigator.clipboard.writeText(value)
   if (event) {
     trackEvent(event)
   }
@@ -33,10 +33,12 @@ export function CopyButton({
   const [hasCopied, setHasCopied] = React.useState(false)
 
   React.useEffect(() => {
-    setTimeout(() => {
+    if (!hasCopied) return
+    const timeoutId = setTimeout(() => {
       setHasCopied(false)
     }, 2000)
-  }, [])
+    return () => clearTimeout(timeoutId)
+  }, [hasCopied])
 
   return (
     <Tooltip>

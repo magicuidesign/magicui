@@ -1,251 +1,92 @@
 name: Code check
 
 on:
+  # No branch filter, so stacked pull requests are checked too.
   pull_request:
-    branches: ["*"]
+  # Runs on main fill the Next.js cache that every pull request reads.
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  lint:
+  checks:
+    name: checks
     runs-on: ubuntu-latest
-    name: pnpm lint
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
+      - uses: ./.github/actions/setup
+        id: setup
 
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        id: pnpm-install
-        with:
-          version: 9.15.0
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: |
-          echo "pnpm_cache_dir=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v6
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-      - name: Install dependencies
-        run: pnpm install
-
+      # Every check runs even if an earlier one fails, so one run shows all errors.
       - name: pnpm lint
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           pnpm lint || {
             echo "::error::Lint errors found. Run 'pnpm lint:fix' locally, fix any remaining errors, then commit."
             exit 1
           }
 
-  format:
-    runs-on: ubuntu-latest
-    name: pnpm format:check
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        id: pnpm-install
-        with:
-          version: 9.15.0
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: |
-          echo "pnpm_cache_dir=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@v6
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: Install dependencies
-        run: pnpm install
-
       - name: pnpm format:check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           pnpm format:check || {
             echo "::error::Formatting issues found. Run 'pnpm format:fix' locally, then commit."
             exit 1
           }
 
-  tsc:
-    runs-on: ubuntu-latest
-    name: pnpm typecheck
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        id: pnpm-install
-        with:
-          version: 9.15.0
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
+      - name: pnpm typecheck
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
-          echo "pnpm_cache_dir=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v6
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-      - name: Install dependencies
-        run: pnpm install
-
-      - run: pnpm typecheck
-
-  registry-deps:
-    runs-on: ubuntu-latest
-    name: pnpm registry-deps:check
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        id: pnpm-install
-        with:
-          version: 9.15.0
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: |
-          echo "pnpm_cache_dir=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v6
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-      - name: Install dependencies
-        run: pnpm install
+          pnpm typecheck || {
+            echo "::error::Type errors found. Run 'pnpm typecheck' locally, fix the errors, then commit."
+            exit 1
+          }
 
       - name: pnpm registry-deps:check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           pnpm registry-deps:check || {
             echo "::error::Registry example dependencies are out of sync. Run 'pnpm registry-deps:fix && pnpm build:registry', then commit registry-examples.ts along with the generated files."
             exit 1
           }
 
-  build:
-    runs-on: ubuntu-latest
-    name: pnpm build
-    steps:
-      - uses: actions/checkout@v7
-
-      # pnpm must be installed before setup-node so its built-in pnpm cache works
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        with:
-          version: 9.15.0
-          run_install: false
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Restore Next.js build cache
-        uses: actions/cache@v6
-        with:
-          path: apps/www/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('apps/www/**/*.[jt]s', 'apps/www/**/*.[jt]sx', 'apps/www/**/*.mdx') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
-
-      - name: Build
-        run: pnpm build
-        env:
-          NEXT_PUBLIC_APP_URL: https://magicui.design
-
-  registry-drift:
-    runs-on: ubuntu-latest
-    name: registry artifact drift check
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Install Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - uses: pnpm/action-setup@v6
-        name: Install pnpm
-        id: pnpm-install
-        with:
-          version: 9.15.0
-          run_install: false
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
+      - name: pnpm check:dead-code
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
-          echo "pnpm_cache_dir=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v6
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-      - name: Install dependencies
-        run: pnpm install
+          pnpm check:dead-code || {
+            echo "::error::Unused files or dependencies found. Remove them, or explain an entry in .fallowrc.jsonc."
+            exit 1
+          }
 
+      - name: pnpm check:react
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          pnpm check:react || {
+            echo "::error::React Doctor found errors. Run 'pnpm check:react' locally and fix them."
+            exit 1
+          }
+
+      - name: pnpm test
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm test
+
+      # Keep this last. It rewrites files that the checks above read.
       # build:registry must stay regeneration-only: repo-wide lint/format fixes
       # here could fail on unrelated errors and mask the real drift result.
-      - name: Build registry artifacts
-        run: pnpm build:registry
-
-      - name: Verify registry artifacts are committed
+      - name: registry artifact drift check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
+          pnpm build:registry
           CHANGED_FILES="$(git status --porcelain --untracked-files=all -- \
             registry.json \
             apps/www/registry.json \
@@ -262,3 +103,57 @@ jobs:
             printf '%s\n' "$CHANGED_FILES"
             exit 1
           fi
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - uses: ./.github/actions/setup
+
+      - name: Restore Next.js build cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/www/.next/cache
+          key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      # Calls Next.js directly to skip `prebuild`. The drift check in `checks`
+      # already regenerates the registry.
+      - name: next build
+        run: pnpm --filter=www exec next build
+        env:
+          NEXT_PUBLIC_APP_URL: https://magicui.design
+
+      # Only main saves. A pull request cache is not visible to other pull requests.
+      - name: Save Next.js build cache
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/www/.next/cache
+          key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+
+      # HEAD^ is the base of the pull request, or the previous commit on main.
+      - name: Check if an example can change
+        id: examples
+        run: |
+          if git diff --quiet HEAD^ -- apps/www/registry apps/www/app/preview apps/www/tests/browser apps/www/playwright.config.ts pnpm-lock.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The runner image already has the system libraries that Chromium needs.
+      - name: Install the test browser
+        if: ${{ steps.examples.outputs.changed == 'true' }}
+        run: pnpm --filter=www exec playwright install --only-shell chromium
+
+      - name: pnpm test:browser
+        if: ${{ steps.examples.outputs.changed == 'true' }}
+        run: pnpm test:browser

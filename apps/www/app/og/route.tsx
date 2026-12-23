@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   const title = searchParams.get("title")
   const description = searchParams.get("description")
 
-  const [fonts] = await Promise.all([loadAssets()])
+  const fonts = await loadAssets()
   const hasContent = [title, description].some(Boolean)
 
   return new ImageResponse(

@@ -4,7 +4,8 @@
   "title": "Progressive Blur Demo",
   "description": "Example showing progressive blur effect for scrollable content.",
   "registryDependencies": [
-    "@magicui/progressive-blur"
+    "@magicui/progressive-blur",
+    "scroll-area"
   ],
   "files": [
     {

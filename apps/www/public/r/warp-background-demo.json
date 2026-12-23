@@ -4,7 +4,8 @@
   "title": "Warp Background Demo",
   "description": "Example showing a card with a time warping background effect.",
   "registryDependencies": [
-    "@magicui/warp-background"
+    "@magicui/warp-background",
+    "card"
   ],
   "files": [
     {

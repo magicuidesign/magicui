@@ -21,8 +21,6 @@ const eventSchema = z.object({
     "sidebar_cta_clicked",
     "header_cta_clicked",
     "banner_cta_clicked",
-    "product_hunt_banner_clicked",
-    "product_hunt_sidebar_cta_clicked",
   ]),
   properties: z
     .record(

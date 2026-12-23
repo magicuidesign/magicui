@@ -495,6 +495,12 @@ export const docsConfig: DocsConfig = {
           items: [],
           label: "",
         },
+        {
+          title: "Ripple Button Shader",
+          href: "/docs/components/ripple-button-shader",
+          items: [],
+          label: "New",
+        },
       ],
     },
     {

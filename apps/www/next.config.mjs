@@ -5,9 +5,12 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./registry/**/*", "./content/**/*"],
   },
+  // The root AGENTS.md points agents at the bundled Next.js docs.
+  agentRules: false,
   reactStrictMode: true,
   experimental: {
     inlineCss: true,
+    agentUpgrade: false,
   },
   images: {
     // Cache optimized images for 31 days to avoid repeat transformations.

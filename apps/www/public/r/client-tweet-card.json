@@ -6,6 +6,9 @@
   "dependencies": [
     "react-tweet"
   ],
+  "registryDependencies": [
+    "@magicui/tweet-card"
+  ],
   "files": [
     {
       "path": "registry/magicui/client-tweet-card.tsx",
