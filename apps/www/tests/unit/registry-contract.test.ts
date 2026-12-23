@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { isBuiltin } from "node:module"
 import path from "node:path"
-import { describe, it } from "node:test"
+import { it } from "node:test"
 import ts from "typescript-api"
 
 import { registry } from "@/registry/index"
@@ -69,16 +69,12 @@ function missingRegistryItems(name: string) {
     })
 }
 
-describe("an item that a user installs with shadcn add", () => {
-  for (const { name } of installable) {
-    it(`${name} declares everything that it imports`, () => {
-      assert.deepEqual(
-        {
-          dependencies: missingPackages(name),
-          registryDependencies: missingRegistryItems(name),
-        },
-        { dependencies: [], registryDependencies: [] }
-      )
-    })
-  }
+it("declares everything that each item imports", () => {
+  const undeclared = installable
+    .map(({ name }) => ({
+      name,
+      missing: [...missingPackages(name), ...missingRegistryItems(name)],
+    }))
+    .filter(({ missing }) => missing.length > 0)
+  assert.deepEqual(undeclared, [])
 })

@@ -6,10 +6,8 @@ import { CheckIcon, ChevronRight } from "lucide-react"
 import { trackEvent } from "@/lib/events"
 import { Button } from "@/components/ui/button"
 import { PingDot } from "@/components/ping-dot"
-import { AnimatedShinyText } from "@/registry/magicui/animated-shiny-text"
 import { AuroraText } from "@/registry/magicui/aurora-text"
 import { LineShadowText } from "@/registry/magicui/line-shadow-text"
-import { TextAnimate } from "@/registry/magicui/text-animate"
 
 export function ProCTA() {
   return (
@@ -107,34 +105,6 @@ export function ProCTA() {
         </div>
       </div>
     </div>
-  )
-}
-
-export function ProductHuntCTA() {
-  return (
-    <Link
-      href="https://www.producthunt.com/posts/magic-ui-2?utm_source=sidebar-cta&utm_medium=sidebar-cta&utm_campaign=product-hunt-sidebar-cta"
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => trackEvent({ name: "product_hunt_sidebar_cta_clicked" })}
-      className="group my-20 flex w-full flex-col items-center justify-center gap-2 rounded-xl bg-[#ff6154] p-4 text-center text-lg leading-tight font-medium text-white"
-    >
-      <TextAnimate animate="blurInUp" by="word" className="text-2xl">
-        Vote for Magic UI on Product Hunt Today!
-      </TextAnimate>
-      <AnimatedShinyText className="group inline items-center justify-center via-white/80 text-xs whitespace-pre-wrap text-white">
-        ✨ Show your support and vote for us
-      </AnimatedShinyText>
-
-      <video
-        autoPlay
-        loop
-        playsInline
-        muted
-        src="https://cdn.magicui.design/agent-demo.mp4"
-        className="w-full overflow-hidden rounded-xl shadow-2xl"
-      />
-    </Link>
   )
 }
 

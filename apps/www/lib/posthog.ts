@@ -23,7 +23,7 @@ export function initPostHog(): void {
 
   posthog.init(posthogApiKey, {
     api_host: "https://app.posthog.com",
-    capture_pageview: true,
+    capture_pageview: "history_change",
     session_recording: {
       maskAllInputs: false,
     },

@@ -1,2 +1,17 @@
 packages:
   - apps/*
+
+overrides:
+  "brace-expansion@1": "^1.1.21"
+  "cross-spawn@7": "^7.1.1"
+  "minimatch@11": "^11.0.10"
+  "postcss-selector-parser@6": "^6.1.5"
+  "semver@6": "^6.3.2"
+  "semver@7": "^7.8.6"
+
+# pnpm stops the install when a new package wants to run a script.
+allowBuilds:
+  core-js: false
+  esbuild: false
+  # Installs the git hooks.
+  lefthook: true

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "packageManager": "pnpm@9.15.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "turbo watch dev",
@@ -28,26 +28,15 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "fallow": "3.59.1",
-    "js-yaml": "^4.1.0",
     "lefthook": "^2.3.3",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "turbo": "^2.11.14"
   },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion@1": "^1.1.21",
-      "cross-spawn@7": "^7.1.1",
-      "minimatch@11": "^11.0.10",
-      "postcss-selector-parser@6": "^6.1.5",
-      "semver@6": "^6.3.2",
-      "semver@7": "^7.8.6"
-    }
-  },
   "engines": {
     "node": ">=22.14.0",
-    "pnpm": ">=9"
+    "pnpm": ">=11"
   },
   "commitlint": {
     "extends": [

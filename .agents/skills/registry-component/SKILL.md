@@ -48,7 +48,7 @@ Run `pnpm --filter=www dev`. Open `/preview/<example-name>` and the docs page.
 | Tab through it                           | Missing focus style, or focus on hidden content           |
 | Read the console                         | Hydration and key warnings                                |
 
-Then run `pnpm build` and `pnpm test:browser`. They open every example in light, dark and reduced motion.
+Then run `pnpm build` and `pnpm test:browser`. The test opens every example once in light mode. Check dark mode and reduced motion yourself.
 
 ## 5. Finish
 

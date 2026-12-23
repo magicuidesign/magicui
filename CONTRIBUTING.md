@@ -35,7 +35,7 @@ Once done, open a pull request from your forked repo to the main repo [here](htt
 
 5. **Install dependencies**
 
-   Requires Node 22 (see `.nvmrc`) and pnpm 9.
+   Requires Node 22 (see `.nvmrc`) and pnpm 11.
 
    ```bash
    pnpm i
@@ -278,7 +278,7 @@ Running the checks below locally first saves you a round trip with CI:
    pnpm check
    ```
 
-   This runs `lint`, `typecheck`, `format:check`, `registry-deps:check`, `check:dead-code`, `check:react` and `test`. CI also runs the production build, opens every example in a browser and checks that generated files are current. Fix most issues with:
+   This runs `lint`, `typecheck`, `format:check`, `registry-deps:check`, `check:dead-code`, `check:react` and `test`. CI also runs the production build, opens every example in a browser when the registry changes, and checks that generated files are current. Fix most issues with:
 
    ```bash
    pnpm lint:fix

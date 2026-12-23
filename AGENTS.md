@@ -25,21 +25,21 @@ Paths are relative to `apps/www`.
 
 Run these from the repo root.
 
-| Command                                         | What it proves or does                                                                                                                                                          |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm --filter=www dev`                         | Serves the site. Open one demo alone at `/preview/<example-name>`                                                                                                               |
-| `pnpm new:component <name> "<sidebar section>"` | Creates a component, demo, docs page and registry entries                                                                                                                       |
-| `pnpm build:registry`                           | Regenerates all registry output. Run it after any edit in `registry/` or `config/site.ts`                                                                                       |
-| `pnpm check`                                    | Runs every check from `pnpm lint` to `pnpm test` below. Takes seconds, so run it often                                                                                          |
-| `pnpm lint`                                     | Oxlint finds no errors. `pnpm lint:fix` fixes what it can                                                                                                                       |
-| `pnpm format:check`                             | Oxfmt formatting is correct. `pnpm format:fix` applies it                                                                                                                       |
-| `pnpm typecheck`                                | Types are correct                                                                                                                                                               |
-| `pnpm registry-deps:check`                      | Examples declare the `@magicui/*` items they import                                                                                                                             |
-| `pnpm check:dead-code`                          | Fallow finds no unused files or packages. Unused exports are warnings                                                                                                           |
-| `pnpm check:react`                              | React Doctor finds no errors. Read its warnings for the files you changed                                                                                                       |
-| `pnpm test`                                     | Each registry item declares its imports and has a docs page and sidebar link. Scripts work                                                                                      |
-| `pnpm build`                                    | The production build passes. Slow, so run it last                                                                                                                               |
-| `pnpm test:browser`                             | Each example draws, logs no error and starts on screen. Run `pnpm build` first. Install the browser once with `pnpm --filter=www exec playwright install --only-shell chromium` |
+| Command                                         | What it proves or does                                                                                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm --filter=www dev`                         | Serves the site. Open one demo alone at `/preview/<example-name>`                                                                                             |
+| `pnpm new:component <name> "<sidebar section>"` | Creates a component, demo, docs page and registry entries                                                                                                     |
+| `pnpm build:registry`                           | Regenerates all registry output. Run it after any edit in `registry/` or `config/site.ts`                                                                     |
+| `pnpm check`                                    | Runs every check from `pnpm lint` to `pnpm test` below. Takes seconds, so run it often                                                                        |
+| `pnpm lint`                                     | Oxlint finds no errors. `pnpm lint:fix` fixes what it can                                                                                                     |
+| `pnpm format:check`                             | Oxfmt formatting is correct. `pnpm format:fix` applies it                                                                                                     |
+| `pnpm typecheck`                                | Types are correct                                                                                                                                             |
+| `pnpm registry-deps:check`                      | Examples declare the `@magicui/*` items they import                                                                                                           |
+| `pnpm check:dead-code`                          | Fallow finds no unused files or packages. Unused exports are warnings                                                                                         |
+| `pnpm check:react`                              | React Doctor finds no errors. Read its warnings for the files you changed                                                                                     |
+| `pnpm test`                                     | Each registry item declares its imports and has a docs page and sidebar link. Scripts work                                                                    |
+| `pnpm build`                                    | The production build passes. Slow, so run it last                                                                                                             |
+| `pnpm test:browser`                             | Each example draws and logs no error. Run `pnpm build` first. Install the browser once with `pnpm --filter=www exec playwright install --only-shell chromium` |
 
 ## Generated files
 

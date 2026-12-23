@@ -96,8 +96,8 @@ export const test = base.extend<{ failOnPageErrors: void }>({
   ],
 })
 
-export async function openPreview(page: Page, name: string, theme = "light") {
-  const response = await page.goto(`/preview/${name}?raw=1&theme=${theme}`)
+export async function openPreview(page: Page, name: string) {
+  const response = await page.goto(`/preview/${name}?raw=1&theme=light`)
   expect(response?.status()).toBe(200)
   // PreviewStage sets this hook in an effect, so React is running after this.
   await expect

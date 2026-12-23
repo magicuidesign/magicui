@@ -169,7 +169,7 @@
             "allowForKnownSafeCalls": [
               {
                 "from": "package",
-                "name": ["it", "describe"],
+                "name": "it",
                 "package": "node:test"
               }
             ]

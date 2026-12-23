@@ -8,6 +8,8 @@ import AnimatedListDemo from "@/registry/example/animated-list-demo"
 import { BentoCard, BentoGrid } from "@/registry/magicui/bento-grid"
 import { Marquee } from "@/registry/magicui/marquee"
 
+const selectedDate = new Date(2022, 4, 11)
+
 const files = [
   {
     name: "bitcoin.pdf",
@@ -99,7 +101,8 @@ const features = [
     background: (
       <Calendar
         mode="single"
-        selected={new Date(2022, 4, 11, 0, 0, 0)}
+        defaultMonth={selectedDate}
+        selected={selectedDate}
         className="absolute top-10 right-0 origin-top scale-75 rounded-md border [mask-image:linear-gradient(to_top,transparent_40%,#000_100%)] transition-all duration-300 ease-out group-hover:scale-90"
       />
     ),
