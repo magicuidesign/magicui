@@ -141,6 +141,13 @@ This file provides LLM-friendly entry points to documentation and examples.
 - [Marquee Vertical Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-demo-vertical.tsx): Example usage
 - [Marquee Logos](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-logos.tsx): Example usage
 - [Marquee 3D](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-3d.tsx): Example usage
+- [Lens Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-lens.tsx): Example usage
+- [Scanner Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-scanner.tsx): Example usage
+- [Prompts Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-prompts.tsx): Example usage
+- [Drum Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-drum.tsx): Example usage
+- [Reviews Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-reviews.tsx): Example usage
+- [Integrations Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-integrations.tsx): Example usage
+- [Captions Marquee](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/marquee-captions.tsx): Example usage
 - [Globe Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-demo.tsx): Example usage
 - [Horizon Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-horizon.tsx): Example usage
 - [Payments Globe](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/globe-payments.tsx): Example usage
