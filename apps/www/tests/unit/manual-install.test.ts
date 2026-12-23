@@ -14,6 +14,9 @@ const installTag = /<InstallDependencies\s*\/>/g
 const handwrittenInstall =
   /^(?:npm install|(?:pnpm|yarn|bun) add)\b|\bshadcn\S* add\b/m
 const command = /^(npm install|npx shadcn@latest add) (.+)$/gm
+const cssBlock = /```css[^\n]*\n([\s\S]*?)```/g
+const whitespace = /\s+/g
+const ruleStart = /\s*\{/g
 const items = new Map(ui.map((item) => [item.name, item]))
 
 function manual(slug: string) {
@@ -74,6 +77,24 @@ for (const page of readdirSync(docsDir).filter(
           components.includes(dep),
           `Missing registry item ${dep} for ${name}`
         )
+      }
+    }
+  })
+}
+
+for (const item of ui.filter((entry) => entry.css || entry.cssVars)) {
+  it(`documents the registry CSS for ${item.name} in Manual`, () => {
+    const css = [...manual(item.name).matchAll(cssBlock)]
+      .map(([, code]) => code)
+      .join("\n")
+      .replace(whitespace, " ")
+      .replace(ruleStart, "{")
+    for (const selector of Object.keys(item.css ?? {})) {
+      assert.ok(css.includes(`${selector}{`), `Missing CSS rule: ${selector}`)
+    }
+    for (const variables of Object.values(item.cssVars ?? {})) {
+      for (const name of Object.keys(variables)) {
+        assert.ok(css.includes(`--${name}:`), `Missing CSS variable: --${name}`)
       }
     }
   })
