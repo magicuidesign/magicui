@@ -112,6 +112,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - uses: ./.github/actions/setup
 
@@ -137,3 +138,22 @@ jobs:
         with:
           path: apps/www/.next/cache
           key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+
+      # HEAD^ is the base of the pull request, or the previous commit on main.
+      - name: Check if an example can change
+        id: examples
+        run: |
+          if git diff --quiet HEAD^ -- apps/www/registry apps/www/app/preview apps/www/tests/browser apps/www/playwright.config.ts pnpm-lock.yaml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The runner image already has the system libraries that Chromium needs.
+      - name: Install the test browser
+        if: ${{ steps.examples.outputs.changed == 'true' }}
+        run: pnpm --filter=www exec playwright install --only-shell chromium
+
+      - name: pnpm test:browser
+        if: ${{ steps.examples.outputs.changed == 'true' }}
+        run: pnpm test:browser

@@ -20,7 +20,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm registry-deps:check && pnpm check:dead-code && pnpm check:react && pnpm test",
     "check:dead-code": "fallow dead-code",
     "check:react": "pnpm --filter=www check:react",
-    "test": "pnpm --filter=www test"
+    "test": "pnpm --filter=www test",
+    "test:browser": "pnpm --filter=www test:browser"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
