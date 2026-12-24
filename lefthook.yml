@@ -27,7 +27,8 @@ pre-commit:
       # commit. Stop and let the author choose.
       run: >
         { git diff --quiet -- apps/www/registry ":!apps/www/registry/__index__.tsx"
-        apps/www/content/docs/components apps/www/config/site.ts ||
+        apps/www/content/docs/components apps/www/config/site.ts
+        apps/www/lib/prop-reference.ts "apps/www/scripts/*registry*" "apps/www/scripts/*props*" ||
         { echo "Stage or stash your other registry and docs edits, then commit again."; exit 1; }; } &&
         pnpm --filter=www build:registry &&
         git add registry.json apps/www/registry.json apps/www/registry/__index__.tsx
