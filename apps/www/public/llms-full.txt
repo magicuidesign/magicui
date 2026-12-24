@@ -30285,6 +30285,61 @@ export const TweetMedia = ({ tweet }: { tweet: EnrichedTweet }) => {
   )
 }
 
+// react-tweet fetches the Community Note, but has no type for it
+interface CommunityNote {
+  destinationUrl: string
+  shorttitle: string
+  subtitle?: {
+    text: string
+    entities?: {
+      fromIndex: number
+      toIndex: number
+      ref?: { url?: { url: string } }
+    }[]
+  }
+}
+
+export const TweetCommunityNote = ({ tweet }: { tweet: EnrichedTweet }) => {
+  const note = (tweet as { birdwatch_pivot?: CommunityNote }).birdwatch_pivot
+  if (!note?.subtitle) return null
+
+  // The indices count code points, not UTF-16 units
+  const chars = Array.from(note.subtitle.text)
+  const entities = note.subtitle.entities ?? []
+
+  return (
+    <div className="overflow-hidden rounded-xl border text-[15px] tracking-normal">
+      <a
+        href={note.destinationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="bg-muted text-foreground block px-3 py-2 text-sm font-medium hover:underline"
+      >
+        {note.shorttitle}
+      </a>
+      <p
+        dir="auto"
+        className="text-foreground p-3 leading-relaxed wrap-break-word whitespace-pre-wrap"
+      >
+        {entities.map(({ fromIndex, toIndex, ref }, idx) => (
+          <span key={fromIndex}>
+            {chars.slice(entities[idx - 1]?.toIndex ?? 0, fromIndex).join("")}
+            <a
+              href={ref?.url?.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {chars.slice(fromIndex, toIndex).join("")}
+            </a>
+          </span>
+        ))}
+        {chars.slice(entities.at(-1)?.toIndex ?? 0).join("")}
+      </p>
+    </div>
+  )
+}
+
 const withSafeEntities = <T extends { entities?: Tweet["entities"] }>(
   tweet: T
 ): T & { entities: Tweet["entities"] } => ({
@@ -30326,6 +30381,7 @@ export const MagicTweet = ({
       <TweetHeader tweet={enrichedTweet} logo={logo} />
       <TweetBody tweet={enrichedTweet} />
       <TweetMedia tweet={enrichedTweet} />
+      <TweetCommunityNote tweet={enrichedTweet} />
     </div>
   )
 }
