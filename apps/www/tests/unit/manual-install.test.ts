@@ -102,6 +102,12 @@ for (const item of ui.filter((entry) => entry.css || entry.cssVars)) {
   })
 }
 
+it("keeps the default export used by the Text 3D Flip guide", async () => {
+  const slug = "text-3d-flip"
+  const output = await getDocsMarkdown(manual(slug), slug)
+  assert.match(output, /^export default Text3DFlip\b/m)
+})
+
 it("installs react-tweet once for both Tweet Card sources", async () => {
   const section = manual("tweet-card")
   assert.ok(section.includes('name="client-tweet-card"'))
