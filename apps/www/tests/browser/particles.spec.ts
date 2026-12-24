@@ -7,13 +7,13 @@ test("particles-demo draws the requested 100 particles per frame", async ({
   const count = await page
     .locator("canvas")
     .evaluate((canvas: HTMLCanvasElement) => {
-      const context = canvas.getContext("2d")!
+      const context = canvas.getContext("2d")
+      if (!context) throw new Error("No 2D context")
       const arc = context.arc.bind(context)
       let circles = 0
 
       return new Promise<number>((resolve) => {
         context.arc = (...args) => {
-          // Read the count after the frame finishes drawing.
           if (circles === 0) {
             queueMicrotask(() => {
               context.arc = arc
