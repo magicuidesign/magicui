@@ -22,10 +22,20 @@ git add apps/www/config/site.ts
 
 for input in apps/www/lib/* apps/www/scripts/*; do
   echo "unstaged edit" > "$input"
-  if output=$("$root/node_modules/.bin/lefthook" run pre-commit --job registry --no-auto-install 2>&1); then
+  if output=$("$root/node_modules/.bin/lefthook" run pre-commit --job registry-inputs --no-auto-install 2>&1); then
     echo "Registry job accepted unstaged changes in $input"
     exit 1
   fi
   echo "$output" | grep -F "Stage or stash" || { echo "$output"; exit 1; }
   git restore "$input"
 done
+
+mkdir -p node_modules/.bin
+printf '#!/bin/sh\nexec "%s/node_modules/.bin/oxfmt" "$@"\n' "$root" > node_modules/.bin/oxfmt
+chmod +x node_modules/.bin/oxfmt
+script=apps/www/scripts/build-registry.mts
+echo 'export const value=1' > "$script"
+git add "$script"
+"$root/node_modules/.bin/lefthook" run pre-commit --job registry-inputs --job format --no-auto-install
+git show ":$script" | grep -F 'export const value = 1'
+git diff --quiet -- "$script"

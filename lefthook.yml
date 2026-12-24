@@ -1,9 +1,22 @@
 # Hooks fix and stage what you commit. CI runs the same checks on the whole repo.
 pre-commit:
-  # In order, not in parallel. Each job runs `git add`, and the registry
-  # artifacts copy the source text, so formatting must finish first.
+  # Check for unstaged inputs before lint and format edit them. Generate last
+  # so the registry copies the formatted source.
   piped: true
   jobs:
+    - name: registry-inputs
+      glob: &registry-inputs
+        - "apps/www/registry/*.{ts,tsx}"
+        - "apps/www/content/docs/components/*.mdx"
+        - "apps/www/config/site.ts"
+        - "apps/www/lib/prop-reference.ts"
+        - "apps/www/scripts/*{registry,props}*"
+      run: >
+        git diff --quiet -- apps/www/registry ":!apps/www/registry/__index__.tsx"
+        apps/www/content/docs/components apps/www/config/site.ts
+        apps/www/lib/prop-reference.ts "apps/www/scripts/*registry*" "apps/www/scripts/*props*" ||
+        { echo "Stage or stash your other registry and docs edits, then commit again."; exit 1; }
+
     - name: lint
       glob: "*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}"
       run: node_modules/.bin/oxlint --fix --no-error-on-unmatched-pattern {staged_files}
@@ -14,22 +27,9 @@ pre-commit:
       run: node_modules/.bin/oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
-    # Every input of scripts/build-registry.mts. Stage the artifacts by path,
-    # never with `git add --all`. CI's drift check uses the same paths.
     - name: registry
-      glob:
-        - "apps/www/registry/*.{ts,tsx}"
-        - "apps/www/content/docs/components/*.mdx"
-        - "apps/www/config/site.ts"
-        - "apps/www/lib/prop-reference.ts"
-        - "apps/www/scripts/*{registry,props}*"
-      # The build reads the files on disk, so unstaged edits would get into the
-      # commit. Stop and let the author choose.
+      glob: *registry-inputs
       run: >
-        { git diff --quiet -- apps/www/registry ":!apps/www/registry/__index__.tsx"
-        apps/www/content/docs/components apps/www/config/site.ts
-        apps/www/lib/prop-reference.ts "apps/www/scripts/*registry*" "apps/www/scripts/*props*" ||
-        { echo "Stage or stash your other registry and docs edits, then commit again."; exit 1; }; } &&
         pnpm --filter=www build:registry &&
         git add registry.json apps/www/registry.json apps/www/registry/__index__.tsx
         apps/www/registry/registry-examples.ts
