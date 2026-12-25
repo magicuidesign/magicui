@@ -64,7 +64,7 @@ export function ComponentPreviewTabs({
         <div
           data-slot="preview"
           data-active={tab === "preview"}
-          className="invisible overflow-hidden data-[active=true]:visible"
+          className="invisible overflow-hidden data-[active=false]:max-h-[min(40rem,75svh)] data-[active=true]:visible"
         >
           <div className="flex items-center justify-end gap-2 p-4">
             <OpenInV0Button url={`https://magicui.design/r/${name}.json`} />
@@ -90,7 +90,7 @@ export function ComponentPreviewTabs({
         <div
           data-slot="code"
           data-active={tab === "code"}
-          className="absolute inset-0 hidden overflow-hidden rounded-md data-[active=true]:block **:[figure]:!m-0 **:[figure]:h-full **:[pre]:h-full **:[pre]:max-h-full"
+          className="absolute inset-0 hidden overflow-hidden rounded-md data-[active=true]:block **:[figure]:!m-0 **:[figure]:grid **:[figure]:grid-cols-1 **:[figure]:grid-rows-[auto_minmax(0,1fr)] **:[pre]:h-full"
         >
           {source}
         </div>
