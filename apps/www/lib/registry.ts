@@ -26,8 +26,7 @@ const getCachedFileContent = cache(
   async (filePath: string, fileType: RegistryItem["type"] | undefined) => {
     let code = await fs.readFile(filePath, "utf-8")
 
-    // Some registry items use default exports, but published snippets should not.
-    if (fileType !== "registry:page") {
+    if (fileType === "registry:example") {
       code = code.replaceAll("export default", "export")
     }
 
