@@ -150,11 +150,6 @@ export const Particles: React.FC<ParticlesProps> = ({
     initCanvasRef.current()
   }, [refresh])
 
-  const initCanvas = () => {
-    resizeCanvas()
-    drawParticles()
-  }
-
   const onMouseMove = () => {
     if (canvasRef.current) {
       const rect = canvasRef.current.getBoundingClientRect()
@@ -169,7 +164,7 @@ export const Particles: React.FC<ParticlesProps> = ({
     }
   }
 
-  const resizeCanvas = () => {
+  const initCanvas = () => {
     if (canvasContainerRef.current && canvasRef.current && context.current) {
       canvasSize.current.w = canvasContainerRef.current.offsetWidth
       canvasSize.current.h = canvasContainerRef.current.offsetHeight
@@ -180,7 +175,6 @@ export const Particles: React.FC<ParticlesProps> = ({
       canvasRef.current.style.height = `${canvasSize.current.h}px`
       context.current.scale(dpr, dpr)
 
-      // Clear existing particles and create new ones with exact quantity
       circles.current = []
       for (let i = 0; i < quantity; i++) {
         const circle = circleParams()
@@ -240,15 +234,6 @@ export const Particles: React.FC<ParticlesProps> = ({
         canvasSize.current.w,
         canvasSize.current.h
       )
-    }
-  }
-
-  const drawParticles = () => {
-    clearContext()
-    const particleCount = quantity
-    for (let i = 0; i < particleCount; i++) {
-      const circle = circleParams()
-      drawCircle(circle)
     }
   }
 
