@@ -286,6 +286,7 @@ async function generateLlmsContent(registry: Registry) {
     "",
     "## Optional",
     "",
+    `- [Full component reference](${siteConfig.url}/llms-full.txt): Source code, props, and examples with install paths`,
     `- [Repository](${siteConfig.links.github}): Source code and issues`,
     `- [Sitemap](${siteConfig.url}/sitemap.xml): Indexable pages`,
   ].join("\n")
