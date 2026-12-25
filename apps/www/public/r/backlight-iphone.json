@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backlight-iphone",
+  "description": "An example of the backlight component with an iPhone that glows from its screen.",
+  "registryDependencies": [
+    "@magicui/backlight",
+    "@magicui/iphone"
+  ],
+  "files": [
+    {
+      "path": "registry/example/backlight-iphone.tsx",
+      "content": "import { Backlight } from \"@/registry/magicui/backlight\"\nimport { Iphone } from \"@/registry/magicui/iphone\"\n\nconst PHOTO =\n  \"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?fit=crop&w=804&h=1748&q=85\"\n\nexport default function BacklightIphone() {\n  return (\n    <div className=\"relative w-full max-w-[230px]\">\n      <Backlight\n        blur={30}\n        opacity={0.8}\n        aria-hidden=\"true\"\n        className=\"absolute inset-[3%]\"\n      >\n        <img\n          src={PHOTO}\n          alt=\"\"\n          className=\"absolute inset-0 size-full rounded-[36px] object-cover\"\n        />\n      </Backlight>\n      <Iphone\n        src={PHOTO}\n        role=\"img\"\n        aria-label=\"Waves on a beach at sunrise\"\n        className=\"relative\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

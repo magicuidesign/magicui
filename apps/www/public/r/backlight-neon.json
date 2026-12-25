@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backlight-neon",
+  "description": "An example of the backlight component with a neon sign that you can switch on and off.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/backlight"
+  ],
+  "files": [
+    {
+      "path": "registry/example/backlight-neon.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { Backlight } from \"@/registry/magicui/backlight\"\n\nconst FRAME =\n  \"M44 12H316A32 32 0 0 1 348 44V116A32 32 0 0 1 316 148H44A32 32 0 0 1 12 116V44A32 32 0 0 1 44 12Z\"\nconst LETTERS = [\n  \"M76 48C92 48 102 60 102 80S92 112 76 112 50 100 50 80 60 48 76 48Z\",\n  \"M130 112V48H152A19 19 0 0 1 152 87H130\",\n  \"M238 48H200V112H238M200 80H232\",\n  \"M264 112V48L308 112V48\",\n]\n\nconst TUBES = [\n  { color: \"#ff2f6d\", paths: [FRAME] },\n  { color: \"#2ec8ff\", paths: LETTERS },\n]\n\nexport default function BacklightNeon() {\n  const [on, setOn] = useState(true)\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <button\n      type=\"button\"\n      aria-label=\"Open sign\"\n      aria-pressed={on}\n      onClick={() => setOn((value) => !value)}\n      className=\"relative w-full max-w-md cursor-pointer rounded-3xl border border-white/10 bg-[#0c0a10] px-10 py-14 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-500 sm:px-14\"\n    >\n      <span className=\"relative block\">\n        <svg viewBox=\"0 0 360 160\" className=\"block w-full\" aria-hidden=\"true\">\n          {TUBES.map((tube) =>\n            tube.paths.map((path) => (\n              <path\n                key={path}\n                d={path}\n                fill=\"none\"\n                stroke=\"#2b2731\"\n                strokeWidth=\"8\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n              />\n            ))\n          )}\n        </svg>\n        <motion.span\n          className=\"absolute inset-0 block\"\n          initial={false}\n          animate={{\n            opacity: on && !reduceMotion ? [0, 1, 0.2, 1, 0.5, 1] : Number(on),\n          }}\n          transition={{ duration: on ? 0.6 : 0.12, ease: \"linear\" }}\n        >\n          <Backlight blur={14} opacity={0.8}>\n            <svg\n              viewBox=\"0 0 360 160\"\n              className=\"block w-full overflow-visible\"\n              aria-hidden=\"true\"\n            >\n              {TUBES.map((tube) =>\n                tube.paths.map((path) => (\n                  <g\n                    key={path}\n                    fill=\"none\"\n                    strokeLinecap=\"round\"\n                    strokeLinejoin=\"round\"\n                  >\n                    <path d={path} stroke={tube.color} strokeWidth=\"8\" />\n                    <path\n                      d={path}\n                      stroke=\"#fff\"\n                      strokeOpacity=\"0.85\"\n                      strokeWidth=\"2.5\"\n                    />\n                  </g>\n                ))\n              )}\n            </svg>\n          </Backlight>\n        </motion.span>\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

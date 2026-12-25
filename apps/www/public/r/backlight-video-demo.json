@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "registry/example/backlight-video-demo.tsx",
-      "content": "import { Backlight } from \"@/registry/magicui/backlight\"\n\nexport default function BacklightVideoDemo() {\n  return (\n    <Backlight blur={40} className=\"w-full\">\n      <iframe\n        className=\"mx-auto aspect-video w-full max-w-lg\"\n        src=\"https://www.youtube.com/embed/9CJLtzzUphU\"\n        title=\"Gradient Loop Background\"\n        allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n        referrerPolicy=\"strict-origin-when-cross-origin\"\n        allowFullScreen\n      ></iframe>\n    </Backlight>\n  )\n}\n",
+      "content": "import { Backlight } from \"@/registry/magicui/backlight\"\n\nexport default function BacklightVideoDemo() {\n  return (\n    <Backlight blur={28} className=\"mx-auto w-full max-w-lg\">\n      <video\n        className=\"aspect-video w-full rounded-xl object-cover\"\n        src=\"https://videos.pexels.com/video-files/3163534/3163534-sd_960_540_30fps.mp4\"\n        aria-label=\"Purple and blue particles that move in waves\"\n        autoPlay\n        controls\n        loop\n        muted\n        playsInline\n      />\n    </Backlight>\n  )\n}\n",
       "type": "registry:example"
     }
   ],

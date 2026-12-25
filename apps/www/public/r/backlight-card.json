@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backlight-card",
+  "description": "An example of the backlight component with a payment card that tilts.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@magicui/backlight"
+  ],
+  "files": [
+    {
+      "path": "registry/example/backlight-card.tsx",
+      "content": "\"use client\"\n\nimport type { PointerEvent } from \"react\"\nimport { NfcIcon } from \"lucide-react\"\nimport {\n  motion,\n  useMotionTemplate,\n  useReducedMotion,\n  useSpring,\n  useTransform,\n} from \"motion/react\"\n\nimport { Backlight } from \"@/registry/magicui/backlight\"\n\nconst SPRING = { stiffness: 160, damping: 22 }\n\nexport default function BacklightCard() {\n  const reduceMotion = useReducedMotion()\n  const x = useSpring(0.5, SPRING)\n  const y = useSpring(0.5, SPRING)\n  const shineOpacity = useSpring(0, SPRING)\n  const rotateX = useTransform(y, [0, 1], [9, -9])\n  const rotateY = useTransform(x, [0, 1], [-11, 11])\n  const shineX = useTransform(x, [0, 1], [0, 100])\n  const shineY = useTransform(y, [0, 1], [0, 100])\n  const shine = useMotionTemplate`radial-gradient(circle at ${shineX}% ${shineY}%, #ffffff4d, transparent 55%)`\n\n  const tilt = (event: PointerEvent<HTMLDivElement>) => {\n    if (reduceMotion) return\n    const box = event.currentTarget.getBoundingClientRect()\n    x.set((event.clientX - box.left) / box.width)\n    y.set((event.clientY - box.top) / box.height)\n    shineOpacity.set(1)\n  }\n\n  const reset = () => {\n    x.set(0.5)\n    y.set(0.5)\n    shineOpacity.set(0)\n  }\n\n  return (\n    <div\n      className=\"w-full max-w-sm touch-pan-y perspective-[1000px]\"\n      onPointerMove={tilt}\n      onPointerLeave={reset}\n    >\n      <motion.div style={{ rotateX, rotateY }}>\n        <Backlight blur={26} saturation={1.6}>\n          <div className=\"relative flex aspect-[1.586] flex-col justify-between overflow-hidden rounded-[20px] bg-[#2a1b6b] bg-[radial-gradient(90%_120%_at_0%_100%,#ff6a4d,transparent_60%),radial-gradient(80%_110%_at_100%_100%,#e83e9c,transparent_65%),radial-gradient(90%_120%_at_100%_0%,#3f7bff,transparent_60%)] p-6 text-white\">\n            <motion.div\n              className=\"absolute inset-0\"\n              style={{ background: shine, opacity: shineOpacity }}\n            />\n            <div className=\"relative flex items-center justify-between\">\n              <span className=\"text-lg font-semibold tracking-tight\">\n                Lumen\n              </span>\n              <NfcIcon className=\"size-6\" aria-hidden=\"true\" />\n            </div>\n            <div className=\"relative\">\n              <p className=\"font-mono text-lg tracking-[0.12em]\">\n                •••• •••• •••• 4218\n              </p>\n              <div className=\"mt-3 flex justify-between text-sm\">\n                <span>Ada Moreno</span>\n                <span className=\"tabular-nums\">09/29</span>\n              </div>\n            </div>\n          </div>\n        </Backlight>\n      </motion.div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

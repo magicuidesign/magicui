@@ -4813,35 +4813,120 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
-  "backlight-image-demo": {
-    name: "backlight-image-demo",
-    description: "An example of the backlight component with a image.",
+  "backlight-now-playing": {
+    name: "backlight-now-playing",
+    description: "An example of the backlight component with a music player whose glow follows the album cover.",
     type: "registry:example",
     registryDependencies: ["@magicui/backlight"],
     files: [{
-      path: "registry/example/backlight-image-demo.tsx",
+      path: "registry/example/backlight-now-playing.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/backlight-image-demo.tsx")
+      const mod = await import("@/registry/example/backlight-now-playing.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),
     meta: undefined,
   },
-  "backlight-svg-demo": {
-    name: "backlight-svg-demo",
-    description: "An example of the backlight component with SVGs.",
+  "backlight-prompt": {
+    name: "backlight-prompt",
+    description: "An example of the backlight component with a prompt box with a moving color glow.",
     type: "registry:example",
     registryDependencies: ["@magicui/backlight"],
     files: [{
-      path: "registry/example/backlight-svg-demo.tsx",
+      path: "registry/example/backlight-prompt.tsx",
       type: "registry:example",
       target: ""
     }],
     component: React.lazy(async () => {
-      const mod = await import("@/registry/example/backlight-svg-demo.tsx")
+      const mod = await import("@/registry/example/backlight-prompt.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "backlight-neon": {
+    name: "backlight-neon",
+    description: "An example of the backlight component with a neon sign that you can switch on and off.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/backlight"],
+    files: [{
+      path: "registry/example/backlight-neon.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/backlight-neon.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "backlight-orb": {
+    name: "backlight-orb",
+    description: "An example of the backlight component with a voice orb.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/backlight"],
+    files: [{
+      path: "registry/example/backlight-orb.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/backlight-orb.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "backlight-scenes": {
+    name: "backlight-scenes",
+    description: "An example of the backlight component with a photo picker whose glow follows the photo.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/backlight"],
+    files: [{
+      path: "registry/example/backlight-scenes.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/backlight-scenes.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "backlight-card": {
+    name: "backlight-card",
+    description: "An example of the backlight component with a payment card that tilts.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/backlight"],
+    files: [{
+      path: "registry/example/backlight-card.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/backlight-card.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
+  "backlight-iphone": {
+    name: "backlight-iphone",
+    description: "An example of the backlight component with an iPhone that glows from its screen.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/backlight","@magicui/iphone"],
+    files: [{
+      path: "registry/example/backlight-iphone.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/backlight-iphone.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
       return { default: mod.default ?? mod[exportName] }
     }),

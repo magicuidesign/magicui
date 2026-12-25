@@ -44,13 +44,33 @@ npx shadcn@latest add @magicui/backlight
 
 ## Examples
 
-### Image
+### Now Playing
 
-<ComponentPreview name="backlight-image-demo" />
+<ComponentPreview name="backlight-now-playing" />
 
-### SVG
+### AI Prompt
 
-<ComponentPreview name="backlight-svg-demo" />
+<ComponentPreview name="backlight-prompt" />
+
+### Neon Sign
+
+<ComponentPreview name="backlight-neon" />
+
+### Voice Orb
+
+<ComponentPreview name="backlight-orb" />
+
+### Scene Picker
+
+<ComponentPreview name="backlight-scenes" />
+
+### Payment Card
+
+<ComponentPreview name="backlight-card" />
+
+### iPhone
+
+<ComponentPreview name="backlight-iphone" />
 
 ## Usage
 
@@ -59,10 +79,17 @@ import { Backlight } from "@/components/ui/backlight"
 ```
 
 ```tsx showLineNumbers
-<Backlight>
-  <img src="https://some-url/image.png" />
+<Backlight blur={32} saturation={2} opacity={0.6}>
+  <img src="/image.png" alt="Product dashboard" className="rounded-xl" />
 </Backlight>
 ```
+
+The glow is a blurred copy of the child, so it moves with a playing video. The
+copy is silent and hidden from screen readers. Because the child renders twice,
+keep its state outside `Backlight`.
+
+The glow extends past the edge of the child. Leave space around it, and don't put
+it in a parent with `overflow-hidden`.
 
 ## Props
 

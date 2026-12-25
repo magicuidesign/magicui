@@ -28,7 +28,6 @@ import { AnimatedList } from "@/registry/magicui/animated-list"
 import { AnimatedShinyText } from "@/registry/magicui/animated-shiny-text"
 import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler"
 import { AuroraText } from "@/registry/magicui/aurora-text"
-import { Backlight } from "@/registry/magicui/backlight"
 import { BlurFade } from "@/registry/magicui/blur-fade"
 import { BorderBeam } from "@/registry/magicui/border-beam"
 import { CodeComparison } from "@/registry/magicui/code-comparison"
@@ -277,38 +276,6 @@ function AnimatedThemeTogglerPreview({
       >
         {isDark ? "Dark Mode" : "Light Mode"}
       </span>
-    </div>
-  )
-}
-
-function BacklightPreview() {
-  const coverPhoto = BLUR_FADE_PHOTOS[0]
-
-  return (
-    <div className="relative w-full max-w-[540px]">
-      <Backlight blur={38} className="w-full">
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-neutral-950">
-          <motion.div
-            className="absolute -inset-1/2"
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
-            style={{
-              background:
-                "conic-gradient(from 0deg, #ff3d71, #ffb800, #00e5ff, #7c3aed, #ff3d71)",
-            }}
-          />
-        </div>
-      </Backlight>
-      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-2xl border border-white/20 shadow-2xl">
-        <Image
-          src={coverPhoto.src}
-          alt={coverPhoto.alt}
-          fill
-          unoptimized
-          loading="eager"
-          className="object-cover"
-        />
-      </div>
     </div>
   )
 }
@@ -1306,12 +1273,6 @@ export const PREVIEW_OVERRIDES: Record<string, PreviewOverrideConfig> = {
   },
   "animated-theme-toggler-demo": {
     render: (theme) => <AnimatedThemeTogglerPreview initialTheme={theme} />,
-  },
-  "backlight-video-demo": {
-    render: () => <BacklightPreview />,
-  },
-  "backlight-image-demo": {
-    render: () => <BacklightPreview />,
   },
   "cool-mode-demo": {
     render: () => <CoolModePreview />,
