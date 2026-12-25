@@ -127,7 +127,7 @@ export default async function BlogPage({ params }: PageProps) {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/logo.png`,
+        url: `${siteConfig.url}/icon.png`,
       },
     },
     mainEntityOfPage: {

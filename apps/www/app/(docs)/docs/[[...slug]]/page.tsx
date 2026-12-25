@@ -132,7 +132,7 @@ export default async function DocPage({ params }: DocPageProps) {
     description: doc.description,
     url: absoluteUrl(page.url),
     inLanguage: "en-US",
-    datePublished: doc.date?.toString(),
+    datePublished: doc.date?.toISOString().slice(0, 10),
     mainEntityOfPage: absoluteUrl(page.url),
     publisher: {
       "@type": "Organization",
@@ -140,7 +140,7 @@ export default async function DocPage({ params }: DocPageProps) {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/logo.png`,
+        url: `${siteConfig.url}/icon.png`,
       },
     },
     author: {
