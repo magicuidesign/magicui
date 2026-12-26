@@ -25,7 +25,7 @@ function flattenSidebarItems(
   return acc
 }
 
-function getFlattenedDocsNav(): DocNavLink[] {
+export function getFlattenedDocsNav(): DocNavLink[] {
   const result: DocNavLink[] = []
   for (const section of docsConfig.sidebarNav) {
     if (section.items?.length) {
