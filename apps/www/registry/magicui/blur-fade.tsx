@@ -79,6 +79,7 @@ export function BlurFade({
     hiddenFilter != null &&
     visibleFilter != null &&
     hiddenFilter !== visibleFilter
+  const timing = { delay: 0.04 + delay, duration }
 
   return (
     <AnimatePresence>
@@ -89,10 +90,9 @@ export function BlurFade({
         exit="hidden"
         variants={combinedVariants}
         transition={{
-          delay: 0.04 + delay,
-          duration,
+          ...timing,
           ease: "easeOut",
-          ...(shouldTransitionFilter ? { filter: { duration } } : {}),
+          ...(shouldTransitionFilter ? { filter: timing } : {}),
         }}
         className={className}
         {...props}
