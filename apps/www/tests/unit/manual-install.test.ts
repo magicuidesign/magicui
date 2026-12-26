@@ -8,6 +8,7 @@ import { packageManagerCommands } from "@/lib/package-manager"
 import { ui } from "@/registry/registry-ui"
 
 const docsDir = path.join(import.meta.dirname, "../../content/docs/components")
+const cliTab = /<TabsContent\s+value=["']cli["']\s*>([\s\S]*?)<\/TabsContent>/
 const manualTab =
   /<TabsContent\s+value=["']manual["']\s*>([\s\S]*?)<\/TabsContent>/
 const sourceTag = /<ComponentSource\s+name=["']([\w-]+)["']/g
@@ -31,6 +32,17 @@ for (const page of readdirSync(docsDir).filter(
   (file) => file.endsWith(".mdx") && file !== "index.mdx"
 )) {
   const slug = path.parse(page).name
+  it(`offers a CLI install for each component in the ${slug} Manual tab`, () => {
+    const raw = readFileSync(path.join(docsDir, page), "utf8")
+    const cli = cliTab.exec(raw)?.at(1)
+    assert.ok(cli, `Missing CLI tab in ${slug}`)
+    const commands = cli.match(command)
+    for (const [, name] of manual(slug).matchAll(sourceTag)) {
+      const install = `npx shadcn@latest add @magicui/${name}`
+      assert.ok(commands?.includes(install), `Missing CLI command: ${install}`)
+    }
+  })
+
   it(`lists dependencies before the source in the ${slug} Manual tab`, async () => {
     const section = manual(slug)
     const sources = [...section.matchAll(sourceTag)].map(([, name]) => name)
