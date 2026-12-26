@@ -95,9 +95,18 @@ export function AnimatedGridPattern({
   )
 
   useEffect(() => {
-    if (dimensions.width && dimensions.height) {
-      setSquares(generateSquares(numSquares))
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const updateSquares = () => {
+      setSquares(
+        reducedMotion.matches || !dimensions.width || !dimensions.height
+          ? []
+          : generateSquares(numSquares)
+      )
     }
+
+    updateSquares()
+    reducedMotion.addEventListener("change", updateSquares)
+    return () => reducedMotion.removeEventListener("change", updateSquares)
   }, [dimensions.width, dimensions.height, generateSquares, numSquares])
 
   useEffect(() => {
