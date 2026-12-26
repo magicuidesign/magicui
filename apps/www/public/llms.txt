@@ -316,5 +316,6 @@ This file provides LLM-friendly entry points to documentation and examples.
 
 ## Optional
 
+- [Full component reference](https://magicui.design/llms-full.txt): Source code, props, and examples with install paths
 - [Repository](https://github.com/magicuidesign/magicui): Source code and issues
 - [Sitemap](https://magicui.design/sitemap.xml): Indexable pages
