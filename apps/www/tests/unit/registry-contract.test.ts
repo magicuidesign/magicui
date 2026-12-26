@@ -69,6 +69,18 @@ function missingRegistryItems(name: string) {
     })
 }
 
+it("registers every @magicui dependency that shadcn add requests", () => {
+  for (const item of registry.items) {
+    for (const dependency of item.registryDependencies ?? []) {
+      if (!dependency.startsWith(magicui)) continue
+      assert.ok(
+        items.has(dependency.slice(magicui.length)),
+        `${item.name} depends on unknown registry item ${dependency}`
+      )
+    }
+  }
+})
+
 it("declares everything that each item imports", () => {
   const undeclared = installable
     .map(({ name }) => ({
