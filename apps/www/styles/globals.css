@@ -370,21 +370,33 @@
   @keyframes pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
+      box-shadow: var(
+        --pulsating-button-shadow,
+        0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5))
+      );
     }
     50% {
-      box-shadow: 0 0 0 var(--distance)
-        var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
+      box-shadow: var(
+        --pulsating-button-shadow,
+        0 0 0 var(--distance)
+          var(--pulse-color, oklch(from var(--bg) l c h / 0.5))
+      );
     }
   }
 
   @keyframes pulse-ripple {
     0% {
-      box-shadow: 0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1);
+      box-shadow: var(
+        --pulsating-button-shadow,
+        0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1)
+      );
     }
     100% {
-      box-shadow: 0 0 0 var(--distance)
-        oklch(from var(--pulse-color, var(--bg)) l c h / 0);
+      box-shadow: var(
+        --pulsating-button-shadow,
+        0 0 0 var(--distance)
+          oklch(from var(--pulse-color, var(--bg)) l c h / 0)
+      );
     }
   }
 
@@ -633,5 +645,11 @@
 
   iframe {
     @apply mt-6 overflow-hidden rounded-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pulsating-button-shadow: none;
   }
 }

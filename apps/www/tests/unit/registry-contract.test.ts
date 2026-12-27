@@ -81,6 +81,22 @@ it("registers every @magicui dependency that shadcn add requests", () => {
   }
 })
 
+it("installs box shadows for both Pulsating Button animations", () => {
+  const css = items.get("pulsating-button")?.css
+  const frames = {
+    "@keyframes pulse": ["0%, 100%", "50%"],
+    "@keyframes pulse-ripple": ["0%", "100%"],
+  }
+  for (const [animation, steps] of Object.entries(frames)) {
+    for (const step of steps) {
+      assert.ok(
+        css?.[animation]?.[step]?.["box-shadow"],
+        `Missing box-shadow in ${animation} at ${step}`
+      )
+    }
+  }
+})
+
 it("declares everything that each item imports", () => {
   const undeclared = installable
     .map(({ name }) => ({
