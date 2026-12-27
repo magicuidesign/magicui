@@ -1,16 +1,22 @@
 import { Backlight } from "@/registry/magicui/backlight"
 
+const videoId = "9CJLtzzUphU"
+
 export default function BacklightVideoDemo() {
   return (
-    <Backlight blur={40} className="w-full">
+    <Backlight
+      blur={30}
+      className="mx-auto w-full max-w-lg"
+      poster={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
+    >
       <iframe
-        className="mx-auto aspect-video w-full max-w-lg"
-        src="https://www.youtube.com/embed/9CJLtzzUphU"
-        title="Gradient Loop Background"
+        className="block aspect-video w-full rounded-xl"
+        src={`https://www.youtube.com/embed/${videoId}`}
+        title="Snowy night walk through Tokyo"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
-      ></iframe>
+      />
     </Backlight>
   )
 }

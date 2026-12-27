@@ -3260,6 +3260,7 @@ Description: A backlight glow effect for videos, images, and SVGs.
 | `children` | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | - | The video, image, or SVG element to apply the backlight effect to. |
 | `className` | `string` | - | Additional class names for the wrapper div. |
 | `blur` | `number` | `20` | The blur intensity of the backlight glow effect. |
+| `poster` | `string` | - | Image URL for a static glow behind an embedded player. |
 
 --- file: components/ui/backlight.tsx ---
 import { useId, type ReactElement } from "react"
@@ -3271,30 +3272,52 @@ type BacklightProps = {
   className?: string
   /** The blur intensity of the backlight glow effect. */
   blur?: number
+  /** Image URL for a static glow behind an embedded player. */
+  poster?: string
 }
 
-export function Backlight({ blur = 20, children, className }: BacklightProps) {
+export function Backlight({
+  blur = 20,
+  children,
+  className,
+  poster,
+}: BacklightProps) {
   const id = useId()
 
   return (
     <div className={className}>
-      <svg width="0" height="0" aria-hidden="true">
-        <filter id={id} y="-50%" x="-50%" width="200%" height="200%">
-          <feGaussianBlur
-            in="SourceGraphic"
-            stdDeviation={blur}
-            result="blurred"
-          ></feGaussianBlur>
-          <feColorMatrix
-            type="saturate"
-            in="blurred"
-            values="4"
-          ></feColorMatrix>
-          <feComposite in="SourceGraphic" operator="over"></feComposite>
-        </filter>
-      </svg>
-
-      <div style={{ filter: `url(#${id})` }}>{children}</div>
+      {!poster && (
+        <svg width="0" height="0" aria-hidden="true">
+          <filter
+            id={id}
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feGaussianBlur stdDeviation={blur} />
+            <feColorMatrix type="saturate" values="1.5" result="glow" />
+            <feComposite in="SourceGraphic" in2="glow" operator="over" />
+          </filter>
+        </svg>
+      )}
+      <div
+        className={poster ? "relative isolate" : undefined}
+        style={poster ? undefined : { filter: `url(#${id})` }}
+      >
+        {children}
+        {poster && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
+            style={{
+              backgroundImage: `url(${JSON.stringify(poster)})`,
+              filter: `blur(${blur}px) saturate(2)`,
+            }}
+          />
+        )}
+      </div>
     </div>
   )
 }
@@ -3306,17 +3329,23 @@ Title: backlight-video-demo
 --- file: components/backlight-video-demo.tsx ---
 import { Backlight } from "@/components/ui/backlight"
 
+const videoId = "9CJLtzzUphU"
+
 export default function BacklightVideoDemo() {
   return (
-    <Backlight blur={40} className="w-full">
+    <Backlight
+      blur={30}
+      className="mx-auto w-full max-w-lg"
+      poster={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
+    >
       <iframe
-        className="mx-auto aspect-video w-full max-w-lg"
-        src="https://www.youtube.com/embed/9CJLtzzUphU"
-        title="Gradient Loop Background"
+        className="block aspect-video w-full rounded-xl"
+        src={`https://www.youtube.com/embed/${videoId}`}
+        title="Snowy night walk through Tokyo"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
-      ></iframe>
+      />
     </Backlight>
   )
 }
