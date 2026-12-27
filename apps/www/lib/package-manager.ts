@@ -11,9 +11,22 @@ const rules = [
 ]
 
 export function packageManagerCommands(command: string) {
-  const rule = rules.find(({ npm }) => command.startsWith(npm))
+  const rule = rules.find(
+    ({ npm }) =>
+      command === npm ||
+      (command.startsWith(npm) && /\s/.test(command.charAt(npm.length)))
+  )
   if (!rule) return
   const rest = command.slice(rule.npm.length)
+  if (rule.npm === "npm install" && !rest.trim()) {
+    return {
+      __npm__: command,
+      __yarn__: "yarn install" + rest,
+      __pnpm__: "pnpm install" + rest,
+      __bun__: "bun install" + rest,
+    }
+  }
+
   return {
     __npm__: command,
     __yarn__: rule.yarn + rest,
