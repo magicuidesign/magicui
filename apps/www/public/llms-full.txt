@@ -15669,7 +15669,9 @@ export function Lens({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.8 }}
         transition={{ duration }}
-        className="absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+        inert
+        className="pointer-events-none absolute inset-0 overflow-hidden"
         style={{
           maskImage,
           WebkitMaskImage: maskImage,
