@@ -23,6 +23,18 @@ it("registers every component file in registry-ui.ts", () => {
   assert.deepEqual(unregistered, [])
 })
 
+it("includes the matching install command in each full reference entry", () => {
+  const reference = readFileSync(path.join(www, "public/llms-full.txt"), "utf8")
+  const entries = reference.split("===== COMPONENT: ")
+  for (const name of componentNames) {
+    const entry = entries.find((text) => text.startsWith(`${name} =====`))
+    assert.ok(
+      entry?.includes(`\nInstall: npx shadcn@latest add @magicui/${name}\n`),
+      `Missing install command for ${name}`
+    )
+  }
+})
+
 it("has a docs page and a sidebar link for every component", () => {
   const links = new Set(
     docsConfig.sidebarNav.flatMap((section) =>
