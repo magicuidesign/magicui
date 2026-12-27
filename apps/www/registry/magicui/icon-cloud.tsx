@@ -36,6 +36,7 @@ export function IconCloud({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
   const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 })
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [targetRotation, setTargetRotation] = useState<{
@@ -47,10 +48,27 @@ export function IconCloud({
     startTime: number
     duration: number
   } | null>(null)
-  const animationFrameRef = useRef<number>(0)
+  const requestDrawRef = useRef<(() => void) | null>(null)
   const rotationRef = useRef({ x: 0, y: 0 })
   const iconCanvasesRef = useRef<HTMLCanvasElement[]>([])
-  const imagesLoadedRef = useRef<boolean[]>([])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    let inView = false
+    const syncVisibility = () => setIsVisible(inView && !document.hidden)
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries.at(-1)?.isIntersecting ?? false
+      syncVisibility()
+    })
+    observer.observe(canvas)
+    document.addEventListener("visibilitychange", syncVisibility)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", syncVisibility)
+    }
+  }, [])
 
   // Pause animation if user prefers reduced motion
   useEffect(() => {
@@ -72,51 +90,47 @@ export function IconCloud({
     if (!icons && !images) return
 
     const items = icons ?? images ?? []
-    imagesLoadedRef.current = new Array(items.length).fill(false)
+    const canvases: HTMLCanvasElement[] = []
+    iconCanvasesRef.current = canvases
 
-    const newIconCanvases = items.map((item, index) => {
+    const pending = items.map((item, index) => {
       const offscreen = document.createElement("canvas")
       offscreen.width = 40
       offscreen.height = 40
       const offCtx = offscreen.getContext("2d")
+      if (!offCtx) return
 
-      if (offCtx) {
+      const img = new Image()
+      img.onload = () => {
         if (images) {
-          // Handle image URLs directly
-          const img = new Image()
-          img.crossOrigin = "anonymous"
-          img.src = items[index] as string
-          img.onload = () => {
-            offCtx.clearRect(0, 0, offscreen.width, offscreen.height)
-
-            // Create circular clipping path
-            offCtx.beginPath()
-            offCtx.arc(20, 20, 20, 0, Math.PI * 2)
-            offCtx.closePath()
-            offCtx.clip()
-
-            // Draw the image
-            offCtx.drawImage(img, 0, 0, 40, 40)
-
-            imagesLoadedRef.current[index] = true
-          }
+          offCtx.beginPath()
+          offCtx.arc(20, 20, 20, 0, Math.PI * 2)
+          offCtx.closePath()
+          offCtx.clip()
+          offCtx.drawImage(img, 0, 0, 40, 40)
         } else {
-          // Handle SVG icons
           offCtx.scale(0.4, 0.4)
-          const svgString = renderToString(item as React.ReactElement)
-          const img = new Image()
-          img.src = "data:image/svg+xml;base64," + btoa(svgString)
-          img.onload = () => {
-            offCtx.clearRect(0, 0, offscreen.width, offscreen.height)
-            offCtx.drawImage(img, 0, 0)
-            imagesLoadedRef.current[index] = true
-          }
+          offCtx.drawImage(img, 0, 0)
         }
+        canvases[index] = offscreen
+        requestDrawRef.current?.()
       }
-      return offscreen
+
+      if (images) {
+        img.crossOrigin = "anonymous"
+        img.src = item as string
+      } else {
+        const svgString = renderToString(item as React.ReactElement)
+        img.src = "data:image/svg+xml;base64," + btoa(svgString)
+      }
+      return img
     })
 
-    iconCanvasesRef.current = newIconCanvases
+    return () => {
+      for (const img of pending) {
+        if (img) img.onload = null
+      }
+    }
   }, [icons, images])
 
   // Generate initial icon positions on a sphere
@@ -239,8 +253,13 @@ export function IconCloud({
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext("2d")
-    if (canvas && ctx) {
+    if (canvas && ctx && isVisible) {
+      let frame: number | null = null
+      const requestDraw = () => {
+        if (frame === null) frame = requestAnimationFrame(animate)
+      }
       const animate = () => {
+        frame = null
         ctx.clearRect(0, 0, canvas.width, canvas.height)
 
         const centerX = canvas.width / 2
@@ -297,13 +316,8 @@ export function IconCloud({
           ctx.globalAlpha = opacity
 
           if (icons || images) {
-            // Only try to render icons/images if they exist
-            if (
-              iconCanvasesRef.current[index] &&
-              imagesLoadedRef.current[index]
-            ) {
-              ctx.drawImage(iconCanvasesRef.current[index], -20, -20, 40, 40)
-            }
+            const image = iconCanvasesRef.current[index]
+            if (image) ctx.drawImage(image, -20, -20, 40, 40)
           } else {
             // Show numbered circles if no icons/images are provided
             ctx.beginPath()
@@ -320,23 +334,14 @@ export function IconCloud({
           ctx.restore()
         })
 
-        const hasPendingAssets =
-          Boolean(icons || images) &&
-          !imagesLoadedRef.current.every((loaded) => loaded)
-        const shouldContinue =
-          !isPaused || isDragging || targetRotation !== null || hasPendingAssets
-
-        if (shouldContinue) {
-          animationFrameRef.current = requestAnimationFrame(animate)
-        }
+        if (!isPaused || targetRotation) requestDraw()
       }
 
+      requestDrawRef.current = requestDraw
       animate()
-    }
-
-    return () => {
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current)
+      return () => {
+        requestDrawRef.current = null
+        if (frame !== null) cancelAnimationFrame(frame)
       }
     }
   }, [
@@ -345,6 +350,7 @@ export function IconCloud({
     iconPositions,
     isDragging,
     isPaused,
+    isVisible,
     mousePos,
     targetRotation,
   ])
