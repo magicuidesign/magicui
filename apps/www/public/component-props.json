@@ -501,6 +501,12 @@
       "required": false,
       "description": "The blur intensity of the backlight glow effect.",
       "default": "20"
+    },
+    {
+      "name": "poster",
+      "type": "string",
+      "required": false,
+      "description": "Image URL for a static glow behind an embedded player."
     }
   ],
   "bento-grid.BentoCard": [
