@@ -318,6 +318,7 @@ async function generateLlmsFullContent(
         `===== COMPONENT: ${component.name} =====`,
         `Title: ${title}`,
         `Description: ${description}`,
+        `Install: npx shadcn@latest add @magicui/${component.name}`,
         "",
         ...tables,
         await readRegistryFilesContents(component, installPaths),

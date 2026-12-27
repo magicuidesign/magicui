@@ -1,6 +1,7 @@
 ===== COMPONENT: android =====
 Title: Android
 Description: A responsive Android frame for screenshots, videos and live React content.
+Install: npx shadcn@latest add @magicui/android
 
 ### Android props
 
@@ -346,6 +347,7 @@ export default function AndroidVideoDemo() {
 ===== COMPONENT: animated-beam =====
 Title: Animated Beam
 Description: An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
+Install: npx shadcn@latest add @magicui/animated-beam
 
 ### AnimatedBeam props
 
@@ -1485,6 +1487,7 @@ export default function AnimatedBeamResponsive() {
 ===== COMPONENT: animated-circular-progress-bar =====
 Title: Animated Circular Progress Bar
 Description: Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
+Install: npx shadcn@latest add @magicui/animated-circular-progress-bar
 
 ### AnimatedCircularProgressBar props
 
@@ -1653,6 +1656,7 @@ export default function AnimatedCircularProgressBarDemo() {
 ===== COMPONENT: animated-gradient-text =====
 Title: Animated Gradient Text
 Description: An animated gradient background which transitions between colors for text.
+Install: npx shadcn@latest add @magicui/animated-gradient-text
 
 ### AnimatedGradientText props
 
@@ -1766,6 +1770,7 @@ export default function AnimatedGradientTextDemo() {
 ===== COMPONENT: animated-grid-pattern =====
 Title: Animated Grid Pattern
 Description: A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/animated-grid-pattern
 
 ### AnimatedGridPattern props
 
@@ -2009,6 +2014,7 @@ export default function AnimatedGridPatternDemo() {
 ===== COMPONENT: animated-list =====
 Title: Animated List
 Description: A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.
+Install: npx shadcn@latest add @magicui/animated-list
 
 ### AnimatedList props
 
@@ -2355,6 +2361,7 @@ export default function AnimatedListDemo({
 ===== COMPONENT: animated-shiny-text =====
 Title: Animated Shiny Text
 Description: A light glare effect which pans across text making it appear as if it is shimmering.
+Install: npx shadcn@latest add @magicui/animated-shiny-text
 
 ### AnimatedShinyText props
 
@@ -2441,6 +2448,7 @@ export default function AnimatedShinyTextDemo() {
 ===== COMPONENT: animated-theme-toggler =====
 Title: Theme Toggler
 Description: Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.
+Install: npx shadcn@latest add @magicui/animated-theme-toggler
 
 ### AnimatedThemeToggler props
 
@@ -2971,6 +2979,7 @@ export default function AnimatedThemeTogglerNextThemesDemo() {
 ===== COMPONENT: aurora-text =====
 Title: Aurora Text
 Description: A beautiful aurora text effect
+Install: npx shadcn@latest add @magicui/aurora-text
 
 ### AuroraText props
 
@@ -3050,6 +3059,7 @@ export default function AuroraTextDemo() {
 ===== COMPONENT: avatar-circles =====
 Title: Avatar Circles
 Description: Overlapping circles of avatars.
+Install: npx shadcn@latest add @magicui/avatar-circles
 
 ### AvatarCircles props
 
@@ -3252,6 +3262,7 @@ export default function AvatarCirclesDemo() {
 ===== COMPONENT: backlight =====
 Title: Backlight
 Description: A backlight glow effect for videos, images, and SVGs.
+Install: npx shadcn@latest add @magicui/backlight
 
 ### Backlight props
 
@@ -3472,6 +3483,7 @@ export default function BacklightSVGDemo() {
 ===== COMPONENT: bento-grid =====
 Title: Bento Grid
 Description: Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
+Install: npx shadcn@latest add @magicui/bento-grid
 
 ### BentoCard props
 
@@ -3814,6 +3826,7 @@ export default function BentoDemo() {
 ===== COMPONENT: blur-fade =====
 Title: Blur Fade
 Description: Blur fade in and out animation. Used to smoothly fade in and out content.
+Install: npx shadcn@latest add @magicui/blur-fade
 
 ### BlurFade props
 
@@ -3997,6 +4010,7 @@ export default function BlurFadeTextDemo() {
 ===== COMPONENT: border-beam =====
 Title: Border Beam
 Description: An animated beam of light which travels along the border of its container.
+Install: npx shadcn@latest add @magicui/border-beam
 
 ### BorderBeam props
 
@@ -4331,6 +4345,7 @@ export default function Component() {
 ===== COMPONENT: client-tweet-card =====
 Title: Client Tweet Card
 Description: A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.
+Install: npx shadcn@latest add @magicui/client-tweet-card
 
 ### ClientTweetCard props
 
@@ -4435,6 +4450,7 @@ export default function TweetMetaPreview() {
 ===== COMPONENT: code-comparison =====
 Title: Code Comparison
 Description: A component which compares two code snippets.
+Install: npx shadcn@latest add @magicui/code-comparison
 
 ### CodeComparison props
 
@@ -4688,6 +4704,7 @@ export default function CodeComparisonDemo() {
 ===== COMPONENT: comic-text =====
 Title: Comic Text
 Description: Comic text animation
+Install: npx shadcn@latest add @magicui/comic-text
 
 ### ComicText props
 
@@ -4785,6 +4802,7 @@ export default function ComicTextDemo() {
 ===== COMPONENT: confetti =====
 Title: Confetti
 Description: Confetti animations are best used to delight your users when something special happens
+Install: npx shadcn@latest add @magicui/confetti
 
 ### Confetti props
 
@@ -5370,6 +5388,7 @@ export default function ConfettiEmoji() {
 ===== COMPONENT: cool-mode =====
 Title: Cool Mode
 Description: Cool mode effect for buttons, links, and other DOMs
+Install: npx shadcn@latest add @magicui/cool-mode
 
 ### CoolMode props
 
@@ -5752,6 +5771,7 @@ export default function CoolModeCustom() {
 ===== COMPONENT: dia-text-reveal =====
 Title: Dia Text Reveal
 Description: A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.
+Install: npx shadcn@latest add @magicui/dia-text-reveal
 
 ### DiaTextReveal props
 
@@ -6106,6 +6126,7 @@ export default function DiaTextRevealDemo4() {
 ===== COMPONENT: dither =====
 Title: Dither
 Description: An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.
+Install: npx shadcn@latest add @magicui/dither
 
 ### Dither props
 
@@ -8273,6 +8294,7 @@ export default function DitherShaderDemo() {
 ===== COMPONENT: dock =====
 Title: Dock
 Description: An implementation of the MacOS dock using react + tailwindcss + motion
+Install: npx shadcn@latest add @magicui/dock
 
 ### Dock props
 
@@ -8927,6 +8949,7 @@ const Icons = {
 ===== COMPONENT: dot-pattern =====
 Title: Dot Pattern
 Description: A background dot pattern made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/dot-pattern
 
 ### DotPattern props
 
@@ -9221,6 +9244,7 @@ export default function DotPatternWithGlowEffectDemo() {
 ===== COMPONENT: dotted-map =====
 Title: Dotted Map
 Description: A component with a dotted map.
+Install: npx shadcn@latest add @magicui/dotted-map
 
 ### DottedMap props
 
@@ -9585,6 +9609,7 @@ export default function Component() {
 ===== COMPONENT: file-tree =====
 Title: File Tree
 Description: A component used to showcase the folder and file structure of a directory.
+Install: npx shadcn@latest add @magicui/file-tree
 
 ### CollapseButton props
 
@@ -10281,6 +10306,7 @@ const ELEMENTS: TreeViewElement[] = [
 ===== COMPONENT: flickering-grid =====
 Title: Flickering Grid
 Description: A flickering grid background made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/flickering-grid
 
 ### FlickeringGrid props
 
@@ -10556,6 +10582,7 @@ export default function FlickeringGridRoundedDemo() {
 ===== COMPONENT: floating-3d-particles =====
 Title: Floating 3D Particles
 Description: A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.
+Install: npx shadcn@latest add @magicui/floating-3d-particles
 
 ### Floating3DParticles props
 
@@ -10991,6 +11018,7 @@ export default function Component() {
 ===== COMPONENT: glare-hover =====
 Title: Glare Hover
 Description: A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).
+Install: npx shadcn@latest add @magicui/glare-hover
 
 ### GlareHover props
 
@@ -11339,6 +11367,7 @@ export default function Alerts() {
 ===== COMPONENT: globe =====
 Title: Globe
 Description: An autorotating, interactive, and highly performant globe made using WebGL.
+Install: npx shadcn@latest add @magicui/globe
 
 ### Globe props
 
@@ -12689,6 +12718,7 @@ export default function GlobeDestinations() {
 ===== COMPONENT: glyph-matrix =====
 Title: Glyph Matrix
 Description: An animated grid of subtly shifting glyphs with fade effect and theme support.
+Install: npx shadcn@latest add @magicui/glyph-matrix
 
 ### GlyphMatrix props
 
@@ -12903,6 +12933,7 @@ export default function GlyphMatrixDemo() {
 ===== COMPONENT: grid-pattern =====
 Title: Grid Pattern
 Description: A background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/grid-pattern
 
 ### GridPattern props
 
@@ -13091,6 +13122,7 @@ export default function GridPatternDashed() {
 ===== COMPONENT: hero-video-dialog =====
 Title: Hero Video Dialog
 Description: A hero video dialog component.
+Install: npx shadcn@latest add @magicui/hero-video-dialog
 
 ### HeroVideoDialog props
 
@@ -13334,6 +13366,7 @@ export default function HeroVideoDialogDemoTopInBottomOut() {
 ===== COMPONENT: hexagon-pattern =====
 Title: Hexagon Pattern
 Description: A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/hexagon-pattern
 
 ### HexagonPattern props
 
@@ -13752,6 +13785,7 @@ export default function HexagonPatternSpacing() {
 ===== COMPONENT: highlighter =====
 Title: Highlighter
 Description: A text highlighter that mimics the effect of a human-drawn marker stroke.
+Install: npx shadcn@latest add @magicui/highlighter
 
 ### Highlighter props
 
@@ -14023,6 +14057,7 @@ export function Highlighter({
 ===== COMPONENT: hyper-text =====
 Title: Hyper Text
 Description: A text animation that scrambles letters before revealing the final text.
+Install: npx shadcn@latest add @magicui/hyper-text
 
 ### HyperText props
 
@@ -14240,6 +14275,7 @@ export default function HyperTextDemo() {
 ===== COMPONENT: icon-cloud =====
 Title: Icon Cloud
 Description: An interactive 3D tag cloud component
+Install: npx shadcn@latest add @magicui/icon-cloud
 
 ### IconCloud props
 
@@ -14897,6 +14933,7 @@ export default function IconCloudDemo() {
 ===== COMPONENT: interactive-grid-pattern =====
 Title: Interactive Grid Pattern
 Description: A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/interactive-grid-pattern
 
 ### InteractiveGridPattern props
 
@@ -15043,6 +15080,7 @@ export default function InteractiveGridPatternDemo() {
 ===== COMPONENT: interactive-hover-button =====
 Title: interactive-hover-button
 Description: The interactive-hover-button component.
+Install: npx shadcn@latest add @magicui/interactive-hover-button
 
 ### InteractiveHoverButton props
 
@@ -15102,6 +15140,7 @@ export default function InteractiveHoverButtonDemo() {
 ===== COMPONENT: iphone =====
 Title: iPhone
 Description: A responsive iPhone frame for screenshots, videos and live React content.
+Install: npx shadcn@latest add @magicui/iphone
 
 ### Iphone props
 
@@ -15485,6 +15524,7 @@ export default function IphoneVideoDemo() {
 ===== COMPONENT: kinetic-text =====
 Title: Kinetic Text
 Description: A text component that animates font weight of characters on hover.
+Install: npx shadcn@latest add @magicui/kinetic-text
 
 ### KineticText props
 
@@ -15565,6 +15605,7 @@ export default function KineticTextDemo() {
 ===== COMPONENT: lens =====
 Title: Lens
 Description: A interactive component that enables zooming into images, videos and other elements.
+Install: npx shadcn@latest add @magicui/lens
 
 ### Lens props
 
@@ -15860,6 +15901,7 @@ export default function LensDemo() {
 ===== COMPONENT: light-rays =====
 Title: Light Rays
 Description: A component with animated light rays which shine down from above.
+Install: npx shadcn@latest add @magicui/light-rays
 
 ### LightRays props
 
@@ -16063,6 +16105,7 @@ export default function Component() {
 ===== COMPONENT: line-shadow-text =====
 Title: Line Shadow Text
 Description: A text component with a moving line shadow.
+Install: npx shadcn@latest add @magicui/line-shadow-text
 
 ### LineShadowText props
 
@@ -16172,6 +16215,7 @@ export default function LineShadowTextDemo() {
 ===== COMPONENT: magic-card =====
 Title: Magic Card
 Description: A spotlight effect that follows your mouse cursor and highlights borders on hover.
+Install: npx shadcn@latest add @magicui/magic-card
 
 ### MagicCard props
 
@@ -16701,6 +16745,7 @@ export default function MagicCardDemo() {
 ===== COMPONENT: marquee =====
 Title: Marquee
 Description: An infinite scrolling component that can be used to display text, images, or videos.
+Install: npx shadcn@latest add @magicui/marquee
 
 ### Marquee props
 
@@ -19828,6 +19873,7 @@ export default function BentoDemo() {
 ===== COMPONENT: meteors =====
 Title: Meteors
 Description: A meteor shower effect.
+Install: npx shadcn@latest add @magicui/meteors
 
 ### Meteors props
 
@@ -19934,6 +19980,7 @@ export default function MeteorDemo() {
 ===== COMPONENT: morphing-text =====
 Title: Morphing Text
 Description: A dynamic text morphing component for Magic UI.
+Install: npx shadcn@latest add @magicui/morphing-text
 
 ### MorphingText props
 
@@ -20123,6 +20170,7 @@ export default function MorphingTextDemo() {
 ===== COMPONENT: neon-gradient-card =====
 Title: Neon Gradient Card
 Description: A beautiful neon card effect
+Install: npx shadcn@latest add @magicui/neon-gradient-card
 
 ### NeonGradientCard props
 
@@ -20277,6 +20325,7 @@ export default function NeonGradientCardDemo() {
 ===== COMPONENT: noise-texture =====
 Title: Noise Texture
 Description: An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.
+Install: npx shadcn@latest add @magicui/noise-texture
 
 ### NoiseTexture props
 
@@ -20494,6 +20543,7 @@ export default function NoiseTextureDemo4() {
 ===== COMPONENT: number-ticker =====
 Title: Number Ticker
 Description: Animate numbers to count up or down to a target number
+Install: npx shadcn@latest add @magicui/number-ticker
 
 ### NumberTicker props
 
@@ -20647,6 +20697,7 @@ export default function NumberTickerDemo() {
 ===== COMPONENT: orbiting-circles =====
 Title: Orbiting Circles
 Description: A collection of circles which move in orbit along a circular path
+Install: npx shadcn@latest add @magicui/orbiting-circles
 
 ### OrbitingCircles props
 
@@ -20905,6 +20956,7 @@ const Icons = {
 ===== COMPONENT: particles =====
 Title: Particles
 Description: Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.
+Install: npx shadcn@latest add @magicui/particles
 
 ### Particles props
 
@@ -21277,6 +21329,7 @@ export default function ParticlesDemo() {
 ===== COMPONENT: pixel-image =====
 Title: Pixel Image
 Description: A component that displays an image with a pixelated effect, creating a retro aesthetic.
+Install: npx shadcn@latest add @magicui/pixel-image
 
 ### PixelImage props
 
@@ -21451,6 +21504,7 @@ export default function Home() {
 ===== COMPONENT: pointer =====
 Title: Pointer
 Description: A component that displays a pointer when hovering over an element
+Install: npx shadcn@latest add @magicui/pointer
 
 ### Pointer props
 
@@ -21687,6 +21741,7 @@ export default function PointerDemo1() {
 ===== COMPONENT: progressive-blur =====
 Title: Progressive Blur
 Description: The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.
+Install: npx shadcn@latest add @magicui/progressive-blur
 
 ### ProgressiveBlur props
 
@@ -21853,6 +21908,7 @@ export default function ProgressiveBlurDemo() {
 ===== COMPONENT: pulsating-button =====
 Title: Pulsating Button
 Description: An animated pulsating button useful for capturing attention of users.
+Install: npx shadcn@latest add @magicui/pulsating-button
 
 ### PulsatingButton props
 
@@ -22039,6 +22095,7 @@ export default function PulsatingButtonDemo2() {
 ===== COMPONENT: rainbow-button =====
 Title: Rainbow Button
 Description: An animated button with a rainbow effect.
+Install: npx shadcn@latest add @magicui/rainbow-button
 
 ### RainbowButton props
 
@@ -23533,6 +23590,7 @@ export default function RainbowButtonProjection() {
 ===== COMPONENT: retro-grid =====
 Title: Retro Grid
 Description: An animated scrolling retro grid effect
+Install: npx shadcn@latest add @magicui/retro-grid
 
 ### RetroGrid props
 
@@ -24440,6 +24498,7 @@ export default function RetroGridDemo() {
 ===== COMPONENT: ripple =====
 Title: Ripple
 Description: An animated ripple effect typically used behind elements to emphasize them.
+Install: npx shadcn@latest add @magicui/ripple
 
 ### Ripple props
 
@@ -24536,6 +24595,7 @@ export default function RippleDemo() {
 ===== COMPONENT: ripple-button =====
 Title: Ripple Button
 Description: An animated button with ripple useful for user engagement.
+Install: npx shadcn@latest add @magicui/ripple-button
 
 ### RippleButton props
 
@@ -25094,6 +25154,7 @@ export default function RippleButtonArcade() {
 ===== COMPONENT: ripple-button-shader =====
 Title: Ripple Button Shader
 Description: A ripple button that paints its surface and waves with your own GLSL shader.
+Install: npx shadcn@latest add @magicui/ripple-button-shader
 
 ### RippleButtonShader props
 
@@ -25961,6 +26022,7 @@ export default function RippleButtonShaderMatrix() {
 ===== COMPONENT: safari =====
 Title: Safari
 Description: A safari browser mockup to showcase your website.
+Install: npx shadcn@latest add @magicui/safari
 
 ### Safari props
 
@@ -26288,6 +26350,7 @@ export default function SafariDemo() {
 ===== COMPONENT: scroll-based-velocity =====
 Title: Scroll Based Velocity
 Description: Scrolling text whose speed changes based on scroll speed
+Install: npx shadcn@latest add @magicui/scroll-based-velocity
 
 ### ScrollVelocityContainer props
 
@@ -26633,6 +26696,7 @@ export default function ScrollBasedVelocityImagesDemo() {
 ===== COMPONENT: scroll-progress =====
 Title: Scroll Progress
 Description: Animated Scroll Progress for your pages
+Install: npx shadcn@latest add @magicui/scroll-progress
 
 ### ScrollProgress props
 
@@ -26701,6 +26765,7 @@ export default function ScrollProgressDemo() {
 ===== COMPONENT: shimmer-button =====
 Title: Shimmer Button
 Description: A button with a shimmering light which travels around the perimeter.
+Install: npx shadcn@latest add @magicui/shimmer-button
 
 ### ShimmerButton props
 
@@ -27443,6 +27508,7 @@ export default function ShimmerButtonJackpot() {
 ===== COMPONENT: shine-border =====
 Title: Shine Border
 Description: Shine border is an animated background border effect.
+Install: npx shadcn@latest add @magicui/shine-border
 
 ### ShineBorder props
 
@@ -27627,6 +27693,7 @@ export default function ShineBorderDemo2() {
 ===== COMPONENT: shiny-button =====
 Title: Shiny Button
 Description: A shiny button component with dynamic styles in the dark mode or light mode.
+Install: npx shadcn@latest add @magicui/shiny-button
 
 ### ShinyButton props
 
@@ -27740,6 +27807,7 @@ export default function ShinyButtonDemo() {
 ===== COMPONENT: smooth-cursor =====
 Title: smooth-cursor
 Description: A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
+Install: npx shadcn@latest add @magicui/smooth-cursor
 
 ### SmoothCursor props
 
@@ -28040,6 +28108,7 @@ export default function SmoothCursorDemo() {
 ===== COMPONENT: sparkles-text =====
 Title: Sparkles Text
 Description: A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
+Install: npx shadcn@latest add @magicui/sparkles-text
 
 ### SparklesText props
 
@@ -28212,6 +28281,7 @@ export default function SparklesTextDemo() {
 ===== COMPONENT: spinning-text =====
 Title: Spinning Text
 Description: The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
+Install: npx shadcn@latest add @magicui/spinning-text
 
 ### SpinningText props
 
@@ -28384,6 +28454,7 @@ export default function SpinningTextBasic() {
 ===== COMPONENT: striped-pattern =====
 Title: Striped Pattern
 Description: A background striped pattern made with SVGs, fully customizable using Tailwind CSS.
+Install: npx shadcn@latest add @magicui/striped-pattern
 
 ### StripedPattern props
 
@@ -28502,6 +28573,7 @@ export default function StripedPatternRight() {
 ===== COMPONENT: terminal =====
 Title: Terminal
 Description: A terminal component
+Install: npx shadcn@latest add @magicui/terminal
 
 ### AnimatedSpan props
 
@@ -28956,6 +29028,7 @@ export default function TerminalDemo2() {
 ===== COMPONENT: text-3d-flip =====
 Title: Text 3D Flip
 Description: A text effect that flips each letter in 3D with a staggered animation on hover.
+Install: npx shadcn@latest add @magicui/text-3d-flip
 
 ### Text 3D Flip props
 
@@ -29301,6 +29374,7 @@ export default function Text3DFlipDemo2() {
 ===== COMPONENT: text-animate =====
 Title: Text Animate
 Description: A text animation component that animates text using a variety of different animations.
+Install: npx shadcn@latest add @magicui/text-animate
 
 ### TextAnimate props
 
@@ -29954,6 +30028,7 @@ export default function TextAnimateDemo9() {
 ===== COMPONENT: text-reveal =====
 Title: Text Reveal
 Description: Fade in text as you scroll down the page.
+Install: npx shadcn@latest add @magicui/text-reveal
 
 ### TextReveal props
 
@@ -30056,6 +30131,7 @@ export default function TextRevealDemo() {
 ===== COMPONENT: tweet-card =====
 Title: Tweet Card
 Description: A card that displays a tweet with the author's name, handle, and profile picture.
+Install: npx shadcn@latest add @magicui/tweet-card
 
 ### TweetCard props
 
@@ -30514,6 +30590,7 @@ export default function TweetMetaPreview() {
 ===== COMPONENT: typing-animation =====
 Title: Typing Animation
 Description: Characters appearing in typed animation
+Install: npx shadcn@latest add @magicui/typing-animation
 
 ### TypingAnimation props
 
@@ -30962,6 +31039,7 @@ export default function Component() {
 ===== COMPONENT: video-text =====
 Title: Video Text
 Description: A component that displays text with a video playing in the background.
+Install: npx shadcn@latest add @magicui/video-text
 
 ### VideoText props
 
@@ -31144,6 +31222,7 @@ export default function VideoTextDemo() {
 ===== COMPONENT: warp-background =====
 Title: Warp Background
 Description: A card with a time warping background effect.
+Install: npx shadcn@latest add @magicui/warp-background
 
 ### WarpBackground props
 
@@ -31361,6 +31440,7 @@ export default function ExampleComponentDemo() {
 ===== COMPONENT: word-rotate =====
 Title: Word Rotate
 Description: A vertical rotation of words
+Install: npx shadcn@latest add @magicui/word-rotate
 
 ### WordRotate props
 
