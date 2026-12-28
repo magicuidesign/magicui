@@ -11,11 +11,12 @@ import { registry } from "@/registry/index"
 const www = path.join(import.meta.dirname, "../..")
 const docsDir = path.join(www, "content/docs/components")
 const itemNames = new Set(registry.items.map((item) => item.name))
-const componentNames = registry.items
-  .filter((item) => item.type === "registry:ui")
-  .map((item) => item.name)
+const components = registry.items.filter((item) => item.type === "registry:ui")
+const componentNames = components.map((item) => item.name)
 // These components are documented on the page of another component.
-const documentedElsewhere = new Set(["client-tweet-card"])
+const documentedElsewhere = new Map([
+  ["client-tweet-card", "tweet-card#clienttweetcard"],
+])
 
 it("registers every component file in registry-ui.ts", () => {
   const unregistered = readdirSync(path.join(www, "registry/magicui"))
@@ -23,6 +24,18 @@ it("registers every component file in registry-ui.ts", () => {
     .map((file) => path.parse(file).name)
     .filter((name) => !componentNames.includes(name))
   assert.deepEqual(unregistered, [])
+})
+
+it("links each llms.txt component to its docs", () => {
+  const catalog = readFileSync(path.join(www, "public/llms.txt"), "utf8")
+  for (const { name, title } of components) {
+    const target = documentedElsewhere.get(name) ?? name
+    const href = `${siteConfig.url}/docs/components/${target}`
+    assert.ok(
+      catalog.includes(`[${title || name}](${href})`),
+      `Expected ${name} to link to ${href}`
+    )
+  }
 })
 
 it("includes the matching install command in each full reference entry", () => {
