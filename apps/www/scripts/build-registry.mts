@@ -241,7 +241,11 @@ async function generateLlmsContent(registry: Registry) {
     .map((component) => {
       const title = component.title || component.name
       const description = component.description || `The ${title} component.`
-      return `- [${title}](${siteConfig.url}/docs/components/${component.name}): ${description}`
+      const docsPath =
+        component.name === "client-tweet-card"
+          ? "tweet-card#clienttweetcard"
+          : component.name
+      return `- [${title}](${siteConfig.url}/docs/components/${docsPath}): ${description}`
     })
 
   const exampleSet = new Set<string>()
