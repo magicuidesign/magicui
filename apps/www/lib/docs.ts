@@ -1,6 +1,8 @@
 import catalog from "@/public/component-props.json" with { type: "json" }
 import { remark } from "remark"
 
+import { getFlattenedDocsNav } from "@/config/docs"
+import { siteConfig } from "@/config/site"
 import { getInstallCommands, installHeading } from "@/lib/manual-install"
 import { expandPropTables } from "@/lib/prop-reference"
 import { getRegistryItem } from "@/lib/registry"
@@ -11,6 +13,14 @@ const parser = remark().data("micromarkExtensions", [
 ])
 const installTag = /^<InstallDependencies\s*\/>$/
 const sourceTag = /^<ComponentSource\s+name=["']([\w-]+)["'][^>]*\/>$/
+const listTag = /^<ComponentsList\s*\/>$/
+
+function componentsMarkdown() {
+  return getFlattenedDocsNav()
+    .filter(({ url }) => url.startsWith("/docs/components/"))
+    .map(({ name, url }) => `- [${name}](${siteConfig.url}${url}.md)`)
+    .join("\n")
+}
 
 function installMarkdown(slug: string) {
   const commands = getInstallCommands(slug)
@@ -41,15 +51,18 @@ export async function getDocsMarkdown(markdown: string, slug: string) {
     if (node.type !== "html") continue
     const tag = node.value.trim()
     const name = sourceTag.exec(tag)?.at(1)
-    if (!name && !installTag.test(tag)) continue
     const start = node.position?.start.offset
     const end = node.position?.end.offset
     if (start === undefined || end === undefined) continue
 
+    let replacement: string | Promise<string>
+    if (name) replacement = sourceMarkdown(name, tag)
+    else if (installTag.test(tag)) replacement = installMarkdown(slug)
+    else if (listTag.test(tag)) replacement = componentsMarkdown()
+    else continue
+
     parts.push(Promise.resolve(content.slice(offset, start)))
-    parts.push(
-      name ? sourceMarkdown(name, tag) : Promise.resolve(installMarkdown(slug))
-    )
+    parts.push(Promise.resolve(replacement))
     offset = end
   }
 

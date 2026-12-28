@@ -4,6 +4,8 @@ import path from "node:path"
 import { it } from "node:test"
 
 import { docsConfig } from "@/config/docs"
+import { siteConfig } from "@/config/site"
+import { getDocsMarkdown } from "@/lib/docs"
 import { registry } from "@/registry/index"
 
 const www = path.join(import.meta.dirname, "../..")
@@ -49,6 +51,25 @@ it("has a docs page and a sidebar link for every component", () => {
         !links.has(`/docs/components/${name}`)
     )
   assert.deepEqual(missing, [])
+})
+
+it("links every component page once in the Markdown index", async () => {
+  const index = readFileSync(path.join(docsDir, "index.mdx"), "utf8")
+  const markdown = await getDocsMarkdown(index, "components")
+  const links = [...markdown.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map(
+    ([, href]) => href
+  )
+  const pages = readdirSync(docsDir)
+    .filter((file) => file.endsWith(".mdx") && file !== "index.mdx")
+    .map(
+      (file) => `${siteConfig.url}/docs/components/${path.parse(file).name}.md`
+    )
+  assert.deepEqual(links.sort(), pages.sort())
+})
+
+it("keeps the component list tag literal in code samples", async () => {
+  const example = "```mdx\n<ComponentsList />\n```"
+  assert.equal(await getDocsMarkdown(example, "components"), example)
 })
 
 it("previews only examples that are in the registry", () => {
