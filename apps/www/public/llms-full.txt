@@ -30422,7 +30422,8 @@ export const TweetCommunityNote = ({ tweet }: { tweet: EnrichedTweet }) => {
 
   // The indices count code points, not UTF-16 units
   const chars = Array.from(note.subtitle.text)
-  const entities = note.subtitle.entities ?? []
+  const entities =
+    note.subtitle.entities?.filter(({ ref }) => ref?.url?.url?.trim()) ?? []
 
   return (
     <div className="overflow-hidden rounded-xl border text-[15px] tracking-normal">
