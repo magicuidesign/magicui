@@ -1,5 +1,28 @@
 import { expect, test } from "./preview"
 
+test("install commands default to pnpm and remember a new choice after a stored null", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("config") === null) {
+      localStorage.setItem("config", "null")
+    }
+  })
+
+  const url = "/docs/components/file-tree"
+  const command = "shadcn@latest add @magicui/file-tree"
+  await page.goto(url)
+  await expect(
+    page.getByText(`pnpm dlx ${command}`, { exact: true })
+  ).toBeVisible()
+
+  await page.getByRole("tab", { name: "yarn" }).click()
+  await page.goto(url)
+  await expect(
+    page.getByText(`yarn dlx ${command}`, { exact: true })
+  ).toBeVisible()
+})
+
 test("Manual shows and copies both dependency commands for the selected package manager", async ({
   page,
 }) => {
