@@ -6,11 +6,14 @@ type Config = {
   installationType: "cli" | "manual"
 }
 
-const configAtom = atomWithStorage<Config>("config", {
+const defaultConfig: Config = {
   packageManager: "pnpm",
   installationType: "cli",
-})
+}
+
+const configAtom = atomWithStorage<Config | null>("config", defaultConfig)
 
 export function useConfig() {
-  return useAtom(configAtom)
+  const [config, setConfig] = useAtom(configAtom)
+  return [config ?? defaultConfig, setConfig] as const
 }
