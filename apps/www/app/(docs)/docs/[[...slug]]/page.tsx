@@ -61,6 +61,7 @@ export async function generateMetadata({
   return {
     title: `${doc.title} | React Components & Templates`,
     description: doc.description,
+    alternates: { canonical: page.url },
     openGraph: {
       title: doc.title,
       description: doc.description,
