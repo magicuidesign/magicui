@@ -7,9 +7,9 @@ export default function Component() {
         <span className="text-xs font-semibold tracking-[0.35em] text-slate-800/60 uppercase dark:text-slate-200/60">
           Ambient glow
         </span>
-        <h1 className="text-foreground text-4xl font-bold md:text-5xl">
+        <h2 className="text-foreground text-4xl font-bold md:text-5xl">
           Light Rays
-        </h1>
+        </h2>
         <p className="max-w-md text-sm text-slate-800/80 md:text-base dark:text-slate-200/80">
           Drop this component into any container and it will fill the space with
           softly animated light rays shining from above.

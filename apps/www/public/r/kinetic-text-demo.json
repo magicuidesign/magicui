@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "registry/example/kinetic-text-demo.tsx",
-      "content": "import { KineticText } from \"@/registry/magicui/kinetic-text\"\n\nexport default function KineticTextDemo() {\n  return (\n    <div className=\"relative justify-center\">\n      <KineticText\n        text=\"Nostalgia\"\n        className=\"text-[6rem] tracking-[-5%] [font-optical-sizing:auto]\"\n      />\n    </div>\n  )\n}\n",
+      "content": "import { KineticText } from \"@/registry/magicui/kinetic-text\"\n\nexport default function KineticTextDemo() {\n  return (\n    <div className=\"relative justify-center\">\n      <KineticText\n        as=\"h2\"\n        text=\"Nostalgia\"\n        className=\"text-[6rem] tracking-[-5%] [font-optical-sizing:auto]\"\n      />\n    </div>\n  )\n}\n",
       "type": "registry:example"
     }
   ],
