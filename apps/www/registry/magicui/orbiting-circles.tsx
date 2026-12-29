@@ -32,6 +32,7 @@ export function OrbitingCircles({
   path = true,
   iconSize = 30,
   speed = 1,
+  style,
   ...props
 }: OrbitingCirclesProps) {
   const calculatedDuration = duration / speed
@@ -39,6 +40,7 @@ export function OrbitingCircles({
     <>
       {path && (
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           version="1.1"
           className="pointer-events-none absolute inset-0 size-full"
@@ -62,6 +64,7 @@ export function OrbitingCircles({
                 "--radius": radius,
                 "--angle": angle,
                 "--icon-size": `${iconSize}px`,
+                ...style,
               } as React.CSSProperties
             }
             className={cn(

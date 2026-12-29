@@ -20712,6 +20712,7 @@ Install: npx shadcn@latest add @magicui/orbiting-circles
 | `path` | `boolean` | `true` | If true, a path is displayed for the orbit. |
 | `iconSize` | `number` | `30` | The size of the icon in pixels. |
 | `speed` | `number` | `1` | The speed of the animation. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
 
 --- file: components/ui/orbiting-circles.tsx ---
 import React from "react"
@@ -20748,6 +20749,7 @@ export function OrbitingCircles({
   path = true,
   iconSize = 30,
   speed = 1,
+  style,
   ...props
 }: OrbitingCirclesProps) {
   const calculatedDuration = duration / speed
@@ -20755,6 +20757,7 @@ export function OrbitingCircles({
     <>
       {path && (
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           version="1.1"
           className="pointer-events-none absolute inset-0 size-full"
@@ -20778,6 +20781,7 @@ export function OrbitingCircles({
                 "--radius": radius,
                 "--angle": angle,
                 "--icon-size": `${iconSize}px`,
+                ...style,
               } as React.CSSProperties
             }
             className={cn(
