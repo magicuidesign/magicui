@@ -21557,35 +21557,31 @@ export function Pointer({
         ? (containerRef.current?.parentElement ?? null)
         : null
 
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return
       x.set(e.clientX)
       y.set(e.clientY)
       setIsActive(true)
     }
 
-    const handleMouseEnter = (e: MouseEvent) => {
-      x.set(e.clientX)
-      y.set(e.clientY)
-      setIsActive(true)
-    }
-
-    const handleMouseLeave = () => {
+    const handlePointerLeave = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return
       setIsActive(false)
     }
 
     if (parentElement) {
       parentElement.style.cursor = "none"
-      parentElement.addEventListener("mousemove", handleMouseMove)
-      parentElement.addEventListener("mouseenter", handleMouseEnter)
-      parentElement.addEventListener("mouseleave", handleMouseLeave)
+      parentElement.addEventListener("pointermove", handlePointerMove)
+      parentElement.addEventListener("pointerenter", handlePointerMove)
+      parentElement.addEventListener("pointerleave", handlePointerLeave)
     }
 
     return () => {
       if (parentElement) {
         parentElement.style.cursor = ""
-        parentElement.removeEventListener("mousemove", handleMouseMove)
-        parentElement.removeEventListener("mouseenter", handleMouseEnter)
-        parentElement.removeEventListener("mouseleave", handleMouseLeave)
+        parentElement.removeEventListener("pointermove", handlePointerMove)
+        parentElement.removeEventListener("pointerenter", handlePointerMove)
+        parentElement.removeEventListener("pointerleave", handlePointerLeave)
       }
     }
   }, [x, y])
