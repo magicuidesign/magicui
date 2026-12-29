@@ -1,5 +1,19 @@
 import { expect, test } from "./preview"
 
+for (const [slug, title] of [
+  ["aurora-text", "Aurora Text"],
+  ["dia-text-reveal", "Dia Text Reveal"],
+  ["kinetic-text", "Kinetic Text"],
+  ["light-rays", "Light Rays"],
+  ["line-shadow-text", "Line Shadow Text"],
+  ["text-animate", "Text Animate"],
+]) {
+  test(`${title} uses the page title as its only h1`, async ({ page }) => {
+    await page.goto(`/docs/components/${slug}`)
+    await expect(page.locator("h1")).toHaveText([title])
+  })
+}
+
 test("the Dither Patterns code panel fits the viewport and scrolls to the end", async ({
   page,
 }) => {
