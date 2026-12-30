@@ -2,7 +2,7 @@
 
 Magic UI is an open source shadcn registry of animated React components, and the docs site that serves it. Users copy the component source into their own apps, so each file must work outside this repo.
 
-pnpm 9 workspace with one app, `apps/www`: Next.js 16, React 19, Tailwind CSS 4, Motion, Fumadocs. Node 22.
+pnpm 11 workspace with one app, `apps/www`: Next.js 16, React 19, Tailwind CSS 4, Motion, Fumadocs. Node 22.
 
 ## Layout
 
