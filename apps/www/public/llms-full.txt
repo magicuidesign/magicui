@@ -2789,7 +2789,7 @@ export const AnimatedThemeToggler = ({
     }
 
     const ready = transition?.ready
-    if (ready && typeof ready.then === "function") {
+    if (typeof ready?.then === "function") {
       ready
         .then(() => {
           if (!isTransitioningRef.current) return
@@ -4550,7 +4550,7 @@ export function CodeComparison({
         setHighlightedAfter("")
       }
     }
-    highlightCode()
+    void highlightCode()
 
     return () => {
       isStale = true
@@ -4995,7 +4995,7 @@ export const ConfettiButton = forwardRef<
   HTMLButtonElement,
   ConfettiButtonProps
 >(({ options, children, onClick, ...props }, ref) => {
-  const handleClick: ConfettiButtonProps["onClick"] = async (event) => {
+  const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
     try {
       onClick?.(event)
       if (event?.defaultPrevented) return
@@ -5020,7 +5020,12 @@ export const ConfettiButton = forwardRef<
   }
 
   return (
-    <Button ref={ref} type="button" onClick={handleClick} {...props}>
+    <Button
+      ref={ref}
+      type="button"
+      onClick={(event) => void handleClick(event)}
+      {...props}
+    >
       {children}
     </Button>
   )
@@ -19931,7 +19936,7 @@ export const Meteors = ({
   )
 
   useEffect(() => {
-    const styles = [...new Array(number)].map(() => ({
+    const styles = Array.from({ length: number }, () => ({
       "--angle": -angle + "deg",
       top: "-5%",
       left: `calc(0% + ${Math.floor(Math.random() * window.innerWidth)}px)`,
@@ -27432,7 +27437,7 @@ export default function ShimmerButtonJackpot() {
                     ease: [0.33, 0.02, 0.1, 1.1],
                   }}
                 >
-                  {[previous, ...reel, result].join("\n")}
+                  {[previous, ...Array.from(reel), result].join("\n")}
                 </motion.span>
               </span>
             ))}
@@ -29498,7 +29503,7 @@ const defaultItemVariants: Variants = {
 
 const defaultItemAnimationVariants: Record<
   AnimationVariant,
-  { container: Variants; item: Variants }
+  { container: typeof defaultContainerVariants; item: Variants }
 > = {
   fadeIn: {
     container: defaultContainerVariants,
@@ -30314,7 +30319,7 @@ export const TweetBody = ({ tweet }: { tweet: EnrichedTweet }) => (
               dangerouslySetInnerHTML={{ __html: entity.text }}
             />
           )
-        default:
+        case "media":
           return null
       }
     })}

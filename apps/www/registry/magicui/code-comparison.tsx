@@ -77,7 +77,7 @@ export function CodeComparison({
         setHighlightedAfter("")
       }
     }
-    highlightCode()
+    void highlightCode()
 
     return () => {
       isStale = true

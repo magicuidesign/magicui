@@ -62,7 +62,7 @@ export default function ShimmerButtonJackpot() {
                     ease: [0.33, 0.02, 0.1, 1.1],
                   }}
                 >
-                  {[previous, ...reel, result].join("\n")}
+                  {[previous, ...Array.from(reel), result].join("\n")}
                 </motion.span>
               </span>
             ))}

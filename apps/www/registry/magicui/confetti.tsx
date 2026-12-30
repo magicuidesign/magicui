@@ -132,7 +132,7 @@ export const ConfettiButton = forwardRef<
   HTMLButtonElement,
   ConfettiButtonProps
 >(({ options, children, onClick, ...props }, ref) => {
-  const handleClick: ConfettiButtonProps["onClick"] = async (event) => {
+  const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
     try {
       onClick?.(event)
       if (event?.defaultPrevented) return
@@ -157,7 +157,12 @@ export const ConfettiButton = forwardRef<
   }
 
   return (
-    <Button ref={ref} type="button" onClick={handleClick} {...props}>
+    <Button
+      ref={ref}
+      type="button"
+      onClick={(event) => void handleClick(event)}
+      {...props}
+    >
       {children}
     </Button>
   )

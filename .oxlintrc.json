@@ -184,7 +184,6 @@
       "files": [
         "apps/www/registry/example/animated-circular-progress-bar-demo.tsx",
         "apps/www/registry/example/magic-card-demo2.tsx",
-        "apps/www/registry/magicui/animated-grid-pattern.tsx",
         "apps/www/registry/magicui/dither.tsx",
         "apps/www/registry/magicui/icon-cloud.tsx",
         "apps/www/registry/magicui/light-rays.tsx",
@@ -216,32 +215,6 @@
     {
       "files": ["apps/www/registry/magicui/video-text.tsx"],
       "rules": { "jsx-a11y/media-has-caption": "off" }
-    },
-    {
-      "files": ["apps/www/registry/magicui/meteors.tsx"],
-      "rules": { "unicorn/no-useless-spread": "off" }
-    },
-    {
-      "files": ["apps/www/registry/magicui/code-comparison.tsx"],
-      "rules": { "typescript/no-floating-promises": "off" }
-    },
-    {
-      "files": [
-        "apps/www/registry/magicui/animated-theme-toggler.tsx",
-        "apps/www/registry/magicui/confetti.tsx"
-      ],
-      "rules": { "typescript/no-misused-promises": "off" }
-    },
-    {
-      "files": [
-        "apps/www/registry/example/shimmer-button-jackpot.tsx",
-        "apps/www/registry/magicui/text-animate.tsx"
-      ],
-      "rules": { "typescript/no-misused-spread": "off" }
-    },
-    {
-      "files": ["apps/www/registry/magicui/tweet-card.tsx"],
-      "rules": { "typescript/switch-exhaustiveness-check": "off" }
     }
   ]
 }
