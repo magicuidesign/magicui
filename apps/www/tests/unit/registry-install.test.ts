@@ -16,8 +16,8 @@ import { it } from "node:test"
 import { fileURLToPath } from "node:url"
 
 const www = path.join(import.meta.dirname, "../..")
-const components = ["animated-beam", "marquee"]
-const demos = components.map((name) => `${name}-demo`)
+const components = ["animated-beam", "marquee", "particles"]
+const demos = ["animated-beam-demo", "marquee-demo"]
 
 function createRegistry() {
   const items = new Map(
@@ -66,6 +66,7 @@ function createProject(cwd: string, registry: string) {
       module: "esnext",
       moduleResolution: "bundler",
       jsx: "react-jsx",
+      types: ["react"],
       paths: { "@/*": ["./*"] },
     },
     files: [
@@ -90,7 +91,7 @@ function createProject(cwd: string, registry: string) {
   }
 }
 
-it("installs Animated Beam and Marquee demos with custom aliases and animation CSS", async (t) => {
+it("installs the Animated Beam and Marquee demos and Particles without Node types", async (t) => {
   const cwd = mkdtempSync(path.join(tmpdir(), "magicui-"))
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
   const server = createRegistry()
@@ -124,7 +125,8 @@ it("installs Animated Beam and Marquee demos with custom aliases and animation C
     "add",
     "--yes",
     "--silent",
-    ...demos.map((name) => `@magicui/${name}`)
+    ...demos.map((name) => `@magicui/${name}`),
+    "@magicui/particles"
   )
   await run(path.join(www, "node_modules/typescript/bin/tsc"))
 
