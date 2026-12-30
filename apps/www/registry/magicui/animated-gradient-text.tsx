@@ -17,6 +17,7 @@ export function AnimatedGradientText({
   speed = 1,
   colorFrom = "#ffaa40",
   colorTo = "#9c40ff",
+  style,
   ...props
 }: AnimatedGradientTextProps) {
   return (
@@ -26,6 +27,7 @@ export function AnimatedGradientText({
           "--bg-size": `${speed * 300}%`,
           "--color-from": colorFrom,
           "--color-to": colorTo,
+          ...style,
         } as React.CSSProperties
       }
       className={cn(

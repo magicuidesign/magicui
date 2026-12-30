@@ -30,6 +30,7 @@ export const PulsatingButton = React.forwardRef<
       duration = "1.5s",
       distance = "8px",
       variant = "pulse",
+      style,
       ...props
     },
     ref
@@ -114,6 +115,7 @@ export const PulsatingButton = React.forwardRef<
             ...(pulseColor && { "--pulse-color": pulseColor }),
             "--duration": duration,
             "--distance": distance,
+            ...style,
           } as React.CSSProperties
         }
         {...props}

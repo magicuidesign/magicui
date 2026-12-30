@@ -32,6 +32,7 @@ export const ShimmerButton = React.forwardRef<
       background = "rgba(0, 0, 0, 1)",
       className,
       children,
+      style,
       ...props
     },
     ref
@@ -46,6 +47,7 @@ export const ShimmerButton = React.forwardRef<
             "--speed": shimmerDuration,
             "--cut": shimmerSize,
             "--bg": background,
+            ...style,
           } as CSSProperties
         }
         className={cn(

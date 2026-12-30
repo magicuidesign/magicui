@@ -44,13 +44,14 @@ export function LineShadowText({
   shadowColor = "black",
   className,
   as: Component = "span",
+  style,
   ...props
 }: LineShadowTextProps) {
   const MotionComponent = motionElements[Component]
 
   return (
     <MotionComponent
-      style={{ "--shadow-color": shadowColor } as CSSProperties}
+      style={{ "--shadow-color": shadowColor, ...style } as CSSProperties}
       className={cn(
         "relative z-0 inline-flex",
         "after:absolute after:top-[0.04em] after:left-[0.04em] after:content-[attr(data-text)]",

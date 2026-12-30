@@ -124,6 +124,7 @@ const DockIcon = ({
   mouseX,
   className,
   children,
+  style,
   ...props
 }: DockIconProps) => {
   const ref = useRef<HTMLDivElement>(null)
@@ -152,7 +153,7 @@ const DockIcon = ({
   return (
     <motion.div
       ref={ref}
-      style={{ width: scaleSize, height: scaleSize, padding }}
+      style={{ width: scaleSize, height: scaleSize, padding, ...style }}
       className={cn(
         "flex aspect-square cursor-pointer items-center justify-center rounded-full",
         disableMagnification && "hover:bg-muted-foreground transition-colors",

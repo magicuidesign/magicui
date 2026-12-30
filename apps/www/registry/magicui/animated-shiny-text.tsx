@@ -15,6 +15,7 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
   children,
   className,
   shimmerWidth = 100,
+  style,
   ...props
 }) => {
   return (
@@ -22,6 +23,7 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
       style={
         {
           "--shiny-width": `${shimmerWidth}px`,
+          ...style,
         } as CSSProperties
       }
       className={cn(

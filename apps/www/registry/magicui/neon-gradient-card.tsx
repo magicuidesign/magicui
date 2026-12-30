@@ -44,6 +44,7 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
     firstColor: "#ff00aa",
     secondColor: "#00FFF1",
   },
+  style,
   ...props
 }) => {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -88,6 +89,7 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
           "--pseudo-element-width": `${dimensions.width + borderSize * 2}px`,
           "--pseudo-element-height": `${dimensions.height + borderSize * 2}px`,
           "--after-blur": `${dimensions.width / 3}px`,
+          ...style,
         } as CSSProperties
       }
       className={cn(

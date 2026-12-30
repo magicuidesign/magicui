@@ -1665,6 +1665,7 @@ Install: npx shadcn@latest add @magicui/animated-gradient-text
 | `speed` | `number` | `1` | The speed of the gradient animation. |
 | `colorFrom` | `string` | `"#ffaa40"` | The starting color of the gradient. |
 | `colorTo` | `string` | `"#9c40ff"` | The ending color of the gradient. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `ReactNode` | - | Content rendered inside the component. |
 
@@ -1688,6 +1689,7 @@ export function AnimatedGradientText({
   speed = 1,
   colorFrom = "#ffaa40",
   colorTo = "#9c40ff",
+  style,
   ...props
 }: AnimatedGradientTextProps) {
   return (
@@ -1697,6 +1699,7 @@ export function AnimatedGradientText({
           "--bg-size": `${speed * 300}%`,
           "--color-from": colorFrom,
           "--color-to": colorTo,
+          ...style,
         } as React.CSSProperties
       }
       className={cn(
@@ -2368,6 +2371,7 @@ Install: npx shadcn@latest add @magicui/animated-shiny-text
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `shimmerWidth` | `number` | `100` | The width of the shimmer in pixels. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
 | `className` | `string` | - | Additional CSS classes for the component. |
 | `children` | `ReactNode` | - | Content rendered inside the component. |
 
@@ -2389,6 +2393,7 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
   children,
   className,
   shimmerWidth = 100,
+  style,
   ...props
 }) => {
   return (
@@ -2396,6 +2401,7 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
       style={
         {
           "--shiny-width": `${shimmerWidth}px`,
+          ...style,
         } as CSSProperties
       }
       className={cn(
@@ -8321,6 +8327,7 @@ Install: npx shadcn@latest add @magicui/dock
 | `className` | `string` | - | Custom CSS class for styling. |
 | `children` | `React.ReactNode` | - | Children elements. |
 | `props` | `{ children?: React.ReactNode \| undefined; }` | - | Additional props. |
+| `style` | `(MotionStyle & React.CSSProperties)` | - | Inline styles for the component. |
 
 --- file: components/ui/dock.tsx ---
 "use client"
@@ -8449,6 +8456,7 @@ const DockIcon = ({
   mouseX,
   className,
   children,
+  style,
   ...props
 }: DockIconProps) => {
   const ref = useRef<HTMLDivElement>(null)
@@ -8477,7 +8485,7 @@ const DockIcon = ({
   return (
     <motion.div
       ref={ref}
-      style={{ width: scaleSize, height: scaleSize, padding }}
+      style={{ width: scaleSize, height: scaleSize, padding, ...style }}
       className={cn(
         "flex aspect-square cursor-pointer items-center justify-center rounded-full",
         disableMagnification && "hover:bg-muted-foreground transition-colors",
@@ -13792,7 +13800,7 @@ Install: npx shadcn@latest add @magicui/highlighter
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `React.ReactNode` | Required | The content to be highlighted/annotated. |
-| `action` | `"circle" \| "highlight" \| "underline" \| "box" \| "strike-through" \| "crossed-off" \| "bracket"` | `"highlight"` | The type of annotation effect to apply. |
+| `action` | `"circle" \| "underline" \| "highlight" \| "box" \| "strike-through" \| "crossed-off" \| "bracket"` | `"highlight"` | The type of annotation effect to apply. |
 | `color` | `string` | `"#ffd1dc"` | The color of the highlight. |
 | `strokeWidth` | `number` | `1.5` | The width of the annotation stroke. |
 | `animationDuration` | `number` | `600` | Duration of the animation in milliseconds. |
@@ -16116,6 +16124,7 @@ Install: npx shadcn@latest add @magicui/line-shadow-text
 | `shadowColor` | `string` | `"black"` | The color of the shadow effect. |
 | `as` | `"div" \| "article" \| "h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "li" \| "p" \| "section" \| "span"` | `"span"` | The HTML element to render the text as. |
 | `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `MotionStyle` | - | Inline styles for the component. |
 
 --- file: components/ui/line-shadow-text.tsx ---
 "use client"
@@ -16164,13 +16173,14 @@ export function LineShadowText({
   shadowColor = "black",
   className,
   as: Component = "span",
+  style,
   ...props
 }: LineShadowTextProps) {
   const MotionComponent = motionElements[Component]
 
   return (
     <MotionComponent
-      style={{ "--shadow-color": shadowColor } as CSSProperties}
+      style={{ "--shadow-color": shadowColor, ...style } as CSSProperties}
       className={cn(
         "relative z-0 inline-flex",
         "after:absolute after:top-[0.04em] after:left-[0.04em] after:content-[attr(data-text)]",
@@ -20183,6 +20193,7 @@ Install: npx shadcn@latest add @magicui/neon-gradient-card
 | `borderSize` | `number` | `2` | Border width in pixels. |
 | `borderRadius` | `number` | `20` | Corner radius in pixels. |
 | `neonColors` | `NeonColorsProps` | `{ firstColor: "#ff00aa", secondColor: "#00FFF1", }` | Start and end colors of the gradient. |
+| `style` | `CSSProperties` | - | Inline styles for the component. |
 
 --- file: components/ui/neon-gradient-card.tsx ---
 "use client"
@@ -20231,6 +20242,7 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
     firstColor: "#ff00aa",
     secondColor: "#00FFF1",
   },
+  style,
   ...props
 }) => {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -20275,6 +20287,7 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
           "--pseudo-element-width": `${dimensions.width + borderSize * 2}px`,
           "--pseudo-element-height": `${dimensions.height + borderSize * 2}px`,
           "--after-blur": `${dimensions.width / 3}px`,
+          ...style,
         } as CSSProperties
       }
       className={cn(
@@ -21870,6 +21883,7 @@ Install: npx shadcn@latest add @magicui/pulsating-button
 | `distance` | `string` | `"8px"` | How far the pulse expands from the button. |
 | `variant` | `"pulse" \| "ripple"` | `"pulse"` | The pulse animation style. |
 | `className` | `string` | - | Additional CSS classes for the component. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
 | `children` | `React.ReactNode` | - | Content rendered inside the component. |
 | `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
 
@@ -21906,6 +21920,7 @@ export const PulsatingButton = React.forwardRef<
       duration = "1.5s",
       distance = "8px",
       variant = "pulse",
+      style,
       ...props
     },
     ref
@@ -21990,6 +22005,7 @@ export const PulsatingButton = React.forwardRef<
             ...(pulseColor && { "--pulse-color": pulseColor }),
             "--duration": duration,
             "--distance": distance,
+            ...style,
           } as React.CSSProperties
         }
         {...props}
@@ -26729,6 +26745,7 @@ Install: npx shadcn@latest add @magicui/shimmer-button
 | `background` | `string` | `"rgba(0, 0, 0, 1)"` | The background of the button. |
 | `className` | `string` | - | The class name of the button. |
 | `children` | `React.ReactNode` | - | The children of the button. |
+| `style` | `React.CSSProperties` | - | Inline styles for the component. |
 | `ref` | `React.Ref<HTMLButtonElement>` | - | Ref forwarded to the component. |
 
 --- file: components/ui/shimmer-button.tsx ---
@@ -26766,6 +26783,7 @@ export const ShimmerButton = React.forwardRef<
       background = "rgba(0, 0, 0, 1)",
       className,
       children,
+      style,
       ...props
     },
     ref
@@ -26780,6 +26798,7 @@ export const ShimmerButton = React.forwardRef<
             "--speed": shimmerDuration,
             "--cut": shimmerSize,
             "--bg": background,
+            ...style,
           } as CSSProperties
         }
         className={cn(

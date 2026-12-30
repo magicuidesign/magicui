@@ -253,6 +253,12 @@
       "default": "\"#9c40ff\""
     },
     {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -372,6 +378,12 @@
       "required": false,
       "description": "The width of the shimmer in pixels.",
       "default": "100"
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
     },
     {
       "name": "className",
@@ -1366,6 +1378,12 @@
       "type": "{ children?: React.ReactNode | undefined; }",
       "required": false,
       "description": "Additional props."
+    },
+    {
+      "name": "style",
+      "type": "(MotionStyle & React.CSSProperties)",
+      "required": false,
+      "description": "Inline styles for the component."
     }
   ],
   "dot-pattern.DotPattern": [
@@ -2201,7 +2219,7 @@
     },
     {
       "name": "action",
-      "type": "\"circle\" | \"highlight\" | \"underline\" | \"box\" | \"strike-through\" | \"crossed-off\" | \"bracket\"",
+      "type": "\"circle\" | \"underline\" | \"highlight\" | \"box\" | \"strike-through\" | \"crossed-off\" | \"bracket\"",
       "required": false,
       "description": "The type of annotation effect to apply.",
       "default": "\"highlight\""
@@ -2599,6 +2617,12 @@
       "type": "string",
       "required": false,
       "description": "Additional CSS classes for the component."
+    },
+    {
+      "name": "style",
+      "type": "MotionStyle",
+      "required": false,
+      "description": "Inline styles for the component."
     }
   ],
   "magic-card.MagicCard": [
@@ -2874,6 +2898,12 @@
       "required": false,
       "description": "Start and end colors of the gradient.",
       "default": "{ firstColor: \"#ff00aa\", secondColor: \"#00FFF1\", }"
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
     }
   ],
   "noise-texture.NoiseTexture": [
@@ -3238,6 +3268,12 @@
       "description": "Additional CSS classes for the component."
     },
     {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
+    },
+    {
       "name": "children",
       "type": "React.ReactNode",
       "required": false,
@@ -3598,6 +3634,12 @@
       "type": "React.ReactNode",
       "required": false,
       "description": "The children of the button."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline styles for the component."
     },
     {
       "name": "ref",
