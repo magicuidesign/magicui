@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
 
@@ -16,17 +16,16 @@ import {
 import { AvatarCircles } from "@/registry/magicui/avatar-circles"
 import { MagicCard } from "@/registry/magicui/magic-card"
 
+const emptySubscribe = () => () => {}
+
 export default function MagicCardDemo() {
-  const { theme, systemTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const isDark = mounted
-    ? (theme === "system" ? systemTheme : theme) === "dark"
-    : true
+  const { resolvedTheme } = useTheme()
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+  const isDark = !mounted || resolvedTheme === "dark"
 
   return (
     <Card className="w-full max-w-sm border-none p-0 shadow-none">

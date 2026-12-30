@@ -1628,7 +1628,7 @@ import { useEffect, useState } from "react"
 import { AnimatedCircularProgressBar } from "@/components/ui/animated-circular-progress-bar"
 
 export default function AnimatedCircularProgressBarDemo() {
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(10)
 
   useEffect(() => {
     const handleIncrement = (prev: number) => {
@@ -1637,7 +1637,6 @@ export default function AnimatedCircularProgressBarDemo() {
       }
       return prev + 10
     }
-    setValue(handleIncrement)
     const interval = setInterval(() => setValue(handleIncrement), 2000)
     return () => clearInterval(interval)
   }, [])
@@ -3134,7 +3133,7 @@ Title: Magic Card Demo 2
 --- file: components/magic-card-demo2.tsx ---
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
 
@@ -3150,17 +3149,16 @@ import {
 import { AvatarCircles } from "@/components/ui/avatar-circles"
 import { MagicCard } from "@/components/ui/magic-card"
 
+const emptySubscribe = () => () => {}
+
 export default function MagicCardDemo() {
-  const { theme, systemTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const isDark = mounted
-    ? (theme === "system" ? systemTheme : theme) === "dark"
-    : true
+  const { resolvedTheme } = useTheme()
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+  const isDark = !mounted || resolvedTheme === "dark"
 
   return (
     <Card className="w-full max-w-sm border-none p-0 shadow-none">
@@ -16661,7 +16659,7 @@ Title: Magic Card Demo 2
 --- file: components/magic-card-demo2.tsx ---
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
 
@@ -16677,17 +16675,16 @@ import {
 import { AvatarCircles } from "@/components/ui/avatar-circles"
 import { MagicCard } from "@/components/ui/magic-card"
 
+const emptySubscribe = () => () => {}
+
 export default function MagicCardDemo() {
-  const { theme, systemTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const isDark = mounted
-    ? (theme === "system" ? systemTheme : theme) === "dark"
-    : true
+  const { resolvedTheme } = useTheme()
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+  const isDark = !mounted || resolvedTheme === "dark"
 
   return (
     <Card className="w-full max-w-sm border-none p-0 shadow-none">
