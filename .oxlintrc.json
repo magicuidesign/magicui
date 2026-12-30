@@ -183,7 +183,6 @@
     {
       "files": [
         "apps/www/registry/magicui/dither.tsx",
-        "apps/www/registry/magicui/icon-cloud.tsx",
         "apps/www/registry/magicui/light-rays.tsx",
         "apps/www/registry/magicui/meteors.tsx",
         "apps/www/registry/magicui/terminal.tsx"

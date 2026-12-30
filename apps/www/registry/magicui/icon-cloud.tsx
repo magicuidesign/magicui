@@ -1,10 +1,12 @@
 "use client"
 
-import React, { useEffect, useMemo, useRef, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { renderToString } from "react-dom/server"
 
 import { Button } from "@/components/ui/button"
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)"
 
 interface Icon {
   x: number
@@ -70,13 +72,13 @@ export function IconCloud({
     }
   }, [])
 
-  // Pause animation if user prefers reduced motion
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (mediaQuery.matches) {
-      setIsPaused(true)
-    }
+  const setCanvasRef = useCallback((canvas: HTMLCanvasElement | null) => {
+    canvasRef.current = canvas
+    if (canvas) setIsPaused(window.matchMedia(REDUCED_MOTION).matches)
+  }, [])
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(REDUCED_MOTION)
     const handleChange = (e: MediaQueryListEvent) => {
       setIsPaused(e.matches)
     }
@@ -358,7 +360,7 @@ export function IconCloud({
   return (
     <div className="relative inline-block">
       <canvas
-        ref={canvasRef}
+        ref={setCanvasRef}
         width={400}
         height={400}
         onMouseDown={handleMouseDown}
