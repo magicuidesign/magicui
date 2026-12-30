@@ -118,7 +118,8 @@ export function GlyphMatrix({
         last = t
 
         const total = cols * rows
-        const mutations = Math.max(1, Math.floor(total * mutationRate))
+        const mutations =
+          mutationRate > 0 ? Math.max(1, Math.floor(total * mutationRate)) : 0
 
         for (let n = 0; n < mutations; n++) {
           const i = Math.floor(Math.random() * total)
