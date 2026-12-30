@@ -64,7 +64,7 @@ export function SpinningText({
     children = children.join("")
   }
 
-  const letters = children.split("")
+  const letters = Array.from(children)
   letters.push(" ")
 
   const finalTransition: Transition = {
