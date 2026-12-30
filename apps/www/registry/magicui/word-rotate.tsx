@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils"
 interface WordRotateProps {
   /** An array of words to rotate through. */
   words: string[]
+  /** The heading or paragraph element for each word. */
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p"
   /** Duration of the animation. */
   duration?: number
   /** An object containing motion animation props. */
@@ -23,6 +25,7 @@ interface WordRotateProps {
 
 export function WordRotate({
   words,
+  as = "h1",
   duration = 2500,
   motionProps = {
     initial: { opacity: 0, y: -50 },
@@ -71,18 +74,19 @@ export function WordRotate({
   }
 
   const currentIndex = index % words.length
+  const MotionWord = motion[as]
 
   return (
     <div className="overflow-hidden py-2">
       <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
-          <motion.h1
+          <MotionWord
             key={words[currentIndex]}
             className={cn(className)}
             {...motionProps}
           >
             {words[currentIndex]}
-          </motion.h1>
+          </MotionWord>
         </AnimatePresence>
       </MotionConfig>
     </div>

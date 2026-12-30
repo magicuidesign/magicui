@@ -31480,6 +31480,7 @@ Install: npx shadcn@latest add @magicui/word-rotate
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `words` | `string[]` | Required | An array of words to rotate through. |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p"` | `"h1"` | The heading or paragraph element for each word. |
 | `duration` | `number` | `2500` | Duration of the animation. |
 | `motionProps` | `MotionProps` | `{ initial: { opacity: 0, y: -50 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 50 }, transition: { duration: 0.25, ease: "easeOut" }, }` | An object containing motion animation props. |
 | `className` | `string` | - | The class name to be applied to the component. |
@@ -31500,6 +31501,8 @@ import { cn } from "@/lib/utils"
 interface WordRotateProps {
   /** An array of words to rotate through. */
   words: string[]
+  /** The heading or paragraph element for each word. */
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p"
   /** Duration of the animation. */
   duration?: number
   /** An object containing motion animation props. */
@@ -31510,6 +31513,7 @@ interface WordRotateProps {
 
 export function WordRotate({
   words,
+  as = "h1",
   duration = 2500,
   motionProps = {
     initial: { opacity: 0, y: -50 },
@@ -31558,18 +31562,19 @@ export function WordRotate({
   }
 
   const currentIndex = index % words.length
+  const MotionWord = motion[as]
 
   return (
     <div className="overflow-hidden py-2">
       <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
-          <motion.h1
+          <MotionWord
             key={words[currentIndex]}
             className={cn(className)}
             {...motionProps}
           >
             {words[currentIndex]}
-          </motion.h1>
+          </MotionWord>
         </AnimatePresence>
       </MotionConfig>
     </div>
@@ -31586,6 +31591,7 @@ import { WordRotate } from "@/components/ui/word-rotate"
 export default function WordRotateDemo() {
   return (
     <WordRotate
+      as="p"
       className="text-4xl font-bold text-black dark:text-white"
       words={["Word", "Rotate"]}
     />
