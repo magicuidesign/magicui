@@ -2,6 +2,7 @@ import { createMDX } from "fumadocs-mdx/next"
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ["vibegarden"],
   outputFileTracingIncludes: {
     "/*": ["./registry/**/*", "./content/**/*"],
   },
@@ -69,4 +70,11 @@ const nextConfig = {
 
 const withMDX = createMDX({})
 
-export default withMDX(nextConfig)
+const appConfig = withMDX(nextConfig)
+
+export default process.env.NODE_ENV === "development"
+  ? async (...args) =>
+      (await import("vibegarden/next/config")).withVibegarden(appConfig)(
+        ...args
+      )
+  : appConfig
