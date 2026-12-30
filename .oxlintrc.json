@@ -182,8 +182,6 @@
     // Remove a file when you fix it. Do not add files.
     {
       "files": [
-        "apps/www/registry/example/animated-circular-progress-bar-demo.tsx",
-        "apps/www/registry/example/magic-card-demo2.tsx",
         "apps/www/registry/magicui/dither.tsx",
         "apps/www/registry/magicui/icon-cloud.tsx",
         "apps/www/registry/magicui/light-rays.tsx",

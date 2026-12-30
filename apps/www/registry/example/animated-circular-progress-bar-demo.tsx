@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { AnimatedCircularProgressBar } from "@/registry/magicui/animated-circular-progress-bar"
 
 export default function AnimatedCircularProgressBarDemo() {
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(10)
 
   useEffect(() => {
     const handleIncrement = (prev: number) => {
@@ -14,7 +14,6 @@ export default function AnimatedCircularProgressBarDemo() {
       }
       return prev + 10
     }
-    setValue(handleIncrement)
     const interval = setInterval(() => setValue(handleIncrement), 2000)
     return () => clearInterval(interval)
   }, [])
