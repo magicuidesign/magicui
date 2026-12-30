@@ -21102,22 +21102,27 @@ export const Particles: React.FC<ParticlesProps> = ({
   const animateRef = useRef<() => void>(() => {})
 
   useEffect(() => {
+    const container = canvasContainerRef.current
+    if (!container) return
+
     if (canvasRef.current) {
       context.current = canvasRef.current.getContext("2d")
     }
     initCanvasRef.current()
     animateRef.current()
 
-    const handleResize = () => {
+    const resizeObserver = new ResizeObserver(() => {
       if (resizeTimeout.current) {
         clearTimeout(resizeTimeout.current)
       }
+      const { w, h } = canvasSize.current
+      if (container.offsetWidth === w && container.offsetHeight === h) return
+
       resizeTimeout.current = setTimeout(() => {
         initCanvasRef.current()
       }, 200)
-    }
-
-    window.addEventListener("resize", handleResize)
+    })
+    resizeObserver.observe(container)
 
     return () => {
       if (rafID.current != null) {
@@ -21126,7 +21131,7 @@ export const Particles: React.FC<ParticlesProps> = ({
       if (resizeTimeout.current) {
         clearTimeout(resizeTimeout.current)
       }
-      window.removeEventListener("resize", handleResize)
+      resizeObserver.disconnect()
     }
   }, [color])
 
