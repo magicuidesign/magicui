@@ -27,3 +27,12 @@ test("particles-demo draws the requested 100 particles per frame", async ({
     })
   expect(count).toBe(100)
 })
+
+test("particles canvas resizes with its container", async ({ page }) => {
+  await openPreview(page, "particles-demo")
+  const canvas = page.locator("canvas")
+  await canvas.locator("..").evaluate((container) => {
+    container.style.width = "280px"
+  })
+  await expect(canvas).toHaveCSS("width", "280px")
+})
