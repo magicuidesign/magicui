@@ -1,4 +1,6 @@
+import { fileURLToPath } from "node:url"
 import type { Page } from "@playwright/test"
+import { build } from "esbuild"
 
 import { expect, openPreview, test } from "./preview"
 
@@ -18,6 +20,31 @@ async function countRedraws(page: Page) {
     await frame()
     ctx.clearRect = clear
     return count
+  })
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  const action = reducedMotion === "reduce" ? "Play" : "Pause"
+  test(`icon cloud preserves ${action} across Suspense`, async ({ page }) => {
+    const fixture = new URL("./fixtures/icon-cloud.tsx", import.meta.url)
+    const { outputFiles } = await build({
+      entryPoints: [fileURLToPath(fixture)],
+      bundle: true,
+      write: false,
+      alias: { process: "next/dist/compiled/process" },
+      define: { "process.env.NODE_ENV": '"production"', __dirname: '"/"' },
+    })
+    await page.emulateMedia({ reducedMotion })
+    await page.addScriptTag({ content: outputFiles[0].text })
+    const control = page.getByRole("button", { name: /Animation/ })
+    const nextAction = action === "Play" ? "Pause Animation" : "Play Animation"
+    await expect(control).toHaveAccessibleName(`${action} Animation`)
+    await control.click()
+    await expect(control).toHaveAccessibleName(nextAction)
+    await page.getByRole("button", { name: "Suspend" }).click()
+    await page.getByRole("button", { name: "Reveal" }).click()
+    await expect(control).toHaveAccessibleName(nextAction)
+    expect((await countRedraws(page)) > 0).toBe(action === "Play")
   })
 }
 
