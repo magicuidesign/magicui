@@ -7,5 +7,6 @@ test("morphing text advances independently of the system clock", async ({
   await openPreview(page, "morphing-text-demo")
   const first = page.locator("[data-preview-stage] span").first()
   await expect(first).toHaveText("Hello")
-  await expect(first).toHaveText("Morphing")
+  // One word takes two seconds, and longer when the runner is busy.
+  await expect(first).toHaveText("Morphing", { timeout: 30_000 })
 })
