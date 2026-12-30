@@ -30,7 +30,7 @@ export function KineticText({
       className={cn("flex flex-wrap font-[300]", className)}
       style={mergedStyle}
     >
-      {text.split("").map((letter, i) => (
+      {Array.from(text).map((letter, i) => (
         <span
           key={i}
           aria-hidden="true"
