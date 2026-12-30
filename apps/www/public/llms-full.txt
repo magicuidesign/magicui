@@ -14163,16 +14163,13 @@ export function HyperText({
 }: HyperTextProps) {
   const MotionComponent = motionElements[Component] as HyperTextMotionComponent
 
-  const [displayText, setDisplayText] = useState<string[]>(() =>
-    children.split("")
-  )
+  const [scrambledText, setScrambledText] = useState<string[] | null>(null)
+  const displayText = scrambledText ?? Array.from(children)
   const [isAnimating, setIsAnimating] = useState(false)
-  const iterationCount = useRef(0)
   const elementRef = useRef<HTMLElement | null>(null)
 
   const handleAnimationTrigger = () => {
     if (animateOnHover && !isAnimating) {
-      iterationCount.current = 0
       setIsAnimating(true)
     }
   }
@@ -14210,28 +14207,25 @@ export function HyperText({
     let animationFrameId: number | null = null
 
     if (isAnimating) {
-      const maxIterations = children.length
+      const letters = Array.from(children)
       const startTime = performance.now()
 
       const animate = (currentTime: number) => {
         const elapsed = currentTime - startTime
         const progress = Math.min(elapsed / duration, 1)
 
-        iterationCount.current = progress * maxIterations
-
-        setDisplayText((currentText) =>
-          currentText.map((letter, index) =>
-            letter === " "
-              ? letter
-              : index <= iterationCount.current
-                ? children[index]
-                : characterSet[getRandomInt(characterSet.length)]
-          )
-        )
-
         if (progress < 1) {
+          const revealed = progress * letters.length
+          setScrambledText(
+            letters.map((letter, index) =>
+              letter === " " || index <= revealed
+                ? letter
+                : characterSet[getRandomInt(characterSet.length)]
+            )
+          )
           animationFrameId = requestAnimationFrame(animate)
         } else {
+          setScrambledText(null)
           setIsAnimating(false)
         }
       }
