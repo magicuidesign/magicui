@@ -4401,6 +4401,13 @@
       "description": "An array of words to rotate through."
     },
     {
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\"",
+      "required": false,
+      "description": "The heading or paragraph element for each word.",
+      "default": "\"h1\""
+    },
+    {
       "name": "duration",
       "type": "number",
       "required": false,

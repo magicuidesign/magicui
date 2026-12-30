@@ -49,8 +49,10 @@ import { WordRotate } from "@/components/ui/word-rotate"
 ```
 
 ```tsx showLineNumbers
-<WordRotate words={["Word", "Rotate"]} />
+<WordRotate as="p" words={["Word", "Rotate"]} />
 ```
+
+Word Rotate uses an `h1` by default. Use `as="p"` for body text or choose the heading level that fits your page.
 
 ## Props
 
