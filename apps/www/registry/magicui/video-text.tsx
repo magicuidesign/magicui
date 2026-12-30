@@ -2,6 +2,7 @@
 
 import React, {
   useEffect,
+  useRef,
   useState,
   type ElementType,
   type ReactNode,
@@ -19,7 +20,7 @@ export interface VideoTextProps {
    */
   className?: string
   /**
-   * Whether to autoplay the video
+   * Play the video in view unless the viewer prefers reduced motion.
    */
   autoPlay?: boolean
   /**
@@ -85,8 +86,40 @@ export function VideoText({
   fontFamily = "sans-serif",
   as: Component = "div",
 }: VideoTextProps) {
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [svgMask, setSvgMask] = useState("")
   const content = React.Children.toArray(children).join("")
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !autoPlay) return
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let inView = false
+    const syncPlayback = () => {
+      if (!inView || document.hidden || motion.matches) {
+        video.pause()
+      } else if (!video.ended) {
+        video.play().catch(() => {
+          // Autoplay can be blocked or interrupted by a pause.
+        })
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries.at(-1)?.isIntersecting ?? false
+      syncPlayback()
+    })
+    observer.observe(video)
+    motion.addEventListener("change", syncPlayback)
+    document.addEventListener("visibilitychange", syncPlayback)
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener("change", syncPlayback)
+      document.removeEventListener("visibilitychange", syncPlayback)
+      video.pause()
+    }
+  }, [autoPlay, Component, src])
 
   useEffect(() => {
     const updateSvgMask = () => {
@@ -120,8 +153,8 @@ export function VideoText({
         }}
       >
         <video
-          className="h-full w-full object-cover"
-          autoPlay={autoPlay}
+          ref={videoRef}
+          className="h-full w-full bg-current object-cover"
           muted={muted}
           loop={loop}
           preload={preload}

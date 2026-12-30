@@ -4257,7 +4257,7 @@
       "name": "autoPlay",
       "type": "boolean",
       "required": false,
-      "description": "Whether to autoplay the video",
+      "description": "Play the video in view unless the viewer prefers reduced motion.",
       "default": "true"
     },
     {
