@@ -186,7 +186,6 @@
         "apps/www/registry/magicui/icon-cloud.tsx",
         "apps/www/registry/magicui/light-rays.tsx",
         "apps/www/registry/magicui/meteors.tsx",
-        "apps/www/registry/magicui/pixel-image.tsx",
         "apps/www/registry/magicui/terminal.tsx"
       ],
       "rules": { "react/set-state-in-effect": "off" }
@@ -197,10 +196,6 @@
         "jsx-a11y/no-noninteractive-element-interactions": "off",
         "jsx-a11y/no-noninteractive-tabindex": "off"
       }
-    },
-    {
-      "files": ["apps/www/registry/magicui/pixel-image.tsx"],
-      "rules": { "jsx-a11y/img-redundant-alt": "off" }
     },
     {
       "files": ["apps/www/registry/magicui/video-text.tsx"],

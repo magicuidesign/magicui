@@ -45,15 +45,20 @@ export const PixelImage = ({
   colorRevealDelay = 1300,
   customGrid,
 }: PixelImageProps) => {
-  const [isVisible, setIsVisible] = useState(false)
+  const [delaySeeds, setDelaySeeds] = useState<number[]>()
   const [showColor, setShowColor] = useState(false)
 
   const MIN_GRID = 1
   const MAX_GRID = 16
 
-  const [delaySeeds] = useState(() =>
-    Array.from({ length: MAX_GRID * MAX_GRID }, () => Math.random())
-  )
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setDelaySeeds(
+        Array.from({ length: MAX_GRID * MAX_GRID }, () => Math.random())
+      )
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   const { rows, cols } = useMemo(() => {
     const isValidGrid = (grid?: Grid) => {
@@ -73,7 +78,6 @@ export const PixelImage = ({
   }, [customGrid, grid])
 
   useEffect(() => {
-    setIsVisible(true)
     const colorTimeout = setTimeout(() => {
       setShowColor(true)
     }, colorRevealDelay)
@@ -93,7 +97,7 @@ export const PixelImage = ({
         ${col * (100 / cols)}% ${(row + 1) * (100 / rows)}%
       )`
 
-      const delay = delaySeeds[index] * maxAnimationDelay
+      const delay = delaySeeds ? delaySeeds[index] * maxAnimationDelay : 0
       return {
         clipPath,
         delay,
@@ -108,7 +112,7 @@ export const PixelImage = ({
           key={index}
           className={cn(
             "absolute inset-0 transition-all ease-out",
-            isVisible ? "opacity-100" : "opacity-0"
+            delaySeeds ? "opacity-100" : "opacity-0"
           )}
           style={{
             clipPath: piece.clipPath,
@@ -118,7 +122,7 @@ export const PixelImage = ({
         >
           <img
             src={src}
-            alt={`Pixel image piece ${index + 1}`}
+            alt=""
             className={cn(
               "z-1 rounded-[2.5rem] object-cover",
               grayscaleAnimation && (showColor ? "grayscale-0" : "grayscale")
