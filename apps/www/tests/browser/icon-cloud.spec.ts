@@ -23,20 +23,24 @@ async function countRedraws(page: Page) {
   })
 }
 
+async function mountCloud(page: Page) {
+  const fixture = new URL("./fixtures/icon-cloud.tsx", import.meta.url)
+  const { outputFiles } = await build({
+    entryPoints: [fileURLToPath(fixture)],
+    bundle: true,
+    write: false,
+    alias: { process: "next/dist/compiled/process" },
+    define: { "process.env.NODE_ENV": '"production"', __dirname: '"/"' },
+  })
+  await page.addScriptTag({ content: outputFiles[0].text })
+  return page.getByRole("button", { name: /Animation/ })
+}
+
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   const action = reducedMotion === "reduce" ? "Play" : "Pause"
   test(`icon cloud preserves ${action} across Suspense`, async ({ page }) => {
-    const fixture = new URL("./fixtures/icon-cloud.tsx", import.meta.url)
-    const { outputFiles } = await build({
-      entryPoints: [fileURLToPath(fixture)],
-      bundle: true,
-      write: false,
-      alias: { process: "next/dist/compiled/process" },
-      define: { "process.env.NODE_ENV": '"production"', __dirname: '"/"' },
-    })
     await page.emulateMedia({ reducedMotion })
-    await page.addScriptTag({ content: outputFiles[0].text })
-    const control = page.getByRole("button", { name: /Animation/ })
+    const control = await mountCloud(page)
     const nextAction = action === "Play" ? "Pause Animation" : "Play Animation"
     await expect(control).toHaveAccessibleName(`${action} Animation`)
     await control.click()
@@ -47,6 +51,36 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     expect((await countRedraws(page)) > 0).toBe(action === "Play")
   })
 }
+
+test("icon cloud applies reduced motion enabled while Activity is hidden", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  const control = await mountCloud(page)
+  await expect(control).toHaveAccessibleName("Pause Animation")
+  await page.getByRole("button", { name: "Hide" }).click()
+  await expect(page.locator("canvas")).toBeHidden()
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.getByRole("button", { name: "Show" }).click()
+  await expect(control).toHaveAccessibleName("Play Animation")
+  await expect.poll(() => countRedraws(page)).toBe(0)
+})
+
+test("icon cloud preserves manual play after a live motion change and Activity reveal", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  const control = await mountCloud(page)
+  await expect(control).toHaveAccessibleName("Pause Animation")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(control).toHaveAccessibleName("Play Animation")
+  await control.click()
+  await expect(control).toHaveAccessibleName("Pause Animation")
+  await page.getByRole("button", { name: "Hide" }).click()
+  await page.getByRole("button", { name: "Show" }).click()
+  await expect(control).toHaveAccessibleName("Pause Animation")
+  await expect.poll(() => countRedraws(page)).toBeGreaterThan(0)
+})
 
 test("paused icon cloud stops drawing even if an image fails", async ({
   page,

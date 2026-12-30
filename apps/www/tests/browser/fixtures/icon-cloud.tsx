@@ -1,4 +1,4 @@
-import { Suspense, use, useState } from "react"
+import { Activity, Suspense, use, useState } from "react"
 import { createRoot } from "react-dom/client"
 
 import { IconCloud } from "@/registry/magicui/icon-cloud"
@@ -21,9 +21,21 @@ const fallback = (
   </button>
 )
 
-createRoot(document.body).render(
-  <Suspense fallback={fallback}>
-    <IconCloud />
-    <Sibling />
-  </Suspense>
-)
+function Fixture() {
+  const [hidden, setHidden] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setHidden(!hidden)}>
+        {hidden ? "Show" : "Hide"}
+      </button>
+      <Activity mode={hidden ? "hidden" : "visible"}>
+        <Suspense fallback={fallback}>
+          <IconCloud />
+          <Sibling />
+        </Suspense>
+      </Activity>
+    </>
+  )
+}
+
+createRoot(document.body).render(<Fixture />)
