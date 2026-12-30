@@ -194,14 +194,6 @@
       "rules": { "react/set-state-in-effect": "off" }
     },
     {
-      "files": ["apps/www/registry/magicui/dia-text-reveal.tsx"],
-      "rules": { "react/exhaustive-deps": "off" }
-    },
-    {
-      "files": ["apps/www/registry/magicui/morphing-text.tsx"],
-      "rules": { "react/purity": "off" }
-    },
-    {
       "files": ["apps/www/registry/magicui/lens.tsx"],
       "rules": {
         "jsx-a11y/no-noninteractive-element-interactions": "off",

@@ -140,6 +140,7 @@ export function DiaTextReveal({
 }: DiaTextRevealProps) {
   const texts = Array.isArray(text) ? text : [text]
   const isMulti = texts.length > 1
+  const widthKey = isMulti ? texts.join("\0") : null
   const prefersReducedMotion = useReducedMotion()
 
   const spanRef = useRef<HTMLSpanElement>(null)
@@ -167,9 +168,9 @@ export function DiaTextReveal({
 
   useEffect(() => {
     const el = spanRef.current
-    if (!el || !isMulti) return
-    setMeasuredWidths(measureWidths(el, texts))
-  }, [Array.isArray(text) ? text.join("\0") : text])
+    if (!el || widthKey === null) return
+    setMeasuredWidths(measureWidths(el, optsRef.current.texts))
+  }, [widthKey])
 
   useEffect(() => {
     if (prefersReducedMotion) {
