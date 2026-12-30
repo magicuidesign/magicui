@@ -36,6 +36,7 @@ export function IconCloud({
   showControl = true,
 }: IconCloudProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const hasInitializedPlayback = useRef(false)
   const [isDragging, setIsDragging] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -74,7 +75,10 @@ export function IconCloud({
 
   const setCanvasRef = useCallback((canvas: HTMLCanvasElement | null) => {
     canvasRef.current = canvas
-    if (canvas) setIsPaused(window.matchMedia(REDUCED_MOTION).matches)
+    if (canvas && !hasInitializedPlayback.current) {
+      hasInitializedPlayback.current = true
+      setIsPaused(window.matchMedia(REDUCED_MOTION).matches)
+    }
   }, [])
 
   useEffect(() => {
