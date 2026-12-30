@@ -1,5 +1,18 @@
 import { countVisiblePixels, expect, openPreview, test } from "./preview"
 
+test("Video Text stays visible before a video frame loads", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.route("**/*.webm", (route) => route.fulfill({ status: 204 }))
+  await openPreview(page, "video-text-demo")
+  const video = page.locator("video")
+
+  await expect(video).toHaveJSProperty("readyState", 0)
+  await expect(video).toHaveJSProperty("paused", true)
+  await expect.poll(() => countVisiblePixels(page)).toBeGreaterThan(100)
+})
+
 test("Video Text keeps a still frame when motion is reduced", async ({
   page,
 }) => {

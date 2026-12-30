@@ -31216,7 +31216,7 @@ export function VideoText({
       >
         <video
           ref={videoRef}
-          className="h-full w-full object-cover"
+          className="h-full w-full bg-current object-cover"
           muted={muted}
           loop={loop}
           preload={preload}
