@@ -36,6 +36,7 @@ export function IconCloud({
   showControl = true,
 }: IconCloudProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const lastReducedMotion = useRef<boolean | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -72,20 +73,29 @@ export function IconCloud({
     }
   }, [])
 
-  const setCanvasRef = useCallback((canvas: HTMLCanvasElement | null) => {
-    canvasRef.current = canvas
-    if (canvas) setIsPaused(window.matchMedia(REDUCED_MOTION).matches)
+  const syncReducedMotion = useCallback((matches: boolean) => {
+    if (lastReducedMotion.current === matches) return
+    lastReducedMotion.current = matches
+    setIsPaused(matches)
   }, [])
+
+  const setCanvasRef = useCallback(
+    (canvas: HTMLCanvasElement | null) => {
+      canvasRef.current = canvas
+      if (canvas) syncReducedMotion(window.matchMedia(REDUCED_MOTION).matches)
+    },
+    [syncReducedMotion]
+  )
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(REDUCED_MOTION)
     const handleChange = (e: MediaQueryListEvent) => {
-      setIsPaused(e.matches)
+      syncReducedMotion(e.matches)
     }
 
     mediaQuery.addEventListener("change", handleChange)
     return () => mediaQuery.removeEventListener("change", handleChange)
-  }, [])
+  }, [syncReducedMotion])
 
   // Create icon canvases once when icons/images change
   useEffect(() => {
