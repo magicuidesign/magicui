@@ -248,7 +248,11 @@ export function TypingAnimation({
       {displayedText}
       {shouldShowCursor && (
         <span
-          className={cn("inline-block", blinkCursor && "animate-blink-cursor")}
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none inline-block",
+            blinkCursor && "animate-blink-cursor"
+          )}
         >
           {getCursorChar()}
         </span>
