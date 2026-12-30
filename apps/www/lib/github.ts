@@ -33,11 +33,7 @@ export function getGitHubIssueUrl(params: GitHubIssueUrlParams): string {
 
   Object.entries(issueParams).forEach(([key, value]) => {
     if (Array.isArray(value)) {
-      if (key === "labels" && value.length > 0) {
-        urlParams.append(key, value.join(","))
-      } else {
-        value.forEach((item) => urlParams.append(key, item))
-      }
+      if (value.length > 0) urlParams.append(key, value.join(","))
     } else if (value !== undefined) {
       urlParams.append(key, value.toString())
     }
