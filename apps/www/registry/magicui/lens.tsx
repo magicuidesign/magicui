@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useCallback, useMemo, useRef, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion, useMotionTemplate } from "motion/react"
 
 interface Position {
@@ -67,9 +67,16 @@ export function Lens({
     })
   }, [])
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === "Escape") setIsHovering(false)
   }, [])
+
+  useEffect(() => {
+    const doc = containerRef.current?.ownerDocument
+    if (!doc || !isHovering || isStatic) return
+    doc.addEventListener("keydown", handleKeyDown)
+    return () => doc.removeEventListener("keydown", handleKeyDown)
+  }, [isHovering, isStatic, handleKeyDown])
 
   const maskImage = useMotionTemplate`radial-gradient(circle ${
     lensSize / 2
@@ -113,13 +120,12 @@ export function Lens({
     <div
       ref={containerRef}
       className="relative z-20 overflow-hidden rounded-xl"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-      onMouseMove={handleMouseMove}
-      onKeyDown={handleKeyDown}
+      onPointerEnter={() => setIsHovering(true)}
+      onPointerLeave={() => setIsHovering(false)}
+      onPointerDown={handleMouseMove}
+      onPointerMove={handleMouseMove}
       role="region"
       aria-label={ariaLabel}
-      tabIndex={0}
     >
       {children}
       {isStatic || defaultPosition ? (

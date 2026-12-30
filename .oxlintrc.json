@@ -191,13 +191,6 @@
       "rules": { "react/set-state-in-effect": "off" }
     },
     {
-      "files": ["apps/www/registry/magicui/lens.tsx"],
-      "rules": {
-        "jsx-a11y/no-noninteractive-element-interactions": "off",
-        "jsx-a11y/no-noninteractive-tabindex": "off"
-      }
-    },
-    {
       "files": ["apps/www/registry/magicui/video-text.tsx"],
       "rules": { "jsx-a11y/media-has-caption": "off" }
     }
