@@ -7,6 +7,7 @@ for (const [slug, title] of [
   ["light-rays", "Light Rays"],
   ["line-shadow-text", "Line Shadow Text"],
   ["text-animate", "Text Animate"],
+  ["word-rotate", "Word Rotate"],
 ]) {
   test(`${title} uses the page title as its only h1`, async ({ page }) => {
     await page.goto(`/docs/components/${slug}`)
