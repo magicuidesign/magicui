@@ -148,7 +148,7 @@ export const Particles: React.FC<ParticlesProps> = ({
 
   useEffect(() => {
     initCanvasRef.current()
-  }, [refresh])
+  }, [refresh, quantity])
 
   const onMouseMove = () => {
     if (canvasRef.current) {
