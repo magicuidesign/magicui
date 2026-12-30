@@ -14,6 +14,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { it } from "node:test"
 import { fileURLToPath } from "node:url"
+import { parse } from "postcss"
 
 const www = path.join(import.meta.dirname, "../..")
 const components = ["animated-beam", "marquee", "particles"]
@@ -131,8 +132,29 @@ it("installs the Animated Beam and Marquee demos and Particles without Node type
   await run(path.join(www, "node_modules/typescript/bin/tsc"))
 
   const css = readFileSync(path.join(cwd, "globals.css"), "utf8")
-  for (const name of ["marquee", "marquee-vertical"]) {
+  const transforms = new Map<string, string>()
+  parse(css).walkAtRules("keyframes", (frames) => {
+    frames.walkRules((rule) => {
+      rule.walkDecls("transform", (decl) => {
+        transforms.set(`${frames.params} ${rule.selector}`, decl.value)
+      })
+    })
+  })
+
+  for (const [name, axis] of Object.entries({
+    marquee: "X",
+    "marquee-vertical": "Y",
+  })) {
     assert.match(css, new RegExp(`--animate-${name}:\\s*${name}\\s`))
-    assert.match(css, new RegExp(`@keyframes ${name}\\s*{`))
+    assert.equal(
+      transforms.get(`${name} from`),
+      `translate${axis}(0)`,
+      `${name} from`
+    )
+    assert.equal(
+      transforms.get(`${name} to`),
+      `translate${axis}(calc(-100% - var(--gap)))`,
+      `${name} to`
+    )
   }
 })
