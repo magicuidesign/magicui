@@ -318,7 +318,7 @@ export const AnimatedThemeToggler = ({
     }
 
     const ready = transition?.ready
-    if (ready && typeof ready.then === "function") {
+    if (typeof ready?.then === "function") {
       ready
         .then(() => {
           if (!isTransitioningRef.current) return

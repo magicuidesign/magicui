@@ -197,7 +197,7 @@ export const TweetBody = ({ tweet }: { tweet: EnrichedTweet }) => (
               dangerouslySetInnerHTML={{ __html: entity.text }}
             />
           )
-        default:
+        case "media":
           return null
       }
     })}
