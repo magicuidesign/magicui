@@ -6,6 +6,7 @@ import { isDeepStrictEqual } from "node:util"
 import componentIndex from "@/public/component-index.json" with { type: "json" }
 import props from "@/public/component-props.json" with { type: "json" }
 import config from "@/public/mcp.json" with { type: "json" }
+import { remark } from "remark"
 
 import { docsConfig } from "@/config/docs"
 import { siteConfig } from "@/config/site"
@@ -97,6 +98,20 @@ it("links the index and matches each command to its full reference entry", () =>
       name
     )
     assert.ok(entry?.includes(`\nRegistry: ${registryUrl}\n`), name)
+  }
+})
+
+it("parses each source file in llms-full.txt as a Markdown code block", () => {
+  const reference = readFileSync(path.join(www, "public/llms-full.txt"), "utf8")
+  const files = [...reference.matchAll(/^--- file: (.+) ---$/gm)]
+  const blocks = remark()
+    .parse(reference)
+    .children.filter((node) => node.type === "code")
+  assert.ok(files.length > 0)
+  assert.equal(blocks.length, files.length)
+  for (const [i, block] of blocks.entries()) {
+    assert.equal(block.lang, path.extname(files[i][1]).slice(1))
+    assert.ok(block.value.trim(), files[i][1])
   }
 })
 
