@@ -45,8 +45,9 @@ export async function generateMetadata({
   ogUrl.searchParams.set("description", doc.description ?? "")
 
   return {
-    title: doc.title,
+    title: `${doc.title} | Magic UI Showcase`,
     description: doc.description,
+    alternates: { canonical: page.url },
     openGraph: {
       title: doc.title,
       description: doc.description,
@@ -74,12 +75,12 @@ export default async function PagePage({ params }: PageProps) {
 
   return (
     <article className="container max-w-2xl py-14">
-      <h2 className="text-foreground mb-4 text-center text-5xl leading-[1.2] font-bold tracking-tighter">
+      <h1 className="text-foreground mb-4 text-center text-5xl leading-[1.2] font-bold tracking-tighter">
         {doc.title}
-      </h2>
-      <h3 className="text-foreground/80 mx-auto mb-8 text-center text-lg font-medium tracking-tight text-balance">
+      </h1>
+      <p className="text-foreground/80 mx-auto mb-8 text-center text-lg font-medium tracking-tight text-balance">
         {doc.title} uses Magic UI to build their landing page.
-      </h3>
+      </p>
       <ShowcaseCard
         title={doc.title ?? ""}
         href={doc.href ?? page.url}

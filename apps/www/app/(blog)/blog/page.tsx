@@ -29,6 +29,7 @@ const BLOG_DESCRIPTION =
 export const metadata: Metadata = constructMetadata({
   title: `Blog | ${siteConfig.name}`,
   description: BLOG_DESCRIPTION,
+  alternates: { canonical: "/blog" },
 })
 
 export default async function Page({
@@ -88,7 +89,6 @@ export default async function Page({
       description: post.data?.description,
       url: `${siteConfig.url}${post.url}`,
       datePublished: post.data?.publishedOn,
-      dateModified: post.data?.publishedOn,
       author: {
         "@type": "Person",
         name: post.data?.author,
