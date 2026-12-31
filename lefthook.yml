@@ -34,7 +34,7 @@ pre-commit:
         git add registry.json apps/www/registry.json apps/www/registry/__index__.tsx
         apps/www/registry/registry-examples.ts
         apps/www/public/registry.json apps/www/public/r apps/www/public/component-props.json
-        apps/www/public/llms.txt apps/www/public/llms-full.txt
+        apps/www/public/component-index.json apps/www/public/llms.txt apps/www/public/llms-full.txt
 
 pre-push:
   jobs:

@@ -1,0 +1,2052 @@
+{
+  "setupUrl": "https://magicui.design/docs/installation",
+  "stack": [
+    "React",
+    "Tailwind CSS",
+    "shadcn"
+  ],
+  "registry": "https://magicui.design/r/{name}.json",
+  "propsUrl": "https://magicui.design/component-props.json",
+  "mcp": {
+    "configUrl": "https://magicui.design/mcp.json",
+    "docsUrl": "https://magicui.design/docs/mcp",
+    "list": {
+      "name": "listRegistryItems",
+      "arguments": {
+        "kind": "component"
+      }
+    },
+    "get": {
+      "name": "getRegistryItem",
+      "arguments": {
+        "name": "marquee",
+        "includeSource": true,
+        "includeExamples": true,
+        "exampleLimit": 1
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "android",
+      "title": "Android",
+      "description": "A responsive Android frame for screenshots, videos and live React content.",
+      "docsUrl": "https://magicui.design/docs/components/android",
+      "registryUrl": "https://magicui.design/r/android.json",
+      "preview": "npx shadcn@latest add @magicui/android --dry-run",
+      "install": "npx shadcn@latest add @magicui/android",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "android.Android"
+      ],
+      "examples": [
+        "android-demo",
+        "android-demo-2",
+        "android-demo-3"
+      ]
+    },
+    {
+      "name": "animated-beam",
+      "title": "Animated Beam",
+      "description": "Connect two elements with an animated SVG path. Attach containerRef, fromRef and toRef to the container and both endpoints in a client component.",
+      "docsUrl": "https://magicui.design/docs/components/animated-beam",
+      "registryUrl": "https://magicui.design/r/animated-beam.json",
+      "preview": "npx shadcn@latest add @magicui/animated-beam --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-beam",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "animated-beam.AnimatedBeam"
+      ],
+      "examples": [
+        "bento-demo",
+        "animated-beam-demo",
+        "animated-beam-unidirectional",
+        "animated-beam-bidirectional",
+        "animated-beam-multiple-inputs",
+        "animated-beam-multiple-outputs",
+        "animated-beam-curvature",
+        "animated-beam-speed",
+        "animated-beam-relay",
+        "animated-beam-pulse",
+        "animated-beam-offsets",
+        "animated-beam-glow",
+        "animated-beam-gradient",
+        "animated-beam-routing",
+        "animated-beam-responsive"
+      ]
+    },
+    {
+      "name": "animated-circular-progress-bar",
+      "title": "Animated Circular Progress Bar",
+      "description": "Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.",
+      "docsUrl": "https://magicui.design/docs/components/animated-circular-progress-bar",
+      "registryUrl": "https://magicui.design/r/animated-circular-progress-bar.json",
+      "preview": "npx shadcn@latest add @magicui/animated-circular-progress-bar --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-circular-progress-bar",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "animated-circular-progress-bar.AnimatedCircularProgressBar"
+      ],
+      "examples": [
+        "animated-circular-progress-bar-demo"
+      ]
+    },
+    {
+      "name": "animated-gradient-text",
+      "title": "Animated Gradient Text",
+      "description": "An animated gradient background which transitions between colors for text.",
+      "docsUrl": "https://magicui.design/docs/components/animated-gradient-text",
+      "registryUrl": "https://magicui.design/r/animated-gradient-text.json",
+      "preview": "npx shadcn@latest add @magicui/animated-gradient-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-gradient-text",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes gradient"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "animated-gradient-text.AnimatedGradientText"
+      ],
+      "examples": [
+        "animated-gradient-text-demo",
+        "animated-gradient-text-demo-2"
+      ]
+    },
+    {
+      "name": "animated-grid-pattern",
+      "title": "Animated Grid Pattern",
+      "description": "A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "docsUrl": "https://magicui.design/docs/components/animated-grid-pattern",
+      "registryUrl": "https://magicui.design/r/animated-grid-pattern.json",
+      "preview": "npx shadcn@latest add @magicui/animated-grid-pattern --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-grid-pattern",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "animated-grid-pattern.AnimatedGridPattern"
+      ],
+      "examples": [
+        "animated-grid-pattern-demo"
+      ]
+    },
+    {
+      "name": "animated-list",
+      "title": "Animated List",
+      "description": "A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.",
+      "docsUrl": "https://magicui.design/docs/components/animated-list",
+      "registryUrl": "https://magicui.design/r/animated-list.json",
+      "preview": "npx shadcn@latest add @magicui/animated-list --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-list",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "animated-list.AnimatedList",
+        "animated-list.AnimatedListItem"
+      ],
+      "examples": [
+        "bento-demo",
+        "animated-list-demo"
+      ]
+    },
+    {
+      "name": "animated-shiny-text",
+      "title": "Animated Shiny Text",
+      "description": "A light glare effect which pans across text making it appear as if it is shimmering.",
+      "docsUrl": "https://magicui.design/docs/components/animated-shiny-text",
+      "registryUrl": "https://magicui.design/r/animated-shiny-text.json",
+      "preview": "npx shadcn@latest add @magicui/animated-shiny-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-shiny-text",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes shiny-text"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "animated-shiny-text.AnimatedShinyText"
+      ],
+      "examples": [
+        "animated-shiny-text-demo"
+      ]
+    },
+    {
+      "name": "animated-theme-toggler",
+      "title": "Theme Toggler",
+      "description": "Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.",
+      "docsUrl": "https://magicui.design/docs/components/animated-theme-toggler",
+      "registryUrl": "https://magicui.design/r/animated-theme-toggler.json",
+      "preview": "npx shadcn@latest add @magicui/animated-theme-toggler --dry-run",
+      "install": "npx shadcn@latest add @magicui/animated-theme-toggler",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "::view-transition-old(root), ::view-transition-new(root)",
+        "html[data-magicui-theme-vt=\"active\"]::view-transition-group(root)",
+        "html[data-magicui-theme-vt=\"active\"]::view-transition-new(root)"
+      ],
+      "cssVarGroups": [],
+      "propKeys": [
+        "animated-theme-toggler.AnimatedThemeToggler"
+      ],
+      "examples": [
+        "animated-theme-toggler-demo",
+        "animated-theme-toggler-square-demo",
+        "animated-theme-toggler-diamond-demo",
+        "animated-theme-toggler-rectangle-demo",
+        "animated-theme-toggler-hexagon-demo",
+        "animated-theme-toggler-triangle-demo",
+        "animated-theme-toggler-star-demo",
+        "animated-theme-toggler-next-themes-demo"
+      ]
+    },
+    {
+      "name": "aurora-text",
+      "title": "Aurora Text",
+      "description": "A beautiful aurora text effect",
+      "docsUrl": "https://magicui.design/docs/components/aurora-text",
+      "registryUrl": "https://magicui.design/r/aurora-text.json",
+      "preview": "npx shadcn@latest add @magicui/aurora-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/aurora-text",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes aurora"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "aurora-text.AuroraText"
+      ],
+      "examples": [
+        "aurora-text-demo"
+      ]
+    },
+    {
+      "name": "avatar-circles",
+      "title": "Avatar Circles",
+      "description": "Overlapping circles of avatars.",
+      "docsUrl": "https://magicui.design/docs/components/avatar-circles",
+      "registryUrl": "https://magicui.design/r/avatar-circles.json",
+      "preview": "npx shadcn@latest add @magicui/avatar-circles --dry-run",
+      "install": "npx shadcn@latest add @magicui/avatar-circles",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "avatar-circles.AvatarCircles"
+      ],
+      "examples": [
+        "magic-card-demo-2",
+        "avatar-circles-demo"
+      ]
+    },
+    {
+      "name": "backlight",
+      "title": "Backlight",
+      "description": "A backlight glow effect for videos, images, and SVGs.",
+      "docsUrl": "https://magicui.design/docs/components/backlight",
+      "registryUrl": "https://magicui.design/r/backlight.json",
+      "preview": "npx shadcn@latest add @magicui/backlight --dry-run",
+      "install": "npx shadcn@latest add @magicui/backlight",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "backlight.Backlight"
+      ],
+      "examples": [
+        "backlight-video-demo",
+        "backlight-image-demo",
+        "backlight-svg-demo"
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "title": "Bento Grid",
+      "description": "Bento grid is a layout used to showcase the features of a product in a simple and elegant way.",
+      "docsUrl": "https://magicui.design/docs/components/bento-grid",
+      "registryUrl": "https://magicui.design/r/bento-grid.json",
+      "preview": "npx shadcn@latest add @magicui/bento-grid --dry-run",
+      "install": "npx shadcn@latest add @magicui/bento-grid",
+      "dependencies": [
+        "@radix-ui/react-icons"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "bento-grid.BentoCard",
+        "bento-grid.BentoGrid"
+      ],
+      "examples": [
+        "bento-demo",
+        "bento-demo-vertical"
+      ]
+    },
+    {
+      "name": "blur-fade",
+      "title": "Blur Fade",
+      "description": "Blur fade in and out animation. Used to smoothly fade in and out content.",
+      "docsUrl": "https://magicui.design/docs/components/blur-fade",
+      "registryUrl": "https://magicui.design/r/blur-fade.json",
+      "preview": "npx shadcn@latest add @magicui/blur-fade --dry-run",
+      "install": "npx shadcn@latest add @magicui/blur-fade",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "blur-fade.BlurFade"
+      ],
+      "examples": [
+        "blur-fade-demo",
+        "blur-fade-text-demo"
+      ]
+    },
+    {
+      "name": "border-beam",
+      "title": "Border Beam",
+      "description": "An animated beam of light which travels along the border of its container.",
+      "docsUrl": "https://magicui.design/docs/components/border-beam",
+      "registryUrl": "https://magicui.design/r/border-beam.json",
+      "preview": "npx shadcn@latest add @magicui/border-beam --dry-run",
+      "install": "npx shadcn@latest add @magicui/border-beam",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "border-beam.BorderBeam"
+      ],
+      "examples": [
+        "border-beam-demo",
+        "border-beam-demo-2",
+        "border-beam-demo-3",
+        "border-beam-demo-4"
+      ]
+    },
+    {
+      "name": "client-tweet-card",
+      "title": "Client Tweet Card",
+      "description": "Fetch a tweet in the browser with a tweet ID or an API URL. This component uses the display elements from Tweet Card.",
+      "docsUrl": "https://magicui.design/docs/components/tweet-card#clienttweetcard",
+      "registryUrl": "https://magicui.design/r/client-tweet-card.json",
+      "preview": "npx shadcn@latest add @magicui/client-tweet-card --dry-run",
+      "install": "npx shadcn@latest add @magicui/client-tweet-card",
+      "dependencies": [
+        "react-tweet"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "@magicui/tweet-card"
+      ],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "client-tweet-card.ClientTweetCard"
+      ],
+      "examples": [
+        "tweet-card-demo",
+        "tweet-card-images",
+        "tweet-card-meta-preview"
+      ]
+    },
+    {
+      "name": "code-comparison",
+      "title": "Code Comparison",
+      "description": "A component which compares two code snippets.",
+      "docsUrl": "https://magicui.design/docs/components/code-comparison",
+      "registryUrl": "https://magicui.design/r/code-comparison.json",
+      "preview": "npx shadcn@latest add @magicui/code-comparison --dry-run",
+      "install": "npx shadcn@latest add @magicui/code-comparison",
+      "dependencies": [
+        "shiki",
+        "@shikijs/transformers",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "code-comparison.CodeComparison"
+      ],
+      "examples": [
+        "code-comparison-demo"
+      ]
+    },
+    {
+      "name": "comic-text",
+      "title": "Comic Text",
+      "description": "Comic text animation",
+      "docsUrl": "https://magicui.design/docs/components/comic-text",
+      "registryUrl": "https://magicui.design/r/comic-text.json",
+      "preview": "npx shadcn@latest add @magicui/comic-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/comic-text",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "comic-text.ComicText"
+      ],
+      "examples": [
+        "comic-text-demo"
+      ]
+    },
+    {
+      "name": "confetti",
+      "title": "Confetti",
+      "description": "Confetti animations are best used to delight your users when something special happens",
+      "docsUrl": "https://magicui.design/docs/components/confetti",
+      "registryUrl": "https://magicui.design/r/confetti.json",
+      "preview": "npx shadcn@latest add @magicui/confetti --dry-run",
+      "install": "npx shadcn@latest add @magicui/confetti",
+      "dependencies": [
+        "canvas-confetti",
+        "@types/canvas-confetti"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "confetti.Confetti",
+        "confetti.Confetti.options",
+        "confetti.ConfettiButton",
+        "confetti.ConfettiRef"
+      ],
+      "examples": [
+        "confetti-demo",
+        "confetti-basic-cannon",
+        "confetti-random-direction",
+        "confetti-fireworks",
+        "confetti-stars",
+        "confetti-side-cannons",
+        "confetti-custom-shapes",
+        "confetti-emoji"
+      ]
+    },
+    {
+      "name": "cool-mode",
+      "title": "Cool Mode",
+      "description": "Cool mode effect for buttons, links, and other DOMs",
+      "docsUrl": "https://magicui.design/docs/components/cool-mode",
+      "registryUrl": "https://magicui.design/r/cool-mode.json",
+      "preview": "npx shadcn@latest add @magicui/cool-mode --dry-run",
+      "install": "npx shadcn@latest add @magicui/cool-mode",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "cool-mode.CoolMode",
+        "cool-mode.CoolParticleOptions"
+      ],
+      "examples": [
+        "cool-mode-demo",
+        "cool-mode-custom"
+      ]
+    },
+    {
+      "name": "dia-text-reveal",
+      "title": "Dia Text Reveal",
+      "description": "A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.",
+      "docsUrl": "https://magicui.design/docs/components/dia-text-reveal",
+      "registryUrl": "https://magicui.design/r/dia-text-reveal.json",
+      "preview": "npx shadcn@latest add @magicui/dia-text-reveal --dry-run",
+      "install": "npx shadcn@latest add @magicui/dia-text-reveal",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "dia-text-reveal.DiaTextReveal"
+      ],
+      "examples": [
+        "dia-text-reveal-demo",
+        "dia-text-reveal-demo-2",
+        "dia-text-reveal-demo-3",
+        "dia-text-reveal-demo-4"
+      ]
+    },
+    {
+      "name": "dither",
+      "title": "Dither",
+      "description": "An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.",
+      "docsUrl": "https://magicui.design/docs/components/dither",
+      "registryUrl": "https://magicui.design/r/dither.json",
+      "preview": "npx shadcn@latest add @magicui/dither --dry-run",
+      "install": "npx shadcn@latest add @magicui/dither",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "dither.Dither"
+      ],
+      "examples": [
+        "dither-demo",
+        "dither-card-demo",
+        "dither-text-demo",
+        "dither-image-demo",
+        "dither-pointer-demo",
+        "dither-patterns-demo",
+        "dither-shader-demo"
+      ]
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
+      "docsUrl": "https://magicui.design/docs/components/dock",
+      "registryUrl": "https://magicui.design/r/dock.json",
+      "preview": "npx shadcn@latest add @magicui/dock --dry-run",
+      "install": "npx shadcn@latest add @magicui/dock",
+      "dependencies": [
+        "motion",
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "dock.Dock",
+        "dock.DockIcon"
+      ],
+      "examples": [
+        "dock-demo",
+        "dock-demo-2",
+        "dock-demo-3"
+      ]
+    },
+    {
+      "name": "dot-pattern",
+      "title": "Dot Pattern",
+      "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "docsUrl": "https://magicui.design/docs/components/dot-pattern",
+      "registryUrl": "https://magicui.design/r/dot-pattern.json",
+      "preview": "npx shadcn@latest add @magicui/dot-pattern --dry-run",
+      "install": "npx shadcn@latest add @magicui/dot-pattern",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "dot-pattern.DotPattern"
+      ],
+      "examples": [
+        "dot-pattern-demo",
+        "dot-pattern-linear-gradient",
+        "dot-pattern-with-glow-effect"
+      ]
+    },
+    {
+      "name": "dotted-map",
+      "title": "Dotted Map",
+      "description": "A component with a dotted map.",
+      "docsUrl": "https://magicui.design/docs/components/dotted-map",
+      "registryUrl": "https://magicui.design/r/dotted-map.json",
+      "preview": "npx shadcn@latest add @magicui/dotted-map --dry-run",
+      "install": "npx shadcn@latest add @magicui/dotted-map",
+      "dependencies": [
+        "svg-dotted-map"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "dotted-map.DottedMap"
+      ],
+      "examples": [
+        "dotted-map-demo",
+        "dotted-map-demo-2",
+        "dotted-map-demo-3"
+      ]
+    },
+    {
+      "name": "file-tree",
+      "title": "File Tree",
+      "description": "A component used to showcase the folder and file structure of a directory.",
+      "docsUrl": "https://magicui.design/docs/components/file-tree",
+      "registryUrl": "https://magicui.design/r/file-tree.json",
+      "preview": "npx shadcn@latest add @magicui/file-tree --dry-run",
+      "install": "npx shadcn@latest add @magicui/file-tree",
+      "dependencies": [
+        "@radix-ui/react-accordion",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button",
+        "scroll-area"
+      ],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "file-tree.CollapseButton",
+        "file-tree.File",
+        "file-tree.Folder",
+        "file-tree.Tree",
+        "file-tree.TreeViewElement"
+      ],
+      "examples": [
+        "file-tree-demo"
+      ]
+    },
+    {
+      "name": "flickering-grid",
+      "title": "Flickering Grid",
+      "description": "A canvas background of flickering squares. Set the square size, gap, color and flicker probability.",
+      "docsUrl": "https://magicui.design/docs/components/flickering-grid",
+      "registryUrl": "https://magicui.design/r/flickering-grid.json",
+      "preview": "npx shadcn@latest add @magicui/flickering-grid --dry-run",
+      "install": "npx shadcn@latest add @magicui/flickering-grid",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "flickering-grid.FlickeringGrid"
+      ],
+      "examples": [
+        "flickering-grid-demo",
+        "flickering-grid-rounded-demo"
+      ]
+    },
+    {
+      "name": "floating-3d-particles",
+      "title": "Floating 3D Particles",
+      "description": "A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.",
+      "docsUrl": "https://magicui.design/docs/components/floating-3d-particles",
+      "registryUrl": "https://magicui.design/r/floating-3d-particles.json",
+      "preview": "npx shadcn@latest add @magicui/floating-3d-particles --dry-run",
+      "install": "npx shadcn@latest add @magicui/floating-3d-particles",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "floating-3d-particles.Floating3DParticles"
+      ],
+      "examples": [
+        "floating-3d-particles-demo",
+        "floating-3d-particles-demo-2"
+      ]
+    },
+    {
+      "name": "glare-hover",
+      "title": "Glare Hover",
+      "description": "A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).",
+      "docsUrl": "https://magicui.design/docs/components/glare-hover",
+      "registryUrl": "https://magicui.design/r/glare-hover.json",
+      "preview": "npx shadcn@latest add @magicui/glare-hover --dry-run",
+      "install": "npx shadcn@latest add @magicui/glare-hover",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "glare-hover.GlareHover"
+      ],
+      "examples": [
+        "glare-hover-demo",
+        "glare-hover-demo-cta",
+        "glare-hover-demo-alert"
+      ]
+    },
+    {
+      "name": "globe",
+      "title": "Globe",
+      "description": "A rotating WebGL globe with configurable markers. Drag the globe to rotate it.",
+      "docsUrl": "https://magicui.design/docs/components/globe",
+      "registryUrl": "https://magicui.design/r/globe.json",
+      "preview": "npx shadcn@latest add @magicui/globe --dry-run",
+      "install": "npx shadcn@latest add @magicui/globe",
+      "dependencies": [
+        "cobe@^0.6.4",
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "globe.Globe"
+      ],
+      "examples": [
+        "globe-demo",
+        "globe-horizon",
+        "globe-payments",
+        "globe-destinations"
+      ]
+    },
+    {
+      "name": "glyph-matrix",
+      "title": "Glyph Matrix",
+      "description": "An animated grid of subtly shifting glyphs with fade effect and theme support.",
+      "docsUrl": "https://magicui.design/docs/components/glyph-matrix",
+      "registryUrl": "https://magicui.design/r/glyph-matrix.json",
+      "preview": "npx shadcn@latest add @magicui/glyph-matrix --dry-run",
+      "install": "npx shadcn@latest add @magicui/glyph-matrix",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "glyph-matrix.GlyphMatrix"
+      ],
+      "examples": [
+        "glyph-matrix-demo"
+      ]
+    },
+    {
+      "name": "grid-pattern",
+      "title": "Grid Pattern",
+      "description": "A background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "docsUrl": "https://magicui.design/docs/components/grid-pattern",
+      "registryUrl": "https://magicui.design/r/grid-pattern.json",
+      "preview": "npx shadcn@latest add @magicui/grid-pattern --dry-run",
+      "install": "npx shadcn@latest add @magicui/grid-pattern",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "grid-pattern.GridPattern"
+      ],
+      "examples": [
+        "grid-pattern-demo",
+        "grid-pattern-linear-gradient",
+        "grid-pattern-dashed"
+      ]
+    },
+    {
+      "name": "hero-video-dialog",
+      "title": "Hero Video Dialog",
+      "description": "A hero video dialog component.",
+      "docsUrl": "https://magicui.design/docs/components/hero-video-dialog",
+      "registryUrl": "https://magicui.design/r/hero-video-dialog.json",
+      "preview": "npx shadcn@latest add @magicui/hero-video-dialog --dry-run",
+      "install": "npx shadcn@latest add @magicui/hero-video-dialog",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "hero-video-dialog.HeroVideoDialog"
+      ],
+      "examples": [
+        "hero-video-dialog-demo",
+        "hero-video-dialog-demo-top-in-bottom-out"
+      ]
+    },
+    {
+      "name": "hexagon-pattern",
+      "title": "Hexagon Pattern",
+      "description": "A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "docsUrl": "https://magicui.design/docs/components/hexagon-pattern",
+      "registryUrl": "https://magicui.design/r/hexagon-pattern.json",
+      "preview": "npx shadcn@latest add @magicui/hexagon-pattern --dry-run",
+      "install": "npx shadcn@latest add @magicui/hexagon-pattern",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "hexagon-pattern.HexagonPattern"
+      ],
+      "examples": [
+        "hexagon-pattern-demo",
+        "hexagon-pattern-linear-gradient",
+        "hexagon-pattern-dashed",
+        "hexagon-pattern-spacing"
+      ]
+    },
+    {
+      "name": "highlighter",
+      "title": "Highlighter",
+      "description": "A text highlighter that mimics the effect of a human-drawn marker stroke.",
+      "docsUrl": "https://magicui.design/docs/components/highlighter",
+      "registryUrl": "https://magicui.design/r/highlighter.json",
+      "preview": "npx shadcn@latest add @magicui/highlighter --dry-run",
+      "install": "npx shadcn@latest add @magicui/highlighter",
+      "dependencies": [
+        "motion",
+        "rough-notation"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "highlighter.Highlighter"
+      ],
+      "examples": [
+        "highlighter-demo"
+      ]
+    },
+    {
+      "name": "hyper-text",
+      "title": "Hyper Text",
+      "description": "A text animation that scrambles letters before revealing the final text.",
+      "docsUrl": "https://magicui.design/docs/components/hyper-text",
+      "registryUrl": "https://magicui.design/r/hyper-text.json",
+      "preview": "npx shadcn@latest add @magicui/hyper-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/hyper-text",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "hyper-text.HyperText"
+      ],
+      "examples": [
+        "hyper-text-demo"
+      ]
+    },
+    {
+      "name": "icon-cloud",
+      "title": "Icon Cloud",
+      "description": "An interactive 3D tag cloud component",
+      "docsUrl": "https://magicui.design/docs/components/icon-cloud",
+      "registryUrl": "https://magicui.design/r/icon-cloud.json",
+      "preview": "npx shadcn@latest add @magicui/icon-cloud --dry-run",
+      "install": "npx shadcn@latest add @magicui/icon-cloud",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "icon-cloud.IconCloud"
+      ],
+      "examples": [
+        "icon-cloud-demo",
+        "icon-cloud-demo-2",
+        "icon-cloud-demo-3"
+      ]
+    },
+    {
+      "name": "interactive-grid-pattern",
+      "title": "Interactive Grid Pattern",
+      "description": "A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "docsUrl": "https://magicui.design/docs/components/interactive-grid-pattern",
+      "registryUrl": "https://magicui.design/r/interactive-grid-pattern.json",
+      "preview": "npx shadcn@latest add @magicui/interactive-grid-pattern --dry-run",
+      "install": "npx shadcn@latest add @magicui/interactive-grid-pattern",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "interactive-grid-pattern.InteractiveGridPattern"
+      ],
+      "examples": [
+        "interactive-grid-pattern-demo",
+        "interactive-grid-pattern-demo-2"
+      ]
+    },
+    {
+      "name": "interactive-hover-button",
+      "title": "Interactive Hover Button",
+      "description": "A rounded button that reveals an arrow on hover. Set type='button' inside a form to avoid submitting it.",
+      "docsUrl": "https://magicui.design/docs/components/interactive-hover-button",
+      "registryUrl": "https://magicui.design/r/interactive-hover-button.json",
+      "preview": "npx shadcn@latest add @magicui/interactive-hover-button --dry-run",
+      "install": "npx shadcn@latest add @magicui/interactive-hover-button",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "interactive-hover-button.InteractiveHoverButton"
+      ],
+      "examples": [
+        "interactive-hover-button-demo"
+      ]
+    },
+    {
+      "name": "iphone",
+      "title": "iPhone",
+      "description": "A responsive iPhone frame for screenshots, videos and live React content.",
+      "docsUrl": "https://magicui.design/docs/components/iphone",
+      "registryUrl": "https://magicui.design/r/iphone.json",
+      "preview": "npx shadcn@latest add @magicui/iphone --dry-run",
+      "install": "npx shadcn@latest add @magicui/iphone",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "iphone.Iphone"
+      ],
+      "examples": [
+        "iphone-demo",
+        "iphone-demo-2",
+        "iphone-demo-3"
+      ]
+    },
+    {
+      "name": "kinetic-text",
+      "title": "Kinetic Text",
+      "description": "A text component that animates font weight of characters on hover.",
+      "docsUrl": "https://magicui.design/docs/components/kinetic-text",
+      "registryUrl": "https://magicui.design/r/kinetic-text.json",
+      "preview": "npx shadcn@latest add @magicui/kinetic-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/kinetic-text",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "kinetic-text.KineticText"
+      ],
+      "examples": [
+        "kinetic-text-demo"
+      ]
+    },
+    {
+      "name": "lens",
+      "title": "Lens",
+      "description": "A interactive component that enables zooming into images, videos and other elements.",
+      "docsUrl": "https://magicui.design/docs/components/lens",
+      "registryUrl": "https://magicui.design/r/lens.json",
+      "preview": "npx shadcn@latest add @magicui/lens --dry-run",
+      "install": "npx shadcn@latest add @magicui/lens",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "lens.Lens"
+      ],
+      "examples": [
+        "lens-demo",
+        "lens-demo-2",
+        "lens-demo-3"
+      ]
+    },
+    {
+      "name": "light-rays",
+      "title": "Light Rays",
+      "description": "A component with animated light rays which shine down from above.",
+      "docsUrl": "https://magicui.design/docs/components/light-rays",
+      "registryUrl": "https://magicui.design/r/light-rays.json",
+      "preview": "npx shadcn@latest add @magicui/light-rays --dry-run",
+      "install": "npx shadcn@latest add @magicui/light-rays",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "light-rays.LightRays"
+      ],
+      "examples": [
+        "light-rays-demo"
+      ]
+    },
+    {
+      "name": "line-shadow-text",
+      "title": "Line Shadow Text",
+      "description": "A text component with a moving line shadow.",
+      "docsUrl": "https://magicui.design/docs/components/line-shadow-text",
+      "registryUrl": "https://magicui.design/r/line-shadow-text.json",
+      "preview": "npx shadcn@latest add @magicui/line-shadow-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/line-shadow-text",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes line-shadow"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "line-shadow-text.LineShadowText"
+      ],
+      "examples": [
+        "line-shadow-text-demo"
+      ]
+    },
+    {
+      "name": "magic-card",
+      "title": "Magic Card",
+      "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
+      "docsUrl": "https://magicui.design/docs/components/magic-card",
+      "registryUrl": "https://magicui.design/r/magic-card.json",
+      "preview": "npx shadcn@latest add @magicui/magic-card --dry-run",
+      "install": "npx shadcn@latest add @magicui/magic-card",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "magic-card.MagicCard"
+      ],
+      "examples": [
+        "magic-card-demo",
+        "magic-card-demo-2"
+      ]
+    },
+    {
+      "name": "marquee",
+      "title": "Marquee",
+      "description": "Scroll text, logos or reviews horizontally or vertically. Use noninteractive children because Marquee repeats them and hides copies from screen readers.",
+      "docsUrl": "https://magicui.design/docs/components/marquee",
+      "registryUrl": "https://magicui.design/r/marquee.json",
+      "preview": "npx shadcn@latest add @magicui/marquee --dry-run",
+      "install": "npx shadcn@latest add @magicui/marquee",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes marquee",
+        "@keyframes marquee-vertical"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "marquee.Marquee"
+      ],
+      "examples": [
+        "marquee-demo",
+        "marquee-demo-vertical",
+        "marquee-logos",
+        "marquee-3d",
+        "marquee-lens",
+        "marquee-scanner",
+        "marquee-prompts",
+        "marquee-drum",
+        "marquee-reviews",
+        "marquee-integrations",
+        "marquee-captions",
+        "bento-demo"
+      ]
+    },
+    {
+      "name": "meteors",
+      "title": "Meteors",
+      "description": "A meteor shower effect.",
+      "docsUrl": "https://magicui.design/docs/components/meteors",
+      "registryUrl": "https://magicui.design/r/meteors.json",
+      "preview": "npx shadcn@latest add @magicui/meteors --dry-run",
+      "install": "npx shadcn@latest add @magicui/meteors",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes meteor"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "meteors.Meteors"
+      ],
+      "examples": [
+        "meteors-demo"
+      ]
+    },
+    {
+      "name": "morphing-text",
+      "title": "Morphing Text",
+      "description": "A dynamic text morphing component for Magic UI.",
+      "docsUrl": "https://magicui.design/docs/components/morphing-text",
+      "registryUrl": "https://magicui.design/r/morphing-text.json",
+      "preview": "npx shadcn@latest add @magicui/morphing-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/morphing-text",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "morphing-text.MorphingText"
+      ],
+      "examples": [
+        "morphing-text-demo"
+      ]
+    },
+    {
+      "name": "neon-gradient-card",
+      "title": "Neon Gradient Card",
+      "description": "A beautiful neon card effect",
+      "docsUrl": "https://magicui.design/docs/components/neon-gradient-card",
+      "registryUrl": "https://magicui.design/r/neon-gradient-card.json",
+      "preview": "npx shadcn@latest add @magicui/neon-gradient-card --dry-run",
+      "install": "npx shadcn@latest add @magicui/neon-gradient-card",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes background-position-spin"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "neon-gradient-card.NeonGradientCard"
+      ],
+      "examples": [
+        "neon-gradient-card-demo"
+      ]
+    },
+    {
+      "name": "noise-texture",
+      "title": "Noise Texture",
+      "description": "An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.",
+      "docsUrl": "https://magicui.design/docs/components/noise-texture",
+      "registryUrl": "https://magicui.design/r/noise-texture.json",
+      "preview": "npx shadcn@latest add @magicui/noise-texture --dry-run",
+      "install": "npx shadcn@latest add @magicui/noise-texture",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "noise-texture.NoiseTexture"
+      ],
+      "examples": [
+        "noise-texture-demo",
+        "noise-texture-demo-2",
+        "noise-texture-demo-3",
+        "noise-texture-demo-4"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "title": "Number Ticker",
+      "description": "Animate numbers to count up or down to a target number",
+      "docsUrl": "https://magicui.design/docs/components/number-ticker",
+      "registryUrl": "https://magicui.design/r/number-ticker.json",
+      "preview": "npx shadcn@latest add @magicui/number-ticker --dry-run",
+      "install": "npx shadcn@latest add @magicui/number-ticker",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "number-ticker.NumberTicker"
+      ],
+      "examples": [
+        "number-ticker-demo",
+        "number-ticker-demo-2",
+        "number-ticker-decimal-demo"
+      ]
+    },
+    {
+      "name": "orbiting-circles",
+      "title": "Orbiting Circles",
+      "description": "A collection of circles which move in orbit along a circular path",
+      "docsUrl": "https://magicui.design/docs/components/orbiting-circles",
+      "registryUrl": "https://magicui.design/r/orbiting-circles.json",
+      "preview": "npx shadcn@latest add @magicui/orbiting-circles --dry-run",
+      "install": "npx shadcn@latest add @magicui/orbiting-circles",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes orbit"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "orbiting-circles.OrbitingCircles"
+      ],
+      "examples": [
+        "orbiting-circles-demo"
+      ]
+    },
+    {
+      "name": "particles",
+      "title": "Particles",
+      "description": "Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.",
+      "docsUrl": "https://magicui.design/docs/components/particles",
+      "registryUrl": "https://magicui.design/r/particles.json",
+      "preview": "npx shadcn@latest add @magicui/particles --dry-run",
+      "install": "npx shadcn@latest add @magicui/particles",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "particles.Particles"
+      ],
+      "examples": [
+        "particles-demo"
+      ]
+    },
+    {
+      "name": "pixel-image",
+      "title": "Pixel Image",
+      "description": "A component that displays an image with a pixelated effect, creating a retro aesthetic.",
+      "docsUrl": "https://magicui.design/docs/components/pixel-image",
+      "registryUrl": "https://magicui.design/r/pixel-image.json",
+      "preview": "npx shadcn@latest add @magicui/pixel-image --dry-run",
+      "install": "npx shadcn@latest add @magicui/pixel-image",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "pixel-image.PixelImage"
+      ],
+      "examples": [
+        "pixel-image-demo"
+      ]
+    },
+    {
+      "name": "pointer",
+      "title": "Pointer",
+      "description": "A component that displays a pointer when hovering over an element",
+      "docsUrl": "https://magicui.design/docs/components/pointer",
+      "registryUrl": "https://magicui.design/r/pointer.json",
+      "preview": "npx shadcn@latest add @magicui/pointer --dry-run",
+      "install": "npx shadcn@latest add @magicui/pointer",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "pointer.Pointer"
+      ],
+      "examples": [
+        "pointer-demo-1"
+      ]
+    },
+    {
+      "name": "progressive-blur",
+      "title": "Progressive Blur",
+      "description": "The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.",
+      "docsUrl": "https://magicui.design/docs/components/progressive-blur",
+      "registryUrl": "https://magicui.design/r/progressive-blur.json",
+      "preview": "npx shadcn@latest add @magicui/progressive-blur --dry-run",
+      "install": "npx shadcn@latest add @magicui/progressive-blur",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "progressive-blur.ProgressiveBlur"
+      ],
+      "examples": [
+        "progressive-blur-demo"
+      ]
+    },
+    {
+      "name": "pulsating-button",
+      "title": "Pulsating Button",
+      "description": "An animated pulsating button useful for capturing attention of users.",
+      "docsUrl": "https://magicui.design/docs/components/pulsating-button",
+      "registryUrl": "https://magicui.design/r/pulsating-button.json",
+      "preview": "npx shadcn@latest add @magicui/pulsating-button --dry-run",
+      "install": "npx shadcn@latest add @magicui/pulsating-button",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@media (prefers-reduced-motion: reduce)",
+        "@keyframes pulse",
+        "@keyframes pulse-ripple"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "pulsating-button.PulsatingButton"
+      ],
+      "examples": [
+        "pulsating-button-demo",
+        "pulsating-button-demo-2"
+      ]
+    },
+    {
+      "name": "rainbow-button",
+      "title": "Rainbow Button",
+      "description": "An animated button with a rainbow effect.",
+      "docsUrl": "https://magicui.design/docs/components/rainbow-button",
+      "registryUrl": "https://magicui.design/r/rainbow-button.json",
+      "preview": "npx shadcn@latest add @magicui/rainbow-button --dry-run",
+      "install": "npx shadcn@latest add @magicui/rainbow-button",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes rainbow"
+      ],
+      "cssVarGroups": [
+        "theme",
+        "light",
+        "dark"
+      ],
+      "propKeys": [
+        "rainbow-button.RainbowButton"
+      ],
+      "examples": [
+        "rainbow-button-demo",
+        "rainbow-button-demo-2",
+        "rainbow-button-intelligence",
+        "rainbow-button-dispersion",
+        "rainbow-button-oil-slick",
+        "rainbow-button-fluted",
+        "rainbow-button-mesh",
+        "rainbow-button-projection"
+      ]
+    },
+    {
+      "name": "retro-grid",
+      "title": "Retro Grid",
+      "description": "An animated scrolling retro grid effect",
+      "docsUrl": "https://magicui.design/docs/components/retro-grid",
+      "registryUrl": "https://magicui.design/r/retro-grid.json",
+      "preview": "npx shadcn@latest add @magicui/retro-grid --dry-run",
+      "install": "npx shadcn@latest add @magicui/retro-grid",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "retro-grid.RetroGrid"
+      ],
+      "examples": [
+        "retro-grid-demo"
+      ]
+    },
+    {
+      "name": "ripple",
+      "title": "Ripple",
+      "description": "An animated ripple effect typically used behind elements to emphasize them.",
+      "docsUrl": "https://magicui.design/docs/components/ripple",
+      "registryUrl": "https://magicui.design/r/ripple.json",
+      "preview": "npx shadcn@latest add @magicui/ripple --dry-run",
+      "install": "npx shadcn@latest add @magicui/ripple",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes ripple"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "ripple.Ripple"
+      ],
+      "examples": [
+        "ripple-demo"
+      ]
+    },
+    {
+      "name": "ripple-button",
+      "title": "Ripple Button",
+      "description": "An animated button with ripple useful for user engagement.",
+      "docsUrl": "https://magicui.design/docs/components/ripple-button",
+      "registryUrl": "https://magicui.design/r/ripple-button.json",
+      "preview": "npx shadcn@latest add @magicui/ripple-button --dry-run",
+      "install": "npx shadcn@latest add @magicui/ripple-button",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes rippling"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "ripple-button.RippleButton"
+      ],
+      "examples": [
+        "ripple-button-demo",
+        "ripple-button-shader-prism",
+        "ripple-button-shader-mercury",
+        "ripple-button-shader-ember",
+        "ripple-button-shader-contour",
+        "ripple-button-shader-liquid",
+        "ripple-button-shader-matrix",
+        "ripple-button-arcade"
+      ]
+    },
+    {
+      "name": "ripple-button-shader",
+      "title": "Ripple Button Shader",
+      "description": "A ripple button that paints its surface and waves with your own GLSL shader.",
+      "docsUrl": "https://magicui.design/docs/components/ripple-button-shader",
+      "registryUrl": "https://magicui.design/r/ripple-button-shader.json",
+      "preview": "npx shadcn@latest add @magicui/ripple-button-shader --dry-run",
+      "install": "npx shadcn@latest add @magicui/ripple-button-shader",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "@magicui/ripple-button"
+      ],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "ripple-button-shader.RippleButtonShader"
+      ],
+      "examples": [
+        "ripple-button-shader-prism",
+        "ripple-button-shader-mercury",
+        "ripple-button-shader-ember",
+        "ripple-button-shader-contour",
+        "ripple-button-shader-liquid",
+        "ripple-button-shader-matrix"
+      ]
+    },
+    {
+      "name": "safari",
+      "title": "Safari",
+      "description": "A safari browser mockup to showcase your website.",
+      "docsUrl": "https://magicui.design/docs/components/safari",
+      "registryUrl": "https://magicui.design/r/safari.json",
+      "preview": "npx shadcn@latest add @magicui/safari --dry-run",
+      "install": "npx shadcn@latest add @magicui/safari",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "safari.Safari"
+      ],
+      "examples": [
+        "safari-demo",
+        "safari-demo-2",
+        "safari-demo-3",
+        "safari-demo-4"
+      ]
+    },
+    {
+      "name": "scroll-based-velocity",
+      "title": "Scroll Based Velocity",
+      "description": "Scrolling text whose speed changes based on scroll speed",
+      "docsUrl": "https://magicui.design/docs/components/scroll-based-velocity",
+      "registryUrl": "https://magicui.design/r/scroll-based-velocity.json",
+      "preview": "npx shadcn@latest add @magicui/scroll-based-velocity --dry-run",
+      "install": "npx shadcn@latest add @magicui/scroll-based-velocity",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "scroll-based-velocity.ScrollVelocityContainer",
+        "scroll-based-velocity.ScrollVelocityRow"
+      ],
+      "examples": [
+        "scroll-based-velocity-demo",
+        "scroll-based-velocity-images-demo"
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "title": "Scroll Progress",
+      "description": "Animated Scroll Progress for your pages",
+      "docsUrl": "https://magicui.design/docs/components/scroll-progress",
+      "registryUrl": "https://magicui.design/r/scroll-progress.json",
+      "preview": "npx shadcn@latest add @magicui/scroll-progress --dry-run",
+      "install": "npx shadcn@latest add @magicui/scroll-progress",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "scroll-progress.ScrollProgress"
+      ],
+      "examples": [
+        "scroll-progress-demo"
+      ]
+    },
+    {
+      "name": "shimmer-button",
+      "title": "Shimmer Button",
+      "description": "A button with a shimmering light which travels around the perimeter.",
+      "docsUrl": "https://magicui.design/docs/components/shimmer-button",
+      "registryUrl": "https://magicui.design/r/shimmer-button.json",
+      "preview": "npx shadcn@latest add @magicui/shimmer-button --dry-run",
+      "install": "npx shadcn@latest add @magicui/shimmer-button",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [
+        "@keyframes shimmer-slide",
+        "@keyframes spin-around"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "shimmer-button.ShimmerButton"
+      ],
+      "examples": [
+        "shimmer-button-demo",
+        "shimmer-button-glossy",
+        "shimmer-button-aurora",
+        "shimmer-button-titanium",
+        "shimmer-button-afterburner",
+        "shimmer-button-sonar",
+        "shimmer-button-bubblegum",
+        "shimmer-button-jackpot"
+      ]
+    },
+    {
+      "name": "shine-border",
+      "title": "Shine Border",
+      "description": "Shine border is an animated background border effect.",
+      "docsUrl": "https://magicui.design/docs/components/shine-border",
+      "registryUrl": "https://magicui.design/r/shine-border.json",
+      "preview": "npx shadcn@latest add @magicui/shine-border --dry-run",
+      "install": "npx shadcn@latest add @magicui/shine-border",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes shine"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "shine-border.ShineBorder"
+      ],
+      "examples": [
+        "shine-border-demo",
+        "shine-border-demo-2"
+      ]
+    },
+    {
+      "name": "shiny-button",
+      "title": "Shiny Button",
+      "description": "A shiny button component with dynamic styles in the dark mode or light mode.",
+      "docsUrl": "https://magicui.design/docs/components/shiny-button",
+      "registryUrl": "https://magicui.design/r/shiny-button.json",
+      "preview": "npx shadcn@latest add @magicui/shiny-button --dry-run",
+      "install": "npx shadcn@latest add @magicui/shiny-button",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "shiny-button.ShinyButton"
+      ],
+      "examples": [
+        "shiny-button-demo"
+      ]
+    },
+    {
+      "name": "smooth-cursor",
+      "title": "Smooth Cursor",
+      "description": "A customizable, physics-based smooth cursor animation component with spring animations and rotation effects",
+      "docsUrl": "https://magicui.design/docs/components/smooth-cursor",
+      "registryUrl": "https://magicui.design/r/smooth-cursor.json",
+      "preview": "npx shadcn@latest add @magicui/smooth-cursor --dry-run",
+      "install": "npx shadcn@latest add @magicui/smooth-cursor",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "smooth-cursor.SmoothCursor"
+      ],
+      "examples": [
+        "smooth-cursor-demo"
+      ]
+    },
+    {
+      "name": "sparkles-text",
+      "title": "Sparkles Text",
+      "description": "A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.",
+      "docsUrl": "https://magicui.design/docs/components/sparkles-text",
+      "registryUrl": "https://magicui.design/r/sparkles-text.json",
+      "preview": "npx shadcn@latest add @magicui/sparkles-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/sparkles-text",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "sparkles-text.SparklesText"
+      ],
+      "examples": [
+        "sparkles-text-demo"
+      ]
+    },
+    {
+      "name": "spinning-text",
+      "title": "Spinning Text",
+      "description": "The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.",
+      "docsUrl": "https://magicui.design/docs/components/spinning-text",
+      "registryUrl": "https://magicui.design/r/spinning-text.json",
+      "preview": "npx shadcn@latest add @magicui/spinning-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/spinning-text",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "spinning-text.SpinningText"
+      ],
+      "examples": [
+        "spinning-text-demo",
+        "spinning-text-demo-2"
+      ]
+    },
+    {
+      "name": "striped-pattern",
+      "title": "Striped Pattern",
+      "description": "A background striped pattern made with SVGs, fully customizable using Tailwind CSS.",
+      "docsUrl": "https://magicui.design/docs/components/striped-pattern",
+      "registryUrl": "https://magicui.design/r/striped-pattern.json",
+      "preview": "npx shadcn@latest add @magicui/striped-pattern --dry-run",
+      "install": "npx shadcn@latest add @magicui/striped-pattern",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "striped-pattern.StripedPattern"
+      ],
+      "examples": [
+        "striped-pattern-demo",
+        "striped-pattern-dashed",
+        "striped-pattern-right"
+      ]
+    },
+    {
+      "name": "terminal",
+      "title": "Terminal",
+      "description": "A terminal component",
+      "docsUrl": "https://magicui.design/docs/components/terminal",
+      "registryUrl": "https://magicui.design/r/terminal.json",
+      "preview": "npx shadcn@latest add @magicui/terminal --dry-run",
+      "install": "npx shadcn@latest add @magicui/terminal",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "terminal.AnimatedSpan",
+        "terminal.Terminal",
+        "terminal.TypingAnimation"
+      ],
+      "examples": [
+        "terminal-demo",
+        "terminal-demo-2"
+      ]
+    },
+    {
+      "name": "text-3d-flip",
+      "title": "Text 3D Flip",
+      "description": "A text effect that flips each letter in 3D with a staggered animation on hover.",
+      "docsUrl": "https://magicui.design/docs/components/text-3d-flip",
+      "registryUrl": "https://magicui.design/r/text-3d-flip.json",
+      "preview": "npx shadcn@latest add @magicui/text-3d-flip --dry-run",
+      "install": "npx shadcn@latest add @magicui/text-3d-flip",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "text-3d-flip.default"
+      ],
+      "examples": [
+        "text-3d-flip-demo",
+        "text-3d-flip-demo-2"
+      ]
+    },
+    {
+      "name": "text-animate",
+      "title": "Text Animate",
+      "description": "A text animation component that animates text using a variety of different animations.",
+      "docsUrl": "https://magicui.design/docs/components/text-animate",
+      "registryUrl": "https://magicui.design/r/text-animate.json",
+      "preview": "npx shadcn@latest add @magicui/text-animate --dry-run",
+      "install": "npx shadcn@latest add @magicui/text-animate",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "text-animate.TextAnimate"
+      ],
+      "examples": [
+        "text-animate-demo",
+        "text-animate-demo-2",
+        "text-animate-demo-3",
+        "text-animate-demo-4",
+        "text-animate-demo-5",
+        "text-animate-demo-6",
+        "text-animate-demo-7",
+        "text-animate-demo-8",
+        "text-animate-demo-9"
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "title": "Text Reveal",
+      "description": "Fade in text as you scroll down the page.",
+      "docsUrl": "https://magicui.design/docs/components/text-reveal",
+      "registryUrl": "https://magicui.design/r/text-reveal.json",
+      "preview": "npx shadcn@latest add @magicui/text-reveal --dry-run",
+      "install": "npx shadcn@latest add @magicui/text-reveal",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "text-reveal.TextReveal"
+      ],
+      "examples": [
+        "text-reveal-demo"
+      ]
+    },
+    {
+      "name": "tweet-card",
+      "title": "Tweet Card",
+      "description": "An async React Server Component that fetches a tweet by ID. Use Client Tweet Card for client-side fetching.",
+      "docsUrl": "https://magicui.design/docs/components/tweet-card",
+      "registryUrl": "https://magicui.design/r/tweet-card.json",
+      "preview": "npx shadcn@latest add @magicui/tweet-card --dry-run",
+      "install": "npx shadcn@latest add @magicui/tweet-card",
+      "dependencies": [
+        "react-tweet"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": false,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "tweet-card.TweetCard"
+      ],
+      "examples": [
+        "tweet-card-demo",
+        "tweet-card-images",
+        "tweet-card-meta-preview"
+      ]
+    },
+    {
+      "name": "typing-animation",
+      "title": "Typing Animation",
+      "description": "Characters appearing in typed animation",
+      "docsUrl": "https://magicui.design/docs/components/typing-animation",
+      "registryUrl": "https://magicui.design/r/typing-animation.json",
+      "preview": "npx shadcn@latest add @magicui/typing-animation --dry-run",
+      "install": "npx shadcn@latest add @magicui/typing-animation",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [
+        "@keyframes blink-cursor"
+      ],
+      "cssVarGroups": [
+        "theme"
+      ],
+      "propKeys": [
+        "typing-animation.TypingAnimation"
+      ],
+      "examples": [
+        "typing-animation-demo",
+        "typing-animation-demo-2",
+        "typing-animation-demo-3",
+        "typing-animation-demo-4",
+        "typing-animation-demo-5",
+        "typing-animation-demo-6",
+        "typing-animation-demo-7",
+        "typing-animation-demo-8"
+      ]
+    },
+    {
+      "name": "video-text",
+      "title": "Video Text",
+      "description": "Mask a video with text. Supply a video URL and text children. Autoplay respects reduced motion.",
+      "docsUrl": "https://magicui.design/docs/components/video-text",
+      "registryUrl": "https://magicui.design/r/video-text.json",
+      "preview": "npx shadcn@latest add @magicui/video-text --dry-run",
+      "install": "npx shadcn@latest add @magicui/video-text",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "video-text.VideoText"
+      ],
+      "examples": [
+        "video-text-demo"
+      ]
+    },
+    {
+      "name": "warp-background",
+      "title": "Warp Background",
+      "description": "A card with a time warping background effect.",
+      "docsUrl": "https://magicui.design/docs/components/warp-background",
+      "registryUrl": "https://magicui.design/r/warp-background.json",
+      "preview": "npx shadcn@latest add @magicui/warp-background --dry-run",
+      "install": "npx shadcn@latest add @magicui/warp-background",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "warp-background.WarpBackground"
+      ],
+      "examples": [
+        "warp-background-demo"
+      ]
+    },
+    {
+      "name": "word-rotate",
+      "title": "Word Rotate",
+      "description": "A vertical rotation of words",
+      "docsUrl": "https://magicui.design/docs/components/word-rotate",
+      "registryUrl": "https://magicui.design/r/word-rotate.json",
+      "preview": "npx shadcn@latest add @magicui/word-rotate --dry-run",
+      "install": "npx shadcn@latest add @magicui/word-rotate",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "useClient": true,
+      "cssRules": [],
+      "cssVarGroups": [],
+      "propKeys": [
+        "word-rotate.WordRotate"
+      ],
+      "examples": [
+        "word-rotate-demo"
+      ]
+    }
+  ]
+}

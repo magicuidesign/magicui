@@ -1,7 +1,24 @@
+# Magic UI
+
+Use React, Tailwind CSS and shadcn. See https://magicui.design/docs/installation and https://magicui.design/component-index.json.
+
+Paths assume the default aliases. Check components.json for local paths. Dependencies and styles are direct declarations for each component. Check example registry files separately.
+
+A missing "use client" directive does not guarantee server compatibility. Check the exports and their imports before selecting a runtime.
+
 ===== COMPONENT: android =====
 Title: Android
 Description: A responsive Android frame for screenshots, videos and live React content.
+Docs: https://magicui.design/docs/components/android
+Registry: https://magicui.design/r/android.json
+Preview: npx shadcn@latest add @magicui/android --dry-run
 Install: npx shadcn@latest add @magicui/android
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Android props
 
@@ -256,6 +273,7 @@ export function Android({
 
 ===== EXAMPLE: android-demo =====
 Title: Android Lock Screen
+Registry: https://magicui.design/r/android-demo.json
 
 --- file: components/android-demo.tsx ---
 import {
@@ -310,6 +328,7 @@ export default function AndroidDemo() {
 
 ===== EXAMPLE: android-demo-2 =====
 Title: Android Image
+Registry: https://magicui.design/r/android-demo-2.json
 
 --- file: components/android-demo-2.tsx ---
 import { Android } from "@/components/ui/android"
@@ -328,6 +347,7 @@ export default function AndroidImageDemo() {
 
 ===== EXAMPLE: android-demo-3 =====
 Title: Android Video
+Registry: https://magicui.design/r/android-demo-3.json
 
 --- file: components/android-demo-3.tsx ---
 import { Android } from "@/components/ui/android"
@@ -346,8 +366,17 @@ export default function AndroidVideoDemo() {
 
 ===== COMPONENT: animated-beam =====
 Title: Animated Beam
-Description: An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
+Description: Connect two elements with an animated SVG path. Attach containerRef, fromRef and toRef to the container and both endpoints in a client component.
+Docs: https://magicui.design/docs/components/animated-beam
+Registry: https://magicui.design/r/animated-beam.json
+Preview: npx shadcn@latest add @magicui/animated-beam --dry-run
 Install: npx shadcn@latest add @magicui/animated-beam
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### AnimatedBeam props
 
@@ -610,6 +639,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
 
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
+Registry: https://magicui.design/r/bento-demo.json
 
 --- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
@@ -736,6 +766,7 @@ export default function BentoDemo() {
 
 ===== EXAMPLE: animated-beam-demo =====
 Title: Animated Beam Demo
+Registry: https://magicui.design/r/animated-beam-demo.json
 
 --- file: components/animated-beam-demo.tsx ---
 "use client"
@@ -807,6 +838,7 @@ export default function AnimatedBeamDemo() {
 
 ===== EXAMPLE: animated-beam-unidirectional =====
 Title: Unidirectional Animated Beam
+Registry: https://magicui.design/r/animated-beam-unidirectional.json
 
 --- file: components/animated-beam-unidirectional.tsx ---
 "use client"
@@ -843,6 +875,7 @@ export default function AnimatedBeamUnidirectional() {
 
 ===== EXAMPLE: animated-beam-bidirectional =====
 Title: Bidirectional Animated Beam
+Registry: https://magicui.design/r/animated-beam-bidirectional.json
 
 --- file: components/animated-beam-bidirectional.tsx ---
 "use client"
@@ -890,6 +923,7 @@ export default function AnimatedBeamBidirectional() {
 
 ===== EXAMPLE: animated-beam-multiple-inputs =====
 Title: Animated Beam Multiple Inputs
+Registry: https://magicui.design/r/animated-beam-multiple-inputs.json
 
 --- file: components/animated-beam-multiple-inputs.tsx ---
 "use client"
@@ -957,6 +991,7 @@ export default function AnimatedBeamMultipleInputs({
 
 ===== EXAMPLE: animated-beam-multiple-outputs =====
 Title: Animated Beam Multiple Outputs
+Registry: https://magicui.design/r/animated-beam-multiple-outputs.json
 
 --- file: components/animated-beam-multiple-outputs.tsx ---
 "use client"
@@ -1022,6 +1057,7 @@ export default function AnimatedBeamMultipleOutputs({
 
 ===== EXAMPLE: animated-beam-curvature =====
 Title: Animated Beam Curvature
+Registry: https://magicui.design/r/animated-beam-curvature.json
 
 --- file: components/animated-beam-curvature.tsx ---
 "use client"
@@ -1062,6 +1098,7 @@ export default function AnimatedBeamCurvature() {
 
 ===== EXAMPLE: animated-beam-speed =====
 Title: Animated Beam Speed
+Registry: https://magicui.design/r/animated-beam-speed.json
 
 --- file: components/animated-beam-speed.tsx ---
 "use client"
@@ -1108,6 +1145,7 @@ export default function AnimatedBeamSpeed() {
 
 ===== EXAMPLE: animated-beam-relay =====
 Title: Animated Beam Relay
+Registry: https://magicui.design/r/animated-beam-relay.json
 
 --- file: components/animated-beam-relay.tsx ---
 "use client"
@@ -1157,6 +1195,7 @@ export default function AnimatedBeamRelay() {
 
 ===== EXAMPLE: animated-beam-pulse =====
 Title: Animated Beam Pulse Burst
+Registry: https://magicui.design/r/animated-beam-pulse.json
 
 --- file: components/animated-beam-pulse.tsx ---
 "use client"
@@ -1199,6 +1238,7 @@ export default function AnimatedBeamPulse() {
 
 ===== EXAMPLE: animated-beam-offsets =====
 Title: Animated Beam Offset Lanes
+Registry: https://magicui.design/r/animated-beam-offsets.json
 
 --- file: components/animated-beam-offsets.tsx ---
 "use client"
@@ -1266,6 +1306,7 @@ export default function AnimatedBeamOffsets() {
 
 ===== EXAMPLE: animated-beam-glow =====
 Title: Animated Beam Glow
+Registry: https://magicui.design/r/animated-beam-glow.json
 
 --- file: components/animated-beam-glow.tsx ---
 "use client"
@@ -1317,6 +1358,7 @@ export default function AnimatedBeamGlow() {
 
 ===== EXAMPLE: animated-beam-gradient =====
 Title: Animated Beam Gradients
+Registry: https://magicui.design/r/animated-beam-gradient.json
 
 --- file: components/animated-beam-gradient.tsx ---
 "use client"
@@ -1365,6 +1407,7 @@ export default function AnimatedBeamGradient() {
 
 ===== EXAMPLE: animated-beam-routing =====
 Title: Animated Beam Routing
+Registry: https://magicui.design/r/animated-beam-routing.json
 
 --- file: components/animated-beam-routing.tsx ---
 "use client"
@@ -1428,6 +1471,7 @@ export default function AnimatedBeamRouting() {
 
 ===== EXAMPLE: animated-beam-responsive =====
 Title: Responsive Animated Beam
+Registry: https://magicui.design/r/animated-beam-responsive.json
 
 --- file: components/animated-beam-responsive.tsx ---
 "use client"
@@ -1487,7 +1531,16 @@ export default function AnimatedBeamResponsive() {
 ===== COMPONENT: animated-circular-progress-bar =====
 Title: Animated Circular Progress Bar
 Description: Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
+Docs: https://magicui.design/docs/components/animated-circular-progress-bar
+Registry: https://magicui.design/r/animated-circular-progress-bar.json
+Preview: npx shadcn@latest add @magicui/animated-circular-progress-bar --dry-run
 Install: npx shadcn@latest add @magicui/animated-circular-progress-bar
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### AnimatedCircularProgressBar props
 
@@ -1619,6 +1672,7 @@ export function AnimatedCircularProgressBar({
 
 ===== EXAMPLE: animated-circular-progress-bar-demo =====
 Title: Animated Circular Progress Bar Demo
+Registry: https://magicui.design/r/animated-circular-progress-bar-demo.json
 
 --- file: components/animated-circular-progress-bar-demo.tsx ---
 "use client"
@@ -1655,7 +1709,16 @@ export default function AnimatedCircularProgressBarDemo() {
 ===== COMPONENT: animated-gradient-text =====
 Title: Animated Gradient Text
 Description: An animated gradient background which transitions between colors for text.
+Docs: https://magicui.design/docs/components/animated-gradient-text
+Registry: https://magicui.design/r/animated-gradient-text.json
+Preview: npx shadcn@latest add @magicui/animated-gradient-text --dry-run
 Install: npx shadcn@latest add @magicui/animated-gradient-text
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes gradient
+CSS variable groups: theme
 
 ### AnimatedGradientText props
 
@@ -1715,6 +1778,7 @@ export function AnimatedGradientText({
 
 ===== EXAMPLE: animated-gradient-text-demo =====
 Title: Animated Gradient Text Demo
+Registry: https://magicui.design/r/animated-gradient-text-demo.json
 
 --- file: components/animated-gradient-text-demo.tsx ---
 import { ChevronRight } from "lucide-react"
@@ -1750,6 +1814,7 @@ export default function AnimatedGradientTextDemo() {
 
 ===== EXAMPLE: animated-gradient-text-demo-2 =====
 Title: Animated Gradient Text Demo 2
+Registry: https://magicui.design/r/animated-gradient-text-demo-2.json
 
 --- file: components/animated-gradient-text-demo-2.tsx ---
 import { AnimatedGradientText } from "@/components/ui/animated-gradient-text"
@@ -1772,7 +1837,16 @@ export default function AnimatedGradientTextDemo() {
 ===== COMPONENT: animated-grid-pattern =====
 Title: Animated Grid Pattern
 Description: A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+Docs: https://magicui.design/docs/components/animated-grid-pattern
+Registry: https://magicui.design/r/animated-grid-pattern.json
+Preview: npx shadcn@latest add @magicui/animated-grid-pattern --dry-run
 Install: npx shadcn@latest add @magicui/animated-grid-pattern
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### AnimatedGridPattern props
 
@@ -1989,6 +2063,7 @@ export function AnimatedGridPattern({
 
 ===== EXAMPLE: animated-grid-pattern-demo =====
 Title: Animated Grid Pattern Demo
+Registry: https://magicui.design/r/animated-grid-pattern-demo.json
 
 --- file: components/animated-grid-pattern-demo.tsx ---
 import { cn } from "@/lib/utils"
@@ -2016,7 +2091,16 @@ export default function AnimatedGridPatternDemo() {
 ===== COMPONENT: animated-list =====
 Title: Animated List
 Description: A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.
+Docs: https://magicui.design/docs/components/animated-list
+Registry: https://magicui.design/r/animated-list.json
+Preview: npx shadcn@latest add @magicui/animated-list --dry-run
 Install: npx shadcn@latest add @magicui/animated-list
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### AnimatedList props
 
@@ -2123,6 +2207,7 @@ AnimatedList.displayName = "AnimatedList"
 
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
+Registry: https://magicui.design/r/bento-demo.json
 
 --- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
@@ -2249,6 +2334,7 @@ export default function BentoDemo() {
 
 ===== EXAMPLE: animated-list-demo =====
 Title: Animated List Demo
+Registry: https://magicui.design/r/animated-list-demo.json
 
 --- file: components/animated-list-demo.tsx ---
 "use client"
@@ -2363,7 +2449,16 @@ export default function AnimatedListDemo({
 ===== COMPONENT: animated-shiny-text =====
 Title: Animated Shiny Text
 Description: A light glare effect which pans across text making it appear as if it is shimmering.
+Docs: https://magicui.design/docs/components/animated-shiny-text
+Registry: https://magicui.design/r/animated-shiny-text.json
+Preview: npx shadcn@latest add @magicui/animated-shiny-text --dry-run
 Install: npx shadcn@latest add @magicui/animated-shiny-text
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes shiny-text
+CSS variable groups: theme
 
 ### AnimatedShinyText props
 
@@ -2424,6 +2519,7 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
 
 ===== EXAMPLE: animated-shiny-text-demo =====
 Title: Animated Shiny Text Demo
+Registry: https://magicui.design/r/animated-shiny-text-demo.json
 
 --- file: components/animated-shiny-text-demo.tsx ---
 import { ArrowRightIcon } from "@radix-ui/react-icons"
@@ -2453,7 +2549,16 @@ export default function AnimatedShinyTextDemo() {
 ===== COMPONENT: animated-theme-toggler =====
 Title: Theme Toggler
 Description: Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.
+Docs: https://magicui.design/docs/components/animated-theme-toggler
+Registry: https://magicui.design/r/animated-theme-toggler.json
+Preview: npx shadcn@latest add @magicui/animated-theme-toggler --dry-run
 Install: npx shadcn@latest add @magicui/animated-theme-toggler
+Dependencies: lucide-react
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: ::view-transition-old(root), ::view-transition-new(root), html[data-magicui-theme-vt="active"]::view-transition-group(root), html[data-magicui-theme-vt="active"]::view-transition-new(root)
+CSS variable groups: none declared
 
 ### AnimatedThemeToggler props
 
@@ -2845,6 +2950,7 @@ export const AnimatedThemeToggler = ({
 
 ===== EXAMPLE: animated-theme-toggler-demo =====
 Title: Animated Theme Toggler Demo
+Registry: https://magicui.design/r/animated-theme-toggler-demo.json
 
 --- file: components/animated-theme-toggler-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2860,6 +2966,7 @@ export default function AnimatedThemeTogglerDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-square-demo =====
 Title: Animated Theme Toggler — Square
+Registry: https://magicui.design/r/animated-theme-toggler-square-demo.json
 
 --- file: components/animated-theme-toggler-square-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2875,6 +2982,7 @@ export default function AnimatedThemeTogglerSquareDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-diamond-demo =====
 Title: Animated Theme Toggler — Diamond
+Registry: https://magicui.design/r/animated-theme-toggler-diamond-demo.json
 
 --- file: components/animated-theme-toggler-diamond-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2890,6 +2998,7 @@ export default function AnimatedThemeTogglerDiamondDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-rectangle-demo =====
 Title: Animated Theme Toggler — Rectangle
+Registry: https://magicui.design/r/animated-theme-toggler-rectangle-demo.json
 
 --- file: components/animated-theme-toggler-rectangle-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2905,6 +3014,7 @@ export default function AnimatedThemeTogglerRectangleDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-hexagon-demo =====
 Title: Animated Theme Toggler — Hexagon
+Registry: https://magicui.design/r/animated-theme-toggler-hexagon-demo.json
 
 --- file: components/animated-theme-toggler-hexagon-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2920,6 +3030,7 @@ export default function AnimatedThemeTogglerHexagonDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-triangle-demo =====
 Title: Animated Theme Toggler — Triangle
+Registry: https://magicui.design/r/animated-theme-toggler-triangle-demo.json
 
 --- file: components/animated-theme-toggler-triangle-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2935,6 +3046,7 @@ export default function AnimatedThemeTogglerTriangleDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-star-demo =====
 Title: Animated Theme Toggler — Star
+Registry: https://magicui.design/r/animated-theme-toggler-star-demo.json
 
 --- file: components/animated-theme-toggler-star-demo.tsx ---
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
@@ -2950,6 +3062,7 @@ export default function AnimatedThemeTogglerStarDemo() {
 
 ===== EXAMPLE: animated-theme-toggler-next-themes-demo =====
 Title: Animated Theme Toggler — next-themes
+Registry: https://magicui.design/r/animated-theme-toggler-next-themes-demo.json
 
 --- file: components/animated-theme-toggler-next-themes-demo.tsx ---
 "use client"
@@ -2984,7 +3097,16 @@ export default function AnimatedThemeTogglerNextThemesDemo() {
 ===== COMPONENT: aurora-text =====
 Title: Aurora Text
 Description: A beautiful aurora text effect
+Docs: https://magicui.design/docs/components/aurora-text
+Registry: https://magicui.design/r/aurora-text.json
+Preview: npx shadcn@latest add @magicui/aurora-text --dry-run
 Install: npx shadcn@latest add @magicui/aurora-text
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes aurora
+CSS variable groups: theme
 
 ### AuroraText props
 
@@ -3047,6 +3169,7 @@ AuroraText.displayName = "AuroraText"
 
 ===== EXAMPLE: aurora-text-demo =====
 Title: Aurora Text Demo
+Registry: https://magicui.design/r/aurora-text-demo.json
 
 --- file: components/aurora-text-demo.tsx ---
 import { AuroraText } from "@/components/ui/aurora-text"
@@ -3064,7 +3187,16 @@ export default function AuroraTextDemo() {
 ===== COMPONENT: avatar-circles =====
 Title: Avatar Circles
 Description: Overlapping circles of avatars.
+Docs: https://magicui.design/docs/components/avatar-circles
+Registry: https://magicui.design/r/avatar-circles.json
+Preview: npx shadcn@latest add @magicui/avatar-circles --dry-run
 Install: npx shadcn@latest add @magicui/avatar-circles
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### AvatarCircles props
 
@@ -3129,6 +3261,7 @@ export const AvatarCircles = ({
 
 ===== EXAMPLE: magic-card-demo-2 =====
 Title: Magic Card Demo 2
+Registry: https://magicui.design/r/magic-card-demo-2.json
 
 --- file: components/magic-card-demo2.tsx ---
 "use client"
@@ -3226,6 +3359,7 @@ export default function MagicCardDemo() {
 
 ===== EXAMPLE: avatar-circles-demo =====
 Title: Avatar Circles Demo
+Registry: https://magicui.design/r/avatar-circles-demo.json
 
 --- file: components/avatar-circles-demo.tsx ---
 import { AvatarCircles } from "@/components/ui/avatar-circles"
@@ -3266,7 +3400,16 @@ export default function AvatarCirclesDemo() {
 ===== COMPONENT: backlight =====
 Title: Backlight
 Description: A backlight glow effect for videos, images, and SVGs.
+Docs: https://magicui.design/docs/components/backlight
+Registry: https://magicui.design/r/backlight.json
+Preview: npx shadcn@latest add @magicui/backlight --dry-run
 Install: npx shadcn@latest add @magicui/backlight
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Backlight props
 
@@ -3340,6 +3483,7 @@ export function Backlight({
 
 ===== EXAMPLE: backlight-video-demo =====
 Title: backlight-video-demo
+Registry: https://magicui.design/r/backlight-video-demo.json
 
 --- file: components/backlight-video-demo.tsx ---
 import { Backlight } from "@/components/ui/backlight"
@@ -3368,6 +3512,7 @@ export default function BacklightVideoDemo() {
 
 ===== EXAMPLE: backlight-image-demo =====
 Title: backlight-image-demo
+Registry: https://magicui.design/r/backlight-image-demo.json
 
 --- file: components/backlight-image-demo.tsx ---
 import { Backlight } from "@/components/ui/backlight"
@@ -3389,6 +3534,7 @@ export default function BacklightImageDemo() {
 
 ===== EXAMPLE: backlight-svg-demo =====
 Title: backlight-svg-demo
+Registry: https://magicui.design/r/backlight-svg-demo.json
 
 --- file: components/backlight-svg-demo.tsx ---
 import { Backlight } from "@/components/ui/backlight"
@@ -3487,7 +3633,16 @@ export default function BacklightSVGDemo() {
 ===== COMPONENT: bento-grid =====
 Title: Bento Grid
 Description: Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
+Docs: https://magicui.design/docs/components/bento-grid
+Registry: https://magicui.design/r/bento-grid.json
+Preview: npx shadcn@latest add @magicui/bento-grid --dry-run
 Install: npx shadcn@latest add @magicui/bento-grid
+Dependencies: @radix-ui/react-icons
+Dev dependencies: none declared
+Registry dependencies: button
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### BentoCard props
 
@@ -3618,6 +3773,7 @@ export { BentoCard, BentoGrid }
 
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
+Registry: https://magicui.design/r/bento-demo.json
 
 --- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
@@ -3744,6 +3900,7 @@ export default function BentoDemo() {
 
 ===== EXAMPLE: bento-demo-vertical =====
 Title: Bento Vertical Demo
+Registry: https://magicui.design/r/bento-demo-vertical.json
 
 --- file: components/bento-demo-vertical.tsx ---
 import {
@@ -3830,7 +3987,16 @@ export default function BentoDemo() {
 ===== COMPONENT: blur-fade =====
 Title: Blur Fade
 Description: Blur fade in and out animation. Used to smoothly fade in and out content.
+Docs: https://magicui.design/docs/components/blur-fade
+Registry: https://magicui.design/r/blur-fade.json
+Preview: npx shadcn@latest add @magicui/blur-fade --dry-run
 Install: npx shadcn@latest add @magicui/blur-fade
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### BlurFade props
 
@@ -3956,6 +4122,7 @@ export function BlurFade({
 
 ===== EXAMPLE: blur-fade-demo =====
 Title: Blur Fade Demo
+Registry: https://magicui.design/r/blur-fade-demo.json
 
 --- file: components/blur-fade-demo.tsx ---
 import { BlurFade } from "@/components/ui/blur-fade"
@@ -3988,6 +4155,7 @@ export default function BlurFadeDemo() {
 
 ===== EXAMPLE: blur-fade-text-demo =====
 Title: Blur Fade Text Demo
+Registry: https://magicui.design/r/blur-fade-text-demo.json
 
 --- file: components/blur-fade-text-demo.tsx ---
 import { BlurFade } from "@/components/ui/blur-fade"
@@ -4014,7 +4182,16 @@ export default function BlurFadeTextDemo() {
 ===== COMPONENT: border-beam =====
 Title: Border Beam
 Description: An animated beam of light which travels along the border of its container.
+Docs: https://magicui.design/docs/components/border-beam
+Registry: https://magicui.design/r/border-beam.json
+Preview: npx shadcn@latest add @magicui/border-beam --dry-run
 Install: npx shadcn@latest add @magicui/border-beam
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### BorderBeam props
 
@@ -4144,6 +4321,7 @@ export const BorderBeam = ({
 
 ===== EXAMPLE: border-beam-demo =====
 Title: Border Beam Demo
+Registry: https://magicui.design/r/border-beam-demo.json
 
 --- file: components/border-beam-demo.tsx ---
 import { Button } from "@/components/ui/button"
@@ -4198,6 +4376,7 @@ export default function Component() {
 
 ===== EXAMPLE: border-beam-demo-2 =====
 Title: Border Beam Demo
+Registry: https://magicui.design/r/border-beam-demo-2.json
 
 --- file: components/border-beam-demo-2.tsx ---
 import { Play, SkipBack, SkipForward } from "lucide-react"
@@ -4262,6 +4441,7 @@ export default function MusicPlayer() {
 
 ===== EXAMPLE: border-beam-demo-3 =====
 Title: Border Beam Demo 3
+Registry: https://magicui.design/r/border-beam-demo-3.json
 
 --- file: components/border-beam-demo-3.tsx ---
 import { Button } from "@/components/ui/button"
@@ -4321,6 +4501,7 @@ export default function LoginForm() {
 
 ===== EXAMPLE: border-beam-demo-4 =====
 Title: Border Beam Demo 4
+Registry: https://magicui.design/r/border-beam-demo-4.json
 
 --- file: components/border-beam-demo-4.tsx ---
 import { Button } from "@/components/ui/button"
@@ -4348,8 +4529,17 @@ export default function Component() {
 
 ===== COMPONENT: client-tweet-card =====
 Title: Client Tweet Card
-Description: A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.
+Description: Fetch a tweet in the browser with a tweet ID or an API URL. This component uses the display elements from Tweet Card.
+Docs: https://magicui.design/docs/components/tweet-card#clienttweetcard
+Registry: https://magicui.design/r/client-tweet-card.json
+Preview: npx shadcn@latest add @magicui/client-tweet-card --dry-run
 Install: npx shadcn@latest add @magicui/client-tweet-card
+Dependencies: react-tweet
+Dev dependencies: none declared
+Registry dependencies: @magicui/tweet-card
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### ClientTweetCard props
 
@@ -4415,6 +4605,7 @@ export const ClientTweetCard = ({
 
 ===== EXAMPLE: tweet-card-demo =====
 Title: Tweet Card Demo
+Registry: https://magicui.design/r/tweet-card-demo.json
 
 --- file: components/tweet-card-demo.tsx ---
 import { ClientTweetCard } from "@/components/ui/client-tweet-card"
@@ -4430,6 +4621,7 @@ export default function TweetDemo() {
 
 ===== EXAMPLE: tweet-card-images =====
 Title: Tweet Card Images
+Registry: https://magicui.design/r/tweet-card-images.json
 
 --- file: components/tweet-card-images.tsx ---
 import { ClientTweetCard } from "@/components/ui/client-tweet-card"
@@ -4441,6 +4633,7 @@ export default function TweetImages() {
 
 ===== EXAMPLE: tweet-card-meta-preview =====
 Title: Tweet Card Meta Preview
+Registry: https://magicui.design/r/tweet-card-meta-preview.json
 
 --- file: components/tweet-card-meta-preview.tsx ---
 import { ClientTweetCard } from "@/components/ui/client-tweet-card"
@@ -4454,7 +4647,16 @@ export default function TweetMetaPreview() {
 ===== COMPONENT: code-comparison =====
 Title: Code Comparison
 Description: A component which compares two code snippets.
+Docs: https://magicui.design/docs/components/code-comparison
+Registry: https://magicui.design/r/code-comparison.json
+Preview: npx shadcn@latest add @magicui/code-comparison --dry-run
 Install: npx shadcn@latest add @magicui/code-comparison
+Dependencies: shiki, @shikijs/transformers, lucide-react
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### CodeComparison props
 
@@ -4632,6 +4834,7 @@ export function CodeComparison({
 
 ===== EXAMPLE: code-comparison-demo =====
 Title: Code Comparison Demo
+Registry: https://magicui.design/r/code-comparison-demo.json
 
 --- file: components/code-comparison-demo.tsx ---
 import { CodeComparison } from "@/components/ui/code-comparison"
@@ -4708,7 +4911,16 @@ export default function CodeComparisonDemo() {
 ===== COMPONENT: comic-text =====
 Title: Comic Text
 Description: Comic text animation
+Docs: https://magicui.design/docs/components/comic-text
+Registry: https://magicui.design/r/comic-text.json
+Preview: npx shadcn@latest add @magicui/comic-text --dry-run
 Install: npx shadcn@latest add @magicui/comic-text
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### ComicText props
 
@@ -4789,6 +5001,7 @@ export function ComicText({
 
 ===== EXAMPLE: comic-text-demo =====
 Title: Comic Text Demo
+Registry: https://magicui.design/r/comic-text-demo.json
 
 --- file: components/comic-text-demo.tsx ---
 import { ComicText } from "@/components/ui/comic-text"
@@ -4806,7 +5019,16 @@ export default function ComicTextDemo() {
 ===== COMPONENT: confetti =====
 Title: Confetti
 Description: Confetti animations are best used to delight your users when something special happens
+Docs: https://magicui.design/docs/components/confetti
+Registry: https://magicui.design/r/confetti.json
+Preview: npx shadcn@latest add @magicui/confetti --dry-run
 Install: npx shadcn@latest add @magicui/confetti
+Dependencies: canvas-confetti, @types/canvas-confetti
+Dev dependencies: none declared
+Registry dependencies: button
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Confetti props
 
@@ -5034,6 +5256,7 @@ ConfettiButton.displayName = "ConfettiButton"
 
 ===== EXAMPLE: confetti-demo =====
 Title: Confetti Demo
+Registry: https://magicui.design/r/confetti-demo.json
 
 --- file: components/confetti-demo.tsx ---
 "use client"
@@ -5065,6 +5288,7 @@ export default function ConfettiDemo() {
 
 ===== EXAMPLE: confetti-basic-cannon =====
 Title: Confetti Basic Cannon
+Registry: https://magicui.design/r/confetti-basic-cannon.json
 
 --- file: components/confetti-basic-cannon.tsx ---
 import { ConfettiButton } from "@/components/ui/confetti"
@@ -5080,6 +5304,7 @@ export default function ConfettiButtonDemo() {
 
 ===== EXAMPLE: confetti-random-direction =====
 Title: Confetti Random Direction
+Registry: https://magicui.design/r/confetti-random-direction.json
 
 --- file: components/confetti-random-direction.tsx ---
 import { ConfettiButton } from "@/components/ui/confetti"
@@ -5103,6 +5328,7 @@ export default function ConfettiButtonDemo() {
 
 ===== EXAMPLE: confetti-fireworks =====
 Title: Confetti Fireworks
+Registry: https://magicui.design/r/confetti-fireworks.json
 
 --- file: components/confetti-fireworks.tsx ---
 "use client"
@@ -5161,6 +5387,7 @@ export default function ConfettiFireworks() {
 
 ===== EXAMPLE: confetti-stars =====
 Title: Confetti Stars
+Registry: https://magicui.design/r/confetti-stars.json
 
 --- file: components/confetti-stars.tsx ---
 "use client"
@@ -5211,6 +5438,7 @@ export default function ConfettiStars() {
 
 ===== EXAMPLE: confetti-side-cannons =====
 Title: Confetti Side Cannons
+Registry: https://magicui.design/r/confetti-side-cannons.json
 
 --- file: components/confetti-side-cannons.tsx ---
 "use client"
@@ -5270,6 +5498,7 @@ export default function ConfettiSideCannons() {
 
 ===== EXAMPLE: confetti-custom-shapes =====
 Title: Confetti Custom Shapes
+Registry: https://magicui.design/r/confetti-custom-shapes.json
 
 --- file: components/confetti-custom-shapes.tsx ---
 "use client"
@@ -5338,6 +5567,7 @@ export default function ConfettiCustomShapes() {
 
 ===== EXAMPLE: confetti-emoji =====
 Title: Confetti Emoji
+Registry: https://magicui.design/r/confetti-emoji.json
 
 --- file: components/confetti-emoji.tsx ---
 "use client"
@@ -5397,7 +5627,16 @@ export default function ConfettiEmoji() {
 ===== COMPONENT: cool-mode =====
 Title: Cool Mode
 Description: Cool mode effect for buttons, links, and other DOMs
+Docs: https://magicui.design/docs/components/cool-mode
+Registry: https://magicui.design/r/cool-mode.json
+Preview: npx shadcn@latest add @magicui/cool-mode --dry-run
 Install: npx shadcn@latest add @magicui/cool-mode
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### CoolMode props
 
@@ -5738,6 +5977,7 @@ export const CoolMode: React.FC<CoolModeProps> = ({ children, options }) => {
 
 ===== EXAMPLE: cool-mode-demo =====
 Title: Cool Mode Demo
+Registry: https://magicui.design/r/cool-mode-demo.json
 
 --- file: components/cool-mode-demo.tsx ---
 import { Button } from "@/components/ui/button"
@@ -5756,6 +5996,7 @@ export default function CoolModeDemo() {
 
 ===== EXAMPLE: cool-mode-custom =====
 Title: Cool Mode Custom
+Registry: https://magicui.design/r/cool-mode-custom.json
 
 --- file: components/cool-mode-custom.tsx ---
 import { Button } from "@/components/ui/button"
@@ -5780,7 +6021,16 @@ export default function CoolModeCustom() {
 ===== COMPONENT: dia-text-reveal =====
 Title: Dia Text Reveal
 Description: A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.
+Docs: https://magicui.design/docs/components/dia-text-reveal
+Registry: https://magicui.design/r/dia-text-reveal.json
+Preview: npx shadcn@latest add @magicui/dia-text-reveal --dry-run
 Install: npx shadcn@latest add @magicui/dia-text-reveal
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### DiaTextReveal props
 
@@ -6053,6 +6303,7 @@ export function DiaTextReveal({
 
 ===== EXAMPLE: dia-text-reveal-demo =====
 Title: Dia Text Reveal Demo
+Registry: https://magicui.design/r/dia-text-reveal-demo.json
 
 --- file: components/dia-text-reveal-demo.tsx ---
 import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
@@ -6072,6 +6323,7 @@ export default function DiaTextRevealDemo() {
 
 ===== EXAMPLE: dia-text-reveal-demo-2 =====
 Title: Dia Text Reveal Demo 2
+Registry: https://magicui.design/r/dia-text-reveal-demo-2.json
 
 --- file: components/dia-text-reveal-demo-2.tsx ---
 import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
@@ -6091,6 +6343,7 @@ export default function DiaTextRevealDemo2() {
 
 ===== EXAMPLE: dia-text-reveal-demo-3 =====
 Title: Dia Text Reveal Demo 3
+Registry: https://magicui.design/r/dia-text-reveal-demo-3.json
 
 --- file: components/dia-text-reveal-demo-3.tsx ---
 import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
@@ -6113,6 +6366,7 @@ export default function DiaTextRevealDemo3() {
 
 ===== EXAMPLE: dia-text-reveal-demo-4 =====
 Title: Dia Text Reveal Demo 4
+Registry: https://magicui.design/r/dia-text-reveal-demo-4.json
 
 --- file: components/dia-text-reveal-demo-4.tsx ---
 import { DiaTextReveal } from "@/components/ui/dia-text-reveal"
@@ -6136,7 +6390,16 @@ export default function DiaTextRevealDemo4() {
 ===== COMPONENT: dither =====
 Title: Dither
 Description: An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.
+Docs: https://magicui.design/docs/components/dither
+Registry: https://magicui.design/r/dither.json
+Preview: npx shadcn@latest add @magicui/dither --dry-run
 Install: npx shadcn@latest add @magicui/dither
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Dither props
 
@@ -8059,6 +8322,7 @@ export function Dither({
 
 ===== EXAMPLE: dither-demo =====
 Title: Dither Demo
+Registry: https://magicui.design/r/dither-demo.json
 
 --- file: components/dither-demo.tsx ---
 import { Dither } from "@/components/ui/dither"
@@ -8102,6 +8366,7 @@ export default function DitherDemo() {
 
 ===== EXAMPLE: dither-card-demo =====
 Title: Dither Card Demo
+Registry: https://magicui.design/r/dither-card-demo.json
 
 --- file: components/dither-card-demo.tsx ---
 import { cn } from "@/lib/utils"
@@ -8160,6 +8425,7 @@ export default function DitherCardDemo() {
 
 ===== EXAMPLE: dither-text-demo =====
 Title: Dither Text Demo
+Registry: https://magicui.design/r/dither-text-demo.json
 
 --- file: components/dither-text-demo.tsx ---
 import { Dither } from "@/components/ui/dither"
@@ -8190,6 +8456,7 @@ export default function DitherTextDemo() {
 
 ===== EXAMPLE: dither-image-demo =====
 Title: Dither Image Demo
+Registry: https://magicui.design/r/dither-image-demo.json
 
 --- file: components/dither-image-demo.tsx ---
 import { Dither } from "@/components/ui/dither"
@@ -8210,6 +8477,7 @@ export default function DitherImageDemo() {
 
 ===== EXAMPLE: dither-pointer-demo =====
 Title: Dither Pointer Demo
+Registry: https://magicui.design/r/dither-pointer-demo.json
 
 --- file: components/dither-pointer-demo.tsx ---
 "use client"
@@ -8252,6 +8520,7 @@ export default function DitherPointerDemo() {
 
 ===== EXAMPLE: dither-patterns-demo =====
 Title: Dither Patterns Demo
+Registry: https://magicui.design/r/dither-patterns-demo.json
 
 --- file: components/dither-patterns-demo.tsx ---
 "use client"
@@ -8279,6 +8548,7 @@ export default function DitherPatternsDemo() {
 
 ===== EXAMPLE: dither-shader-demo =====
 Title: Dither Shader Demo
+Registry: https://magicui.design/r/dither-shader-demo.json
 
 --- file: components/dither-shader-demo.tsx ---
 import { Dither } from "@/components/ui/dither"
@@ -8304,7 +8574,16 @@ export default function DitherShaderDemo() {
 ===== COMPONENT: dock =====
 Title: Dock
 Description: An implementation of the MacOS dock using react + tailwindcss + motion
+Docs: https://magicui.design/docs/components/dock
+Registry: https://magicui.design/r/dock.json
+Preview: npx shadcn@latest add @magicui/dock --dry-run
 Install: npx shadcn@latest add @magicui/dock
+Dependencies: motion, class-variance-authority
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Dock props
 
@@ -8509,6 +8788,7 @@ export { Dock, DockIcon, dockVariants }
 
 ===== EXAMPLE: dock-demo =====
 Title: Dock Demo
+Registry: https://magicui.design/r/dock-demo.json
 
 --- file: components/dock-demo.tsx ---
 "use client"
@@ -8665,6 +8945,7 @@ export default function DockDemo() {
 
 ===== EXAMPLE: dock-demo-2 =====
 Title: Dock Demo 2
+Registry: https://magicui.design/r/dock-demo-2.json
 
 --- file: components/dock-demo-2.tsx ---
 "use client"
@@ -8812,6 +9093,7 @@ const Icons = {
 
 ===== EXAMPLE: dock-demo-3 =====
 Title: Dock Demo 3
+Registry: https://magicui.design/r/dock-demo-3.json
 
 --- file: components/dock-demo-3.tsx ---
 "use client"
@@ -8961,7 +9243,16 @@ const Icons = {
 ===== COMPONENT: dot-pattern =====
 Title: Dot Pattern
 Description: A background dot pattern made with SVGs, fully customizable using Tailwind CSS.
+Docs: https://magicui.design/docs/components/dot-pattern
+Registry: https://magicui.design/r/dot-pattern.json
+Preview: npx shadcn@latest add @magicui/dot-pattern --dry-run
 Install: npx shadcn@latest add @magicui/dot-pattern
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### DotPattern props
 
@@ -9182,6 +9473,7 @@ export function DotPattern({
 
 ===== EXAMPLE: dot-pattern-demo =====
 Title: Dot Pattern Demo
+Registry: https://magicui.design/r/dot-pattern-demo.json
 
 --- file: components/dot-pattern-demo.tsx ---
 "use client"
@@ -9204,6 +9496,7 @@ export default function DotPatternDemo() {
 
 ===== EXAMPLE: dot-pattern-linear-gradient =====
 Title: Dot Pattern Linear Gradient
+Registry: https://magicui.design/r/dot-pattern-linear-gradient.json
 
 --- file: components/dot-pattern-linear-gradient.tsx ---
 "use client"
@@ -9231,6 +9524,7 @@ export default function DotPatternLinearGradient() {
 
 ===== EXAMPLE: dot-pattern-with-glow-effect =====
 Title: Dot Pattern with glow effect
+Registry: https://magicui.design/r/dot-pattern-with-glow-effect.json
 
 --- file: components/dot-pattern-with-glow-effect.tsx ---
 "use client"
@@ -9256,7 +9550,16 @@ export default function DotPatternWithGlowEffectDemo() {
 ===== COMPONENT: dotted-map =====
 Title: Dotted Map
 Description: A component with a dotted map.
+Docs: https://magicui.design/docs/components/dotted-map
+Registry: https://magicui.design/r/dotted-map.json
+Preview: npx shadcn@latest add @magicui/dotted-map --dry-run
 Install: npx shadcn@latest add @magicui/dotted-map
+Dependencies: svg-dotted-map
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### DottedMap props
 
@@ -9478,6 +9781,7 @@ export function DottedMap<M extends Marker = Marker>({
 
 ===== EXAMPLE: dotted-map-demo =====
 Title: Dotted Map Demo
+Registry: https://magicui.design/r/dotted-map-demo.json
 
 --- file: components/dotted-map-demo.tsx ---
 import * as React from "react"
@@ -9573,6 +9877,7 @@ export default function Component() {
 
 ===== EXAMPLE: dotted-map-demo-2 =====
 Title: Dotted Map Demo 2
+Registry: https://magicui.design/r/dotted-map-demo-2.json
 
 --- file: components/dotted-map-demo-2.tsx ---
 import { DottedMap } from "@/components/ui/dotted-map"
@@ -9588,6 +9893,7 @@ export default function Component() {
 
 ===== EXAMPLE: dotted-map-demo-3 =====
 Title: Dotted Map Demo 3
+Registry: https://magicui.design/r/dotted-map-demo-3.json
 
 --- file: components/dotted-map-demo-3.tsx ---
 import { DottedMap } from "@/components/ui/dotted-map"
@@ -9621,7 +9927,16 @@ export default function Component() {
 ===== COMPONENT: file-tree =====
 Title: File Tree
 Description: A component used to showcase the folder and file structure of a directory.
+Docs: https://magicui.design/docs/components/file-tree
+Registry: https://magicui.design/r/file-tree.json
+Preview: npx shadcn@latest add @magicui/file-tree --dry-run
 Install: npx shadcn@latest add @magicui/file-tree
+Dependencies: @radix-ui/react-accordion, lucide-react
+Dev dependencies: none declared
+Registry dependencies: button, scroll-area
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### CollapseButton props
 
@@ -10222,6 +10537,7 @@ export type { TreeSortMode }
 
 ===== EXAMPLE: file-tree-demo =====
 Title: File Tree Demo
+Registry: https://magicui.design/r/file-tree-demo.json
 
 --- file: components/file-tree-demo.tsx ---
 import { Tree } from "@/components/ui/file-tree"
@@ -10317,8 +10633,17 @@ const ELEMENTS: TreeViewElement[] = [
 
 ===== COMPONENT: flickering-grid =====
 Title: Flickering Grid
-Description: A flickering grid background made with SVGs, fully customizable using Tailwind CSS.
+Description: A canvas background of flickering squares. Set the square size, gap, color and flicker probability.
+Docs: https://magicui.design/docs/components/flickering-grid
+Registry: https://magicui.design/r/flickering-grid.json
+Preview: npx shadcn@latest add @magicui/flickering-grid --dry-run
 Install: npx shadcn@latest add @magicui/flickering-grid
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### FlickeringGrid props
 
@@ -10544,6 +10869,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 
 ===== EXAMPLE: flickering-grid-demo =====
 Title: Flickering Grid Demo
+Registry: https://magicui.design/r/flickering-grid-demo.json
 
 --- file: components/flickering-grid-demo.tsx ---
 import { FlickeringGrid } from "@/components/ui/flickering-grid"
@@ -10568,6 +10894,7 @@ export default function FlickeringGridDemo() {
 
 ===== EXAMPLE: flickering-grid-rounded-demo =====
 Title: Flickering Grid Rounded Demo
+Registry: https://magicui.design/r/flickering-grid-rounded-demo.json
 
 --- file: components/flickering-grid-rounded-demo.tsx ---
 import { FlickeringGrid } from "@/components/ui/flickering-grid"
@@ -10594,7 +10921,16 @@ export default function FlickeringGridRoundedDemo() {
 ===== COMPONENT: floating-3d-particles =====
 Title: Floating 3D Particles
 Description: A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.
+Docs: https://magicui.design/docs/components/floating-3d-particles
+Registry: https://magicui.design/r/floating-3d-particles.json
+Preview: npx shadcn@latest add @magicui/floating-3d-particles --dry-run
 Install: npx shadcn@latest add @magicui/floating-3d-particles
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Floating3DParticles props
 
@@ -10961,6 +11297,7 @@ export function Floating3DParticles({
 
 ===== EXAMPLE: floating-3d-particles-demo =====
 Title: Floating 3D Particles Demo
+Registry: https://magicui.design/r/floating-3d-particles-demo.json
 
 --- file: components/floating-3d-particles-demo.tsx ---
 "use client"
@@ -11001,6 +11338,7 @@ export default function Component() {
 
 ===== EXAMPLE: floating-3d-particles-demo-2 =====
 Title: Floating 3D Particles Demo 2
+Registry: https://magicui.design/r/floating-3d-particles-demo-2.json
 
 --- file: components/floating-3d-particles-demo-2.tsx ---
 "use client"
@@ -11030,7 +11368,16 @@ export default function Component() {
 ===== COMPONENT: glare-hover =====
 Title: Glare Hover
 Description: A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).
+Docs: https://magicui.design/docs/components/glare-hover
+Registry: https://magicui.design/r/glare-hover.json
+Preview: npx shadcn@latest add @magicui/glare-hover --dry-run
 Install: npx shadcn@latest add @magicui/glare-hover
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### GlareHover props
 
@@ -11208,6 +11555,7 @@ export { GlareHover }
 
 ===== EXAMPLE: glare-hover-demo =====
 Title: Glare Hover Demo
+Registry: https://magicui.design/r/glare-hover-demo.json
 
 --- file: components/glare-hover-demo.tsx ---
 import { Badge } from "@/components/ui/badge"
@@ -11280,6 +11628,7 @@ export default function PricingCard() {
 
 ===== EXAMPLE: glare-hover-demo-cta =====
 Title: Glare Hover Demo — CTA
+Registry: https://magicui.design/r/glare-hover-demo-cta.json
 
 --- file: components/glare-hover-demo-cta.tsx ---
 import { Button } from "@/components/ui/button"
@@ -11319,6 +11668,7 @@ export default function Cta() {
 
 ===== EXAMPLE: glare-hover-demo-alert =====
 Title: Glare Hover Demo — Alerts
+Registry: https://magicui.design/r/glare-hover-demo-alert.json
 
 --- file: components/glare-hover-demo-alert.tsx ---
 import { CheckCircleIcon, InfoIcon, TriangleAlertIcon } from "lucide-react"
@@ -11378,8 +11728,17 @@ export default function Alerts() {
 
 ===== COMPONENT: globe =====
 Title: Globe
-Description: An autorotating, interactive, and highly performant globe made using WebGL.
+Description: A rotating WebGL globe with configurable markers. Drag the globe to rotate it.
+Docs: https://magicui.design/docs/components/globe
+Registry: https://magicui.design/r/globe.json
+Preview: npx shadcn@latest add @magicui/globe --dry-run
 Install: npx shadcn@latest add @magicui/globe
+Dependencies: cobe@^0.6.4, motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Globe props
 
@@ -11534,6 +11893,7 @@ export function Globe({
 
 ===== EXAMPLE: globe-demo =====
 Title: Globe Demo
+Registry: https://magicui.design/r/globe-demo.json
 
 --- file: components/globe-demo.tsx ---
 import { Globe } from "@/components/ui/globe"
@@ -11553,6 +11913,7 @@ export default function GlobeDemo() {
 
 ===== EXAMPLE: globe-horizon =====
 Title: Horizon Globe
+Registry: https://magicui.design/r/globe-horizon.json
 
 --- file: components/globe-horizon.tsx ---
 "use client"
@@ -11852,6 +12213,7 @@ export default function GlobeHorizon() {
 
 ===== EXAMPLE: globe-payments =====
 Title: Payments Globe
+Registry: https://magicui.design/r/globe-payments.json
 
 --- file: components/globe-payments.tsx ---
 "use client"
@@ -12304,6 +12666,7 @@ export default function GlobePayments() {
 
 ===== EXAMPLE: globe-destinations =====
 Title: Destinations Globe
+Registry: https://magicui.design/r/globe-destinations.json
 
 --- file: components/globe-destinations.tsx ---
 "use client"
@@ -12730,7 +13093,16 @@ export default function GlobeDestinations() {
 ===== COMPONENT: glyph-matrix =====
 Title: Glyph Matrix
 Description: An animated grid of subtly shifting glyphs with fade effect and theme support.
+Docs: https://magicui.design/docs/components/glyph-matrix
+Registry: https://magicui.design/r/glyph-matrix.json
+Preview: npx shadcn@latest add @magicui/glyph-matrix --dry-run
 Install: npx shadcn@latest add @magicui/glyph-matrix
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### GlyphMatrix props
 
@@ -12912,6 +13284,7 @@ export function GlyphMatrix({
 
 ===== EXAMPLE: glyph-matrix-demo =====
 Title: Glyph Matrix Demo
+Registry: https://magicui.design/r/glyph-matrix-demo.json
 
 --- file: components/glyph-matrix-demo.tsx ---
 "use client"
@@ -12946,7 +13319,16 @@ export default function GlyphMatrixDemo() {
 ===== COMPONENT: grid-pattern =====
 Title: Grid Pattern
 Description: A background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+Docs: https://magicui.design/docs/components/grid-pattern
+Registry: https://magicui.design/r/grid-pattern.json
+Preview: npx shadcn@latest add @magicui/grid-pattern --dry-run
 Install: npx shadcn@latest add @magicui/grid-pattern
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### GridPattern props
 
@@ -13043,6 +13425,7 @@ export function GridPattern({
 
 ===== EXAMPLE: grid-pattern-demo =====
 Title: Grid Pattern Demo
+Registry: https://magicui.design/r/grid-pattern-demo.json
 
 --- file: components/grid-pattern-demo.tsx ---
 "use client"
@@ -13080,6 +13463,7 @@ export default function GridPatternDemo() {
 
 ===== EXAMPLE: grid-pattern-linear-gradient =====
 Title: Grid Pattern Linear Gradient
+Registry: https://magicui.design/r/grid-pattern-linear-gradient.json
 
 --- file: components/grid-pattern-linear-gradient.tsx ---
 "use client"
@@ -13106,6 +13490,7 @@ export default function GridPatternLinearGradient() {
 
 ===== EXAMPLE: grid-pattern-dashed =====
 Title: Grid Pattern Dashed
+Registry: https://magicui.design/r/grid-pattern-dashed.json
 
 --- file: components/grid-pattern-dashed.tsx ---
 "use client"
@@ -13135,7 +13520,16 @@ export default function GridPatternDashed() {
 ===== COMPONENT: hero-video-dialog =====
 Title: Hero Video Dialog
 Description: A hero video dialog component.
+Docs: https://magicui.design/docs/components/hero-video-dialog
+Registry: https://magicui.design/r/hero-video-dialog.json
+Preview: npx shadcn@latest add @magicui/hero-video-dialog --dry-run
 Install: npx shadcn@latest add @magicui/hero-video-dialog
+Dependencies: motion, lucide-react
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### HeroVideoDialog props
 
@@ -13321,6 +13715,7 @@ export function HeroVideoDialog({
 
 ===== EXAMPLE: hero-video-dialog-demo =====
 Title: Hero Video Dialog Demo
+Registry: https://magicui.design/r/hero-video-dialog-demo.json
 
 --- file: components/hero-video-dialog-demo.tsx ---
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
@@ -13349,6 +13744,7 @@ export default function HeroVideoDialogDemo() {
 
 ===== EXAMPLE: hero-video-dialog-demo-top-in-bottom-out =====
 Title: Hero Video Dialog Top In Bottom Out Demo
+Registry: https://magicui.design/r/hero-video-dialog-demo-top-in-bottom-out.json
 
 --- file: components/hero-video-dialog-demo-top-in-bottom-out.tsx ---
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
@@ -13379,7 +13775,16 @@ export default function HeroVideoDialogDemoTopInBottomOut() {
 ===== COMPONENT: hexagon-pattern =====
 Title: Hexagon Pattern
 Description: A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.
+Docs: https://magicui.design/docs/components/hexagon-pattern
+Registry: https://magicui.design/r/hexagon-pattern.json
+Preview: npx shadcn@latest add @magicui/hexagon-pattern --dry-run
 Install: npx shadcn@latest add @magicui/hexagon-pattern
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### HexagonPattern props
 
@@ -13703,6 +14108,7 @@ export function HexagonPattern({
 
 ===== EXAMPLE: hexagon-pattern-demo =====
 Title: Hexagon Pattern Demo
+Registry: https://magicui.design/r/hexagon-pattern-demo.json
 
 --- file: components/hexagon-pattern-demo.tsx ---
 "use client"
@@ -13737,6 +14143,7 @@ export default function HexagonPatternDemo() {
 
 ===== EXAMPLE: hexagon-pattern-linear-gradient =====
 Title: Hexagon Pattern Linear Gradient
+Registry: https://magicui.design/r/hexagon-pattern-linear-gradient.json
 
 --- file: components/hexagon-pattern-linear-gradient.tsx ---
 "use client"
@@ -13762,6 +14169,7 @@ export default function HexagonPatternLinearGradient() {
 
 ===== EXAMPLE: hexagon-pattern-dashed =====
 Title: Hexagon Pattern Dashed
+Registry: https://magicui.design/r/hexagon-pattern-dashed.json
 
 --- file: components/hexagon-pattern-dashed.tsx ---
 "use client"
@@ -13779,6 +14187,7 @@ export default function HexagonPatternDashed() {
 
 ===== EXAMPLE: hexagon-pattern-spacing =====
 Title: Hexagon Pattern Spacing
+Registry: https://magicui.design/r/hexagon-pattern-spacing.json
 
 --- file: components/hexagon-pattern-spacing.tsx ---
 "use client"
@@ -13798,7 +14207,16 @@ export default function HexagonPatternSpacing() {
 ===== COMPONENT: highlighter =====
 Title: Highlighter
 Description: A text highlighter that mimics the effect of a human-drawn marker stroke.
+Docs: https://magicui.design/docs/components/highlighter
+Registry: https://magicui.design/r/highlighter.json
+Preview: npx shadcn@latest add @magicui/highlighter --dry-run
 Install: npx shadcn@latest add @magicui/highlighter
+Dependencies: motion, rough-notation
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Highlighter props
 
@@ -13930,6 +14348,7 @@ export function Highlighter({
 
 ===== EXAMPLE: highlighter-demo =====
 Title: Highlighter Demo
+Registry: https://magicui.design/r/highlighter-demo.json
 
 --- file: components/highlighter-demo.tsx ---
 import { Highlighter } from "@/components/ui/highlighter"
@@ -14070,7 +14489,16 @@ export function Highlighter({
 ===== COMPONENT: hyper-text =====
 Title: Hyper Text
 Description: A text animation that scrambles letters before revealing the final text.
+Docs: https://magicui.design/docs/components/hyper-text
+Registry: https://magicui.design/r/hyper-text.json
+Preview: npx shadcn@latest add @magicui/hyper-text --dry-run
 Install: npx shadcn@latest add @magicui/hyper-text
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### HyperText props
 
@@ -14269,6 +14697,7 @@ export function HyperText({
 
 ===== EXAMPLE: hyper-text-demo =====
 Title: Hyper Text Demo
+Registry: https://magicui.design/r/hyper-text-demo.json
 
 --- file: components/hyper-text-demo.tsx ---
 import { HyperText } from "@/components/ui/hyper-text"
@@ -14282,7 +14711,16 @@ export default function HyperTextDemo() {
 ===== COMPONENT: icon-cloud =====
 Title: Icon Cloud
 Description: An interactive 3D tag cloud component
+Docs: https://magicui.design/docs/components/icon-cloud
+Registry: https://magicui.design/r/icon-cloud.json
+Preview: npx shadcn@latest add @magicui/icon-cloud --dry-run
 Install: npx shadcn@latest add @magicui/icon-cloud
+Dependencies: lucide-react
+Dev dependencies: none declared
+Registry dependencies: button
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### IconCloud props
 
@@ -14694,6 +15132,7 @@ export function IconCloud({
 
 ===== EXAMPLE: icon-cloud-demo =====
 Title: Icon Cloud Demo
+Registry: https://magicui.design/r/icon-cloud-demo.json
 
 --- file: components/icon-cloud-demo.tsx ---
 import { IconCloud } from "@/components/ui/icon-cloud"
@@ -14746,6 +15185,7 @@ export default function IconCloudDemo() {
 
 ===== EXAMPLE: icon-cloud-demo-2 =====
 Title: Icon Cloud Demo 2
+Registry: https://magicui.design/r/icon-cloud-demo-2.json
 
 --- file: components/icon-cloud-demo-2.tsx ---
 import { IconCloud } from "@/components/ui/icon-cloud"
@@ -14779,6 +15219,7 @@ export default function IconCloudDemo() {
 
 ===== EXAMPLE: icon-cloud-demo-3 =====
 Title: Icon Cloud Demo 3
+Registry: https://magicui.design/r/icon-cloud-demo-3.json
 
 --- file: components/icon-cloud-demo-3.tsx ---
 import { IconCloud } from "@/components/ui/icon-cloud"
@@ -14952,7 +15393,16 @@ export default function IconCloudDemo() {
 ===== COMPONENT: interactive-grid-pattern =====
 Title: Interactive Grid Pattern
 Description: A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+Docs: https://magicui.design/docs/components/interactive-grid-pattern
+Registry: https://magicui.design/r/interactive-grid-pattern.json
+Preview: npx shadcn@latest add @magicui/interactive-grid-pattern --dry-run
 Install: npx shadcn@latest add @magicui/interactive-grid-pattern
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### InteractiveGridPattern props
 
@@ -15048,6 +15498,7 @@ export function InteractiveGridPattern({
 
 ===== EXAMPLE: interactive-grid-pattern-demo =====
 Title: Interactive Grid Pattern Demo
+Registry: https://magicui.design/r/interactive-grid-pattern-demo.json
 
 --- file: components/interactive-grid-pattern-demo.tsx ---
 "use client"
@@ -15071,6 +15522,7 @@ export default function InteractiveGridPatternDemo() {
 
 ===== EXAMPLE: interactive-grid-pattern-demo-2 =====
 Title: Interactive Grid Pattern Demo 2
+Registry: https://magicui.design/r/interactive-grid-pattern-demo-2.json
 
 --- file: components/interactive-grid-pattern-demo-2.tsx ---
 "use client"
@@ -15097,9 +15549,18 @@ export default function InteractiveGridPatternDemo() {
 
 
 ===== COMPONENT: interactive-hover-button =====
-Title: interactive-hover-button
-Description: The interactive-hover-button component.
+Title: Interactive Hover Button
+Description: A rounded button that reveals an arrow on hover. Set type='button' inside a form to avoid submitting it.
+Docs: https://magicui.design/docs/components/interactive-hover-button
+Registry: https://magicui.design/r/interactive-hover-button.json
+Preview: npx shadcn@latest add @magicui/interactive-hover-button --dry-run
 Install: npx shadcn@latest add @magicui/interactive-hover-button
+Dependencies: lucide-react
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### InteractiveHoverButton props
 
@@ -15146,6 +15607,7 @@ export function InteractiveHoverButton({
 
 ===== EXAMPLE: interactive-hover-button-demo =====
 Title: Interactive Hover Button Demo
+Registry: https://magicui.design/r/interactive-hover-button-demo.json
 
 --- file: components/interactive-hover-button-demo.tsx ---
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button"
@@ -15159,7 +15621,16 @@ export default function InteractiveHoverButtonDemo() {
 ===== COMPONENT: iphone =====
 Title: iPhone
 Description: A responsive iPhone frame for screenshots, videos and live React content.
+Docs: https://magicui.design/docs/components/iphone
+Registry: https://magicui.design/r/iphone.json
+Preview: npx shadcn@latest add @magicui/iphone --dry-run
 Install: npx shadcn@latest add @magicui/iphone
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Iphone props
 
@@ -15444,6 +15915,7 @@ export function Iphone({
 
 ===== EXAMPLE: iphone-demo =====
 Title: iPhone Demo
+Registry: https://magicui.design/r/iphone-demo.json
 
 --- file: components/iphone-demo.tsx ---
 import {
@@ -15506,6 +15978,7 @@ export default function IphoneDemo() {
 
 ===== EXAMPLE: iphone-demo-2 =====
 Title: iPhone Demo 2
+Registry: https://magicui.design/r/iphone-demo-2.json
 
 --- file: components/iphone-demo-2.tsx ---
 import { Iphone } from "@/components/ui/iphone"
@@ -15524,6 +15997,7 @@ export default function IphoneImageDemo() {
 
 ===== EXAMPLE: iphone-demo-3 =====
 Title: iPhone Demo 3
+Registry: https://magicui.design/r/iphone-demo-3.json
 
 --- file: components/iphone-demo-3.tsx ---
 import { Iphone } from "@/components/ui/iphone"
@@ -15543,7 +16017,16 @@ export default function IphoneVideoDemo() {
 ===== COMPONENT: kinetic-text =====
 Title: Kinetic Text
 Description: A text component that animates font weight of characters on hover.
+Docs: https://magicui.design/docs/components/kinetic-text
+Registry: https://magicui.design/r/kinetic-text.json
+Preview: npx shadcn@latest add @magicui/kinetic-text --dry-run
 Install: npx shadcn@latest add @magicui/kinetic-text
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### KineticText props
 
@@ -15604,6 +16087,7 @@ export function KineticText({
 
 ===== EXAMPLE: kinetic-text-demo =====
 Title: kinetic-text-demo
+Registry: https://magicui.design/r/kinetic-text-demo.json
 
 --- file: components/kinetic-text-demo.tsx ---
 import { KineticText } from "@/components/ui/kinetic-text"
@@ -15625,7 +16109,16 @@ export default function KineticTextDemo() {
 ===== COMPONENT: lens =====
 Title: Lens
 Description: A interactive component that enables zooming into images, videos and other elements.
+Docs: https://magicui.design/docs/components/lens
+Registry: https://magicui.design/r/lens.json
+Preview: npx shadcn@latest add @magicui/lens --dry-run
 Install: npx shadcn@latest add @magicui/lens
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Lens props
 
@@ -15786,6 +16279,7 @@ export function Lens({
 
 ===== EXAMPLE: lens-demo =====
 Title: Lens Demo
+Registry: https://magicui.design/r/lens-demo.json
 
 --- file: components/lens-demo.tsx ---
 "use client"
@@ -15837,6 +16331,7 @@ export default function LensDemo() {
 
 ===== EXAMPLE: lens-demo-2 =====
 Title: Lens Demo 2
+Registry: https://magicui.design/r/lens-demo-2.json
 
 --- file: components/lens-demo-2.tsx ---
 import { Button } from "@/components/ui/button"
@@ -15881,6 +16376,7 @@ export default function LensDemo() {
 
 ===== EXAMPLE: lens-demo-3 =====
 Title: Lens Demo 3
+Registry: https://magicui.design/r/lens-demo-3.json
 
 --- file: components/lens-demo-3.tsx ---
 import { Button } from "@/components/ui/button"
@@ -15927,7 +16423,16 @@ export default function LensDemo() {
 ===== COMPONENT: light-rays =====
 Title: Light Rays
 Description: A component with animated light rays which shine down from above.
+Docs: https://magicui.design/docs/components/light-rays
+Registry: https://magicui.design/r/light-rays.json
+Preview: npx shadcn@latest add @magicui/light-rays --dry-run
 Install: npx shadcn@latest add @magicui/light-rays
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### LightRays props
 
@@ -16102,6 +16607,7 @@ export function LightRays({
 
 ===== EXAMPLE: light-rays-demo =====
 Title: light-rays-demo
+Registry: https://magicui.design/r/light-rays-demo.json
 
 --- file: components/light-rays-demo.tsx ---
 import { LightRays } from "@/components/ui/light-rays"
@@ -16131,7 +16637,16 @@ export default function Component() {
 ===== COMPONENT: line-shadow-text =====
 Title: Line Shadow Text
 Description: A text component with a moving line shadow.
+Docs: https://magicui.design/docs/components/line-shadow-text
+Registry: https://magicui.design/r/line-shadow-text.json
+Preview: npx shadcn@latest add @magicui/line-shadow-text --dry-run
 Install: npx shadcn@latest add @magicui/line-shadow-text
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes line-shadow
+CSS variable groups: theme
 
 ### LineShadowText props
 
@@ -16217,6 +16732,7 @@ export function LineShadowText({
 
 ===== EXAMPLE: line-shadow-text-demo =====
 Title: Line Shadow Text Demo
+Registry: https://magicui.design/r/line-shadow-text-demo.json
 
 --- file: components/line-shadow-text-demo.tsx ---
 "use client"
@@ -16243,7 +16759,16 @@ export default function LineShadowTextDemo() {
 ===== COMPONENT: magic-card =====
 Title: Magic Card
 Description: A spotlight effect that follows your mouse cursor and highlights borders on hover.
+Docs: https://magicui.design/docs/components/magic-card
+Registry: https://magicui.design/r/magic-card.json
+Preview: npx shadcn@latest add @magicui/magic-card --dry-run
 Install: npx shadcn@latest add @magicui/magic-card
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### MagicCard props
 
@@ -16602,6 +17127,7 @@ export function MagicCard(props: MagicCardProps) {
 
 ===== EXAMPLE: magic-card-demo =====
 Title: Magic Card Demo
+Registry: https://magicui.design/r/magic-card-demo.json
 
 --- file: components/magic-card-demo.tsx ---
 "use client"
@@ -16673,6 +17199,7 @@ export default function MagicCardDemo() {
 
 ===== EXAMPLE: magic-card-demo-2 =====
 Title: Magic Card Demo 2
+Registry: https://magicui.design/r/magic-card-demo-2.json
 
 --- file: components/magic-card-demo2.tsx ---
 "use client"
@@ -16771,8 +17298,17 @@ export default function MagicCardDemo() {
 
 ===== COMPONENT: marquee =====
 Title: Marquee
-Description: An infinite scrolling component that can be used to display text, images, or videos.
+Description: Scroll text, logos or reviews horizontally or vertically. Use noninteractive children because Marquee repeats them and hides copies from screen readers.
+Docs: https://magicui.design/docs/components/marquee
+Registry: https://magicui.design/r/marquee.json
+Preview: npx shadcn@latest add @magicui/marquee --dry-run
 Install: npx shadcn@latest add @magicui/marquee
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes marquee, @keyframes marquee-vertical
+CSS variable groups: theme
 
 ### Marquee props
 
@@ -16869,6 +17405,7 @@ export function Marquee({
 
 ===== EXAMPLE: marquee-demo =====
 Title: Marquee Demo
+Registry: https://magicui.design/r/marquee-demo.json
 
 --- file: components/marquee-demo.tsx ---
 import { cn } from "@/lib/utils"
@@ -16973,6 +17510,7 @@ export default function MarqueeDemo() {
 
 ===== EXAMPLE: marquee-demo-vertical =====
 Title: Marquee Vertical Demo
+Registry: https://magicui.design/r/marquee-demo-vertical.json
 
 --- file: components/marquee-demo-vertical.tsx ---
 import { cn } from "@/lib/utils"
@@ -17059,6 +17597,7 @@ export default function MarqueeDemoVertical() {
 
 ===== EXAMPLE: marquee-logos =====
 Title: Marquee Logos
+Registry: https://magicui.design/r/marquee-logos.json
 
 --- file: components/marquee-logos.tsx ---
 import { cn } from "@/lib/utils"
@@ -17116,6 +17655,7 @@ export default function MarqueeLogos() {
 
 ===== EXAMPLE: marquee-3d =====
 Title: Marquee 3D
+Registry: https://magicui.design/r/marquee-3d.json
 
 --- file: components/marquee-3d.tsx ---
 import { cn } from "@/lib/utils"
@@ -17225,6 +17765,7 @@ export default function Marquee3D() {
 
 ===== EXAMPLE: marquee-lens =====
 Title: Lens Marquee
+Registry: https://magicui.design/r/marquee-lens.json
 
 --- file: components/marquee-lens.tsx ---
 "use client"
@@ -17638,6 +18179,7 @@ export default function MarqueeLens() {
 
 ===== EXAMPLE: marquee-scanner =====
 Title: Scanner Marquee
+Registry: https://magicui.design/r/marquee-scanner.json
 
 --- file: components/marquee-scanner.tsx ---
 "use client"
@@ -18086,6 +18628,7 @@ export default function MarqueeScanner() {
 
 ===== EXAMPLE: marquee-prompts =====
 Title: Prompts Marquee
+Registry: https://magicui.design/r/marquee-prompts.json
 
 --- file: components/marquee-prompts.tsx ---
 "use client"
@@ -18500,6 +19043,7 @@ export default function MarqueePrompts() {
 
 ===== EXAMPLE: marquee-drum =====
 Title: Drum Marquee
+Registry: https://magicui.design/r/marquee-drum.json
 
 --- file: components/marquee-drum.tsx ---
 "use client"
@@ -18804,6 +19348,7 @@ export default function MarqueeDrum() {
 
 ===== EXAMPLE: marquee-reviews =====
 Title: Reviews Marquee
+Registry: https://magicui.design/r/marquee-reviews.json
 
 --- file: components/marquee-reviews.tsx ---
 "use client"
@@ -19096,6 +19641,7 @@ export default function MarqueeReviews() {
 
 ===== EXAMPLE: marquee-integrations =====
 Title: Integrations Marquee
+Registry: https://magicui.design/r/marquee-integrations.json
 
 --- file: components/marquee-integrations.tsx ---
 "use client"
@@ -19493,6 +20039,7 @@ export default function MarqueeIntegrations() {
 
 ===== EXAMPLE: marquee-captions =====
 Title: Captions Marquee
+Registry: https://magicui.design/r/marquee-captions.json
 
 --- file: components/marquee-captions.tsx ---
 "use client"
@@ -19772,6 +20319,7 @@ export default function MarqueeCaptions() {
 
 ===== EXAMPLE: bento-demo =====
 Title: Bento Demo
+Registry: https://magicui.design/r/bento-demo.json
 
 --- file: components/bento-demo.tsx ---
 import { CalendarIcon, FileTextIcon } from "@radix-ui/react-icons"
@@ -19900,7 +20448,16 @@ export default function BentoDemo() {
 ===== COMPONENT: meteors =====
 Title: Meteors
 Description: A meteor shower effect.
+Docs: https://magicui.design/docs/components/meteors
+Registry: https://magicui.design/r/meteors.json
+Preview: npx shadcn@latest add @magicui/meteors --dry-run
 Install: npx shadcn@latest add @magicui/meteors
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes meteor
+CSS variable groups: theme
 
 ### Meteors props
 
@@ -19987,6 +20544,7 @@ export const Meteors = ({
 
 ===== EXAMPLE: meteors-demo =====
 Title: Meteors Demo
+Registry: https://magicui.design/r/meteors-demo.json
 
 --- file: components/meteors-demo.tsx ---
 import { Meteors } from "@/components/ui/meteors"
@@ -20007,7 +20565,16 @@ export default function MeteorDemo() {
 ===== COMPONENT: morphing-text =====
 Title: Morphing Text
 Description: A dynamic text morphing component for Magic UI.
+Docs: https://magicui.design/docs/components/morphing-text
+Registry: https://magicui.design/r/morphing-text.json
+Preview: npx shadcn@latest add @magicui/morphing-text --dry-run
 Install: npx shadcn@latest add @magicui/morphing-text
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### MorphingText props
 
@@ -20172,6 +20739,7 @@ export const MorphingText: React.FC<MorphingTextProps> = ({
 
 ===== EXAMPLE: morphing-text-demo =====
 Title: Morphing Text Demo
+Registry: https://magicui.design/r/morphing-text-demo.json
 
 --- file: components/morphing-text-demo.tsx ---
 import { MorphingText } from "@/components/ui/morphing-text"
@@ -20197,7 +20765,16 @@ export default function MorphingTextDemo() {
 ===== COMPONENT: neon-gradient-card =====
 Title: Neon Gradient Card
 Description: A beautiful neon card effect
+Docs: https://magicui.design/docs/components/neon-gradient-card
+Registry: https://magicui.design/r/neon-gradient-card.json
+Preview: npx shadcn@latest add @magicui/neon-gradient-card --dry-run
 Install: npx shadcn@latest add @magicui/neon-gradient-card
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes background-position-spin
+CSS variable groups: theme
 
 ### NeonGradientCard props
 
@@ -20336,6 +20913,7 @@ export const NeonGradientCard: React.FC<NeonGradientCardProps> = ({
 
 ===== EXAMPLE: neon-gradient-card-demo =====
 Title: Neon Gradient Card Demo
+Registry: https://magicui.design/r/neon-gradient-card-demo.json
 
 --- file: components/neon-gradient-card-demo.tsx ---
 import { NeonGradientCard } from "@/components/ui/neon-gradient-card"
@@ -20355,7 +20933,16 @@ export default function NeonGradientCardDemo() {
 ===== COMPONENT: noise-texture =====
 Title: Noise Texture
 Description: An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.
+Docs: https://magicui.design/docs/components/noise-texture
+Registry: https://magicui.design/r/noise-texture.json
+Preview: npx shadcn@latest add @magicui/noise-texture --dry-run
 Install: npx shadcn@latest add @magicui/noise-texture
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### NoiseTexture props
 
@@ -20446,6 +21033,7 @@ export const NoiseTexture = ({
 
 ===== EXAMPLE: noise-texture-demo =====
 Title: Noise Texture Demo
+Registry: https://magicui.design/r/noise-texture-demo.json
 
 --- file: components/noise-texture-demo.tsx ---
 "use client"
@@ -20469,6 +21057,7 @@ export default function NoiseTextureDemo() {
 
 ===== EXAMPLE: noise-texture-demo-2 =====
 Title: Noise Texture Demo (newsletter card)
+Registry: https://magicui.design/r/noise-texture-demo-2.json
 
 --- file: components/noise-texture-demo-2.tsx ---
 import { Button } from "@/components/ui/button"
@@ -20517,6 +21106,7 @@ export default function NoiseTextureDemo2() {
 
 ===== EXAMPLE: noise-texture-demo-3 =====
 Title: Noise Texture Demo (button)
+Registry: https://magicui.design/r/noise-texture-demo-3.json
 
 --- file: components/noise-texture-demo-3.tsx ---
 import { Button } from "@/components/ui/button"
@@ -20543,6 +21133,7 @@ export default function NoiseTextureDemo3() {
 
 ===== EXAMPLE: noise-texture-demo-4 =====
 Title: Noise Texture Demo (input)
+Registry: https://magicui.design/r/noise-texture-demo-4.json
 
 --- file: components/noise-texture-demo-4.tsx ---
 import { Input } from "@/components/ui/input"
@@ -20573,7 +21164,16 @@ export default function NoiseTextureDemo4() {
 ===== COMPONENT: number-ticker =====
 Title: Number Ticker
 Description: Animate numbers to count up or down to a target number
+Docs: https://magicui.design/docs/components/number-ticker
+Registry: https://magicui.design/r/number-ticker.json
+Preview: npx shadcn@latest add @magicui/number-ticker --dry-run
 Install: npx shadcn@latest add @magicui/number-ticker
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### NumberTicker props
 
@@ -20675,6 +21275,7 @@ export function NumberTicker({
 
 ===== EXAMPLE: number-ticker-demo =====
 Title: Number Ticker Demo
+Registry: https://magicui.design/r/number-ticker-demo.json
 
 --- file: components/number-ticker-demo.tsx ---
 import { NumberTicker } from "@/components/ui/number-ticker"
@@ -20691,6 +21292,7 @@ export default function NumberTickerDemo() {
 
 ===== EXAMPLE: number-ticker-demo-2 =====
 Title: Number Ticker Demo 2
+Registry: https://magicui.design/r/number-ticker-demo-2.json
 
 --- file: components/number-ticker-demo-2.tsx ---
 import { NumberTicker } from "@/components/ui/number-ticker"
@@ -20708,6 +21310,7 @@ export default function NumberTickerDemo() {
 
 ===== EXAMPLE: number-ticker-decimal-demo =====
 Title: Number Ticker Decimal Demo
+Registry: https://magicui.design/r/number-ticker-decimal-demo.json
 
 --- file: components/number-ticker-decimal-demo.tsx ---
 import { NumberTicker } from "@/components/ui/number-ticker"
@@ -20727,7 +21330,16 @@ export default function NumberTickerDemo() {
 ===== COMPONENT: orbiting-circles =====
 Title: Orbiting Circles
 Description: A collection of circles which move in orbit along a circular path
+Docs: https://magicui.design/docs/components/orbiting-circles
+Registry: https://magicui.design/r/orbiting-circles.json
+Preview: npx shadcn@latest add @magicui/orbiting-circles --dry-run
 Install: npx shadcn@latest add @magicui/orbiting-circles
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes orbit
+CSS variable groups: theme
 
 ### OrbitingCircles props
 
@@ -20832,6 +21444,7 @@ export function OrbitingCircles({
 
 ===== EXAMPLE: orbiting-circles-demo =====
 Title: Orbiting Circles Demo
+Registry: https://magicui.design/r/orbiting-circles-demo.json
 
 --- file: components/orbiting-circles-demo.tsx ---
 import { OrbitingCircles } from "@/components/ui/orbiting-circles"
@@ -20990,7 +21603,16 @@ const Icons = {
 ===== COMPONENT: particles =====
 Title: Particles
 Description: Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.
+Docs: https://magicui.design/docs/components/particles
+Registry: https://magicui.design/r/particles.json
+Preview: npx shadcn@latest add @magicui/particles --dry-run
 Install: npx shadcn@latest add @magicui/particles
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Particles props
 
@@ -21335,6 +21957,7 @@ export const Particles: React.FC<ParticlesProps> = ({
 
 ===== EXAMPLE: particles-demo =====
 Title: Particles Demo
+Registry: https://magicui.design/r/particles-demo.json
 
 --- file: components/particles-demo.tsx ---
 "use client"
@@ -21368,7 +21991,16 @@ export default function ParticlesDemo() {
 ===== COMPONENT: pixel-image =====
 Title: Pixel Image
 Description: A component that displays an image with a pixelated effect, creating a retro aesthetic.
+Docs: https://magicui.design/docs/components/pixel-image
+Registry: https://magicui.design/r/pixel-image.json
+Preview: npx shadcn@latest add @magicui/pixel-image --dry-run
 Install: npx shadcn@latest add @magicui/pixel-image
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### PixelImage props
 
@@ -21528,6 +22160,7 @@ export const PixelImage = ({
 
 ===== EXAMPLE: pixel-image-demo =====
 Title: Pixel Image Demo
+Registry: https://magicui.design/r/pixel-image-demo.json
 
 --- file: components/pixel-image-demo.tsx ---
 import { PixelImage } from "@/components/ui/pixel-image"
@@ -21547,7 +22180,16 @@ export default function Home() {
 ===== COMPONENT: pointer =====
 Title: Pointer
 Description: A component that displays a pointer when hovering over an element
+Docs: https://magicui.design/docs/components/pointer
+Registry: https://magicui.design/r/pointer.json
+Preview: npx shadcn@latest add @magicui/pointer --dry-run
 Install: npx shadcn@latest add @magicui/pointer
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Pointer props
 
@@ -21678,6 +22320,7 @@ export function Pointer({
 
 ===== EXAMPLE: pointer-demo-1 =====
 Title: Pointer Demo 1
+Registry: https://magicui.design/r/pointer-demo-1.json
 
 --- file: components/pointer-demo-1.tsx ---
 "use client"
@@ -21780,7 +22423,16 @@ export default function PointerDemo1() {
 ===== COMPONENT: progressive-blur =====
 Title: Progressive Blur
 Description: The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.
+Docs: https://magicui.design/docs/components/progressive-blur
+Registry: https://magicui.design/r/progressive-blur.json
+Preview: npx shadcn@latest add @magicui/progressive-blur --dry-run
 Install: npx shadcn@latest add @magicui/progressive-blur
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### ProgressiveBlur props
 
@@ -21865,6 +22517,7 @@ export function ProgressiveBlur({
 
 ===== EXAMPLE: progressive-blur-demo =====
 Title: Progressive Blur Demo
+Registry: https://magicui.design/r/progressive-blur-demo.json
 
 --- file: components/progressive-blur-demo.tsx ---
 "use client"
@@ -21897,7 +22550,16 @@ export default function ProgressiveBlurDemo() {
 ===== COMPONENT: pulsating-button =====
 Title: Pulsating Button
 Description: An animated pulsating button useful for capturing attention of users.
+Docs: https://magicui.design/docs/components/pulsating-button
+Registry: https://magicui.design/r/pulsating-button.json
+Preview: npx shadcn@latest add @magicui/pulsating-button --dry-run
 Install: npx shadcn@latest add @magicui/pulsating-button
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @media (prefers-reduced-motion: reduce), @keyframes pulse, @keyframes pulse-ripple
+CSS variable groups: theme
 
 ### PulsatingButton props
 
@@ -22055,6 +22717,7 @@ PulsatingButton.displayName = "PulsatingButton"
 
 ===== EXAMPLE: pulsating-button-demo =====
 Title: Pulsating Button Demo
+Registry: https://magicui.design/r/pulsating-button-demo.json
 
 --- file: components/pulsating-button-demo.tsx ---
 import { PulsatingButton } from "@/components/ui/pulsating-button"
@@ -22066,6 +22729,7 @@ export default function PulsatingButtonDemo() {
 
 ===== EXAMPLE: pulsating-button-demo-2 =====
 Title: Pulsating Button Demo 2
+Registry: https://magicui.design/r/pulsating-button-demo-2.json
 
 --- file: components/pulsating-button-demo-2.tsx ---
 import { PulsatingButton } from "@/components/ui/pulsating-button"
@@ -22087,7 +22751,16 @@ export default function PulsatingButtonDemo2() {
 ===== COMPONENT: rainbow-button =====
 Title: Rainbow Button
 Description: An animated button with a rainbow effect.
+Docs: https://magicui.design/docs/components/rainbow-button
+Registry: https://magicui.design/r/rainbow-button.json
+Preview: npx shadcn@latest add @magicui/rainbow-button --dry-run
 Install: npx shadcn@latest add @magicui/rainbow-button
+Dependencies: @radix-ui/react-slot, class-variance-authority
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes rainbow
+CSS variable groups: theme, light, dark
 
 ### RainbowButton props
 
@@ -22173,6 +22846,7 @@ export { RainbowButton, rainbowButtonVariants, type RainbowButtonProps }
 
 ===== EXAMPLE: rainbow-button-demo =====
 Title: Rainbow Button Demo
+Registry: https://magicui.design/r/rainbow-button-demo.json
 
 --- file: components/rainbow-button-demo.tsx ---
 import { RainbowButton } from "@/components/ui/rainbow-button"
@@ -22184,6 +22858,7 @@ export default function RainbowButtonDemo() {
 
 ===== EXAMPLE: rainbow-button-demo-2 =====
 Title: Rainbow Button Demo 2
+Registry: https://magicui.design/r/rainbow-button-demo-2.json
 
 --- file: components/rainbow-button-demo-2.tsx ---
 import { RainbowButton } from "@/components/ui/rainbow-button"
@@ -22195,6 +22870,7 @@ export default function RainbowButtonDemo() {
 
 ===== EXAMPLE: rainbow-button-intelligence =====
 Title: Intelligence Rainbow Button
+Registry: https://magicui.design/r/rainbow-button-intelligence.json
 
 --- file: components/rainbow-button-intelligence.tsx ---
 "use client"
@@ -22293,6 +22969,7 @@ export default function RainbowButtonIntelligence() {
 
 ===== EXAMPLE: rainbow-button-dispersion =====
 Title: Dispersion Rainbow Button
+Registry: https://magicui.design/r/rainbow-button-dispersion.json
 
 --- file: components/rainbow-button-dispersion.tsx ---
 "use client"
@@ -22538,6 +23215,7 @@ export default function RainbowButtonDispersion() {
 
 ===== EXAMPLE: rainbow-button-oil-slick =====
 Title: Oil Slick Rainbow Button
+Registry: https://magicui.design/r/rainbow-button-oil-slick.json
 
 --- file: components/rainbow-button-oil-slick.tsx ---
 "use client"
@@ -22782,6 +23460,7 @@ export default function RainbowButtonOilSlick() {
 
 ===== EXAMPLE: rainbow-button-fluted =====
 Title: Fluted Glass Rainbow Button
+Registry: https://magicui.design/r/rainbow-button-fluted.json
 
 --- file: components/rainbow-button-fluted.tsx ---
 "use client"
@@ -23044,6 +23723,7 @@ export default function RainbowButtonFluted() {
 
 ===== EXAMPLE: rainbow-button-mesh =====
 Title: Grain Mesh Rainbow Button
+Registry: https://magicui.design/r/rainbow-button-mesh.json
 
 --- file: components/rainbow-button-mesh.tsx ---
 "use client"
@@ -23323,6 +24003,7 @@ export default function RainbowButtonMesh() {
 
 ===== EXAMPLE: rainbow-button-projection =====
 Title: Projection Rainbow Button
+Registry: https://magicui.design/r/rainbow-button-projection.json
 
 --- file: components/rainbow-button-projection.tsx ---
 "use client"
@@ -23582,7 +24263,16 @@ export default function RainbowButtonProjection() {
 ===== COMPONENT: retro-grid =====
 Title: Retro Grid
 Description: An animated scrolling retro grid effect
+Docs: https://magicui.design/docs/components/retro-grid
+Registry: https://magicui.design/r/retro-grid.json
+Preview: npx shadcn@latest add @magicui/retro-grid --dry-run
 Install: npx shadcn@latest add @magicui/retro-grid
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### RetroGrid props
 
@@ -24467,6 +25157,7 @@ export function RetroGrid({
 
 ===== EXAMPLE: retro-grid-demo =====
 Title: Retro Grid Demo
+Registry: https://magicui.design/r/retro-grid-demo.json
 
 --- file: components/retro-grid-demo.tsx ---
 "use client"
@@ -24490,7 +25181,16 @@ export default function RetroGridDemo() {
 ===== COMPONENT: ripple =====
 Title: Ripple
 Description: An animated ripple effect typically used behind elements to emphasize them.
+Docs: https://magicui.design/docs/components/ripple
+Registry: https://magicui.design/r/ripple.json
+Preview: npx shadcn@latest add @magicui/ripple --dry-run
 Install: npx shadcn@latest add @magicui/ripple
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes ripple
+CSS variable groups: theme
 
 ### Ripple props
 
@@ -24567,6 +25267,7 @@ Ripple.displayName = "Ripple"
 
 ===== EXAMPLE: ripple-demo =====
 Title: Ripple Demo
+Registry: https://magicui.design/r/ripple-demo.json
 
 --- file: components/ripple-demo.tsx ---
 import { Ripple } from "@/components/ui/ripple"
@@ -24587,7 +25288,16 @@ export default function RippleDemo() {
 ===== COMPONENT: ripple-button =====
 Title: Ripple Button
 Description: An animated button with ripple useful for user engagement.
+Docs: https://magicui.design/docs/components/ripple-button
+Registry: https://magicui.design/r/ripple-button.json
+Preview: npx shadcn@latest add @magicui/ripple-button --dry-run
 Install: npx shadcn@latest add @magicui/ripple-button
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes rippling
+CSS variable groups: theme
 
 ### RippleButton props
 
@@ -24756,6 +25466,7 @@ RippleButton.displayName = "RippleButton"
 
 ===== EXAMPLE: ripple-button-demo =====
 Title: Ripple Button Demo
+Registry: https://magicui.design/r/ripple-button-demo.json
 
 --- file: components/ripple-button-demo.tsx ---
 import { RippleButton } from "@/components/ui/ripple-button"
@@ -24767,6 +25478,7 @@ export default function RippleButtonDemo() {
 
 ===== EXAMPLE: ripple-button-shader-prism =====
 Title: Prism Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-prism.json
 
 --- file: components/ripple-button-shader-prism.tsx ---
 "use client"
@@ -24824,6 +25536,7 @@ export default function RippleButtonShaderPrism() {
 
 ===== EXAMPLE: ripple-button-shader-mercury =====
 Title: Mercury Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-mercury.json
 
 --- file: components/ripple-button-shader-mercury.tsx ---
 "use client"
@@ -24868,6 +25581,7 @@ export default function RippleButtonShaderMercury() {
 
 ===== EXAMPLE: ripple-button-shader-ember =====
 Title: Ember Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-ember.json
 
 --- file: components/ripple-button-shader-ember.tsx ---
 "use client"
@@ -24916,6 +25630,7 @@ export default function RippleButtonShaderEmber() {
 
 ===== EXAMPLE: ripple-button-shader-contour =====
 Title: Contour Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-contour.json
 
 --- file: components/ripple-button-shader-contour.tsx ---
 "use client"
@@ -24961,6 +25676,7 @@ export default function RippleButtonShaderContour() {
 
 ===== EXAMPLE: ripple-button-shader-liquid =====
 Title: Liquid Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-liquid.json
 
 --- file: components/ripple-button-shader-liquid.tsx ---
 "use client"
@@ -25014,6 +25730,7 @@ export default function RippleButtonShaderLiquid() {
 
 ===== EXAMPLE: ripple-button-shader-matrix =====
 Title: Matrix Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-matrix.json
 
 --- file: components/ripple-button-shader-matrix.tsx ---
 "use client"
@@ -25077,6 +25794,7 @@ export default function RippleButtonShaderMatrix() {
 
 ===== EXAMPLE: ripple-button-arcade =====
 Title: Arcade Ripple Button
+Registry: https://magicui.design/r/ripple-button-arcade.json
 
 --- file: components/ripple-button-arcade.tsx ---
 "use client"
@@ -25146,7 +25864,16 @@ export default function RippleButtonArcade() {
 ===== COMPONENT: ripple-button-shader =====
 Title: Ripple Button Shader
 Description: A ripple button that paints its surface and waves with your own GLSL shader.
+Docs: https://magicui.design/docs/components/ripple-button-shader
+Registry: https://magicui.design/r/ripple-button-shader.json
+Preview: npx shadcn@latest add @magicui/ripple-button-shader --dry-run
 Install: npx shadcn@latest add @magicui/ripple-button-shader
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: @magicui/ripple-button
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### RippleButtonShader props
 
@@ -25702,6 +26429,7 @@ RippleButtonShader.displayName = "RippleButtonShader"
 
 ===== EXAMPLE: ripple-button-shader-prism =====
 Title: Prism Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-prism.json
 
 --- file: components/ripple-button-shader-prism.tsx ---
 "use client"
@@ -25759,6 +26487,7 @@ export default function RippleButtonShaderPrism() {
 
 ===== EXAMPLE: ripple-button-shader-mercury =====
 Title: Mercury Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-mercury.json
 
 --- file: components/ripple-button-shader-mercury.tsx ---
 "use client"
@@ -25803,6 +26532,7 @@ export default function RippleButtonShaderMercury() {
 
 ===== EXAMPLE: ripple-button-shader-ember =====
 Title: Ember Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-ember.json
 
 --- file: components/ripple-button-shader-ember.tsx ---
 "use client"
@@ -25851,6 +26581,7 @@ export default function RippleButtonShaderEmber() {
 
 ===== EXAMPLE: ripple-button-shader-contour =====
 Title: Contour Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-contour.json
 
 --- file: components/ripple-button-shader-contour.tsx ---
 "use client"
@@ -25896,6 +26627,7 @@ export default function RippleButtonShaderContour() {
 
 ===== EXAMPLE: ripple-button-shader-liquid =====
 Title: Liquid Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-liquid.json
 
 --- file: components/ripple-button-shader-liquid.tsx ---
 "use client"
@@ -25949,6 +26681,7 @@ export default function RippleButtonShaderLiquid() {
 
 ===== EXAMPLE: ripple-button-shader-matrix =====
 Title: Matrix Ripple Button Shader
+Registry: https://magicui.design/r/ripple-button-shader-matrix.json
 
 --- file: components/ripple-button-shader-matrix.tsx ---
 "use client"
@@ -26014,7 +26747,16 @@ export default function RippleButtonShaderMatrix() {
 ===== COMPONENT: safari =====
 Title: Safari
 Description: A safari browser mockup to showcase your website.
+Docs: https://magicui.design/docs/components/safari
+Registry: https://magicui.design/r/safari.json
+Preview: npx shadcn@latest add @magicui/safari --dry-run
 Install: npx shadcn@latest add @magicui/safari
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Safari props
 
@@ -26274,6 +27016,7 @@ export function Safari({
 
 ===== EXAMPLE: safari-demo =====
 Title: Safari Demo
+Registry: https://magicui.design/r/safari-demo.json
 
 --- file: components/safari-demo.tsx ---
 import { Safari } from "@/components/ui/safari"
@@ -26289,6 +27032,7 @@ export default function SafariDemo() {
 
 ===== EXAMPLE: safari-demo-2 =====
 Title: Safari Demo 2
+Registry: https://magicui.design/r/safari-demo-2.json
 
 --- file: components/safari-demo-2.tsx ---
 import { Safari } from "@/components/ui/safari"
@@ -26307,6 +27051,7 @@ export default function SafariDemo() {
 
 ===== EXAMPLE: safari-demo-3 =====
 Title: Safari Demo 3
+Registry: https://magicui.design/r/safari-demo-3.json
 
 --- file: components/safari-demo-3.tsx ---
 import { Safari } from "@/components/ui/safari"
@@ -26325,6 +27070,7 @@ export default function SafariDemo() {
 
 ===== EXAMPLE: safari-demo-4 =====
 Title: Safari Demo 4
+Registry: https://magicui.design/r/safari-demo-4.json
 
 --- file: components/safari-demo-4.tsx ---
 import { Safari } from "@/components/ui/safari"
@@ -26342,7 +27088,16 @@ export default function SafariDemo() {
 ===== COMPONENT: scroll-based-velocity =====
 Title: Scroll Based Velocity
 Description: Scrolling text whose speed changes based on scroll speed
+Docs: https://magicui.design/docs/components/scroll-based-velocity
+Registry: https://magicui.design/r/scroll-based-velocity.json
+Preview: npx shadcn@latest add @magicui/scroll-based-velocity --dry-run
 Install: npx shadcn@latest add @magicui/scroll-based-velocity
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### ScrollVelocityContainer props
 
@@ -26599,6 +27354,7 @@ function ScrollVelocityRowLocal(props: ScrollVelocityRowProps) {
 
 ===== EXAMPLE: scroll-based-velocity-demo =====
 Title: Scroll Based Velocity Demo
+Registry: https://magicui.design/r/scroll-based-velocity-demo.json
 
 --- file: components/scroll-based-velocity-demo.tsx ---
 import {
@@ -26626,6 +27382,7 @@ export default function ScrollBasedVelocityDemo() {
 
 ===== EXAMPLE: scroll-based-velocity-images-demo =====
 Title: Scroll Based Velocity Images
+Registry: https://magicui.design/r/scroll-based-velocity-images-demo.json
 
 --- file: components/scroll-based-velocity-images-demo.tsx ---
 import {
@@ -26688,7 +27445,16 @@ export default function ScrollBasedVelocityImagesDemo() {
 ===== COMPONENT: scroll-progress =====
 Title: Scroll Progress
 Description: Animated Scroll Progress for your pages
+Docs: https://magicui.design/docs/components/scroll-progress
+Registry: https://magicui.design/r/scroll-progress.json
+Preview: npx shadcn@latest add @magicui/scroll-progress --dry-run
 Install: npx shadcn@latest add @magicui/scroll-progress
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### ScrollProgress props
 
@@ -26737,6 +27503,7 @@ export function ScrollProgress({
 
 ===== EXAMPLE: scroll-progress-demo =====
 Title: Scroll Progress Demo
+Registry: https://magicui.design/r/scroll-progress-demo.json
 
 --- file: components/scroll-progress-demo.tsx ---
 import { ScrollProgress } from "@/components/ui/scroll-progress"
@@ -26757,7 +27524,16 @@ export default function ScrollProgressDemo() {
 ===== COMPONENT: shimmer-button =====
 Title: Shimmer Button
 Description: A button with a shimmering light which travels around the perimeter.
+Docs: https://magicui.design/docs/components/shimmer-button
+Registry: https://magicui.design/r/shimmer-button.json
+Preview: npx shadcn@latest add @magicui/shimmer-button --dry-run
 Install: npx shadcn@latest add @magicui/shimmer-button
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: @keyframes shimmer-slide, @keyframes spin-around
+CSS variable groups: theme
 
 ### ShimmerButton props
 
@@ -26883,6 +27659,7 @@ ShimmerButton.displayName = "ShimmerButton"
 
 ===== EXAMPLE: shimmer-button-demo =====
 Title: Shimmer Button Demo
+Registry: https://magicui.design/r/shimmer-button-demo.json
 
 --- file: components/shimmer-button-demo.tsx ---
 import { ShimmerButton } from "@/components/ui/shimmer-button"
@@ -26900,6 +27677,7 @@ export default function ShimmerButtonDemo() {
 
 ===== EXAMPLE: shimmer-button-glossy =====
 Title: Glossy Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-glossy.json
 
 --- file: components/shimmer-button-glossy.tsx ---
 import { ArrowRight, Sparkle } from "lucide-react"
@@ -26949,6 +27727,7 @@ export default function ShimmerButtonGlossy() {
 
 ===== EXAMPLE: shimmer-button-aurora =====
 Title: Aurora Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-aurora.json
 
 --- file: components/shimmer-button-aurora.tsx ---
 "use client"
@@ -27061,6 +27840,7 @@ export default function ShimmerButtonAurora() {
 
 ===== EXAMPLE: shimmer-button-titanium =====
 Title: Titanium Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-titanium.json
 
 --- file: components/shimmer-button-titanium.tsx ---
 "use client"
@@ -27134,6 +27914,7 @@ export default function ShimmerButtonTitanium() {
 
 ===== EXAMPLE: shimmer-button-afterburner =====
 Title: Afterburner Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-afterburner.json
 
 --- file: components/shimmer-button-afterburner.tsx ---
 "use client"
@@ -27219,6 +28000,7 @@ export default function ShimmerButtonAfterburner() {
 
 ===== EXAMPLE: shimmer-button-sonar =====
 Title: Sonar Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-sonar.json
 
 --- file: components/shimmer-button-sonar.tsx ---
 "use client"
@@ -27288,6 +28070,7 @@ export default function ShimmerButtonSonar() {
 
 ===== EXAMPLE: shimmer-button-bubblegum =====
 Title: Bubblegum Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-bubblegum.json
 
 --- file: components/shimmer-button-bubblegum.tsx ---
 "use client"
@@ -27391,6 +28174,7 @@ export default function ShimmerButtonBubblegum() {
 
 ===== EXAMPLE: shimmer-button-jackpot =====
 Title: Jackpot Shimmer Button
+Registry: https://magicui.design/r/shimmer-button-jackpot.json
 
 --- file: components/shimmer-button-jackpot.tsx ---
 "use client"
@@ -27503,7 +28287,16 @@ export default function ShimmerButtonJackpot() {
 ===== COMPONENT: shine-border =====
 Title: Shine Border
 Description: Shine border is an animated background border effect.
+Docs: https://magicui.design/docs/components/shine-border
+Registry: https://magicui.design/r/shine-border.json
+Preview: npx shadcn@latest add @magicui/shine-border --dry-run
 Install: npx shadcn@latest add @magicui/shine-border
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes shine
+CSS variable groups: theme
 
 ### ShineBorder props
 
@@ -27583,6 +28376,7 @@ export function ShineBorder({
 
 ===== EXAMPLE: shine-border-demo =====
 Title: Shine Border Demo
+Registry: https://magicui.design/r/shine-border-demo.json
 
 --- file: components/shine-border-demo.tsx ---
 import { Button } from "@/components/ui/button"
@@ -27632,6 +28426,7 @@ export default function ShineBorderDemo() {
 
 ===== EXAMPLE: shine-border-demo-2 =====
 Title: Shine Border Demo 2
+Registry: https://magicui.design/r/shine-border-demo-2.json
 
 --- file: components/shine-border-demo-2.tsx ---
 "use client"
@@ -27688,7 +28483,16 @@ export default function ShineBorderDemo2() {
 ===== COMPONENT: shiny-button =====
 Title: Shiny Button
 Description: A shiny button component with dynamic styles in the dark mode or light mode.
+Docs: https://magicui.design/docs/components/shiny-button
+Registry: https://magicui.design/r/shiny-button.json
+Preview: npx shadcn@latest add @magicui/shiny-button --dry-run
 Install: npx shadcn@latest add @magicui/shiny-button
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### ShinyButton props
 
@@ -27789,6 +28593,7 @@ ShinyButton.displayName = "ShinyButton"
 
 ===== EXAMPLE: shiny-button-demo =====
 Title: Shiny Button Demo
+Registry: https://magicui.design/r/shiny-button-demo.json
 
 --- file: components/shiny-button-demo.tsx ---
 import { ShinyButton } from "@/components/ui/shiny-button"
@@ -27800,9 +28605,18 @@ export default function ShinyButtonDemo() {
 
 
 ===== COMPONENT: smooth-cursor =====
-Title: smooth-cursor
+Title: Smooth Cursor
 Description: A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
+Docs: https://magicui.design/docs/components/smooth-cursor
+Registry: https://magicui.design/r/smooth-cursor.json
+Preview: npx shadcn@latest add @magicui/smooth-cursor --dry-run
 Install: npx shadcn@latest add @magicui/smooth-cursor
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### SmoothCursor props
 
@@ -28082,6 +28896,7 @@ export function SmoothCursor({
 
 ===== EXAMPLE: smooth-cursor-demo =====
 Title: smooth-cursor-demo
+Registry: https://magicui.design/r/smooth-cursor-demo.json
 
 --- file: components/smooth-cursor-demo.tsx ---
 import { SmoothCursor } from "@/components/ui/smooth-cursor"
@@ -28103,7 +28918,16 @@ export default function SmoothCursorDemo() {
 ===== COMPONENT: sparkles-text =====
 Title: Sparkles Text
 Description: A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
+Docs: https://magicui.design/docs/components/sparkles-text
+Registry: https://magicui.design/r/sparkles-text.json
+Preview: npx shadcn@latest add @magicui/sparkles-text --dry-run
 Install: npx shadcn@latest add @magicui/sparkles-text
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### SparklesText props
 
@@ -28263,6 +29087,7 @@ export const SparklesText: React.FC<SparklesTextProps> = ({
 
 ===== EXAMPLE: sparkles-text-demo =====
 Title: Sparkles Text Demo
+Registry: https://magicui.design/r/sparkles-text-demo.json
 
 --- file: components/sparkles-text-demo.tsx ---
 import { SparklesText } from "@/components/ui/sparkles-text"
@@ -28276,7 +29101,16 @@ export default function SparklesTextDemo() {
 ===== COMPONENT: spinning-text =====
 Title: Spinning Text
 Description: The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
+Docs: https://magicui.design/docs/components/spinning-text
+Registry: https://magicui.design/r/spinning-text.json
+Preview: npx shadcn@latest add @magicui/spinning-text --dry-run
 Install: npx shadcn@latest add @magicui/spinning-text
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### SpinningText props
 
@@ -28421,6 +29255,7 @@ export function SpinningText({
 
 ===== EXAMPLE: spinning-text-demo =====
 Title: Spinning Text Demo
+Registry: https://magicui.design/r/spinning-text-demo.json
 
 --- file: components/spinning-text-demo.tsx ---
 import { SpinningText } from "@/components/ui/spinning-text"
@@ -28432,6 +29267,7 @@ export default function SpinningTextBasic() {
 
 ===== EXAMPLE: spinning-text-demo-2 =====
 Title: Spinning Text Demo 2
+Registry: https://magicui.design/r/spinning-text-demo-2.json
 
 --- file: components/spinning-text-demo-2.tsx ---
 import { SpinningText } from "@/components/ui/spinning-text"
@@ -28449,7 +29285,16 @@ export default function SpinningTextBasic() {
 ===== COMPONENT: striped-pattern =====
 Title: Striped Pattern
 Description: A background striped pattern made with SVGs, fully customizable using Tailwind CSS.
+Docs: https://magicui.design/docs/components/striped-pattern
+Registry: https://magicui.design/r/striped-pattern.json
+Preview: npx shadcn@latest add @magicui/striped-pattern --dry-run
 Install: npx shadcn@latest add @magicui/striped-pattern
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### StripedPattern props
 
@@ -28521,6 +29366,7 @@ export function StripedPattern({
 
 ===== EXAMPLE: striped-pattern-demo =====
 Title: Striped Pattern Demo
+Registry: https://magicui.design/r/striped-pattern-demo.json
 
 --- file: components/striped-pattern-demo.tsx ---
 import { StripedPattern } from "@/components/ui/striped-pattern"
@@ -28536,6 +29382,7 @@ export default function StripedPatternDemo() {
 
 ===== EXAMPLE: striped-pattern-dashed =====
 Title: Striped Pattern (Dashed)
+Registry: https://magicui.design/r/striped-pattern-dashed.json
 
 --- file: components/striped-pattern-dashed.tsx ---
 import { StripedPattern } from "@/components/ui/striped-pattern"
@@ -28551,6 +29398,7 @@ export default function Component() {
 
 ===== EXAMPLE: striped-pattern-right =====
 Title: Striped Pattern (Right)
+Registry: https://magicui.design/r/striped-pattern-right.json
 
 --- file: components/striped-pattern-right.tsx ---
 import { StripedPattern } from "@/components/ui/striped-pattern"
@@ -28568,7 +29416,16 @@ export default function StripedPatternRight() {
 ===== COMPONENT: terminal =====
 Title: Terminal
 Description: A terminal component
+Docs: https://magicui.design/docs/components/terminal
+Registry: https://magicui.design/r/terminal.json
+Preview: npx shadcn@latest add @magicui/terminal --dry-run
 Install: npx shadcn@latest add @magicui/terminal
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### AnimatedSpan props
 
@@ -28922,6 +29779,7 @@ export const Terminal = ({
 
 ===== EXAMPLE: terminal-demo =====
 Title: Terminal Demo
+Registry: https://magicui.design/r/terminal-demo.json
 
 --- file: components/terminal-demo.tsx ---
 import {
@@ -28990,6 +29848,7 @@ export default function TerminalDemo() {
 
 ===== EXAMPLE: terminal-demo-2 =====
 Title: Terminal Demo
+Registry: https://magicui.design/r/terminal-demo-2.json
 
 --- file: components/terminal-demo-2.tsx ---
 import {
@@ -29023,7 +29882,16 @@ export default function TerminalDemo2() {
 ===== COMPONENT: text-3d-flip =====
 Title: Text 3D Flip
 Description: A text effect that flips each letter in 3D with a staggered animation on hover.
+Docs: https://magicui.design/docs/components/text-3d-flip
+Registry: https://magicui.design/r/text-3d-flip.json
+Preview: npx shadcn@latest add @magicui/text-3d-flip --dry-run
 Install: npx shadcn@latest add @magicui/text-3d-flip
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### Text 3D Flip props
 
@@ -29322,6 +30190,7 @@ export default Text3DFlip
 
 ===== EXAMPLE: text-3d-flip-demo =====
 Title: Text 3D Flip Demo
+Registry: https://magicui.design/r/text-3d-flip-demo.json
 
 --- file: components/text-3d-flip-demo.tsx ---
 import Text3DFlip from "@/components/ui/text-3d-flip"
@@ -29345,6 +30214,7 @@ export default function Text3DFlipDemo() {
 
 ===== EXAMPLE: text-3d-flip-demo-2 =====
 Title: Text 3D Flip Demo 2
+Registry: https://magicui.design/r/text-3d-flip-demo-2.json
 
 --- file: components/text-3d-flip-demo-2.tsx ---
 import Text3DFlip from "@/components/ui/text-3d-flip"
@@ -29369,7 +30239,16 @@ export default function Text3DFlipDemo2() {
 ===== COMPONENT: text-animate =====
 Title: Text Animate
 Description: A text animation component that animates text using a variety of different animations.
+Docs: https://magicui.design/docs/components/text-animate
+Registry: https://magicui.design/r/text-animate.json
+Preview: npx shadcn@latest add @magicui/text-animate --dry-run
 Install: npx shadcn@latest add @magicui/text-animate
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### TextAnimate props
 
@@ -29838,6 +30717,7 @@ export const TextAnimate = memo(TextAnimateBase)
 
 ===== EXAMPLE: text-animate-demo =====
 Title: Text Animate Demo
+Registry: https://magicui.design/r/text-animate-demo.json
 
 --- file: components/text-animate-demo.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29853,6 +30733,7 @@ export default function TextAnimateDemo() {
 
 ===== EXAMPLE: text-animate-demo-2 =====
 Title: Text Animate Demo 2
+Registry: https://magicui.design/r/text-animate-demo-2.json
 
 --- file: components/text-animate-demo-2.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29868,6 +30749,7 @@ export default function TextAnimateDemo2() {
 
 ===== EXAMPLE: text-animate-demo-3 =====
 Title: Text Animate Demo 3
+Registry: https://magicui.design/r/text-animate-demo-3.json
 
 --- file: components/text-animate-demo-3.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29883,6 +30765,7 @@ export default function TextAnimateDemo3() {
 
 ===== EXAMPLE: text-animate-demo-4 =====
 Title: Text Animate Demo 4
+Registry: https://magicui.design/r/text-animate-demo-4.json
 
 --- file: components/text-animate-demo-4.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29898,6 +30781,7 @@ export default function TextAnimateDemo4() {
 
 ===== EXAMPLE: text-animate-demo-5 =====
 Title: Text Animate Demo 5
+Registry: https://magicui.design/r/text-animate-demo-5.json
 
 --- file: components/text-animate-demo-5.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29913,6 +30797,7 @@ export default function TextAnimateDemo5() {
 
 ===== EXAMPLE: text-animate-demo-6 =====
 Title: Text Animate Demo 6
+Registry: https://magicui.design/r/text-animate-demo-6.json
 
 --- file: components/text-animate-demo-6.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29928,6 +30813,7 @@ export default function TextAnimateDemo6() {
 
 ===== EXAMPLE: text-animate-demo-7 =====
 Title: Text Animate Demo 7
+Registry: https://magicui.design/r/text-animate-demo-7.json
 
 --- file: components/text-animate-demo-7.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29943,6 +30829,7 @@ export default function TextAnimateDemo7() {
 
 ===== EXAMPLE: text-animate-demo-8 =====
 Title: Text Animate Demo 8
+Registry: https://magicui.design/r/text-animate-demo-8.json
 
 --- file: components/text-animate-demo-8.tsx ---
 import { TextAnimate } from "@/components/ui/text-animate"
@@ -29958,6 +30845,7 @@ export default function TextAnimateDemo8() {
 
 ===== EXAMPLE: text-animate-demo-9 =====
 Title: Text Animate Demo 9
+Registry: https://magicui.design/r/text-animate-demo-9.json
 
 --- file: components/text-animate-demo-9.tsx ---
 "use client"
@@ -30023,7 +30911,16 @@ export default function TextAnimateDemo9() {
 ===== COMPONENT: text-reveal =====
 Title: Text Reveal
 Description: Fade in text as you scroll down the page.
+Docs: https://magicui.design/docs/components/text-reveal
+Registry: https://magicui.design/r/text-reveal.json
+Preview: npx shadcn@latest add @magicui/text-reveal --dry-run
 Install: npx shadcn@latest add @magicui/text-reveal
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### TextReveal props
 
@@ -30113,6 +31010,7 @@ const Word: FC<WordProps> = ({ children, progress, range }) => {
 
 ===== EXAMPLE: text-reveal-demo =====
 Title: Text Reveal Demo
+Registry: https://magicui.design/r/text-reveal-demo.json
 
 --- file: components/text-reveal-demo.tsx ---
 import { TextReveal } from "@/components/ui/text-reveal"
@@ -30125,8 +31023,17 @@ export default function TextRevealDemo() {
 
 ===== COMPONENT: tweet-card =====
 Title: Tweet Card
-Description: A card that displays a tweet with the author's name, handle, and profile picture.
+Description: An async React Server Component that fetches a tweet by ID. Use Client Tweet Card for client-side fetching.
+Docs: https://magicui.design/docs/components/tweet-card
+Registry: https://magicui.design/r/tweet-card.json
+Preview: npx shadcn@latest add @magicui/tweet-card --dry-run
 Install: npx shadcn@latest add @magicui/tweet-card
+Dependencies: react-tweet
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": false
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### TweetCard props
 
@@ -30547,6 +31454,7 @@ export const TweetCard = async ({
 
 ===== EXAMPLE: tweet-card-demo =====
 Title: Tweet Card Demo
+Registry: https://magicui.design/r/tweet-card-demo.json
 
 --- file: components/tweet-card-demo.tsx ---
 import { ClientTweetCard } from "@/components/ui/client-tweet-card"
@@ -30562,6 +31470,7 @@ export default function TweetDemo() {
 
 ===== EXAMPLE: tweet-card-images =====
 Title: Tweet Card Images
+Registry: https://magicui.design/r/tweet-card-images.json
 
 --- file: components/tweet-card-images.tsx ---
 import { ClientTweetCard } from "@/components/ui/client-tweet-card"
@@ -30573,6 +31482,7 @@ export default function TweetImages() {
 
 ===== EXAMPLE: tweet-card-meta-preview =====
 Title: Tweet Card Meta Preview
+Registry: https://magicui.design/r/tweet-card-meta-preview.json
 
 --- file: components/tweet-card-meta-preview.tsx ---
 import { ClientTweetCard } from "@/components/ui/client-tweet-card"
@@ -30586,7 +31496,16 @@ export default function TweetMetaPreview() {
 ===== COMPONENT: typing-animation =====
 Title: Typing Animation
 Description: Characters appearing in typed animation
+Docs: https://magicui.design/docs/components/typing-animation
+Registry: https://magicui.design/r/typing-animation.json
+Preview: npx shadcn@latest add @magicui/typing-animation --dry-run
 Install: npx shadcn@latest add @magicui/typing-animation
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: @keyframes blink-cursor
+CSS variable groups: theme
 
 ### TypingAnimation props
 
@@ -30874,6 +31793,7 @@ export function TypingAnimation({
 
 ===== EXAMPLE: typing-animation-demo =====
 Title: Typing Animation Demo
+Registry: https://magicui.design/r/typing-animation-demo.json
 
 --- file: components/typing-animation-demo.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30885,6 +31805,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-2 =====
 Title: Typing Animation Multiple Words
+Registry: https://magicui.design/r/typing-animation-demo-2.json
 
 --- file: components/typing-animation-demo-2.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30896,6 +31817,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-3 =====
 Title: Typing Animation Custom Speed
+Registry: https://magicui.design/r/typing-animation-demo-3.json
 
 --- file: components/typing-animation-demo-3.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30915,6 +31837,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-4 =====
 Title: Typing Animation Start on View
+Registry: https://magicui.design/r/typing-animation-demo-4.json
 
 --- file: components/typing-animation-demo-4.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30928,6 +31851,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-5 =====
 Title: Typing Animation Without Cursor
+Registry: https://magicui.design/r/typing-animation-demo-5.json
 
 --- file: components/typing-animation-demo-5.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30939,6 +31863,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-6 =====
 Title: Typing Animation Single Play
+Registry: https://magicui.design/r/typing-animation-demo-6.json
 
 --- file: components/typing-animation-demo-6.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30950,6 +31875,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-7 =====
 Title: Typing Animation Cursor Blinking
+Registry: https://magicui.design/r/typing-animation-demo-7.json
 
 --- file: components/typing-animation-demo-7.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -30992,6 +31918,7 @@ export default function Component() {
 
 ===== EXAMPLE: typing-animation-demo-8 =====
 Title: Typing Animation Cursor Styles
+Registry: https://magicui.design/r/typing-animation-demo-8.json
 
 --- file: components/typing-animation-demo-8.tsx ---
 import { TypingAnimation } from "@/components/ui/typing-animation"
@@ -31038,8 +31965,17 @@ export default function Component() {
 
 ===== COMPONENT: video-text =====
 Title: Video Text
-Description: A component that displays text with a video playing in the background.
+Description: Mask a video with text. Supply a video URL and text children. Autoplay respects reduced motion.
+Docs: https://magicui.design/docs/components/video-text
+Registry: https://magicui.design/r/video-text.json
+Preview: npx shadcn@latest add @magicui/video-text --dry-run
 Install: npx shadcn@latest add @magicui/video-text
+Dependencies: none declared
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### VideoText props
 
@@ -31236,6 +32172,7 @@ export function VideoText({
 
 ===== EXAMPLE: video-text-demo =====
 Title: Video Text Demo
+Registry: https://magicui.design/r/video-text-demo.json
 
 --- file: components/video-text-demo.tsx ---
 import { VideoText } from "@/components/ui/video-text"
@@ -31255,7 +32192,16 @@ export default function VideoTextDemo() {
 ===== COMPONENT: warp-background =====
 Title: Warp Background
 Description: A card with a time warping background effect.
+Docs: https://magicui.design/docs/components/warp-background
+Registry: https://magicui.design/r/warp-background.json
+Preview: npx shadcn@latest add @magicui/warp-background --dry-run
 Install: npx shadcn@latest add @magicui/warp-background
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### WarpBackground props
 
@@ -31441,6 +32387,7 @@ export const WarpBackground: React.FC<WarpBackgroundProps> = ({
 
 ===== EXAMPLE: warp-background-demo =====
 Title: Warp Background Demo
+Registry: https://magicui.design/r/warp-background-demo.json
 
 --- file: components/warp-background-demo.tsx ---
 import {
@@ -31473,7 +32420,16 @@ export default function ExampleComponentDemo() {
 ===== COMPONENT: word-rotate =====
 Title: Word Rotate
 Description: A vertical rotation of words
+Docs: https://magicui.design/docs/components/word-rotate
+Registry: https://magicui.design/r/word-rotate.json
+Preview: npx shadcn@latest add @magicui/word-rotate --dry-run
 Install: npx shadcn@latest add @magicui/word-rotate
+Dependencies: motion
+Dev dependencies: none declared
+Registry dependencies: none declared
+Entry declares "use client": true
+CSS rules: none declared
+CSS variable groups: none declared
 
 ### WordRotate props
 
@@ -31584,6 +32540,7 @@ export function WordRotate({
 
 ===== EXAMPLE: word-rotate-demo =====
 Title: Word Rotate Demo
+Registry: https://magicui.design/r/word-rotate-demo.json
 
 --- file: components/word-rotate-demo.tsx ---
 import { WordRotate } from "@/components/ui/word-rotate"

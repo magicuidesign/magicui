@@ -27,7 +27,7 @@ Apply this skill when users ask to:
 
 2. Confirm project prerequisites.
 
-- Project should be React/Next.js with Tailwind CSS.
+- Use a React project with Tailwind CSS. Check the workspace that owns `components.json` and the global CSS file.
 - Prefer the project's local `shadcn` binary (for example `pnpm exec shadcn` or `npx --no-install shadcn`) when installed; otherwise pin an explicit version instead of `@latest`.
 - shadcn must be initialized before adding registry components:
 
@@ -45,36 +45,41 @@ npx shadcn@4.24.1 init
 }
 ```
 
-3. Inspect and install the selected component(s).
+3. Choose and verify the component.
+
+- Match the task to a description in [component-index.json](https://magicui.design/component-index.json). Use the exact `name` from `components`. Open `docsUrl` for usage and `registryUrl` for the files and styles.
+- If the [Magic UI MCP server](https://magicui.design/docs/mcp) is available, call `listRegistryItems`. Use `getRegistryItem` with the selected `name`, `includeSource: true`, `includeExamples: true` and `exampleLimit: 1`. Both tools are read-only.
+- Check `dependencies`, `devDependencies` and `registryDependencies`. Review example dependencies separately at `https://magicui.design/r/{example-name}.json`.
+- Match `propKeys` against [component-props.json](https://magicui.design/component-props.json). Verify required props and the exported symbol before writing JSX.
+- Check `useClient` for the entry file's `"use client"` directive. A missing directive doesn't prove server compatibility. Use `tweet-card` for server fetching and `client-tweet-card` for browser fetching.
+
+4. Preview and install the selected component.
 
 - Preview registry files or changes before writing to the project:
 
 ```bash
-npx shadcn@4.24.1 view @magicui/<component-slug>
-npx shadcn@4.24.1 add @magicui/<component-slug> --dry-run
+npx shadcn@4.24.1 view @magicui/marquee
+npx shadcn@4.24.1 add @magicui/marquee --dry-run
 ```
 
-- Install with the local `shadcn` binary or the pinned CLI version:
+- Replace `marquee` with the selected name in each command. Use the local or pinned CLI for the index's `preview` and `install` commands.
 
 ```bash
-npx shadcn@4.24.1 add @magicui/<component-slug>
-```
-
-Example:
-
-```bash
-npx shadcn@4.24.1 add @magicui/magic-card
+npx shadcn@4.24.1 add @magicui/marquee
 ```
 
 - Review fetched component files and diffs (for example via `git status` and `git diff`) to verify generated code, dependency changes, and CSS updates before integrating.
 
-4. Integrate into the target section.
+5. Integrate into the target section.
 
 - Import from the generated path (typically `@/components/ui/<component-slug>`).
 - Keep component APIs intact; prefer prop/className customization over rewriting internals.
-- If docs mention extra dependencies or CSS keyframes, add them during integration.
+- Compare the index's `cssRules` and `cssVarGroups` with the generated CSS. Check for existing rules before adding missing styles.
+- For Marquee, pass noninteractive children. Check both scroll directions and reduced motion. For Animated Beam, attach refs to the container and both endpoints in a client component.
 
-5. Validate quality before finishing.
+6. Validate quality before finishing.
+
+- Run the project's type check and build. Verify the installed import paths and inspect the rendered component.
 
 - Accessibility: semantic HTML, keyboard access, meaningful labels/text.
 - Responsiveness: check mobile layout and overflow behavior.

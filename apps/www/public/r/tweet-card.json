@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tweet-card",
   "title": "Tweet Card",
-  "description": "A card that displays a tweet with the author's name, handle, and profile picture.",
+  "description": "An async React Server Component that fetches a tweet by ID. Use Client Tweet Card for client-side fetching.",
   "dependencies": [
     "react-tweet"
   ],

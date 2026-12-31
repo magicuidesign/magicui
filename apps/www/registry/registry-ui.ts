@@ -165,6 +165,7 @@ export const ui: Registry["items"] = [
   },
   {
     name: "smooth-cursor",
+    title: "Smooth Cursor",
     description:
       "A customizable, physics-based smooth cursor animation component with spring animations and rotation effects",
     type: "registry:ui",
@@ -327,7 +328,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Flickering Grid",
     description:
-      "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+      "A canvas background of flickering squares. Set the square size, gap, color and flicker probability.",
     files: [
       {
         path: "magicui/flickering-grid.tsx",
@@ -366,7 +367,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Marquee",
     description:
-      "An infinite scrolling component that can be used to display text, images, or videos.",
+      "Scroll text, logos or reviews horizontally or vertically. Use noninteractive children because Marquee repeats them and hides copies from screen readers.",
     files: [
       {
         path: "magicui/marquee.tsx",
@@ -404,7 +405,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Globe",
     description:
-      "An autorotating, interactive, and highly performant globe made using WebGL.",
+      "A rotating WebGL globe with configurable markers. Drag the globe to rotate it.",
     dependencies: ["cobe@^0.6.4", "motion"],
     files: [
       {
@@ -486,7 +487,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Tweet Card",
     description:
-      "A card that displays a tweet with the author's name, handle, and profile picture.",
+      "An async React Server Component that fetches a tweet by ID. Use Client Tweet Card for client-side fetching.",
     dependencies: ["react-tweet"],
     files: [
       {
@@ -500,7 +501,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Client Tweet Card",
     description:
-      "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
+      "Fetch a tweet in the browser with a tweet ID or an API URL. This component uses the display elements from Tweet Card.",
     dependencies: ["react-tweet"],
     registryDependencies: ["@magicui/tweet-card"],
     files: [
@@ -668,7 +669,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Animated Beam",
     description:
-      "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+      "Connect two elements with an animated SVG path. Attach containerRef, fromRef and toRef to the container and both endpoints in a client component.",
     dependencies: ["motion"],
     files: [
       {
@@ -1191,6 +1192,9 @@ export const ui: Registry["items"] = [
   {
     name: "interactive-hover-button",
     type: "registry:ui",
+    title: "Interactive Hover Button",
+    description:
+      "A rounded button that reveals an arrow on hover. Set type='button' inside a form to avoid submitting it.",
     dependencies: ["lucide-react"],
     files: [
       {
@@ -1217,7 +1221,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
     title: "Video Text",
     description:
-      "A component that displays text with a video playing in the background.",
+      "Mask a video with text. Supply a video URL and text children. Autoplay respects reduced motion.",
     files: [
       {
         path: "magicui/video-text.tsx",

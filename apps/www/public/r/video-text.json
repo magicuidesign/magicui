@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "video-text",
   "title": "Video Text",
-  "description": "A component that displays text with a video playing in the background.",
+  "description": "Mask a video with text. Supply a video URL and text children. Autoplay respects reduced motion.",
   "files": [
     {
       "path": "registry/magicui/video-text.tsx",

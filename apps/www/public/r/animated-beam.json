@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-beam",
   "title": "Animated Beam",
-  "description": "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+  "description": "Connect two elements with an animated SVG path. Attach containerRef, fromRef and toRef to the container and both endpoints in a client component.",
   "dependencies": [
     "motion"
   ],

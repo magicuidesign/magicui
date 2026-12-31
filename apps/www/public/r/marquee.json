@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "marquee",
   "title": "Marquee",
-  "description": "An infinite scrolling component that can be used to display text, images, or videos.",
+  "description": "Scroll text, logos or reviews horizontally or vertically. Use noninteractive children because Marquee repeats them and hides copies from screen readers.",
   "files": [
     {
       "path": "registry/magicui/marquee.tsx",

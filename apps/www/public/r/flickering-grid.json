@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "flickering-grid",
   "title": "Flickering Grid",
-  "description": "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+  "description": "A canvas background of flickering squares. Set the square size, gap, color and flicker probability.",
   "files": [
     {
       "path": "registry/magicui/flickering-grid.tsx",

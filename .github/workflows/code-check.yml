@@ -92,6 +92,7 @@ jobs:
             apps/www/registry.json \
             apps/www/registry/__index__.tsx \
             apps/www/public/registry.json \
+            apps/www/public/component-index.json \
             apps/www/public/component-props.json \
             apps/www/public/r \
             apps/www/public/llms.txt \
