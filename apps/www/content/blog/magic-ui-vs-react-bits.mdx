@@ -1,0 +1,54 @@
+---
+title: Magic UI vs React Bits for animated numbers
+description: Compare Number Ticker and Count Up with a price change. Decide how to control timing, preserve decimal places, and show the final price.
+image: "/og?title=Animated%20numbers&description=Magic%20UI%20vs%20React%20Bits"
+publishedOn: "2026-12-30T19:00:32-05:00"
+tags:
+  - react components
+  - react animations
+---
+
+Use [Magic UI's Number Ticker](/docs/components/number-ticker) for a value that should animate when it scrolls into view. Use [React Bits' Count Up](https://reactbits.dev/text-animations/count-up) when you need to start the count on a signal or run code when it finishes. Both can display decimals. The difference is how much of the timing your page needs to control.
+
+## Who starts the count?
+
+On a pricing page, a reader might scroll to a plan long after the page loads. [Number Ticker](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/number-ticker.tsx) watches for the first time the number enters view. Its `delay` postpones the start. A spring controls how the digits settle, so changing `delay` won't make the count run faster.
+
+On a results screen, the number might already be visible while a calculation runs. With [Count Up's timing props](https://github.com/DavidHDev/react-bits/blob/main/src/ts-default/TextAnimations/CountUp/CountUp.tsx), you can keep `startWhen` false until the result arrives. Set `duration` to control the length of the count. Use `onEnd` to start a second visual effect. Keep actions such as downloading the result available as soon as the data is ready.
+
+## Count down to a price
+
+For a sample price drop from $30 to $24.50, the tricky part is the direction. With `direction="down"`, Number Ticker starts at `value` and ends at `startValue`. Set `decimalPlaces={2}` to keep the trailing zero.
+
+In a project with the [Magic UI setup](/docs/installation), run this command.
+
+```bash
+npx shadcn@latest add @magicui/number-ticker
+```
+
+```tsx
+import { NumberTicker } from "@/components/ui/number-ticker"
+
+export default function MonthlyPrice() {
+  const price = 24.5
+
+  return (
+    <p>
+      Monthly price: $
+      <span className="motion-safe:sr-only">{price.toFixed(2)}</span>
+      <span aria-hidden="true" className="motion-reduce:hidden">
+        <NumberTicker
+          direction="down"
+          value={30}
+          startValue={price}
+          decimalPlaces={2}
+        />
+      </span>
+    </p>
+  )
+}
+```
+
+Scroll the price into view, then scroll away and back. The count should finish at $24.50 and stay there. Turn on reduced motion and reload. The final price should appear immediately. A screen reader gets the same final price without announcing intermediate amounts.
+
+For checkout, show the confirmed total as plain text. Even a brief display of the old price can make someone wonder which amount they'll pay.

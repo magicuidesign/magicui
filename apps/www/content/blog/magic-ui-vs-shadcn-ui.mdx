@@ -1,0 +1,64 @@
+---
+title: Magic UI vs shadcn/ui for video dialogs
+description: Build a product tour with a thumbnail, or put video inside a dialog with a transcript and a next step. Choose which component should own the dialog.
+image: "/og?title=Video%20dialogs&description=Magic%20UI%20vs%20shadcn%2Fui"
+publishedOn: "2026-12-30T19:00:32-05:00"
+tags:
+  - shadcn ui
+  - react components
+---
+
+Choose [Magic UI's Hero Video Dialog](/docs/components/hero-video-dialog) when a thumbnail should open a video and closing it should return the reader to the page. Choose [shadcn/ui's Dialog](https://ui.shadcn.com/docs/components/base/dialog) when the reader also needs a transcript, a form, or a next step inside the same window.
+
+You can use both libraries in one project. [Magic UI uses the shadcn CLI](/docs/installation), so you can keep an existing settings dialog and add a video tour to your home page without changing that dialog.
+
+## Open a tour from a thumbnail
+
+In a project where you've already run `shadcn init`, add the video component.
+
+```bash
+npx shadcn@latest add @magicui/hero-video-dialog
+```
+
+Pass the player embed URL and a still frame from your tour to this component.
+
+```tsx
+import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
+
+export default function ProductTour({
+  embedUrl,
+  posterUrl,
+}: {
+  embedUrl: string
+  posterUrl: string
+}) {
+  return (
+    <HeroVideoDialog
+      videoSrc={embedUrl}
+      thumbnailSrc={posterUrl}
+      thumbnailAlt="Product tour of the project dashboard"
+      animationStyle="fade"
+    />
+  )
+}
+```
+
+The [component source](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/hero-video-dialog.tsx) creates the play button and mounts an iframe when you open the tour. Use your video host's embed URL. A link that opens a watch page in a new tab can fail inside an iframe.
+
+## Put a transcript beside the player
+
+If readers need to follow written steps while the video plays, start with the [shadcn/ui Dialog composition](https://ui.shadcn.com/docs/components/base/dialog#usage).
+
+```bash
+npx shadcn@latest add dialog
+```
+
+1. Put the tour button in `DialogTrigger`. Give `DialogContent` a `DialogHeader` with a `DialogTitle` that names the tour.
+2. Add a titled iframe and the transcript directly inside `DialogContent`. Use a single column on narrow screens so readers can scroll to the transcript.
+3. Put the next action in `DialogFooter`. For example, let the reader create a project without closing the tour first.
+
+Don't put `HeroVideoDialog` inside `DialogContent`. Its play button would open a second dialog over the transcript.
+
+## Check the exit path
+
+Open the tour with the keyboard. Try Escape with focus on the close button, then try it inside the player. The embedded page can handle its own keys. Check that you can reach the close button with Tab and return to the trigger after closing. Reopen the tour and check that the previous player has stopped.

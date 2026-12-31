@@ -1,0 +1,69 @@
+---
+title: Magic UI vs Aceternity UI for scrolling cards
+description: Choose a testimonial card or a custom scrolling track. See how the choice affects your data, layout, and pause controls.
+image: "/og?title=Scrolling%20cards&description=Magic%20UI%20vs%20Aceternity%20UI"
+publishedOn: "2026-12-30T19:00:32-05:00"
+tags:
+  - react components
+  - tailwind css
+---
+
+If your CMS already gives you a quote, a name, and a job title, start with [Aceternity UI's Infinite Moving Cards](https://ui.aceternity.com/components/infinite-moving-cards). It renders the cards and scrolls them. If you already have a card component, use [Magic UI's Marquee](/docs/components/marquee). You supply the markup for each item.
+
+## What changes when the design changes?
+
+Suppose the same page needs a row of testimonials and a column of integration logos.
+
+- **For the testimonials**, pass an array of `{ quote, name, title }` objects to `InfiniteMovingCards` as `items`. Set `direction` to `"left"` or `"right"`. Try `speed="slow"` with your longest quote. The cards pause on hover by default.
+- **For the logos**, give `Marquee` a fixed height and set `vertical`. Put your existing logo components inside it. You can reuse that track for testimonials too, but you have to style the quote and attribution yourself.
+
+If you choose by the preview alone, both rows can look similar. Try adding a logo above each quote. With Marquee, change your child component. With Infinite Moving Cards, extend the item type and the card markup in the source you copy.
+
+## Build a vertical list with a stop button
+
+After [setting up the CLI](/docs/installation), add Marquee.
+
+```bash
+npx shadcn@latest add @magicui/marquee
+```
+
+This example starts with the whole list visible. Readers can start scrolling and switch back to the full list. With reduced motion enabled, the list stays still and the button stays hidden.
+
+```tsx
+"use client"
+
+import { useState } from "react"
+import { Marquee } from "@/components/ui/marquee"
+
+const tools = ["Calendar", "Email", "Files", "Notes", "Tasks"]
+
+export default function Integrations() {
+  const [moving, setMoving] = useState(false)
+
+  return (
+    <div>
+      <button
+        type="button"
+        className="underline motion-reduce:hidden"
+        onClick={() => setMoving(!moving)}
+      >
+        {moving ? "Stop scrolling" : "Start scrolling"}
+      </button>
+      <ul className={moving ? "motion-safe:hidden" : ""}>
+        {tools.map((tool) => (
+          <li key={tool}>{tool}</li>
+        ))}
+      </ul>
+      {moving && (
+        <Marquee vertical pauseOnHover className="h-32 motion-reduce:hidden">
+          {tools.map((tool) => (
+            <span key={tool}>{tool}</span>
+          ))}
+        </Marquee>
+      )}
+    </div>
+  )
+}
+```
+
+Try the button with the keyboard and on a touch screen. Hover alone won't help someone who needs to stop the track to read it. Keep links outside the track, since Marquee repeats its children and a repeated link can add extra tab stops.
