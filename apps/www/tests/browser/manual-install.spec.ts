@@ -1,5 +1,26 @@
 import { expect, test } from "./preview"
 
+test("a denied code copy reports the failure and can be retried", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions([])
+  await page.goto("/docs/components/animated-beam")
+  await page.getByRole("tab", { name: "Code", exact: true }).first().click()
+  const source = page.locator('[data-slot="code"]').first()
+  const copy = source.getByRole("button", { name: "Copy", exact: true })
+  await copy.click()
+  await expect(page.getByText("Could not copy to the clipboard.")).toBeVisible()
+  await expect(copy).toBeVisible()
+
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await copy.click()
+  await expect(source.getByRole("button", { name: "Copied" })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "AnimatedBeam"
+  )
+})
+
 test("install commands default to pnpm and remember a new choice after a stored null", async ({
   page,
 }) => {
