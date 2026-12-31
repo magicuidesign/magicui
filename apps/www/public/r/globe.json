@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "globe",
   "title": "Globe",
-  "description": "An autorotating, interactive, and highly performant globe made using WebGL.",
+  "description": "A rotating WebGL globe with configurable markers. Drag the globe to rotate it.",
   "dependencies": [
     "cobe@^0.6.4",
     "motion"

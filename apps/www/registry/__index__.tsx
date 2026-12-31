@@ -340,7 +340,7 @@ export const Index: Record<string, any> = {
   },
   "flickering-grid": {
     name: "flickering-grid",
-    description: "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+    description: "A canvas background of flickering squares. Set the square size, gap, color and flicker probability.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -391,7 +391,7 @@ export const Index: Record<string, any> = {
   },
   "marquee": {
     name: "marquee",
-    description: "An infinite scrolling component that can be used to display text, images, or videos.",
+    description: "Scroll text, logos or reviews horizontally or vertically. Use noninteractive children because Marquee repeats them and hides copies from screen readers.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -408,7 +408,7 @@ export const Index: Record<string, any> = {
   },
   "globe": {
     name: "globe",
-    description: "An autorotating, interactive, and highly performant globe made using WebGL.",
+    description: "A rotating WebGL globe with configurable markers. Drag the globe to rotate it.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -476,7 +476,7 @@ export const Index: Record<string, any> = {
   },
   "tweet-card": {
     name: "tweet-card",
-    description: "A card that displays a tweet with the author's name, handle, and profile picture.",
+    description: "An async React Server Component that fetches a tweet by ID. Use Client Tweet Card for client-side fetching.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -493,7 +493,7 @@ export const Index: Record<string, any> = {
   },
   "client-tweet-card": {
     name: "client-tweet-card",
-    description: "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
+    description: "Fetch a tweet in the browser with a tweet ID or an API URL. This component uses the display elements from Tweet Card.",
     type: "registry:ui",
     registryDependencies: ["@magicui/tweet-card"],
     files: [{
@@ -663,7 +663,7 @@ export const Index: Record<string, any> = {
   },
   "animated-beam": {
     name: "animated-beam",
-    description: "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+    description: "Connect two elements with an animated SVG path. Attach containerRef, fromRef and toRef to the container and both endpoints in a client component.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -1156,7 +1156,7 @@ export const Index: Record<string, any> = {
   },
   "interactive-hover-button": {
     name: "interactive-hover-button",
-    description: "",
+    description: "A rounded button that reveals an arrow on hover. Set type='button' inside a form to avoid submitting it.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{
@@ -1190,7 +1190,7 @@ export const Index: Record<string, any> = {
   },
   "video-text": {
     name: "video-text",
-    description: "A component that displays text with a video playing in the background.",
+    description: "Mask a video with text. Supply a video URL and text children. Autoplay respects reduced motion.",
     type: "registry:ui",
     registryDependencies: undefined,
     files: [{

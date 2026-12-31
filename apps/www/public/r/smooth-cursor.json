@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "smooth-cursor",
+  "title": "Smooth Cursor",
   "description": "A customizable, physics-based smooth cursor animation component with spring animations and rotation effects",
   "dependencies": [
     "motion"

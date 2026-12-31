@@ -167,7 +167,7 @@ args = ["-y", "@magicuidesign/mcp@latest"]
 
 ## Available Tools
 
-The Magic UI MCP server provides two read-only tools for the live registry.
+The [Magic UI MCP server](https://github.com/magicuidesign/mcp) reads the live registry. Its tools don't change project files.
 
 ### `listRegistryItems`
 
@@ -187,13 +187,33 @@ To list the first ten examples, pass the following arguments.
 
 Pass a `name` from the list to get the item's install command and dependencies. You can also use a name like `@magicui/marquee` or the item's registry URL.
 
-To include the source code for Marquee, set `includeSource` to `true`.
+To check Marquee's source, styles and one usage example, call `getRegistryItem` with these arguments.
 
 ```json
-{ "name": "marquee", "includeSource": true }
+{
+  "name": "marquee",
+  "includeSource": true,
+  "includeExamples": true,
+  "exampleLimit": 1
+}
 ```
 
-Set `includeExamples` to `true` to get example code for a component. Set `includeRelated` to `true` to see related registry items.
+Set `includeRelated` to `true` to see related registry items.
+
+## Check a component before installation
+
+1. Find the same `name` in the [component index](https://magicui.design/component-index.json). The index also contains sample MCP requests in `mcp.list` and `mcp.get`. Use [mcp.json](https://magicui.design/mcp.json) for client setup.
+2. Check `dependencies` for direct packages and `registryDependencies` for other registry items. Open `registryUrl` to inspect the files, CSS rules and variables. Examples can have extra dependencies.
+3. Check `useClient`. It reports the entry file's `"use client"` directive. A value of `false` doesn't guarantee server compatibility. For example, use `tweet-card` to fetch on the server and `client-tweet-card` to fetch in the browser.
+4. Look up each `propKeys` entry in the [props catalog](https://magicui.design/component-props.json). Marquee requires `children`. Use noninteractive content because Marquee repeats its children.
+5. In a [configured project](/docs/installation), preview the changes. Check the destination files and global CSS before you install.
+
+```bash
+npx shadcn@latest add @magicui/marquee --dry-run
+npx shadcn@latest add @magicui/marquee
+```
+
+The MCP result uses the registry URL in `install.command`. The commands above use the equivalent `@magicui` name. Check your project's `components.json` for the UI import alias.
 
 ## Use the shadcn MCP server
 

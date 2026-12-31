@@ -214,39 +214,93 @@ async function readRegistryFilesContents(
   return contents.filter(Boolean).join("\n")
 }
 
-function getComponentExamples(registry: Registry) {
-  const examplesByComponent = new Map<string, string[]>()
-
-  registry.items
-    .filter((item) => item.type === "registry:example")
-    .forEach((example) => {
-      example.registryDependencies?.forEach((dep) => {
-        const componentName = dep.split("/").pop()
-        if (componentName) {
-          if (!examplesByComponent.has(componentName)) {
-            examplesByComponent.set(componentName, [])
-          }
-          examplesByComponent.get(componentName)!.push(example.name)
-        }
-      })
-    })
-
-  return examplesByComponent
+function declaresUseClient(file: string, source: string) {
+  const sourceFile = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
+  for (const statement of sourceFile.statements) {
+    if (
+      !ts.isExpressionStatement(statement) ||
+      !ts.isStringLiteral(statement.expression)
+    ) {
+      break
+    }
+    if (statement.expression.text === "use client") return true
+  }
+  return false
 }
 
-async function generateLlmsContent(registry: Registry) {
-  const components = registry.items
+async function buildComponentIndex(registry: Registry, catalog: PropCatalog) {
+  const examples = registry.items.filter(
+    (item) => item.type === "registry:example"
+  )
+  const items = registry.items
     .filter((item) => item.type === "registry:ui")
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map((component) => {
-      const title = component.title || component.name
-      const description = component.description || `The ${title} component.`
+  const components = await Promise.all(
+    items.map(async (item) => {
+      const { name, title, description } = item
+      const entry = item.files?.[0]?.path
+      if (!entry || !title || !description) {
+        throw new Error(`Missing entry file, title or description for ${name}`)
+      }
+      const source = await fs.readFile(path.join("registry", entry), "utf8")
       const docsPath =
-        component.name === "client-tweet-card"
-          ? "tweet-card#clienttweetcard"
-          : component.name
-      return `- [${title}](${siteConfig.url}/docs/components/${docsPath}): ${description}`
+        name === "client-tweet-card" ? "tweet-card#clienttweetcard" : name
+      const install = `npx shadcn@latest add @magicui/${name}`
+      return {
+        name,
+        title,
+        description,
+        docsUrl: `${siteConfig.url}/docs/components/${docsPath}`,
+        registryUrl: `${siteConfig.url}/r/${name}.json`,
+        preview: `${install} --dry-run`,
+        install,
+        dependencies: item.dependencies ?? [],
+        devDependencies: item.devDependencies ?? [],
+        registryDependencies: item.registryDependencies ?? [],
+        useClient: declaresUseClient(entry, source),
+        cssRules: Object.keys(item.css ?? {}),
+        cssVarGroups: Object.keys(item.cssVars ?? {}),
+        propKeys: Object.keys(catalog).filter((key) =>
+          key.startsWith(`${name}.`)
+        ),
+        examples: examples
+          .filter((example) =>
+            example.registryDependencies?.includes(`@magicui/${name}`)
+          )
+          .map((example) => example.name),
+      }
     })
+  )
+  return {
+    setupUrl: `${siteConfig.url}/docs/installation`,
+    stack: ["React", "Tailwind CSS", "shadcn"],
+    registry: `${siteConfig.url}/r/{name}.json`,
+    propsUrl: `${siteConfig.url}/component-props.json`,
+    mcp: {
+      configUrl: `${siteConfig.url}/mcp.json`,
+      docsUrl: `${siteConfig.url}/docs/mcp`,
+      list: { name: "listRegistryItems", arguments: { kind: "component" } },
+      get: {
+        name: "getRegistryItem",
+        arguments: {
+          name: "marquee",
+          includeSource: true,
+          includeExamples: true,
+          exampleLimit: 1,
+        },
+      },
+    },
+    components,
+  }
+}
+
+type ComponentIndex = Awaited<ReturnType<typeof buildComponentIndex>>
+
+function generateLlmsContent(registry: Registry, index: ComponentIndex) {
+  const components = index.components.map(
+    ({ title, docsUrl, name, description }) =>
+      `- [${title}](${docsUrl}): \`@magicui/${name}\` ${description}`
+  )
 
   const exampleSet = new Set<string>()
   const examplesList = registry.items
@@ -270,15 +324,17 @@ async function generateLlmsContent(registry: Registry) {
     "",
     `> ${siteConfig.description}`,
     "",
-    "This file provides LLM-friendly entry points to documentation and examples.",
+    "Use a React project with Tailwind CSS and shadcn configured. Preview changes with `npx shadcn@latest add @magicui/marquee --dry-run`. Replace marquee with the selected name. Remove --dry-run to install.",
     "",
     "## AI & Setup",
     "",
     `- [Installation](${siteConfig.url}/docs/installation): Project setup and shadcn registry installation guide`,
+    `- [Component index](${siteConfig.url}/component-index.json): Install commands, direct dependencies, client directives, CSS, prop keys, examples and MCP requests`,
+    `- [Registry](${siteConfig.url}/registry.json): All items. Fetch \`${index.registry}\` for one item's files and styles.`,
     `- [MCP Server](${siteConfig.url}/docs/mcp): Setup instructions and tools for \`@magicuidesign/mcp\` and the shadcn MCP server`,
     `- [MCP Config JSON](${siteConfig.url}/mcp.json): Canonical MCP server configuration snippet`,
     `- [Component props](${siteConfig.url}/component-props.json): Types, required props, defaults and descriptions by export`,
-    `- [Agent Skill (skills/magic-ui)](${siteConfig.links.github}/tree/main/skills/magic-ui): Curated component selection and integration workflow for AI coding agents`,
+    `- [Agent skill](${siteConfig.links.github}/blob/main/skills/magic-ui/SKILL.md): Choose, install and check components`,
     "",
     "## Components",
     "",
@@ -298,40 +354,45 @@ async function generateLlmsContent(registry: Registry) {
 
 async function generateLlmsFullContent(
   registry: Registry,
-  examplesByComponent: Map<string, string[]>,
+  index: ComponentIndex,
   catalog: PropCatalog
 ) {
-  const components = registry.items
-    .filter((item) => item.type === "registry:ui")
-    .sort((a, b) => a.name.localeCompare(b.name))
+  const items = new Map(registry.items.map((item) => [item.name, item]))
   const installPaths = buildInstallPaths(registry)
 
   const componentContents = await Promise.all(
-    components.map(async (component) => {
-      const title = component.title || component.name
-      const description = component.description || `The ${title} component.`
+    index.components.map(async (component) => {
+      const { name, title, description, propKeys } = component
+      const item = items.get(name)
+      if (!item) throw new Error(`Unknown component ${name}`)
 
-      const tables = Object.entries(catalog)
-        .filter(([key]) => key.startsWith(`${component.name}.`))
-        .map(
-          ([key, rows]) =>
-            `### ${key.endsWith(".default") ? title : key.slice(component.name.length + 1)} props\n\n${propsMarkdown(rows)}\n`
-        )
+      const tables = propKeys.map(
+        (key) =>
+          `### ${key.endsWith(".default") ? title : key.slice(name.length + 1)} props\n\n${propsMarkdown(catalog[key])}\n`
+      )
 
       let content = [
         `===== COMPONENT: ${component.name} =====`,
         `Title: ${title}`,
         `Description: ${description}`,
-        `Install: npx shadcn@latest add @magicui/${component.name}`,
+        `Docs: ${component.docsUrl}`,
+        `Registry: ${component.registryUrl}`,
+        `Preview: ${component.preview}`,
+        `Install: ${component.install}`,
+        `Dependencies: ${component.dependencies.join(", ") || "none declared"}`,
+        `Dev dependencies: ${component.devDependencies.join(", ") || "none declared"}`,
+        `Registry dependencies: ${component.registryDependencies.join(", ") || "none declared"}`,
+        `Entry declares "use client": ${component.useClient}`,
+        `CSS rules: ${component.cssRules.join(", ") || "none declared"}`,
+        `CSS variable groups: ${component.cssVarGroups.join(", ") || "none declared"}`,
         "",
         ...tables,
-        await readRegistryFilesContents(component, installPaths),
+        await readRegistryFilesContents(item, installPaths),
       ].join("\n")
 
       // Add examples for this component
-      const relatedExamples = examplesByComponent.get(component.name) || []
-      for (const exampleName of relatedExamples) {
-        const example = registry.items.find((e) => e.name === exampleName)
+      for (const exampleName of component.examples) {
+        const example = items.get(exampleName)
         if (example) {
           const exTitle = example.title || example.name
           content += [
@@ -339,6 +400,7 @@ async function generateLlmsFullContent(
             "",
             `===== EXAMPLE: ${exampleName} =====`,
             `Title: ${exTitle}`,
+            `Registry: ${siteConfig.url}/r/${exampleName}.json`,
             "",
             await readRegistryFilesContents(example, installPaths),
           ].join("\n")
@@ -349,22 +411,29 @@ async function generateLlmsFullContent(
     })
   )
 
-  return componentContents.join("\n\n\n")
+  return [
+    "# Magic UI",
+    `Use React, Tailwind CSS and shadcn. See ${siteConfig.url}/docs/installation and ${siteConfig.url}/component-index.json.`,
+    "Paths assume the default aliases. Check components.json for local paths. Dependencies and styles are direct declarations for each component. Check example registry files separately.",
+    'A missing "use client" directive does not guarantee server compatibility. Check the exports and their imports before selecting a runtime.',
+    componentContents.join("\n\n\n"),
+  ].join("\n\n")
 }
 
 async function buildLlmsFiles(registry: Registry) {
-  const examplesByComponent = getComponentExamples(registry)
   const catalog = await buildProps()
-
-  const [minContent, fullContent] = await Promise.all([
-    generateLlmsContent(registry),
-    generateLlmsFullContent(registry, examplesByComponent, catalog),
-  ])
+  const index = await buildComponentIndex(registry, catalog)
+  const minContent = generateLlmsContent(registry, index)
+  const fullContent = await generateLlmsFullContent(registry, index, catalog)
 
   const publicDir = path.join(process.cwd(), "public")
   await fs.mkdir(publicDir, { recursive: true })
 
   await Promise.all([
+    fs.writeFile(
+      path.join(publicDir, "component-index.json"),
+      JSON.stringify(index, null, 2) + "\n"
+    ),
     fs.writeFile(path.join(publicDir, "llms.txt"), minContent, "utf8"),
     fs.writeFile(path.join(publicDir, "llms-full.txt"), fullContent, "utf8"),
   ])

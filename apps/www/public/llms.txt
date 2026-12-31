@@ -2,98 +2,100 @@
 
 > Beautifully designed landing page components built with React & Tailwind CSS.
 
-This file provides LLM-friendly entry points to documentation and examples.
+Use a React project with Tailwind CSS and shadcn configured. Preview changes with `npx shadcn@latest add @magicui/marquee --dry-run`. Replace marquee with the selected name. Remove --dry-run to install.
 
 ## AI & Setup
 
 - [Installation](https://magicui.design/docs/installation): Project setup and shadcn registry installation guide
+- [Component index](https://magicui.design/component-index.json): Install commands, direct dependencies, client directives, CSS, prop keys, examples and MCP requests
+- [Registry](https://magicui.design/registry.json): All items. Fetch `https://magicui.design/r/{name}.json` for one item's files and styles.
 - [MCP Server](https://magicui.design/docs/mcp): Setup instructions and tools for `@magicuidesign/mcp` and the shadcn MCP server
 - [MCP Config JSON](https://magicui.design/mcp.json): Canonical MCP server configuration snippet
 - [Component props](https://magicui.design/component-props.json): Types, required props, defaults and descriptions by export
-- [Agent Skill (skills/magic-ui)](https://github.com/magicuidesign/magicui/tree/main/skills/magic-ui): Curated component selection and integration workflow for AI coding agents
+- [Agent skill](https://github.com/magicuidesign/magicui/blob/main/skills/magic-ui/SKILL.md): Choose, install and check components
 
 ## Components
 
-- [Android](https://magicui.design/docs/components/android): A responsive Android frame for screenshots, videos and live React content.
-- [Animated Beam](https://magicui.design/docs/components/animated-beam): An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.
-- [Animated Circular Progress Bar](https://magicui.design/docs/components/animated-circular-progress-bar): Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
-- [Animated Gradient Text](https://magicui.design/docs/components/animated-gradient-text): An animated gradient background which transitions between colors for text.
-- [Animated Grid Pattern](https://magicui.design/docs/components/animated-grid-pattern): A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.
-- [Animated List](https://magicui.design/docs/components/animated-list): A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.
-- [Animated Shiny Text](https://magicui.design/docs/components/animated-shiny-text): A light glare effect which pans across text making it appear as if it is shimmering.
-- [Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler): Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.
-- [Aurora Text](https://magicui.design/docs/components/aurora-text): A beautiful aurora text effect
-- [Avatar Circles](https://magicui.design/docs/components/avatar-circles): Overlapping circles of avatars.
-- [Backlight](https://magicui.design/docs/components/backlight): A backlight glow effect for videos, images, and SVGs.
-- [Bento Grid](https://magicui.design/docs/components/bento-grid): Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
-- [Blur Fade](https://magicui.design/docs/components/blur-fade): Blur fade in and out animation. Used to smoothly fade in and out content.
-- [Border Beam](https://magicui.design/docs/components/border-beam): An animated beam of light which travels along the border of its container.
-- [Client Tweet Card](https://magicui.design/docs/components/tweet-card#clienttweetcard): A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.
-- [Code Comparison](https://magicui.design/docs/components/code-comparison): A component which compares two code snippets.
-- [Comic Text](https://magicui.design/docs/components/comic-text): Comic text animation
-- [Confetti](https://magicui.design/docs/components/confetti): Confetti animations are best used to delight your users when something special happens
-- [Cool Mode](https://magicui.design/docs/components/cool-mode): Cool mode effect for buttons, links, and other DOMs
-- [Dia Text Reveal](https://magicui.design/docs/components/dia-text-reveal): A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.
-- [Dither](https://magicui.design/docs/components/dither): An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.
-- [Dock](https://magicui.design/docs/components/dock): An implementation of the MacOS dock using react + tailwindcss + motion
-- [Dot Pattern](https://magicui.design/docs/components/dot-pattern): A background dot pattern made with SVGs, fully customizable using Tailwind CSS.
-- [Dotted Map](https://magicui.design/docs/components/dotted-map): A component with a dotted map.
-- [File Tree](https://magicui.design/docs/components/file-tree): A component used to showcase the folder and file structure of a directory.
-- [Flickering Grid](https://magicui.design/docs/components/flickering-grid): A flickering grid background made with SVGs, fully customizable using Tailwind CSS.
-- [Floating 3D Particles](https://magicui.design/docs/components/floating-3d-particles): A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.
-- [Glare Hover](https://magicui.design/docs/components/glare-hover): A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).
-- [Globe](https://magicui.design/docs/components/globe): An autorotating, interactive, and highly performant globe made using WebGL.
-- [Glyph Matrix](https://magicui.design/docs/components/glyph-matrix): An animated grid of subtly shifting glyphs with fade effect and theme support.
-- [Grid Pattern](https://magicui.design/docs/components/grid-pattern): A background grid pattern made with SVGs, fully customizable using Tailwind CSS.
-- [Hero Video Dialog](https://magicui.design/docs/components/hero-video-dialog): A hero video dialog component.
-- [Hexagon Pattern](https://magicui.design/docs/components/hexagon-pattern): A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.
-- [Highlighter](https://magicui.design/docs/components/highlighter): A text highlighter that mimics the effect of a human-drawn marker stroke.
-- [Hyper Text](https://magicui.design/docs/components/hyper-text): A text animation that scrambles letters before revealing the final text.
-- [Icon Cloud](https://magicui.design/docs/components/icon-cloud): An interactive 3D tag cloud component
-- [Interactive Grid Pattern](https://magicui.design/docs/components/interactive-grid-pattern): A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
-- [interactive-hover-button](https://magicui.design/docs/components/interactive-hover-button): The interactive-hover-button component.
-- [iPhone](https://magicui.design/docs/components/iphone): A responsive iPhone frame for screenshots, videos and live React content.
-- [Kinetic Text](https://magicui.design/docs/components/kinetic-text): A text component that animates font weight of characters on hover.
-- [Lens](https://magicui.design/docs/components/lens): A interactive component that enables zooming into images, videos and other elements.
-- [Light Rays](https://magicui.design/docs/components/light-rays): A component with animated light rays which shine down from above.
-- [Line Shadow Text](https://magicui.design/docs/components/line-shadow-text): A text component with a moving line shadow.
-- [Magic Card](https://magicui.design/docs/components/magic-card): A spotlight effect that follows your mouse cursor and highlights borders on hover.
-- [Marquee](https://magicui.design/docs/components/marquee): An infinite scrolling component that can be used to display text, images, or videos.
-- [Meteors](https://magicui.design/docs/components/meteors): A meteor shower effect.
-- [Morphing Text](https://magicui.design/docs/components/morphing-text): A dynamic text morphing component for Magic UI.
-- [Neon Gradient Card](https://magicui.design/docs/components/neon-gradient-card): A beautiful neon card effect
-- [Noise Texture](https://magicui.design/docs/components/noise-texture): An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.
-- [Number Ticker](https://magicui.design/docs/components/number-ticker): Animate numbers to count up or down to a target number
-- [Orbiting Circles](https://magicui.design/docs/components/orbiting-circles): A collection of circles which move in orbit along a circular path
-- [Particles](https://magicui.design/docs/components/particles): Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.
-- [Pixel Image](https://magicui.design/docs/components/pixel-image): A component that displays an image with a pixelated effect, creating a retro aesthetic.
-- [Pointer](https://magicui.design/docs/components/pointer): A component that displays a pointer when hovering over an element
-- [Progressive Blur](https://magicui.design/docs/components/progressive-blur): The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.
-- [Pulsating Button](https://magicui.design/docs/components/pulsating-button): An animated pulsating button useful for capturing attention of users.
-- [Rainbow Button](https://magicui.design/docs/components/rainbow-button): An animated button with a rainbow effect.
-- [Retro Grid](https://magicui.design/docs/components/retro-grid): An animated scrolling retro grid effect
-- [Ripple](https://magicui.design/docs/components/ripple): An animated ripple effect typically used behind elements to emphasize them.
-- [Ripple Button](https://magicui.design/docs/components/ripple-button): An animated button with ripple useful for user engagement.
-- [Ripple Button Shader](https://magicui.design/docs/components/ripple-button-shader): A ripple button that paints its surface and waves with your own GLSL shader.
-- [Safari](https://magicui.design/docs/components/safari): A safari browser mockup to showcase your website.
-- [Scroll Based Velocity](https://magicui.design/docs/components/scroll-based-velocity): Scrolling text whose speed changes based on scroll speed
-- [Scroll Progress](https://magicui.design/docs/components/scroll-progress): Animated Scroll Progress for your pages
-- [Shimmer Button](https://magicui.design/docs/components/shimmer-button): A button with a shimmering light which travels around the perimeter.
-- [Shine Border](https://magicui.design/docs/components/shine-border): Shine border is an animated background border effect.
-- [Shiny Button](https://magicui.design/docs/components/shiny-button): A shiny button component with dynamic styles in the dark mode or light mode.
-- [smooth-cursor](https://magicui.design/docs/components/smooth-cursor): A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
-- [Sparkles Text](https://magicui.design/docs/components/sparkles-text): A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
-- [Spinning Text](https://magicui.design/docs/components/spinning-text): The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
-- [Striped Pattern](https://magicui.design/docs/components/striped-pattern): A background striped pattern made with SVGs, fully customizable using Tailwind CSS.
-- [Terminal](https://magicui.design/docs/components/terminal): A terminal component
-- [Text 3D Flip](https://magicui.design/docs/components/text-3d-flip): A text effect that flips each letter in 3D with a staggered animation on hover.
-- [Text Animate](https://magicui.design/docs/components/text-animate): A text animation component that animates text using a variety of different animations.
-- [Text Reveal](https://magicui.design/docs/components/text-reveal): Fade in text as you scroll down the page.
-- [Tweet Card](https://magicui.design/docs/components/tweet-card): A card that displays a tweet with the author's name, handle, and profile picture.
-- [Typing Animation](https://magicui.design/docs/components/typing-animation): Characters appearing in typed animation
-- [Video Text](https://magicui.design/docs/components/video-text): A component that displays text with a video playing in the background.
-- [Warp Background](https://magicui.design/docs/components/warp-background): A card with a time warping background effect.
-- [Word Rotate](https://magicui.design/docs/components/word-rotate): A vertical rotation of words
+- [Android](https://magicui.design/docs/components/android): `@magicui/android` A responsive Android frame for screenshots, videos and live React content.
+- [Animated Beam](https://magicui.design/docs/components/animated-beam): `@magicui/animated-beam` Connect two elements with an animated SVG path. Attach containerRef, fromRef and toRef to the container and both endpoints in a client component.
+- [Animated Circular Progress Bar](https://magicui.design/docs/components/animated-circular-progress-bar): `@magicui/animated-circular-progress-bar` Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.
+- [Animated Gradient Text](https://magicui.design/docs/components/animated-gradient-text): `@magicui/animated-gradient-text` An animated gradient background which transitions between colors for text.
+- [Animated Grid Pattern](https://magicui.design/docs/components/animated-grid-pattern): `@magicui/animated-grid-pattern` A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+- [Animated List](https://magicui.design/docs/components/animated-list): `@magicui/animated-list` A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.
+- [Animated Shiny Text](https://magicui.design/docs/components/animated-shiny-text): `@magicui/animated-shiny-text` A light glare effect which pans across text making it appear as if it is shimmering.
+- [Theme Toggler](https://magicui.design/docs/components/animated-theme-toggler): `@magicui/animated-theme-toggler` Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.
+- [Aurora Text](https://magicui.design/docs/components/aurora-text): `@magicui/aurora-text` A beautiful aurora text effect
+- [Avatar Circles](https://magicui.design/docs/components/avatar-circles): `@magicui/avatar-circles` Overlapping circles of avatars.
+- [Backlight](https://magicui.design/docs/components/backlight): `@magicui/backlight` A backlight glow effect for videos, images, and SVGs.
+- [Bento Grid](https://magicui.design/docs/components/bento-grid): `@magicui/bento-grid` Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
+- [Blur Fade](https://magicui.design/docs/components/blur-fade): `@magicui/blur-fade` Blur fade in and out animation. Used to smoothly fade in and out content.
+- [Border Beam](https://magicui.design/docs/components/border-beam): `@magicui/border-beam` An animated beam of light which travels along the border of its container.
+- [Client Tweet Card](https://magicui.design/docs/components/tweet-card#clienttweetcard): `@magicui/client-tweet-card` Fetch a tweet in the browser with a tweet ID or an API URL. This component uses the display elements from Tweet Card.
+- [Code Comparison](https://magicui.design/docs/components/code-comparison): `@magicui/code-comparison` A component which compares two code snippets.
+- [Comic Text](https://magicui.design/docs/components/comic-text): `@magicui/comic-text` Comic text animation
+- [Confetti](https://magicui.design/docs/components/confetti): `@magicui/confetti` Confetti animations are best used to delight your users when something special happens
+- [Cool Mode](https://magicui.design/docs/components/cool-mode): `@magicui/cool-mode` Cool mode effect for buttons, links, and other DOMs
+- [Dia Text Reveal](https://magicui.design/docs/components/dia-text-reveal): `@magicui/dia-text-reveal` A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.
+- [Dither](https://magicui.design/docs/components/dither): `@magicui/dither` An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.
+- [Dock](https://magicui.design/docs/components/dock): `@magicui/dock` An implementation of the MacOS dock using react + tailwindcss + motion
+- [Dot Pattern](https://magicui.design/docs/components/dot-pattern): `@magicui/dot-pattern` A background dot pattern made with SVGs, fully customizable using Tailwind CSS.
+- [Dotted Map](https://magicui.design/docs/components/dotted-map): `@magicui/dotted-map` A component with a dotted map.
+- [File Tree](https://magicui.design/docs/components/file-tree): `@magicui/file-tree` A component used to showcase the folder and file structure of a directory.
+- [Flickering Grid](https://magicui.design/docs/components/flickering-grid): `@magicui/flickering-grid` A canvas background of flickering squares. Set the square size, gap, color and flicker probability.
+- [Floating 3D Particles](https://magicui.design/docs/components/floating-3d-particles): `@magicui/floating-3d-particles` A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.
+- [Glare Hover](https://magicui.design/docs/components/glare-hover): `@magicui/glare-hover` A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).
+- [Globe](https://magicui.design/docs/components/globe): `@magicui/globe` A rotating WebGL globe with configurable markers. Drag the globe to rotate it.
+- [Glyph Matrix](https://magicui.design/docs/components/glyph-matrix): `@magicui/glyph-matrix` An animated grid of subtly shifting glyphs with fade effect and theme support.
+- [Grid Pattern](https://magicui.design/docs/components/grid-pattern): `@magicui/grid-pattern` A background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+- [Hero Video Dialog](https://magicui.design/docs/components/hero-video-dialog): `@magicui/hero-video-dialog` A hero video dialog component.
+- [Hexagon Pattern](https://magicui.design/docs/components/hexagon-pattern): `@magicui/hexagon-pattern` A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.
+- [Highlighter](https://magicui.design/docs/components/highlighter): `@magicui/highlighter` A text highlighter that mimics the effect of a human-drawn marker stroke.
+- [Hyper Text](https://magicui.design/docs/components/hyper-text): `@magicui/hyper-text` A text animation that scrambles letters before revealing the final text.
+- [Icon Cloud](https://magicui.design/docs/components/icon-cloud): `@magicui/icon-cloud` An interactive 3D tag cloud component
+- [Interactive Grid Pattern](https://magicui.design/docs/components/interactive-grid-pattern): `@magicui/interactive-grid-pattern` A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.
+- [Interactive Hover Button](https://magicui.design/docs/components/interactive-hover-button): `@magicui/interactive-hover-button` A rounded button that reveals an arrow on hover. Set type='button' inside a form to avoid submitting it.
+- [iPhone](https://magicui.design/docs/components/iphone): `@magicui/iphone` A responsive iPhone frame for screenshots, videos and live React content.
+- [Kinetic Text](https://magicui.design/docs/components/kinetic-text): `@magicui/kinetic-text` A text component that animates font weight of characters on hover.
+- [Lens](https://magicui.design/docs/components/lens): `@magicui/lens` A interactive component that enables zooming into images, videos and other elements.
+- [Light Rays](https://magicui.design/docs/components/light-rays): `@magicui/light-rays` A component with animated light rays which shine down from above.
+- [Line Shadow Text](https://magicui.design/docs/components/line-shadow-text): `@magicui/line-shadow-text` A text component with a moving line shadow.
+- [Magic Card](https://magicui.design/docs/components/magic-card): `@magicui/magic-card` A spotlight effect that follows your mouse cursor and highlights borders on hover.
+- [Marquee](https://magicui.design/docs/components/marquee): `@magicui/marquee` Scroll text, logos or reviews horizontally or vertically. Use noninteractive children because Marquee repeats them and hides copies from screen readers.
+- [Meteors](https://magicui.design/docs/components/meteors): `@magicui/meteors` A meteor shower effect.
+- [Morphing Text](https://magicui.design/docs/components/morphing-text): `@magicui/morphing-text` A dynamic text morphing component for Magic UI.
+- [Neon Gradient Card](https://magicui.design/docs/components/neon-gradient-card): `@magicui/neon-gradient-card` A beautiful neon card effect
+- [Noise Texture](https://magicui.design/docs/components/noise-texture): `@magicui/noise-texture` An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.
+- [Number Ticker](https://magicui.design/docs/components/number-ticker): `@magicui/number-ticker` Animate numbers to count up or down to a target number
+- [Orbiting Circles](https://magicui.design/docs/components/orbiting-circles): `@magicui/orbiting-circles` A collection of circles which move in orbit along a circular path
+- [Particles](https://magicui.design/docs/components/particles): `@magicui/particles` Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.
+- [Pixel Image](https://magicui.design/docs/components/pixel-image): `@magicui/pixel-image` A component that displays an image with a pixelated effect, creating a retro aesthetic.
+- [Pointer](https://magicui.design/docs/components/pointer): `@magicui/pointer` A component that displays a pointer when hovering over an element
+- [Progressive Blur](https://magicui.design/docs/components/progressive-blur): `@magicui/progressive-blur` The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.
+- [Pulsating Button](https://magicui.design/docs/components/pulsating-button): `@magicui/pulsating-button` An animated pulsating button useful for capturing attention of users.
+- [Rainbow Button](https://magicui.design/docs/components/rainbow-button): `@magicui/rainbow-button` An animated button with a rainbow effect.
+- [Retro Grid](https://magicui.design/docs/components/retro-grid): `@magicui/retro-grid` An animated scrolling retro grid effect
+- [Ripple](https://magicui.design/docs/components/ripple): `@magicui/ripple` An animated ripple effect typically used behind elements to emphasize them.
+- [Ripple Button](https://magicui.design/docs/components/ripple-button): `@magicui/ripple-button` An animated button with ripple useful for user engagement.
+- [Ripple Button Shader](https://magicui.design/docs/components/ripple-button-shader): `@magicui/ripple-button-shader` A ripple button that paints its surface and waves with your own GLSL shader.
+- [Safari](https://magicui.design/docs/components/safari): `@magicui/safari` A safari browser mockup to showcase your website.
+- [Scroll Based Velocity](https://magicui.design/docs/components/scroll-based-velocity): `@magicui/scroll-based-velocity` Scrolling text whose speed changes based on scroll speed
+- [Scroll Progress](https://magicui.design/docs/components/scroll-progress): `@magicui/scroll-progress` Animated Scroll Progress for your pages
+- [Shimmer Button](https://magicui.design/docs/components/shimmer-button): `@magicui/shimmer-button` A button with a shimmering light which travels around the perimeter.
+- [Shine Border](https://magicui.design/docs/components/shine-border): `@magicui/shine-border` Shine border is an animated background border effect.
+- [Shiny Button](https://magicui.design/docs/components/shiny-button): `@magicui/shiny-button` A shiny button component with dynamic styles in the dark mode or light mode.
+- [Smooth Cursor](https://magicui.design/docs/components/smooth-cursor): `@magicui/smooth-cursor` A customizable, physics-based smooth cursor animation component with spring animations and rotation effects
+- [Sparkles Text](https://magicui.design/docs/components/sparkles-text): `@magicui/sparkles-text` A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.
+- [Spinning Text](https://magicui.design/docs/components/spinning-text): `@magicui/spinning-text` The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.
+- [Striped Pattern](https://magicui.design/docs/components/striped-pattern): `@magicui/striped-pattern` A background striped pattern made with SVGs, fully customizable using Tailwind CSS.
+- [Terminal](https://magicui.design/docs/components/terminal): `@magicui/terminal` A terminal component
+- [Text 3D Flip](https://magicui.design/docs/components/text-3d-flip): `@magicui/text-3d-flip` A text effect that flips each letter in 3D with a staggered animation on hover.
+- [Text Animate](https://magicui.design/docs/components/text-animate): `@magicui/text-animate` A text animation component that animates text using a variety of different animations.
+- [Text Reveal](https://magicui.design/docs/components/text-reveal): `@magicui/text-reveal` Fade in text as you scroll down the page.
+- [Tweet Card](https://magicui.design/docs/components/tweet-card): `@magicui/tweet-card` An async React Server Component that fetches a tweet by ID. Use Client Tweet Card for client-side fetching.
+- [Typing Animation](https://magicui.design/docs/components/typing-animation): `@magicui/typing-animation` Characters appearing in typed animation
+- [Video Text](https://magicui.design/docs/components/video-text): `@magicui/video-text` Mask a video with text. Supply a video URL and text children. Autoplay respects reduced motion.
+- [Warp Background](https://magicui.design/docs/components/warp-background): `@magicui/warp-background` A card with a time warping background effect.
+- [Word Rotate](https://magicui.design/docs/components/word-rotate): `@magicui/word-rotate` A vertical rotation of words
 
 ## Examples
 

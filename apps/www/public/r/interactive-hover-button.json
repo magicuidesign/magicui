@@ -1,6 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "interactive-hover-button",
+  "title": "Interactive Hover Button",
+  "description": "A rounded button that reveals an arrow on hover. Set type='button' inside a form to avoid submitting it.",
   "dependencies": [
     "lucide-react"
   ],
