@@ -12,6 +12,7 @@ import { absoluteUrl, calculateReadingTime, formatDate } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { MobileTOC } from "@/components/blog/mobile-toc"
+import { RelatedComponents } from "@/components/blog/related-components"
 import { BlogTableOfContents } from "@/components/blog/table-of-contents"
 import { SidebarCTA } from "@/components/sidebar-cta"
 
@@ -244,6 +245,7 @@ export default async function BlogPage({ params }: PageProps) {
           <div className="grid grid-cols-1 gap-x-1 lg:grid-cols-7">
             <div className="article-content col-span-5 p-5 lg:p-10">
               <MDX components={mdxComponents} />
+              <RelatedComponents slug={page.slugs.join("/")} />
             </div>
             <div className="text-primary sticky top-16 col-span-2 hidden h-fit w-full flex-col items-start justify-start p-5 lg:flex">
               <BlogTableOfContents />
