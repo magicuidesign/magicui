@@ -206,7 +206,15 @@ async function readRegistryFilesContents(
       }
       const content = rewriteRegistryImports(source, installPaths)
       const installPath = installPaths.get(filePath) ?? filePath
-      return `--- file: ${installPath} ---\n${content.endsWith("\n") ? content : content + "\n"}`
+      const language = path.extname(installPath).slice(1)
+      const fence = "````"
+      return [
+        `--- file: ${installPath} ---`,
+        fence + language,
+        content.endsWith("\n") ? content.slice(0, -1) : content,
+        fence,
+        "",
+      ].join("\n")
     })
   )
 
