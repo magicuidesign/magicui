@@ -12,29 +12,34 @@ import {
 } from "@/components/ui/context-menu"
 import { Icons } from "@/components/icons"
 
+async function copyLogo(
+  path: string,
+  write: (logo: Response) => Promise<void>
+) {
+  try {
+    const logo = await fetch(path)
+    if (!logo.ok) throw new Error(`${path} returned ${logo.status}`)
+    await write(logo)
+  } catch {
+    toast.error("Could not copy to the clipboard.")
+    return
+  }
+  toast.success("Logo copied to clipboard")
+}
+
 export function LogoButton() {
   function copyLogoAsSVG(path: string) {
-    void fetch(path)
-      .then((response) => response.blob())
-      .then((blob) => {
-        const reader = new FileReader()
-        reader.onload = function (event) {
-          const svgContent = event.target?.result
-          void navigator.clipboard.writeText(svgContent as string)
-        }
-        reader.readAsText(blob)
-        toast.success("Logo copied to clipboard")
-      })
+    void copyLogo(path, async (logo) =>
+      navigator.clipboard.writeText(await logo.text())
+    )
   }
 
   function copyLogoAsPNG(path: string) {
-    void fetch(path)
-      .then((response) => response.blob())
-      .then((blob) => {
-        const item = new ClipboardItem({ "image/png": blob })
-        void navigator.clipboard.write([item])
-        toast.success("Logo copied to clipboard")
-      })
+    void copyLogo(path, async (logo) =>
+      navigator.clipboard.write([
+        new ClipboardItem({ "image/png": await logo.blob() }),
+      ])
+    )
   }
   return (
     <ContextMenu>

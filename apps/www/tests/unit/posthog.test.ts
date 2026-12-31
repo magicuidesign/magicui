@@ -161,6 +161,42 @@ it("keeps public example paths for vitals and install attribution", () => {
   )
 })
 
+it("tags an exception with whether a translator rewrote the page", (t) => {
+  const exception = {
+    ...capture,
+    event: "$exception",
+    properties: { ...capture.properties, $exception_list: [{ type: "Error" }] },
+  }
+  const tagged = (translated: boolean) => ({
+    ...exception,
+    properties: { ...exception.properties, page_translated: translated },
+  })
+  // The server has no document.
+  assert.deepEqual(filterPostHogEvent(exception, "/"), tagged(false))
+
+  t.after(() => Reflect.deleteProperty(globalThis, "document"))
+  const markers = [
+    "html.translated-ltr",
+    "html.translated-rtl",
+    "[_msttexthash]",
+    'body font[style*="vertical-align: inherit"]',
+  ]
+  for (const marker of [...markers, "none"]) {
+    Object.defineProperty(globalThis, "document", {
+      configurable: true,
+      value: {
+        querySelector: (selector: string) =>
+          selector.split(", ").includes(marker) ? {} : null,
+      },
+    })
+    assert.deepEqual(
+      filterPostHogEvent(exception, "/"),
+      tagged(marker !== "none"),
+      marker
+    )
+  }
+})
+
 it("leaves other captures unchanged", () => {
   const pageview = { ...capture, event: "$pageview" }
   assert.equal(filterPostHogEvent(pageview, "/"), pageview)

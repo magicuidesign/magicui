@@ -33,7 +33,7 @@ export default function AnimatedBeamOffsets() {
         ))}
       </div>
       <div className={node} ref={toRef}>
-        {lanes.toReversed().map(({ offset, color }) => (
+        {[...lanes].reverse().map(({ offset, color }) => (
           <span
             key={offset}
             style={{ backgroundColor: color }}
