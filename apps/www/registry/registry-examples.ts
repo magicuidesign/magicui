@@ -1010,6 +1010,26 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "bento-demo-patterns",
+    type: "registry:example",
+    title: "Bento Pattern Gallery",
+    description:
+      "A responsive bento grid with a different SVG pattern in each card.",
+    registryDependencies: [
+      "@magicui/bento-grid",
+      "@magicui/dot-pattern",
+      "@magicui/grid-pattern",
+      "@magicui/hexagon-pattern",
+    ],
+    dependencies: ["lucide-react"],
+    files: [
+      {
+        path: "example/bento-demo-patterns.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "number-ticker-demo",
     type: "registry:example",
     title: "Number Ticker Demo",

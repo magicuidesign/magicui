@@ -335,7 +335,8 @@
       ],
       "examples": [
         "bento-demo",
-        "bento-demo-vertical"
+        "bento-demo-vertical",
+        "bento-demo-patterns"
       ]
     },
     {
@@ -624,7 +625,8 @@
       "examples": [
         "dot-pattern-demo",
         "dot-pattern-linear-gradient",
-        "dot-pattern-with-glow-effect"
+        "dot-pattern-with-glow-effect",
+        "bento-demo-patterns"
       ]
     },
     {
@@ -818,7 +820,8 @@
       "examples": [
         "grid-pattern-demo",
         "grid-pattern-linear-gradient",
-        "grid-pattern-dashed"
+        "grid-pattern-dashed",
+        "bento-demo-patterns"
       ]
     },
     {
@@ -867,7 +870,8 @@
         "hexagon-pattern-demo",
         "hexagon-pattern-linear-gradient",
         "hexagon-pattern-dashed",
-        "hexagon-pattern-spacing"
+        "hexagon-pattern-spacing",
+        "bento-demo-patterns"
       ]
     },
     {

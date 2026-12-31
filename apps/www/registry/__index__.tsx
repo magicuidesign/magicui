@@ -2599,6 +2599,23 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "bento-demo-patterns": {
+    name: "bento-demo-patterns",
+    description: "A responsive bento grid with a different SVG pattern in each card.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/bento-grid","@magicui/dot-pattern","@magicui/grid-pattern","@magicui/hexagon-pattern"],
+    files: [{
+      path: "registry/example/bento-demo-patterns.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/bento-demo-patterns.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "number-ticker-demo": {
     name: "number-ticker-demo",
     description: "Example showing animated counting numbers.",

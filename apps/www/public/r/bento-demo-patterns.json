@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-demo-patterns",
+  "title": "Bento Pattern Gallery",
+  "description": "A responsive bento grid with a different SVG pattern in each card.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@magicui/bento-grid",
+    "@magicui/dot-pattern",
+    "@magicui/grid-pattern",
+    "@magicui/hexagon-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/example/bento-demo-patterns.tsx",
+      "content": "import { Grid2X2Icon, GripIcon, HexagonIcon } from \"lucide-react\"\n\nimport { BentoCard, BentoGrid } from \"@/registry/magicui/bento-grid\"\nimport { DotPattern } from \"@/registry/magicui/dot-pattern\"\nimport { GridPattern } from \"@/registry/magicui/grid-pattern\"\nimport { HexagonPattern } from \"@/registry/magicui/hexagon-pattern\"\n\nconst patterns = [\n  {\n    name: \"Grid Pattern\",\n    Icon: Grid2X2Icon,\n    description: \"Highlight individual cells by column and row.\",\n    href: \"https://magicui.design/docs/components/grid-pattern\",\n    cta: \"View grid docs\",\n    className: \"col-span-full\",\n    background: (\n      <GridPattern\n        width={32}\n        height={32}\n        squares={[\n          [1, 1],\n          [3, 2],\n          [4, 1],\n          [7, 0],\n          [8, 2],\n          [11, 1],\n          [12, 2],\n          [14, 0],\n          [16, 1],\n          [19, 2],\n          [21, 0],\n          [22, 1],\n          [25, 1],\n        ]}\n        className=\"fill-sky-500/25 stroke-sky-500/30\"\n      />\n    ),\n  },\n  {\n    name: \"Dot Pattern\",\n    Icon: GripIcon,\n    description: \"Set the dot radius and spacing.\",\n    href: \"https://magicui.design/docs/components/dot-pattern\",\n    cta: \"View dot docs\",\n    className: \"col-span-1\",\n    background: (\n      <DotPattern cx={8} cy={8} cr={2} className=\"text-violet-500/70\" />\n    ),\n  },\n  {\n    name: \"Hexagon Pattern\",\n    Icon: HexagonIcon,\n    description: \"Change the tile size and orientation.\",\n    href: \"https://magicui.design/docs/components/hexagon-pattern\",\n    cta: \"View hexagon docs\",\n    className: \"col-span-1\",\n    background: (\n      <HexagonPattern\n        radius={22}\n        hexagons={[\n          [1, 1],\n          [3, 0],\n          [4, 1],\n          [6, 2],\n          [8, 0],\n          [10, 1],\n        ]}\n        className=\"fill-amber-500/25 stroke-amber-500/40\"\n      />\n    ),\n  },\n]\n\nexport default function BentoDemoPatterns() {\n  return (\n    <div className=\"@container w-full max-w-4xl\">\n      <BentoGrid className=\"dark:[&_.lucide]:text-foreground [&_p]:text-muted-foreground auto-rows-auto grid-cols-1 @lg:grid-cols-2\">\n        {patterns.map(({ background, ...pattern }) => (\n          <BentoCard\n            key={pattern.name}\n            {...pattern}\n            background={\n              <div\n                aria-hidden=\"true\"\n                className=\"pointer-events-none relative h-32 mask-b-from-40%\"\n              >\n                {background}\n              </div>\n            }\n          />\n        ))}\n      </BentoGrid>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

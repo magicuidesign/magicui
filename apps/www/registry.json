@@ -2647,6 +2647,27 @@
       "type": "registry:example"
     },
     {
+      "name": "bento-demo-patterns",
+      "title": "Bento Pattern Gallery",
+      "description": "A responsive bento grid with a different SVG pattern in each card.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@magicui/bento-grid",
+        "@magicui/dot-pattern",
+        "@magicui/grid-pattern",
+        "@magicui/hexagon-pattern"
+      ],
+      "files": [
+        {
+          "path": "registry/example/bento-demo-patterns.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "number-ticker-demo",
       "title": "Number Ticker Demo",
       "description": "Example showing animated counting numbers.",
