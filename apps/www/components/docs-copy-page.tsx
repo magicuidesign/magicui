@@ -116,7 +116,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
           variant="secondary"
           size="sm"
           className="h-8 shadow-none md:h-7 md:text-[0.8rem]"
-          onClick={() => copyToClipboard(page)}
+          onClick={() => void copyToClipboard(page)}
         >
           {isCopied ? <IconCheck /> : <IconCopy />}
           Copy Page

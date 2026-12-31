@@ -108,6 +108,31 @@ it("keeps the SDK session entry separate from the command copy page", () => {
   })
 })
 
+it("keeps a delayed code copy on the pageview where it started", () => {
+  for (const event of ["copy_source_code", "copy_usage_code"]) {
+    const properties = {
+      ...capture.properties,
+      $pathname: "/docs/components/animated-beam",
+      $current_url:
+        "https://magicui.design/docs/components/animated-beam#usage",
+      $pageview_id: "beam",
+    }
+    const result = filterPostHogEvent(
+      {
+        ...capture,
+        event,
+        properties: {
+          ...properties,
+          copy_pageview_id: "beam",
+          $pageview_id: "marquee",
+        },
+      },
+      "/docs"
+    )
+    assert.deepEqual(result?.properties, properties)
+  }
+})
+
 it("keeps public example paths for vitals and install attribution", () => {
   const path = "/examples/infinite-logo-carousel"
   const copy = filterPostHogEvent(

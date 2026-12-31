@@ -1,17 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, ClipboardIcon, TerminalIcon } from "lucide-react"
+import { TerminalIcon } from "lucide-react"
 
 import { useConfig } from "@/hooks/use-config"
-import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { copyToClipboardWithMeta } from "@/components/copy-button"
+import { CopyButton } from "@/components/copy-button"
 
 export function CodeBlockCommand({
   __npm__,
@@ -25,14 +19,6 @@ export function CodeBlockCommand({
   __bun__?: string
 }) {
   const [config, setConfig] = useConfig()
-  const [hasCopied, setHasCopied] = React.useState(false)
-
-  React.useEffect(() => {
-    if (hasCopied) {
-      const timer = setTimeout(() => setHasCopied(false), 2000)
-      return () => clearTimeout(timer)
-    }
-  }, [hasCopied])
 
   const packageManager = config.packageManager || "pnpm"
   const tabs = React.useMemo(() => {
@@ -44,22 +30,7 @@ export function CodeBlockCommand({
     }
   }, [__npm__, __pnpm__, __yarn__, __bun__])
 
-  const copyCommand = React.useCallback(() => {
-    const command = tabs[packageManager]
-
-    if (!command) {
-      return
-    }
-
-    copyToClipboardWithMeta(command, {
-      name: "copy_npm_command",
-      properties: {
-        command,
-        pm: packageManager,
-      },
-    })
-    setHasCopied(true)
-  }, [packageManager, tabs])
+  const command = tabs[packageManager]
 
   return (
     <div className="overflow-x-auto">
@@ -108,23 +79,17 @@ export function CodeBlockCommand({
           })}
         </div>
       </Tabs>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            data-slot="copy-button"
-            size="icon"
-            variant="ghost"
-            className="absolute top-2 right-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100"
-            onClick={copyCommand}
-          >
-            <span className="sr-only">Copy</span>
-            {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          {hasCopied ? "Copied" : "Copy to Clipboard"}
-        </TooltipContent>
-      </Tooltip>
+      {command && (
+        <CopyButton
+          key={command}
+          value={command}
+          className="top-2 bg-transparent opacity-70"
+          event={{
+            name: "copy_npm_command",
+            properties: { command, pm: packageManager },
+          }}
+        />
+      )}
     </div>
   )
 }
