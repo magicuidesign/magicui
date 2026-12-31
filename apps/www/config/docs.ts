@@ -59,6 +59,10 @@ export const docsConfig: DocsConfig = {
       href: "/components",
     },
     {
+      title: "Examples",
+      href: "/examples",
+    },
+    {
       title: "Templates",
       href: "https://pro.magicui.design",
       event: "header_cta_clicked",
