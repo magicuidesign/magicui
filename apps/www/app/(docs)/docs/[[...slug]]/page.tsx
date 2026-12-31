@@ -11,6 +11,7 @@ import type { BreadcrumbList, TechArticle, WithContext } from "schema-dts"
 import { getNeighboursFromConfig } from "@/config/docs"
 import { siteConfig } from "@/config/site"
 import { getDocsMarkdown } from "@/lib/docs"
+import { docsMetadata } from "@/lib/docs-metadata"
 import { source } from "@/lib/source"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -50,21 +51,19 @@ export async function generateMetadata({
 }: DocPageProps): Promise<Metadata> {
   const { doc, page } = await getDocFromParams({ params })
 
-  if (!doc) {
-    return {}
-  }
+  const { title, description } = docsMetadata[page.url] ?? doc
 
   const ogUrl = new URL(absoluteUrl("/og"))
-  ogUrl.searchParams.set("title", doc.title ?? "")
+  ogUrl.searchParams.set("title", doc.title)
   ogUrl.searchParams.set("description", doc.description ?? "")
 
   return {
-    title: `${doc.title} | React Components & Templates`,
-    description: doc.description,
+    title: `${title} | ${siteConfig.name}`,
+    description,
     alternates: { canonical: page.url },
     openGraph: {
-      title: doc.title,
-      description: doc.description,
+      title,
+      description,
       type: "article",
       url: absoluteUrl(page.url),
       images: [
@@ -77,8 +76,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: doc.title,
-      description: doc.description,
+      title,
+      description,
       images: [ogUrl.toString()],
       creator: "@dillionverma",
     },
@@ -89,6 +88,10 @@ export default async function DocPage({ params }: DocPageProps) {
   const { doc, page } = await getDocFromParams({ params })
   const MDX = doc.body
   const slug = page.slugs.at(-1) ?? ""
+  const related = docsMetadata[page.url]?.related.flatMap((name) => {
+    const component = source.getPage(["components", name])
+    return component ? [component] : []
+  })
   const content = await doc.getText("raw")
   const configNeighbours = getNeighboursFromConfig(page.url)
   const treeNeighbours = findNeighbour(source.pageTree, page.url)
@@ -276,6 +279,28 @@ export default async function DocPage({ params }: DocPageProps) {
             <div className="w-full flex-1 *:data-[slot=alert]:first:mt-0">
               <MDX components={getDocComponents(slug)} />
             </div>
+            {related?.length ? (
+              <nav
+                aria-labelledby="related-components"
+                className="border-t pt-6"
+              >
+                <h2 id="related-components" className="font-semibold">
+                  Related components
+                </h2>
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                  {related.map((component) => (
+                    <li key={component.url}>
+                      <Link
+                        href={component.url}
+                        className="text-muted-foreground hover:text-foreground inline-block py-2 text-sm underline underline-offset-4"
+                      >
+                        {component.data.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
           </div>
           <div
             className={`mx-auto hidden h-16 w-full ${contentWidthClass} items-center gap-2 px-4 sm:flex`}
