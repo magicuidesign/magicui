@@ -11,6 +11,14 @@ export function useCopyToClipboard({
   onCopy?: () => void
 } = {}) {
   const [isCopied, setIsCopied] = React.useState(false)
+  const mounted = React.useRef(false)
+
+  React.useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   React.useEffect(() => {
     if (!isCopied || timeout === 0) return
@@ -19,18 +27,19 @@ export function useCopyToClipboard({
   }, [isCopied, timeout])
 
   const copyToClipboard = async (value: string) => {
-    if (!value) return
+    if (!value) return false
 
     try {
       await navigator.clipboard.writeText(value)
     } catch {
-      setIsCopied(false)
+      if (mounted.current) setIsCopied(false)
       toast.error("Could not copy to the clipboard.")
-      return
+      return false
     }
 
-    setIsCopied(true)
+    if (mounted.current) setIsCopied(true)
     onCopy?.()
+    return true
   }
 
   return { isCopied, copyToClipboard }

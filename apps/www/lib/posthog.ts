@@ -21,11 +21,30 @@ function pagePath(path: unknown) {
   return typeof path === "string" && publicPath.test(path) ? path : undefined
 }
 
+export function getCopyPageProperties() {
+  return {
+    $pathname: window.location.pathname,
+    $current_url: window.location.href,
+    // PostHog overwrites $pageview_id at capture. Restore it in before_send.
+    copy_pageview_id: posthog.getPageViewId() ?? null,
+  }
+}
+
 export function filterPostHogEvent(
   data: CaptureResult,
   documentPath: string
 ): CaptureResult | null {
   const { event, properties, uuid, timestamp } = data
+  if (
+    (event === "copy_source_code" || event === "copy_usage_code") &&
+    "copy_pageview_id" in properties
+  ) {
+    const { copy_pageview_id, ...rest } = properties
+    return {
+      ...data,
+      properties: { ...rest, $pageview_id: copy_pageview_id ?? undefined },
+    }
+  }
   if (event !== "$web_vitals" && event !== "copy_npm_command") return data
 
   const context = {
