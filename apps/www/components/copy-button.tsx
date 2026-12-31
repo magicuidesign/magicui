@@ -1,23 +1,17 @@
 "use client"
 
-import * as React from "react"
+import type * as React from "react"
 import { CheckIcon, ClipboardIcon } from "lucide-react"
 
 import { trackEvent, type Event } from "@/lib/events"
 import { cn } from "@/lib/utils"
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-
-export function copyToClipboardWithMeta(value: string, event?: Event) {
-  void navigator.clipboard.writeText(value)
-  if (event) {
-    trackEvent(event)
-  }
-}
 
 export function CopyButton({
   value,
@@ -30,15 +24,11 @@ export function CopyButton({
   src?: string
   event?: Event
 }) {
-  const [hasCopied, setHasCopied] = React.useState(false)
-
-  React.useEffect(() => {
-    if (!hasCopied) return
-    const timeoutId = setTimeout(() => {
-      setHasCopied(false)
-    }, 2000)
-    return () => clearTimeout(timeoutId)
-  }, [hasCopied])
+  const { copyToClipboard, isCopied } = useCopyToClipboard({
+    onCopy: () => {
+      if (event) trackEvent(event)
+    },
+  })
 
   return (
     <Tooltip>
@@ -51,18 +41,15 @@ export function CopyButton({
             "bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100",
             className
           )}
-          onClick={() => {
-            copyToClipboardWithMeta(value, event)
-            setHasCopied(true)
-          }}
+          onClick={() => void copyToClipboard(value)}
           {...props}
         >
-          <span className="sr-only">Copy</span>
-          {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
+          <span className="sr-only">{isCopied ? "Copied" : "Copy"}</span>
+          {isCopied ? <CheckIcon /> : <ClipboardIcon />}
         </Button>
       </TooltipTrigger>
       <TooltipContent>
-        {hasCopied ? "Copied" : "Copy to Clipboard"}
+        {isCopied ? "Copied" : "Copy to Clipboard"}
       </TooltipContent>
     </Tooltip>
   )

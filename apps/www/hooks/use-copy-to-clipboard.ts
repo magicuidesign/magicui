@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { toast } from "sonner"
 
 export function useCopyToClipboard({
   timeout = 2000,
@@ -11,26 +12,25 @@ export function useCopyToClipboard({
 } = {}) {
   const [isCopied, setIsCopied] = React.useState(false)
 
-  const copyToClipboard = (value: string) => {
-    if (typeof window === "undefined" || !navigator.clipboard.writeText) {
+  React.useEffect(() => {
+    if (!isCopied || timeout === 0) return
+    const timer = setTimeout(() => setIsCopied(false), timeout)
+    return () => clearTimeout(timer)
+  }, [isCopied, timeout])
+
+  const copyToClipboard = async (value: string) => {
+    if (!value) return
+
+    try {
+      await navigator.clipboard.writeText(value)
+    } catch {
+      setIsCopied(false)
+      toast.error("Could not copy to the clipboard.")
       return
     }
 
-    if (!value) return
-
-    navigator.clipboard.writeText(value).then(() => {
-      setIsCopied(true)
-
-      if (onCopy) {
-        onCopy()
-      }
-
-      if (timeout !== 0) {
-        setTimeout(() => {
-          setIsCopied(false)
-        }, timeout)
-      }
-    }, console.error)
+    setIsCopied(true)
+    onCopy?.()
   }
 
   return { isCopied, copyToClipboard }
