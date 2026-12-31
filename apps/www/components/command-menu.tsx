@@ -10,9 +10,11 @@ import {
   MoonIcon,
   SunIcon,
 } from "@radix-ui/react-icons"
+import { useCommandState } from "cmdk"
 import { useTheme } from "next-themes"
 
 import { docsConfig } from "@/config/docs"
+import { normalizeSearchQuery, trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -25,10 +27,39 @@ import {
   CommandSeparator,
 } from "@/components/ui/command"
 
+const searchDebounceMs = 800
+const minSearchLength = 2
+
+/**
+ * Reports what people search for and how many results they get. It renders
+ * inside the dialog, so it starts empty each time the menu opens.
+ */
+function SearchTracker({ queryRef }: { queryRef: React.RefObject<string> }) {
+  const search = useCommandState((state) => state.search)
+  const resultCount = useCommandState((state) => state.filtered.count)
+
+  React.useEffect(() => {
+    const query = normalizeSearchQuery(search)
+    queryRef.current = query
+    if (query.length < minSearchLength) return
+
+    const timeout = window.setTimeout(() => {
+      trackEvent({
+        name: "command_menu_searched",
+        properties: { query, result_count: resultCount },
+      })
+    }, searchDebounceMs)
+    return () => window.clearTimeout(timeout)
+  }, [queryRef, search, resultCount])
+
+  return null
+}
+
 export function CommandMenu({ ...props }: DialogProps) {
   const router = useRouter()
   const [open, setOpen] = React.useState(false)
   const { setTheme } = useTheme()
+  const queryRef = React.useRef("")
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -56,6 +87,14 @@ export function CommandMenu({ ...props }: DialogProps) {
     command()
   }, [])
 
+  const openPage = (title: string, href: string) => {
+    trackEvent({
+      name: "command_menu_selected",
+      properties: { query: queryRef.current, item: title, href },
+    })
+    runCommand(() => router.push(href))
+  }
+
   return (
     <>
       <Button
@@ -74,6 +113,7 @@ export function CommandMenu({ ...props }: DialogProps) {
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Type a command or search..." />
+        <SearchTracker queryRef={queryRef} />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Links">
@@ -83,9 +123,9 @@ export function CommandMenu({ ...props }: DialogProps) {
                 <CommandItem
                   key={navItem.href}
                   value={navItem.title}
-                  onSelect={() => {
-                    runCommand(() => router.push(navItem.href as string))
-                  }}
+                  onSelect={() =>
+                    openPage(navItem.title, navItem.href as string)
+                  }
                 >
                   <FileIcon className="mr-2 size-4" />
                   {navItem.title}
@@ -98,9 +138,9 @@ export function CommandMenu({ ...props }: DialogProps) {
                 <CommandItem
                   key={navItem.href}
                   value={navItem.title}
-                  onSelect={() => {
-                    runCommand(() => router.push(navItem.href as string))
-                  }}
+                  onSelect={() =>
+                    openPage(navItem.title, navItem.href as string)
+                  }
                 >
                   <div className="mr-2 flex size-4 items-center justify-center">
                     <CircleIcon className="size-3" />

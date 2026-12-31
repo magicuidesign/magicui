@@ -21,6 +21,9 @@ const eventSchema = z.object({
     "sidebar_cta_clicked",
     "header_cta_clicked",
     "banner_cta_clicked",
+
+    "command_menu_searched",
+    "command_menu_selected",
   ]),
   properties: z
     .record(
@@ -30,6 +33,9 @@ const eventSchema = z.object({
     .optional(),
 })
 
+const maxSearchQueryLength = 100
+const whitespace = /\s+/g
+
 export type Event = z.infer<typeof eventSchema>
 
 export function trackEvent(input: Event): void {
@@ -37,4 +43,13 @@ export function trackEvent(input: Event): void {
   if (event) {
     capturePostHogEvent(event.name, event.properties)
   }
+}
+
+/** Makes search text comparable across people: one case, one spacing. */
+export function normalizeSearchQuery(search: string): string {
+  return search
+    .trim()
+    .toLowerCase()
+    .replace(whitespace, " ")
+    .slice(0, maxSearchQueryLength)
 }
