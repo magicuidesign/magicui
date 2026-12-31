@@ -53,6 +53,7 @@ export async function generateMetadata({
   return {
     title: `${doc.title} | ${siteConfig.name}`,
     description: doc.description,
+    alternates: { canonical: page.url },
     openGraph: {
       title: doc.title,
       description: doc.description,
@@ -114,7 +115,6 @@ export default async function BlogPage({ params }: PageProps) {
     description: doc.description,
     url: absoluteUrl(page.url),
     datePublished: doc.publishedOn,
-    dateModified: doc.publishedOn,
     author: {
       "@type": "Person",
       name: doc.author ?? "Magic UI Team",

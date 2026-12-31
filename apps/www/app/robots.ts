@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/_next/", "/public/"],
+      disallow: ["/api/", "/public/"],
     },
     sitemap: "https://magicui.design/sitemap.xml",
   }

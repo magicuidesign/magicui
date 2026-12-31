@@ -13,18 +13,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allShowcases = showcaseSource.getPages()
 
   return [
-    {
-      url: domain,
-      lastModified: new Date(),
-    },
+    { url: domain },
     ...allDocs.map((post) => ({
       url: `${domain}${post.url}`,
-      lastModified: post.data.date,
     })),
     { url: `${domain}/blog` },
     ...allBlogs.map((post) => ({
       url: `${domain}${post.url}`,
-      lastModified: post.data.publishedOn,
     })),
     { url: `${domain}/showcase` },
     ...allShowcases.map((showcase) => ({
