@@ -1,0 +1,114 @@
+import assert from "node:assert/strict"
+import { it } from "node:test"
+
+import { filterPostHogEvent } from "@/lib/posthog"
+
+const context = {
+  token: "test",
+  distinct_id: "anonymous",
+  $device_id: "device",
+  $is_identified: false,
+  $session_id: "session",
+  $window_id: "window",
+  $process_person_profile: false,
+  $host: "magicui.design",
+  $device_type: "Desktop",
+  $browser: "Chrome",
+}
+const capture = {
+  uuid: "event-id",
+  timestamp: new Date(0),
+  $set_once: { $initial_referrer: "https://chatgpt.com/c/private" },
+  $set: { email: "private@example.org" },
+  properties: {
+    ...context,
+    $current_url: "https://magicui.design/docs?query=private#private",
+    $referrer: "https://www.google.com/search?q=private",
+    $session_entry_url: "https://magicui.design/blog?prompt=private",
+    $session_entry_referrer: "https://chatgpt.com/c/private",
+    $session_entry_utm_term: "private",
+    $pathname: "/docs/components/file-tree",
+    $referring_domain: "magicui.design",
+    $session_entry_pathname: "/blog",
+    $session_entry_referring_domain: "chatgpt.com",
+  },
+}
+
+it("keeps only numeric Core Web Vitals on the original document path", () => {
+  const metrics = {
+    $web_vitals_LCP_value: 1250,
+    $web_vitals_INP_value: 72,
+    $web_vitals_CLS_value: 0,
+  }
+  const result = filterPostHogEvent(
+    {
+      ...capture,
+      event: "$web_vitals",
+      properties: {
+        ...capture.properties,
+        ...metrics,
+        $web_vitals_FCP_value: 900,
+        $web_vitals_LCP_event: { $current_url: "private", element: "private" },
+      },
+    },
+    "/docs"
+  )
+  assert.deepEqual(result, {
+    event: "$web_vitals",
+    uuid: capture.uuid,
+    timestamp: capture.timestamp,
+    properties: { ...context, $pathname: "/docs", ...metrics },
+  })
+})
+
+it("drops an empty measurement and rejects non-page paths", () => {
+  const event = {
+    ...capture,
+    event: "$web_vitals",
+    properties: {
+      $web_vitals_INP_value: -1,
+      $web_vitals_CLS_value: Number.NaN,
+      $web_vitals_LCP_value: "private",
+    },
+  }
+  assert.equal(filterPostHogEvent(event, "/"), null)
+  const partial = filterPostHogEvent(
+    { ...event, properties: { $web_vitals_LCP_value: 300 } },
+    "/docs/private%40example.org"
+  )
+  assert.equal(partial?.properties.$web_vitals_LCP_value, 300)
+  assert.equal(partial?.properties.$pathname, undefined)
+})
+
+it("keeps the SDK session entry separate from the command copy page", () => {
+  const command = {
+    command: "pnpm dlx shadcn@latest add @magicui/file-tree",
+    pm: "pnpm",
+  }
+  const result = filterPostHogEvent(
+    {
+      ...capture,
+      event: "copy_npm_command",
+      properties: { ...capture.properties, ...command },
+    },
+    "/docs"
+  )
+  assert.deepEqual(result, {
+    event: "copy_npm_command",
+    uuid: capture.uuid,
+    timestamp: capture.timestamp,
+    properties: {
+      ...context,
+      ...command,
+      $pathname: "/docs/components/file-tree",
+      $referring_domain: "magicui.design",
+      $session_entry_pathname: "/blog",
+      $session_entry_referring_domain: "chatgpt.com",
+    },
+  })
+})
+
+it("leaves other captures unchanged", () => {
+  const pageview = { ...capture, event: "$pageview" }
+  assert.equal(filterPostHogEvent(pageview, "/"), pageview)
+})
