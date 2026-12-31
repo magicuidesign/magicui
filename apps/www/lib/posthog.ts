@@ -30,29 +30,11 @@ export function getCopyPageProperties() {
   }
 }
 
-// Chrome marks <html> and wraps each text in <font>. Edge marks each element.
-const translatorMarker =
-  'html.translated-ltr, html.translated-rtl, [_msttexthash], body font[style*="vertical-align: inherit"]'
-
-/** A page translator moves text nodes that React owns, and React then throws. */
-function isPageTranslated() {
-  return (
-    typeof document !== "undefined" &&
-    document.querySelector(translatorMarker) !== null
-  )
-}
-
 export function filterPostHogEvent(
   data: CaptureResult,
   documentPath: string
 ): CaptureResult | null {
   const { event, properties, uuid, timestamp } = data
-  if (event === "$exception") {
-    return {
-      ...data,
-      properties: { ...properties, page_translated: isPageTranslated() },
-    }
-  }
   if (
     (event === "copy_source_code" || event === "copy_usage_code") &&
     "copy_pageview_id" in properties

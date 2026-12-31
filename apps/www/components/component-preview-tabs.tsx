@@ -79,8 +79,6 @@ export function ComponentPreviewTabs({
           <div
             key={key}
             data-align={align}
-            // A page translator moves text nodes that the demo still updates.
-            translate="no"
             className={cn(
               "preview flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start",
               compact ? "min-h-64 px-5 py-8 sm:px-10" : "min-h-[450px] p-10"
