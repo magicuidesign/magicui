@@ -14,7 +14,8 @@ export const isPostHogEnabled = posthogApiKey.length > 0
 let hasInitializedPostHog = false
 
 const coreVitals = ["LCP", "INP", "CLS"] satisfies SupportedWebVitalsMetrics[]
-const publicPath = /^\/(?:(?:docs|blog|showcase|preview)(?:\/[a-z0-9-]+)*)?$/
+const publicPath =
+  /^\/(?:(?:docs|blog|showcase|preview|examples)(?:\/[a-z0-9-]+)*)?$/
 
 function pagePath(path: unknown) {
   return typeof path === "string" && publicPath.test(path) ? path : undefined

@@ -108,6 +108,34 @@ it("keeps the SDK session entry separate from the command copy page", () => {
   })
 })
 
+it("keeps public example paths for vitals and install attribution", () => {
+  const path = "/examples/infinite-logo-carousel"
+  const copy = filterPostHogEvent(
+    {
+      ...capture,
+      event: "copy_npm_command",
+      properties: {
+        ...capture.properties,
+        $pathname: path,
+        $session_entry_pathname: "/examples",
+      },
+    },
+    "/examples"
+  )
+  assert.equal(copy?.properties.$pathname, path)
+  assert.equal(copy?.properties.$session_entry_pathname, "/examples")
+  const vitals = {
+    ...capture,
+    event: "$web_vitals",
+    properties: { ...capture.properties, $web_vitals_LCP_value: 320 },
+  }
+  assert.equal(filterPostHogEvent(vitals, path)?.properties.$pathname, path)
+  assert.equal(
+    filterPostHogEvent(vitals, path + "?token=secret")?.properties.$pathname,
+    undefined
+  )
+})
+
 it("leaves other captures unchanged", () => {
   const pageview = { ...capture, event: "$pageview" }
   assert.equal(filterPostHogEvent(pageview, "/"), pageview)
