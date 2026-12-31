@@ -167,7 +167,7 @@ export const useTheme = () => useContext(ThemeContext)
 
 With `useTheme`, building a toggle button is almost trivial. Here’s how you let users switch modes with one click:
 
-> When you need a user-facing switch, the **class** strategy is the only way forward.
+If your provider already stores the theme, use [Animated Theme Toggler](/docs/components/animated-theme-toggler) in controlled mode. Pass the current light or dark theme to `theme` and your setter to `onThemeChange` so the provider owns the saved preference.
 
 ![Infographic about tailwind dark mode](https://cdn.outrank.so/9baff5d7-bb14-4bc7-8399-349ad7704876/174baade-7228-4f0d-9747-2c0c5bfc3252.jpg)
 

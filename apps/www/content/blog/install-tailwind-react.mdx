@@ -1,6 +1,6 @@
 ---
-title: "How to Install and Configure Tailwind CSS in React and Typescript [Updated 2024]"
-description: "Learn how to install and configure Tailwind CSS in React and Typescript with this comprehensive guide."
+title: "How to install Tailwind CSS v4 in React with Vite and TypeScript"
+description: "Add the Tailwind Vite plugin to a React project. Build a typed card component and check its styles in the production preview."
 image: https://cdn.magicui.design/assets/ae030c2c-427f-4ccf-8050-8a9d44c1d7d8.png
 author: Dillion Verma
 tags:
@@ -9,189 +9,91 @@ publishedOn: "2024-06-01"
 featured: false
 ---
 
-I used to juggle around 100 different CSS files for all my projects. Each had a unique name, and maintaining them was a nightmare. Then, I discovered Tailwind CSS. The standardized style names were a dream to work with. Plus, their beautifully designed site didn't hurt either.
+Use the [Tailwind CSS Vite plugin](https://tailwindcss.com/docs/installation/using-vite) alongside the React plugin. You'll build a card with a typed prop, then check that its styles survive a production build.
 
-Are you struggling with CSS chaos in your React and TypeScript projects? You're not alone.
+## Start with a React and TypeScript project
 
-In this updated guide, I'll show you how to install and configure Tailwind CSS in a React and TypeScript setup. We'll cover everything from initializing your project to optimizing your Tailwind and TypeScript setup.
+For a new app, install a current Node.js LTS release and run these commands. Choose npm if the installer asks for a package manager. If it offers to start the development server, skip that step for now.
 
-Ready to transform your workflow? Let's dive in!
-
-## Getting Started: Setting Up Your React and Typescript Project
-
-First, let's initialize a new React project using Create React App with the TypeScript template. Open your terminal and run the following command:
-
-```javascript
-    npx create-react-app my-tailwind-app --template typescript
+```bash
+npm create vite@latest trail-gallery -- --template react-ts
+cd trail-gallery
+npm install
 ```
 
-This command will set up a new React project with TypeScript pre-configured. The process may take a few minutes.
+For an existing Vite app, start in the directory with `package.json`. If you use Next.js, follow the [PostCSS setup](/blog/install-tailwind-css) instead.
 
-![Console output from creating the React project](https://cdn.magicui.design/assets/vrszx8yz95j.png)
+## Configure Vite
 
-Once it's done, navigate to your project directory:
+Install Tailwind CSS and its plugin.
 
-```javascript
-    cd my-tailwind-app
+```bash
+npm install tailwindcss @tailwindcss/vite
 ```
 
-Next, ensure you have all the necessary dependencies installed. Create React App already includes React and React-DOM, but it's good practice to check for updates:
+Add `tailwindcss()` to `vite.config.ts`. Keep any plugins and aliases your project already uses.
 
-```javascript
-    npm install react react-dom typescript @types/react @types/react-dom
+```ts
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
 ```
 
-Now you are good to run your development server with:
+Replace the starter styles in `src/index.css` with the import below. In an existing app, keep your styles and add the import at the top.
 
-```javascript
-    npm run start
+```css
+@import "tailwindcss";
 ```
 
-Your browser should open up, and the sample React page should show http://localhost:3000.
+Check that `src/main.tsx` imports `"./index.css"` once. You don't need to import it again in each component.
 
-Now that we have React going, let's set up Tailwind next.
+## Build a card with a typed prop
 
----
+Create `src/components/Card.tsx`. The `title` prop accepts a string. The label and description use different [Tailwind font sizes](/blog/tailwind-font-size) so you can check the type scale at a glance.
 
-See related:
-
-- [How to create responsive Typography with React and Tailwind](/blog/tailwind-font-size)
-- [How to create a grid layout in Tailwind with React](/blog/tailwind-css-grid)
-
-## Installing Tailwind CSS: Quick and Easy Steps
-
-To get Tailwind CSS up and running, you need to install it along with its peer dependencies. Run the following command:
-
-```javascript
-    npm install tailwindcss postcss autoprefixer
-```
-
-PostCSS lets Tailwind generate CSS using JS code. This is really handy because you as the Developer can specify custom rules and configurations to your Tailwind setup and get exactly the right utility classes built for you at runtime.
-
-AutoPrefixer applies vendor prefixes like `webkit-` and `-moz-` given a CSS file. This way you can be sure that your CSS is compatible cross-browser.
-
-Next, create and configure the Tailwind configuration files. This file will allow you to customize Tailwind to suit your project's needs.
-
-```javascript
-    npx tailwindcss init -p
-```
-
-This command will create two new files in your project root: `tailwind.config.js` and `postcss.config.js`.
-
-Edit the `tailwind.config.js` to include:
-
-```javascript
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-}
-```
-
-Now, include Tailwind in your CSS by importing it into your main CSS file. Open `src/index.css` and replace its contents with:
-
-```
-    @tailwind base;
-    @tailwind components;
-    @tailwind utilities;
-```
-
-This will import Tailwind’s base styles, components, and utility classes into your project.
-
-To make sure it's included for our entire project, import it into the `App.tsx` like so:
-
-```javascript
-import "./index.css"
-```
-
-Now we're ready to start playing around with Tailwind. About time right?
-
-## Create your first React component with React
-
-Let's test out our Tailwind setup and make it work. Create a new file in `components/Card.tsx`
-
-```javascript
-import { FC } from "react";
-const Card: FC<any> = () => {
+```tsx
+export default function Card({ title }: { title: string }) {
   return (
-    <div className="max-w-sm rounded overflow-hidden shadow-md bg-white">
-      <div className="px-6 py-4">
-        <div className="font-bold text-xl mb-2">Mountain Sunset</div>
-        <p className="text-gray-700 text-base">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatibus
-          quia, nulla! Maiores et perferendis eaque, exercitationem praesentium
-          nihil.
-        </p>
-      </div>
-      <div className="px-6 pt-4 pb-2">
-        <span className="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">
-          #photography
-        </span>
-        <span className="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">
-          #travel
-        </span>
-        <span className="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mb-2">
-          #winter
-        </span>
-      </div>
-    </div>
-  );
-};
-export default Card;
-```
-
-Now, we can import this into the `App.tsx` file:
-
-```javascript
-import "./App.css"
-
-import Card from "./components/Card"
-
-import "./index.css"
-
-function App() {
-  return (
-    <div className="flex h-screen w-full flex-col items-center justify-center bg-gray-100">
-      <Card />
-    </div>
+    <article className="w-full max-w-sm rounded-xl bg-white p-6 shadow-md">
+      <p className="text-sm font-semibold text-teal-800">Trail guide</p>
+      <h1 className="mt-1 text-2xl font-bold text-slate-950">{title}</h1>
+      <p className="mt-3 text-base text-slate-700">
+        Follow the ridge for a clear view of the valley at dusk.
+      </p>
+    </article>
   )
 }
-export default App
 ```
 
-Start the server with `npm run start` and verify that your screen looks like below.
+Replace `src/App.tsx` in the starter project. This also removes the import of the starter's `App.css`.
 
-If yes - Congratulations! You've successfully set up Tailwind CSS for your React project. If you're running into issues, try going back to the first step to make sure you're not missing something.
+```tsx
+import Card from "./components/Card"
 
-![A card built using Tailwind CSS](https://cdn.magicui.design/assets/kxe4a5bo3v.png)
-
-## Optimizing Your Tailwind Setup for Production
-
-Tailwind typically creates many utility classes for all the available CSS properties under the hood. This is great for a Development run but not so much for a Production build since every byte sent over the wire that isn't needed is entirely wasted.
-
-Well, Tailwind lets you purge all the unused CSS so you can ship your project without any extra bloat.
-
-To set this up, edit your `postcss.config.js` with:
-
-```javascript
-module.exports = {
-  plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
-    ...(process.env.NODE_ENV === "production"
-      ? {
-          cssnano: {},
-        }
-      : {}),
-  },
+export default function App() {
+  return (
+    <main className="grid min-h-screen place-items-center bg-slate-100 p-4">
+      <Card title="Mountain sunset" />
+    </main>
+  )
 }
 ```
 
-This will purge your Tailwind classes but only in Production. In Dev, you keep all of them to make it easier to play around with styling.
+Run `npm run dev` and open the address Vite prints. Look for a white card in the center of a light gray page. Change `rounded-xl` to `rounded-none` and save. The corners should become square.
 
-## Next Steps
+## Check the production preview
 
-Now that you know how Tailwind works (and how much better than vanilla CSS it is), you can start migrating all your vanilla CSS with Tailwind utility classes. There's even a great [CSS to Tailwind converter tool here](https://transform.tools/css-to-tailwind) that makes this an easy job.
+Stop the development server and run the build before you start the preview.
+
+```bash
+npm run build
+npm run preview
+```
+
+Open the preview address and check the card again. If a color disappears when you add props, [map each prop value to a complete class name](/blog/tailwind-css-install) so Tailwind can detect it.
+
+To display several trails, use a [responsive grid](/blog/tailwind-css-grid) and change each card heading to `h2` under a single page heading. For a pointer highlight, see how [Magic Card](/docs/components/magic-card) positions a gradient inside the card.
