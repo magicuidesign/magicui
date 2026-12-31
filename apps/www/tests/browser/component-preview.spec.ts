@@ -1,4 +1,4 @@
-import { expect, openPreview, test } from "./preview"
+import { expect, test } from "./preview"
 
 for (const [slug, title] of [
   ["aurora-text", "Aurora Text"],
@@ -41,19 +41,4 @@ test("the Dither Patterns code panel fits the viewport and scrolls to the end", 
   expect(bounds.height).toBeLessThan(bounds.viewport)
   expect(bounds.bottom).toBeLessThanOrEqual(0)
   expect(bounds.right).toBeLessThanOrEqual(0)
-})
-
-test("a page translator skips the live demo and keeps the prose", async ({
-  page,
-}) => {
-  await page.goto("/docs/components/typing-animation")
-  await expect(page.locator("h1")).toHaveJSProperty("translate", true)
-  const demos = page.locator('[data-slot="preview"] .preview > *')
-  await expect(demos.first()).toHaveJSProperty("translate", false)
-
-  await openPreview(page, "typing-animation-demo")
-  await expect(page.locator("[data-preview-stage] *").first()).toHaveJSProperty(
-    "translate",
-    false
-  )
 })

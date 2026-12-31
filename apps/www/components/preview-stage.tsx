@@ -142,7 +142,6 @@ export function PreviewStage({
       {scrollable ? (
         <div
           data-preview-stage="scrollable"
-          translate="no"
           data-preview-armed={isMounted ? "mounted" : "waiting"}
           style={{ colorScheme: theme }}
           className={
@@ -162,7 +161,6 @@ export function PreviewStage({
       ) : (
         <div
           data-preview-stage="centered"
-          translate="no"
           data-preview-armed={isMounted ? "mounted" : "waiting"}
           style={{ colorScheme: theme }}
           className={`${theme} bg-background text-foreground relative flex h-screen w-screen items-center justify-center overflow-hidden p-8 ${stageClassName ?? ""}`}
