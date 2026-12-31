@@ -36,7 +36,6 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const [isInView, setIsInView] = useState(false)
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 })
 
   const memoizedColor = useMemo(() => {
@@ -120,72 +119,76 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
   useEffect(() => {
     const canvas = canvasRef.current
     const container = containerRef.current
-    const ctx = canvas?.getContext("2d") ?? null
+    const ctx = canvas?.getContext("2d")
+    if (!canvas || !container || !ctx) return
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let inView = false
     let animationFrameId: number | null = null
-    let resizeObserver: ResizeObserver | null = null
-    let intersectionObserver: IntersectionObserver | null = null
-    let gridParams: ReturnType<typeof setupCanvas> | null = null
+    let lastTime = 0
 
-    if (canvas && container && ctx) {
-      const updateCanvasSize = () => {
-        const newWidth = width || container.clientWidth
-        const newHeight = height || container.clientHeight
-        setCanvasSize({ width: newWidth, height: newHeight })
-        gridParams = setupCanvas(canvas, newWidth, newHeight)
-      }
+    const resize = () => {
+      const newWidth = width || container.clientWidth
+      const newHeight = height || container.clientHeight
+      setCanvasSize({ width: newWidth, height: newHeight })
+      return setupCanvas(canvas, newWidth, newHeight)
+    }
 
-      updateCanvasSize()
-
-      let lastTime = 0
-      const animate = (time: number) => {
-        if (!isInView || !gridParams) return
-
-        const deltaTime = (time - lastTime) / 1000
-        lastTime = time
-
-        updateSquares(gridParams.squares, deltaTime)
-        drawGrid(
-          ctx,
-          canvas.width,
-          canvas.height,
-          gridParams.cols,
-          gridParams.rows,
-          gridParams.squares,
-          gridParams.dpr
-        )
-        animationFrameId = requestAnimationFrame(animate)
-      }
-
-      resizeObserver = new ResizeObserver(() => {
-        updateCanvasSize()
-      })
-      resizeObserver.observe(container)
-
-      intersectionObserver = new IntersectionObserver(
-        (entries) => {
-          setIsInView(entries.at(-1)?.isIntersecting ?? false)
-        },
-        { threshold: 0 }
+    let grid = resize()
+    const draw = () => {
+      drawGrid(
+        ctx,
+        canvas.width,
+        canvas.height,
+        grid.cols,
+        grid.rows,
+        grid.squares,
+        grid.dpr
       )
-      intersectionObserver.observe(canvas)
+    }
 
-      if (isInView) {
+    const animate = (time: number) => {
+      updateSquares(grid.squares, (time - lastTime) / 1000)
+      lastTime = time
+      draw()
+      animationFrameId = requestAnimationFrame(animate)
+    }
+
+    const syncAnimation = () => {
+      const visible = inView && !document.hidden
+      if (visible && !motion.matches) {
+        if (animationFrameId !== null) return
+        lastTime = performance.now()
         animationFrameId = requestAnimationFrame(animate)
+      } else {
+        if (animationFrameId !== null) cancelAnimationFrame(animationFrameId)
+        animationFrameId = null
+        if (visible) draw()
       }
     }
+
+    const resizeObserver = new ResizeObserver(() => {
+      grid = resize()
+      syncAnimation()
+    })
+    resizeObserver.observe(container)
+
+    const intersectionObserver = new IntersectionObserver((entries) => {
+      inView = entries.at(-1)?.isIntersecting ?? false
+      syncAnimation()
+    })
+    intersectionObserver.observe(canvas)
+    motion.addEventListener("change", syncAnimation)
+    document.addEventListener("visibilitychange", syncAnimation)
 
     return () => {
-      if (animationFrameId !== null) {
-        cancelAnimationFrame(animationFrameId)
-      }
-      if (resizeObserver) {
-        resizeObserver.disconnect()
-      }
-      if (intersectionObserver) {
-        intersectionObserver.disconnect()
-      }
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId)
+      resizeObserver.disconnect()
+      intersectionObserver.disconnect()
+      motion.removeEventListener("change", syncAnimation)
+      document.removeEventListener("visibilitychange", syncAnimation)
     }
-  }, [setupCanvas, updateSquares, drawGrid, width, height, isInView])
+  }, [setupCanvas, updateSquares, drawGrid, width, height])
 
   return (
     <div
@@ -195,6 +198,7 @@ export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     >
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         className="pointer-events-none"
         style={{
           width: canvasSize.width,
