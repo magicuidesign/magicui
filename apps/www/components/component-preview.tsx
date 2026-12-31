@@ -39,7 +39,13 @@ export function ComponentPreview({
       align={align}
       hideCode={hideCode}
       component={<Component />}
-      source={<ComponentSource name={name} collapsible={false} />}
+      source={
+        <ComponentSource
+          name={name}
+          collapsible={false}
+          event="copy_usage_code"
+        />
+      }
       {...props}
     />
   )

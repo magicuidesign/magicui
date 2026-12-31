@@ -2,6 +2,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import * as React from "react"
 
+import type { Event } from "@/lib/events"
 import { highlightCode } from "@/lib/highlight-code"
 import { getRegistryItem } from "@/lib/registry"
 import { cn } from "@/lib/utils"
@@ -14,12 +15,14 @@ export async function ComponentSource({
   src,
   language,
   collapsible = true,
+  event = "copy_source_code",
   className,
 }: React.ComponentProps<"div"> & {
   name?: string
   src?: string
   language?: string
   collapsible?: boolean
+  event?: Event["name"]
 }) {
   const resolvedTitle = name
     ? `components/ui/${name}.tsx`
@@ -49,11 +52,13 @@ export async function ComponentSource({
 
   const lang = language ?? resolvedTitle?.split(".").pop() ?? "tsx"
   const highlightedCode = await highlightCode(code, lang)
+  const copyEvent = { name: event, properties: name ? { name } : undefined }
 
   if (!collapsible) {
     return (
       <ComponentCode
         code={code}
+        copyEvent={copyEvent}
         highlightedCode={highlightedCode}
         language={lang}
         title={resolvedTitle}
@@ -65,6 +70,7 @@ export async function ComponentSource({
     <CodeCollapsibleWrapper className={className}>
       <ComponentCode
         code={code}
+        copyEvent={copyEvent}
         highlightedCode={highlightedCode}
         language={lang}
         title={resolvedTitle}
@@ -75,11 +81,13 @@ export async function ComponentSource({
 
 function ComponentCode({
   code,
+  copyEvent,
   highlightedCode,
   language,
   title,
 }: {
   code: string
+  copyEvent: Event
   highlightedCode: string
   language: string
   title: string | undefined
@@ -96,7 +104,11 @@ function ComponentCode({
           {title}
         </figcaption>
       )}
-      <CopyButton value={code} className={cn(!title && "top-1.5")} />
+      <CopyButton
+        value={code}
+        event={copyEvent}
+        className={cn(!title && "top-1.5")}
+      />
       <div
         dangerouslySetInnerHTML={{ __html: highlightedCode }}
         className="h-full"

@@ -28,7 +28,7 @@ export function CopyButton({
 }: React.ComponentProps<typeof Button> & {
   value: string
   src?: string
-  event?: Event["name"]
+  event?: Event
 }) {
   const [hasCopied, setHasCopied] = React.useState(false)
 
@@ -52,17 +52,7 @@ export function CopyButton({
             className
           )}
           onClick={() => {
-            copyToClipboardWithMeta(
-              value,
-              event
-                ? {
-                    name: event,
-                    properties: {
-                      code: value,
-                    },
-                  }
-                : undefined
-            )
+            copyToClipboardWithMeta(value, event)
             setHasCopied(true)
           }}
           {...props}
