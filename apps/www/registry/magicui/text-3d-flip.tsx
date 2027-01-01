@@ -196,7 +196,11 @@ const Text3DFlip = ({
       <span className="sr-only">{text}</span>
 
       {characters.map((wordObj, wordIndex) => (
-        <span key={wordIndex} className="inline-flex">
+        <span
+          key={wordIndex}
+          aria-hidden="true"
+          className="pointer-events-none inline-flex"
+        >
           {wordObj.characters.map((char, charIndex) => (
             <CharBox
               key={charOffsets[wordIndex] + charIndex}
