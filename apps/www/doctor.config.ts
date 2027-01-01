@@ -33,6 +33,11 @@ export default defineConfig({
         files: ["registry/magicui/sparkles-text.tsx"],
         rules: ["react-doctor/no-layout-property-animation"],
       },
+      {
+        // The height animates once, when a visitor clicks "Show more".
+        files: ["components/sections/testimonials-more.tsx"],
+        rules: ["react-doctor/no-layout-property-animation"],
+      },
     ],
   },
 })
