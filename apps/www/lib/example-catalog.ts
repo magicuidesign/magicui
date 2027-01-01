@@ -15,6 +15,16 @@ interface Guide extends Example {
 
 export const guides = [
   {
+    slug: "responsive-bento-grid",
+    title: "Responsive bento grid",
+    description:
+      "Build a pattern gallery with one full-width card above two smaller cards. Resize the gallery to see the cards stack.",
+    demo: "bento-demo-patterns",
+    how: "The wrapper sets a Tailwind container query. At 32rem of available width, @lg:grid-cols-2 switches the grid to two columns. The first card spans the full row with col-span-full. The other cards each use col-span-1.",
+    adapt:
+      "Put the most important card first in the patterns array so it also comes first on phones and in the tab order. Replace each pattern and link together. Keep auto-rows-auto so longer descriptions can wrap.",
+  },
+  {
     slug: "infinite-logo-carousel",
     title: "Infinite logo carousel",
     description:
@@ -264,7 +274,12 @@ export const collections: Collection[] = [
         "Use logos for recognition or quotes for specific objections. Place the next action outside the moving track.",
       ],
     ],
-    related: ["infinite-logo-carousel", "testimonial-marquee", "3d-marquee"],
+    related: [
+      "responsive-bento-grid",
+      "infinite-logo-carousel",
+      "testimonial-marquee",
+      "3d-marquee",
+    ],
   },
   {
     slug: "dashboard-components",
