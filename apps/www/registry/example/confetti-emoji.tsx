@@ -15,18 +15,20 @@ export default function ConfettiEmoji() {
       gravity: 0,
       decay: 0.96,
       startVelocity: 20,
-      shapes: [unicorn],
       scalar,
     }
 
+    // Safari paints a white box around an emoji that rotates, so keep the emoji flat.
+    const emoji = { ...defaults, shapes: [unicorn], flat: true }
+
     const shoot = () => {
       confetti({
-        ...defaults,
+        ...emoji,
         particleCount: 30,
       })
 
       confetti({
-        ...defaults,
+        ...emoji,
         particleCount: 5,
       })
 
