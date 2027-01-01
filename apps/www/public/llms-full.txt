@@ -31184,7 +31184,11 @@ const TextAnimateBase = ({
       segments = children.split(/(\s+)/)
       break
     case "character":
-      segments = Array.from(children)
+      // Split by grapheme so vowel signs and joined emoji stay in one span
+      segments = Array.from(
+        new Intl.Segmenter().segment(children),
+        ({ segment }) => segment
+      )
       break
     case "line":
       segments = children.split("\n")
