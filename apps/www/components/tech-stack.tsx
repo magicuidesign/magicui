@@ -14,7 +14,7 @@ type TechComponents = Record<string, TechComponentType>
 
 const techComponents: TechComponents = {
   nextjs: {
-    name: "Next.js 14",
+    name: "Next.js",
     icon: (
       <svg
         role="img"
