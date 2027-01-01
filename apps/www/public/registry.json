@@ -2892,6 +2892,24 @@
       "type": "registry:example"
     },
     {
+      "name": "border-beam-layout-picker",
+      "title": "Border Beam Layout Picker",
+      "description": "Trace the selected layout once with a border beam.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@magicui/border-beam"
+      ],
+      "files": [
+        {
+          "path": "registry/example/border-beam-layout-picker.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
       "name": "animated-beam-demo",
       "title": "Animated Beam Demo",
       "description": "Combine three inputs and one output at a shared node.",

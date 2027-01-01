@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam-layout-picker",
+  "title": "Border Beam Layout Picker",
+  "description": "Trace the selected layout once with a border beam.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@magicui/border-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/border-beam-layout-picker.tsx",
+      "content": "\"use client\"\n\nimport { useId, useState } from \"react\"\nimport { useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { BorderBeam } from \"@/registry/magicui/border-beam\"\n\nconst layouts = [\n  { name: \"Grid\", preview: \"grid-cols-3 grid-rows-2\" },\n  {\n    name: \"Board\",\n    preview:\n      \"grid-flow-col grid-cols-3 grid-rows-3 [&>:is(:first-child,:nth-child(4),:nth-child(5))]:row-span-2\",\n  },\n  {\n    name: \"List\",\n    preview: \"grid-cols-[15%_1fr] grid-rows-3 [&>:last-child]:w-2/3\",\n  },\n]\n\nexport default function BorderBeamLayoutPicker() {\n  const group = useId()\n  const [selected, setSelected] = useState<(typeof layouts)[number]>()\n  const reducedMotion = useReducedMotion()\n\n  return (\n    <fieldset className=\"w-full max-w-md min-w-0\">\n      <legend className=\"mb-3 text-sm font-medium\">Project layout</legend>\n      <div className=\"grid grid-cols-3 gap-2 sm:gap-3\">\n        {layouts.map((layout) => (\n          <label\n            key={layout.name}\n            className=\"group bg-background hover:bg-muted/50 has-focus-visible:outline-ring relative cursor-pointer overflow-hidden rounded-xl border p-2 shadow-sm has-checked:border-violet-500 has-checked:bg-violet-500/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 sm:p-3\"\n          >\n            <span\n              aria-hidden=\"true\"\n              className={cn(\n                \"text-foreground/15 pointer-events-none grid aspect-3/2 gap-1 *:rounded-xs *:bg-current group-has-checked:text-violet-500/50 sm:gap-1.5 sm:*:rounded-sm\",\n                layout.preview\n              )}\n            >\n              <span />\n              <span />\n              <span />\n              <span />\n              <span />\n              <span />\n            </span>\n            <span className=\"mt-3 flex items-center justify-between gap-1 text-xs font-medium sm:text-sm\">\n              {layout.name}\n              <input\n                type=\"radio\"\n                name={group}\n                value={layout.name}\n                checked={(selected ?? layouts[0]) === layout}\n                onChange={() => setSelected(layout)}\n                className=\"size-3.5 cursor-pointer accent-violet-600 focus-visible:outline-none sm:size-4\"\n              />\n            </span>\n            {selected === layout && !reducedMotion && (\n              <span\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-0 rounded-[inherit]\"\n              >\n                <BorderBeam\n                  size={80}\n                  borderWidth={2}\n                  colorFrom=\"#a78bfa\"\n                  colorTo=\"#7c3aed\"\n                  duration={1.2}\n                  transition={{ repeat: 0 }}\n                />\n              </span>\n            )}\n          </label>\n        ))}\n      </div>\n    </fieldset>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

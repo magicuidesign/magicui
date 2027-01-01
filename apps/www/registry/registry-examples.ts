@@ -1221,6 +1221,20 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "border-beam-layout-picker",
+    type: "registry:example",
+    title: "Border Beam Layout Picker",
+    description: "Trace the selected layout once with a border beam.",
+    registryDependencies: ["@magicui/border-beam"],
+    dependencies: ["motion"],
+    files: [
+      {
+        path: "example/border-beam-layout-picker.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "animated-beam-demo",
     type: "registry:example",
     title: "Animated Beam Demo",

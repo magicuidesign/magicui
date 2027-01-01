@@ -2854,6 +2854,23 @@ export const Index: Record<string, any> = {
     }),
     meta: undefined,
   },
+  "border-beam-layout-picker": {
+    name: "border-beam-layout-picker",
+    description: "Trace the selected layout once with a border beam.",
+    type: "registry:example",
+    registryDependencies: ["@magicui/border-beam"],
+    files: [{
+      path: "registry/example/border-beam-layout-picker.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/example/border-beam-layout-picker.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') ?? item.name
+      return { default: mod.default ?? mod[exportName] }
+    }),
+    meta: undefined,
+  },
   "animated-beam-demo": {
     name: "animated-beam-demo",
     description: "Combine three inputs and one output at a shared node.",

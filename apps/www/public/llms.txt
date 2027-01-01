@@ -186,6 +186,7 @@ Use a React project with Tailwind CSS and shadcn configured. Preview changes wit
 - [Border Beam Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/border-beam-demo-2.tsx): Example usage
 - [Border Beam Demo 3](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/border-beam-demo-3.tsx): Example usage
 - [Border Beam Demo 4](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/border-beam-demo-4.tsx): Example usage
+- [Border Beam Layout Picker](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/border-beam-layout-picker.tsx): Example usage
 - [Animated Beam Demo](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-demo.tsx): Example usage
 - [Unidirectional Animated Beam](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-unidirectional.tsx): Example usage
 - [Bidirectional Animated Beam](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/example/animated-beam-bidirectional.tsx): Example usage
