@@ -42,6 +42,57 @@ npx shadcn@latest add @magicui/confetti
 
 </Tabs>
 
+## Usage
+
+Magic UI wraps [canvas-confetti](https://github.com/catdad/canvas-confetti) for React.
+Use `ConfettiButton` to launch a burst from the center of a button.
+For a full-page burst from your own event handler, use `import confetti from "canvas-confetti"` and call `confetti({ disableForReducedMotion: true })`.
+
+```tsx showLineNumbers
+import { ConfettiButton } from "@/components/ui/confetti"
+
+export function CelebrateButton() {
+  return (
+    <ConfettiButton options={{ disableForReducedMotion: true }}>
+      Celebrate
+    </ConfettiButton>
+  )
+}
+```
+
+### Limit confetti to a canvas
+
+Use `Confetti` to keep the burst inside a specific area.
+Set `manualstart` to skip the burst on mount.
+Call `fire()` through the ref when the user clicks the button.
+
+```tsx showLineNumbers
+"use client"
+
+import { useRef } from "react"
+
+import { Confetti, type ConfettiRef } from "@/components/ui/confetti"
+
+export function ConfettiDemo() {
+  const confettiRef = useRef<ConfettiRef>(null)
+
+  return (
+    <div>
+      <Confetti
+        ref={confettiRef}
+        manualstart
+        aria-hidden="true"
+        className="pointer-events-none h-48 w-full"
+        options={{ disableForReducedMotion: true }}
+      />
+      <button type="button" onClick={() => confettiRef.current?.fire()}>
+        Trigger Confetti
+      </button>
+    </div>
+  )
+}
+```
+
 ## Examples
 
 ### Basic
@@ -71,27 +122,6 @@ npx shadcn@latest add @magicui/confetti
 ### Emoji
 
 <ComponentPreview name="confetti-emoji" />
-
-### Usage
-
-```tsx showLineNumbers
-import { useRef } from "react"
-
-import { Confetti, type ConfettiRef } from "@/components/ui/confetti"
-
-export function ConfettiDemo() {
-  const confettiRef = useRef<ConfettiRef>(null)
-
-  return (
-    <div>
-      <Confetti ref={confettiRef} manualstart />
-      <button onClick={() => confettiRef.current?.fire()}>
-        Trigger Confetti
-      </button>
-    </div>
-  )
-}
-```
 
 ## Props
 
