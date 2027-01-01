@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import { useReducedMotion } from "motion/react"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { BorderBeam } from "@/registry/magicui/border-beam"
@@ -19,24 +19,26 @@ const layouts = [
   },
 ]
 
+const LAP_SECONDS = 1.8
+
 export default function BorderBeamLayoutPicker() {
   const group = useId()
-  const [selected, setSelected] = useState<(typeof layouts)[number]>()
-  const reducedMotion = useReducedMotion()
+  // Each change gets a new lap number, so a quick second change fades the old beam.
+  const [{ selected, lap }, setSelection] = useState({ selected: 0, lap: 0 })
 
   return (
     <fieldset className="w-full max-w-md min-w-0">
       <legend className="mb-3 text-sm font-medium">Project layout</legend>
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        {layouts.map((layout) => (
+      <div className="relative grid grid-cols-3 gap-2">
+        {layouts.map((layout, position) => (
           <label
             key={layout.name}
-            className="group bg-background hover:bg-muted/50 has-focus-visible:outline-ring relative cursor-pointer overflow-hidden rounded-xl border p-2 shadow-sm has-checked:border-violet-500 has-checked:bg-violet-500/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 sm:p-3"
+            className="group bg-background hover:bg-muted/50 has-focus-visible:outline-ring cursor-pointer rounded-xl border p-2 shadow-sm transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 sm:p-3"
           >
             <span
               aria-hidden="true"
               className={cn(
-                "text-foreground/15 pointer-events-none grid aspect-3/2 gap-1 *:rounded-xs *:bg-current group-has-checked:text-violet-500/50 sm:gap-1.5 sm:*:rounded-sm",
+                "text-foreground/15 pointer-events-none grid aspect-3/2 gap-1 transition-[color,scale] duration-300 ease-out *:rounded-xs *:bg-current group-active:scale-97 group-has-checked:text-violet-500/50 motion-reduce:scale-100 sm:gap-1.5 sm:*:rounded-sm",
                 layout.preview
               )}
             >
@@ -53,28 +55,48 @@ export default function BorderBeamLayoutPicker() {
                 type="radio"
                 name={group}
                 value={layout.name}
-                checked={(selected ?? layouts[0]) === layout}
-                onChange={() => setSelected(layout)}
-                className="size-3.5 cursor-pointer accent-violet-600 focus-visible:outline-none sm:size-4"
+                checked={selected === position}
+                onChange={() =>
+                  setSelection({ selected: position, lap: lap + 1 })
+                }
+                className="border-muted-foreground/70 grid size-3.5 cursor-pointer appearance-none place-content-center rounded-full border transition-colors duration-300 before:size-1.5 before:scale-50 before:rounded-full before:bg-white before:opacity-0 before:transition-[opacity,scale] before:duration-300 checked:border-violet-600 checked:bg-violet-600 checked:before:scale-100 checked:before:opacity-100 focus-visible:outline-none motion-reduce:before:transition-none sm:size-4 forced-colors:appearance-auto"
               />
             </span>
-            {selected === layout && !reducedMotion && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[inherit]"
-              >
-                <BorderBeam
-                  size={80}
-                  borderWidth={2}
-                  colorFrom="#a78bfa"
-                  colorTo="#7c3aed"
-                  duration={1.2}
-                  transition={{ repeat: 0 }}
-                />
-              </span>
-            )}
           </label>
         ))}
+        <span
+          aria-hidden="true"
+          data-slot="selection"
+          className="pointer-events-none absolute inset-0 col-start-1 col-end-2 rounded-xl border border-violet-400 bg-violet-500/5 transition-transform duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] [--beam:var(--color-violet-600)] motion-reduce:transition-none dark:border-violet-500 dark:[--beam:var(--color-violet-200)]"
+          style={{
+            // One step is a card plus the gap-2 between cards.
+            transform: `translateX(calc(${selected} * (100% + 0.5rem)))`,
+          }}
+        >
+          <AnimatePresence>
+            {lap > 0 && (
+              <motion.span
+                key={lap}
+                className="absolute -inset-px rounded-[inherit]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: [0, 1, 1, 0] }}
+                exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                transition={{ duration: LAP_SECONDS, times: [0, 0.2, 0.7, 1] }}
+              >
+                <BorderBeam
+                  size={56}
+                  borderWidth={2}
+                  colorFrom="transparent"
+                  colorTo="var(--beam)"
+                  duration={LAP_SECONDS}
+                  transition={{ repeat: 0, ease: [0.45, 0, 0.3, 1] }}
+                  // Follow the corners of the card, not the size of the beam.
+                  style={{ offsetPath: "rect(0 auto auto 0 round 14px)" }}
+                />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </span>
       </div>
     </fieldset>
   )

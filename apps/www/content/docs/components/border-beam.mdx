@@ -57,7 +57,7 @@ npx shadcn@latest add @magicui/border-beam
 
 ### Layout picker
 
-Select a layout with the mouse or arrow keys. Mount `BorderBeam` only on the selected option. Set `transition={{ repeat: 0 }}` for one pass. With reduced motion, the border and radio button still show the selection.
+Select a layout with a tap, a click or the arrow keys. One frame slides to the selected card, and the beam runs around it once. Set `repeat: 0` and an `ease` in `transition` for one smooth pass. Fade the beam in and out with a parent element. On a small card, set `offsetPath` in `style` to the corner radius of the card. With reduced motion, the frame moves without animation and the beam stays hidden.
 
 <ComponentPreview name="border-beam-layout-picker" compact />
 
