@@ -1,6 +1,6 @@
 ---
-title: "How to Customize the Font Size in Tailwind CSS in React"
-description: "Learn how to customize the font size in Tailwind CSS in React with this comprehensive guide."
+title: "Tailwind Font Size: All Text Sizes in px and rem"
+description: "Every Tailwind CSS font size from text-xs (12px) to text-9xl (128px) in one table, with rem, px and line height. Plus responsive and custom size examples."
 image: https://cdn.magicui.design/assets/7d06854e-1232-45a0-976d-eb5ae15ef261.png
 author: Dillion Verma
 tags:
@@ -9,186 +9,147 @@ publishedOn: "2024-06-03"
 featured: false
 ---
 
-Have you ever found yourself squinting at your screen, trying to read tiny text in a web app? There's nothing more infuriating.
+Tailwind CSS has 13 default font sizes, from `text-xs` (12px) to `text-9xl` (128px). Each class sets a font size and a matching line height.
 
-[When creating a Design System](https://danmall.com/posts/typography-in-design-systems/), Typography is the most crucial piece. It's the one that takes the most thinking and planning. Creating this manually for every project is a nightmare.
+## Tailwind font size chart
 
-But here’s the good news: Tailwind solves this.
+These are the defaults in Tailwind CSS v4.3. The pixel values assume the browser default root font size of 16px.
 
-In this blog post, I'll walk you through customizing font sizes in Tailwind CSS within a React project. Whether you’re a beginner or an experienced developer, you’ll find that using Tailwind's out-of-the-box Typography styles is just a better option.
+| Class       | Font size (rem) | Font size (px) | Default line height |
+| ----------- | --------------- | -------------- | ------------------- |
+| `text-xs`   | 0.75rem         | 12px           | 1rem (16px)         |
+| `text-sm`   | 0.875rem        | 14px           | 1.25rem (20px)      |
+| `text-base` | 1rem            | 16px           | 1.5rem (24px)       |
+| `text-lg`   | 1.125rem        | 18px           | 1.75rem (28px)      |
+| `text-xl`   | 1.25rem         | 20px           | 1.75rem (28px)      |
+| `text-2xl`  | 1.5rem          | 24px           | 2rem (32px)         |
+| `text-3xl`  | 1.875rem        | 30px           | 2.25rem (36px)      |
+| `text-4xl`  | 2.25rem         | 36px           | 2.5rem (40px)       |
+| `text-5xl`  | 3rem            | 48px           | 1 (48px)            |
+| `text-6xl`  | 3.75rem         | 60px           | 1 (60px)            |
+| `text-7xl`  | 4.5rem          | 72px           | 1 (72px)            |
+| `text-8xl`  | 6rem            | 96px           | 1 (96px)            |
+| `text-9xl`  | 8rem            | 128px          | 1 (128px)           |
 
-In this post, you will learn how to customize the font size in Tailwind CSS within a React application. We'll cover everything from setting up your React project to advanced customization techniques. Let's dive in!
+There is no `text-md` class. The medium size is `text-base`.
 
-## What is Font Size in Tailwind CSS?
+Tailwind v4 stores each line height as a ratio of the font size. For example, `text-sm` uses `calc(1.25 / 0.875)`, which gives 1.25rem at the default size. You can check the values in the [Tailwind font size docs](https://tailwindcss.com/docs/font-size).
 
-Font size utility classes in Tailwind denote how big or small the text will look on the screen. Typically, in vanilla CSS, you can do `font-size: 12px` . In Tailwind, instead of specifying a pixel size for the fonts and risking inconsistent styles all over the place, you use a predefined set of font sizes that rank
+## Copy-ready font size examples
 
-you use the prefix `text-` to apply a [predefined set of font sizes](https://tailwindcss.com/docs/font-size) like:
+### Set a fixed size
 
-- text-xs
-- text-sm
-- text-md
-- text-lg
-- text-xl
-- text-2xl...text-9xl
-
-Sticking to a set of font sizes like above forces your UI to look a lot more cohesive.
-
-Let's see how we can set this up for our React project.
-
-## Setting Up Tailwind CSS in your React Project
-
-First, make sure that your React project has Tailwind CSS properly configured. Need help? We've written a full step-by-step guide on [how to install all the necessary packages for React here](/blog/install-tailwind-react).
-
-### Testing the Initial Setup
-
-Run your application to ensure everything is set up correctly:
-
-```bash
-npm start
+```html
+<p class="text-lg">This text is 18px on every screen.</p>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see your React app styled with Tailwind CSS.
+### Set a responsive size
 
-## Create your React Component
+Add a breakpoint prefix to change the size on larger screens. This heading is 30px by default and 48px from the `md` breakpoint (768px) up.
 
-Let's start by adding some text and applying the pre-defined font sizes to them. Edit your `App.tsx` with:
+```html
+<h2 class="text-3xl md:text-5xl">Build faster with Tailwind</h2>
+```
 
-```tsx
-import "./App.css"
-import "./index.css"
+### Set the size and line height together
 
-function App() {
-  return (
-    <div className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-gray-100">
-      <p className="text-xs">Text size xs</p>
-      <p className="text-sm">Text size sm</p>
-      <p className="text-base">Text size base</p>
-      <p className="text-lg">Text size lg</p>
-      <p className="text-xl">Text size xl</p>
-      <p className="text-2xl">Text size 2xl</p>
-      <p className="text-3xl">Text size 3xl</p>
-      <p className="text-4xl">Text size 4xl</p>
-      <p className="text-5xl">Text size 5xl</p>
-      <p className="text-6xl">Text size 6xl</p>
-      <p className="text-7xl">Text size 7xl</p>
-      <p className="text-8xl">Text size 8xl</p>
-      <p className="text-9xl">Text size 9xl</p>
-    </div>
-  )
+Put the line height after a slash. `text-sm/6` is 14px text with a 24px line height.
+
+```html
+<p class="text-sm/6">Small text with more space between the lines.</p>
+```
+
+### Use an arbitrary value
+
+Use square brackets when a design needs a size that is not in the scale.
+
+```html
+<p class="text-[14px]">This text is exactly 14px.</p>
+```
+
+An arbitrary size does not set a line height, so the element keeps the one it inherits. Use `text-[14px]/6` to set both.
+
+### Add a custom size to the theme
+
+In Tailwind v4, font sizes are theme variables in your CSS. Add a `--text-*` variable inside `@theme`, and Tailwind creates the class with the same name.
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --text-xxs: 0.625rem;
+  --text-xxs--line-height: 1rem;
 }
-export default App
 ```
 
-This is how the sizes look like when previewed.
-
-![Different pre-defined Tailwind font sizes ](https://cdn.magicui.design/assets/zul0pj45qn.png)
-
-By combining font sizes with other text styles, you can start creating more complex layouts like so:
-
-```tsx
-import "./App.css"
-import "./index.css"
-
-function App() {
-  return (
-    <div className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-gray-100">
-      <div className="max-w-xl text-center">
-        <h1 className="mb-4 text-center text-5xl font-bold underline">
-          Welcome to Tailwind CSS
-        </h1>
-        <p className="text-xl text-gray-600">
-          This is a sample text layout using Tailwind CSS, an utility-first CSS
-          framework for rapidly building custom designs.
-        </p>
-        <div className="mt-2">
-          <button className="rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700">
-            Get Started
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-export default App
+```html
+<p class="text-xxs">This text is 10px with a 16px line height.</p>
 ```
 
-This is what it looks like with a heading text up top, then a description followed by a button.
+To change a default size, set its existing variable. For example, `--text-base: 1.125rem` makes `text-base` 18px.
 
-![Tailwind text with a button](https://cdn.magicui.design/assets/tugilh9xi.png)
+## Custom font sizes in Tailwind v3
 
-## Make your layouts responsive
-
-Tailwind lets you easily change font sizes to ensure that your text is readable across all screen sizes.
-
-[Tailwind styles are default mobile-first.](https://tailwindcss.com/docs/responsive-design) This means that they will apply to the smallest screen sizes first. When you add new styles with a breakpoint like `md:`, they will be applied starting from that breakpoint and up (in this case 768px and up).
-
-We can make the above text layout responsive by adding in the `md:` utility class with bigger font sizes so that on mobile, the font size would be `3xl` but on a bigger screen, it will scale to `5xl`.
-
-```tsx
-import "./App.css"
-import "./index.css"
-
-function App() {
-  return (
-    <div className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-gray-100">
-      <div className="max-w-xl text-center">
-        <h1 className="mb-4 text-center text-3xl font-bold underline md:text-5xl">
-          Welcome to Tailwind CSS
-        </h1>
-        <p className="text-lg text-gray-600 md:text-2xl">
-          This is a sample text layout using Tailwind CSS, an utility-first CSS
-          framework for rapidly building custom designs.
-        </p>
-        <div className="mt-2">
-          <button className="rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700">
-            Get Started
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-export default App
-```
-
-Test this out by opening DevTools (Cmd + Shift + C on Mac) and varying the screen size. You will see that the 2 text lines will change their respective sizes.
-
-![Tailwind responsive text with Chrome DevTools](https://cdn.magicui.design/assets/4v0dg7b7jr5.png)
-
-## Customize Font Sizes to fit your project
-
-The list of sizes that come with Tailwind should generally be enough for a good UI, but if you're looking to either customize existing ones or add new ones, you can do so by editing the `tailwind.config.js` and extending the `fontSize` property.
-
-For example:
+Tailwind v3 has the same default scale, but you add custom sizes in `tailwind.config.js`. Extend the `fontSize` property:
 
 ```js
 module.exports = {
   theme: {
     extend: {
       fontSize: {
-        xxs: "0.625rem",
-        xxl: "1.75rem",
+        xxs: ["0.625rem", { lineHeight: "1rem" }],
       },
     },
   },
 }
 ```
 
-The new sizes will then be available for use like this.
+The class is the same in both versions: `text-xxs`.
+
+## How the sizes look
+
+Typography takes a lot of thinking and planning [when you create a design system](https://danmall.com/posts/typography-in-design-systems/). A fixed scale makes that easier. You pick from a short list instead of choosing a new pixel value each time, so your UI looks more cohesive.
+
+This is the scale in the browser, from `text-base` up.
+
+![Default Tailwind font sizes from text-base to text-9xl, each larger than the last](https://cdn.magicui.design/assets/zul0pj45qn.png)
+
+## Use responsive font sizes in a React component
+
+To follow along, you need a React project with Tailwind. Our guide shows [how to install Tailwind CSS in React](/blog/install-tailwind-react).
+
+[Tailwind is mobile-first](https://tailwindcss.com/docs/responsive-design). A class without a prefix applies to every screen size, and a class with `md:` applies from 768px up. In this component, the heading goes from `text-3xl` to `text-5xl`, and the description goes from `text-lg` to `text-2xl`.
 
 ```tsx
-function CustomFontSizeComponent() {
+function App() {
   return (
-    <div className="text-center">
-      <p className="text-xxs">This is extra extra small text.</p>
-      <p className="text-xxl">This is extra extra large text.</p>
+    <div className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-gray-100">
+      <div className="max-w-xl text-center">
+        <h1 className="mb-4 text-3xl font-bold underline md:text-5xl">
+          Welcome to Tailwind CSS
+        </h1>
+        <p className="text-lg text-gray-600 md:text-2xl">
+          This is a sample text layout using Tailwind CSS, a utility-first CSS
+          framework for rapidly building custom designs.
+        </p>
+        <button
+          type="button"
+          className="mt-2 rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700"
+        >
+          Get Started
+        </button>
+      </div>
     </div>
   )
 }
-export default CustomFontSizeComponent
+
+export default App
 ```
+
+Open your browser's DevTools and change the viewport width. Both lines of text change size at 768px.
+
+![Responsive Tailwind text at a narrow width in Chrome DevTools](https://cdn.magicui.design/assets/4v0dg7b7jr5.png)
 
 ## Next Steps
 
-Now that you know how font sizes in Tailwind work, try creating text heavy landing pages with Tailwind to practice your skills.
+Now that you know the scale, try it on a text-heavy page. Our guide to building a [Tailwind landing page](/blog/tailwind-landing-page) is a good place to practice.
