@@ -1,7 +1,7 @@
 ---
 title: Portfolio Template
 date: 2024-06-18
-description: A minimal portfolio template to showcase your work and experience.
+description: A free portfolio template for developers, built with Next.js and Tailwind CSS.
 author: dillionverma
 published: true
 ---
@@ -23,18 +23,93 @@ published: true
   </div>
 </div>
 
-A portfolio template used to showcase your skills, work experience, and projects as a developer.
+### What is this?
+
+A one-page developer portfolio with a blog. It shows your projects, work experience, education, and skills. The template is free and open source under the MIT license.
+
+### Who is this for?
+
+You are a developer or student who wants a personal site without designing one from scratch. You are comfortable editing a TypeScript file.
+
+### Get started
+
+You need Node.js 20.9 or later and pnpm.
+
+```bash
+git clone https://github.com/dillionverma/portfolio
+cd portfolio
+pnpm install
+pnpm dev
+```
+
+pnpm 11 may report ignored build scripts after the install. The development server still starts.
+
+Open `src/data/resume.tsx` and replace the sample data with your own. Put your photo, logos, and project images in the `public` folder.
 
 ### Features
 
-- Hero Section
-- About Section
-- Work Section
-- Education Section
-- Projects Section
-- Hackathon Section
-- Contact Section
-- Blog
+- 1x Portfolio page with 8 sections
+  - Hero Section: your name, a short description, and your photo
+  - About Section: a summary written in Markdown
+  - Work Section: company, role, and dates, with details that expand on click
+  - Education Section: school, degree, and dates
+  - Skills Section: a list of tools with icons
+  - Projects Section: cards with an image or video, dates, tags, and links
+  - Hackathon Section: a timeline of events
+  - Contact Section: a link to your X profile
+- 1x Blog using MDX
+- Dock with your page links, social links, and a light and dark mode toggle
+- Responsive layout
+
+### Choose a layout
+
+The sections are separate blocks in `src/app/page.tsx`. Change their order to lead with your strongest work.
+
+**Experience-first** is the default. Work, education, and skills come before projects. Use it if your roles say the most about you.
+
+**Project-first** puts your projects right after the About section. Use it if you are a student, a freelancer, or an indie developer with more projects than job titles. Cut this block and paste it above `<section id="work">`:
+
+```tsx title="src/app/page.tsx"
+<section id="projects">
+  <BlurFade delay={BLUR_FADE_DELAY * 11}>
+    <ProjectsSection />
+  </BlurFade>
+</section>
+```
+
+To remove a section, delete its `<section>` block. If you only empty its list in `resume.tsx`, the heading stays on the page.
+
+### FAQ
+
+#### Is the portfolio template free?
+
+Yes. The [source code](https://github.com/dillionverma/portfolio) uses the MIT license, so you can change it and use it for personal or commercial sites. Keep the license notice in your copy of the code.
+
+#### How do I change the content?
+
+Most content is in `src/data/resume.tsx`. The headings and intro text for Projects, Hackathons, and Contact are in `src/components/section`.
+
+#### How do I add a blog post?
+
+Add an `.mdx` file to the `content` folder with a `title`, `publishedAt` date, and `summary`. Delete the sample posts before you publish.
+
+#### How do I deploy it?
+
+Push your copy to GitHub and import it into Vercel, or use the Deploy button in the [README](https://github.com/dillionverma/portfolio#readme). Set `url` in `resume.tsx` to your own domain first.
+
+#### Where can I find more portfolio templates?
+
+See our lists of [Next.js](/blog/nextjs-portfolio-template), [React](/blog/react-portfolio-template), and [Tailwind CSS](/blog/tailwind-portfolio-template) portfolio templates.
+
+### Dependencies
+
+- Next.js 16
+- React 19
+- TypeScript 5
+- TailwindCSS 4
+- Motion 12
+- shadcn/ui
+- Magic UI
 
 ### Tech Stack
 
