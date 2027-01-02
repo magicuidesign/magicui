@@ -20968,7 +20968,6 @@ const useMorphingText = (texts: string[]) => {
   const textIndexRef = useRef(0)
   const morphRef = useRef(0)
   const cooldownRef = useRef(0)
-  const timeRef = useRef<number | null>(null)
 
   const text1Ref = useRef<HTMLSpanElement>(null)
   const text2Ref = useRef<HTMLSpanElement>(null)
@@ -21024,24 +21023,49 @@ const useMorphingText = (texts: string[]) => {
   }, [])
 
   useEffect(() => {
-    let animationFrameId: number
+    const text = text1Ref.current
+    if (!text) return
 
-    const animate = () => {
-      animationFrameId = requestAnimationFrame(animate)
+    let inView = false
+    let animationFrameId: number | null = null
+    let lastTime: number
 
-      const now = performance.now()
-      const dt = (now - (timeRef.current ?? now)) / 1000
-      timeRef.current = now
-
+    const update = (dt: number) => {
       cooldownRef.current -= dt
-
       if (cooldownRef.current <= 0) doMorph()
       else doCooldown()
     }
 
-    animate()
+    const animate = () => {
+      const now = performance.now()
+      update((now - lastTime) / 1000)
+      lastTime = now
+      animationFrameId = requestAnimationFrame(animate)
+    }
+
+    const syncAnimation = () => {
+      if (inView && !document.hidden) {
+        if (animationFrameId !== null) return
+        lastTime = performance.now()
+        animationFrameId = requestAnimationFrame(animate)
+      } else if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = null
+      }
+    }
+
+    update(0)
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries.at(-1)?.isIntersecting ?? false
+      syncAnimation()
+    })
+    observer.observe(text)
+    document.addEventListener("visibilitychange", syncAnimation)
+
     return () => {
-      cancelAnimationFrame(animationFrameId)
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", syncAnimation)
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId)
     }
   }, [doMorph, doCooldown])
 
