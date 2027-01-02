@@ -1,4 +1,5 @@
 import { type Metadata, type Viewport } from "next"
+import Script from "next/script"
 import { Provider as JotaiProvider } from "jotai"
 
 import { fontVariables } from "@/lib/fonts"
@@ -56,6 +57,9 @@ export default function RootLayout({
             </ThemeProvider>
           </PHProvider>
         </JotaiProvider>
+        {process.env.NODE_ENV === "development" && (
+          <Script src="/vibegarden/bubble.js" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   )

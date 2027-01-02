@@ -230,6 +230,9 @@ importers:
       typescript-api:
         specifier: npm:typescript@5.9.3
         version: typescript@5.9.3
+      vibegarden:
+        specifier: ^0.6.20
+        version: 0.6.20
 
 packages:
 
@@ -5077,6 +5080,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@7.1.2:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
@@ -5184,6 +5192,11 @@ packages:
 
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
+
+  vibegarden@0.6.20:
+    resolution: {integrity: sha512-pKFlK1/zYx0fBiGlX35fDpcSZHXO6f6lGRH2e6RZAfNWjryokr8P3c8zanjyzCcTKcL/dCgAt64qRdwJePC97Q==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
@@ -10053,6 +10066,8 @@ snapshots:
 
   typescript@5.9.3: {}
 
+  typescript@6.0.3: {}
+
   typescript@7.1.2:
     optionalDependencies:
       '@typescript/typescript-aix-ppc64': 7.1.2
@@ -10189,6 +10204,10 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
+
+  vibegarden@0.6.20:
+    dependencies:
+      typescript: 6.0.3
 
   web-namespaces@2.0.1: {}
 
