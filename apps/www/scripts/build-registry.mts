@@ -10,6 +10,7 @@ import ts from "typescript-api"
 import { siteConfig } from "../config/site"
 import { propsMarkdown, type PropCatalog } from "../lib/prop-reference"
 import { buildProps } from "./build-props"
+import { formatRegistryFile } from "./format-registry-file"
 import {
   assertNoMissingExampleFiles,
   syncExampleRegistryDependencies,
@@ -206,15 +207,7 @@ async function readRegistryFilesContents(
       }
       const content = rewriteRegistryImports(source, installPaths)
       const installPath = installPaths.get(filePath) ?? filePath
-      const language = path.extname(installPath).slice(1)
-      const fence = "````"
-      return [
-        `--- file: ${installPath} ---`,
-        fence + language,
-        content.endsWith("\n") ? content.slice(0, -1) : content,
-        fence,
-        "",
-      ].join("\n")
+      return formatRegistryFile(installPath, content)
     })
   )
 
