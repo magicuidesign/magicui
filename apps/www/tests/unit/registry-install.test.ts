@@ -17,7 +17,20 @@ import { fileURLToPath } from "node:url"
 import { parse } from "postcss"
 
 const www = path.join(import.meta.dirname, "../..")
-const components = ["animated-beam", "marquee", "particles"]
+const directComponents = [
+  "animated-theme-toggler",
+  "border-beam",
+  "dither",
+  "particles",
+  "ripple-button-shader",
+  "shimmer-button",
+]
+const components = [
+  ...directComponents,
+  "animated-beam",
+  "marquee",
+  "ripple-button",
+]
 const demos = ["animated-beam-demo", "marquee-demo"]
 
 function createRegistry() {
@@ -40,7 +53,11 @@ function createProject(cwd: string, registry: string) {
   }
 
   writeJson("package.json", {
-    dependencies: { tailwindcss: "^4", motion: "^12" },
+    dependencies: {
+      tailwindcss: "^4",
+      motion: "^12",
+      "lucide-react": "^0.544.0",
+    },
   })
   writeJson("components.json", {
     style: "new-york",
@@ -83,7 +100,14 @@ function createProject(cwd: string, registry: string) {
 
   // Only expose the packages the demo consumer has, without downloading them.
   mkdirSync(path.join(cwd, "node_modules/@types"), { recursive: true })
-  for (const pkg of ["react", "@types/react", "motion"]) {
+  for (const pkg of [
+    "react",
+    "@types/react",
+    "react-dom",
+    "@types/react-dom",
+    "motion",
+    "lucide-react",
+  ]) {
     symlinkSync(
       path.join(www, "node_modules", pkg),
       path.join(cwd, "node_modules", pkg),
@@ -92,7 +116,7 @@ function createProject(cwd: string, registry: string) {
   }
 }
 
-it("installs the Animated Beam and Marquee demos and Particles without Node types", async (t) => {
+it("installs components and demos with custom aliases and without Node types", async (t) => {
   const cwd = mkdtempSync(path.join(tmpdir(), "magicui-"))
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
   const server = createRegistry()
@@ -126,8 +150,7 @@ it("installs the Animated Beam and Marquee demos and Particles without Node type
     "add",
     "--yes",
     "--silent",
-    ...demos.map((name) => `@magicui/${name}`),
-    "@magicui/particles"
+    ...[...demos, ...directComponents].map((name) => `@magicui/${name}`)
   )
   await run(path.join(www, "node_modules/typescript/bin/tsc"))
 
@@ -141,20 +164,23 @@ it("installs the Animated Beam and Marquee demos and Particles without Node type
     })
   })
 
-  for (const [name, axis] of Object.entries({
-    marquee: "X",
-    "marquee-vertical": "Y",
+  for (const [name, steps] of Object.entries({
+    marquee: {
+      from: "translateX(0)",
+      to: "translateX(calc(-100% - var(--gap)))",
+    },
+    "marquee-vertical": {
+      from: "translateY(0)",
+      to: "translateY(calc(-100% - var(--gap)))",
+    },
+    rippling: { "100%": "scale(2)" },
+    "shimmer-slide": { to: "translate(calc(100cqw - 100%), 0)" },
+    "spin-around": { "100%": "translateZ(0) rotate(360deg)" },
   })) {
     assert.match(css, new RegExp(`--animate-${name}:\\s*${name}\\s`))
-    assert.equal(
-      transforms.get(`${name} from`),
-      `translate${axis}(0)`,
-      `${name} from`
-    )
-    assert.equal(
-      transforms.get(`${name} to`),
-      `translate${axis}(calc(-100% - var(--gap)))`,
-      `${name} to`
-    )
+    for (const [step, transform] of Object.entries(steps)) {
+      const key = `${name} ${step}`
+      assert.equal(transforms.get(key), transform, key)
+    }
   }
 })

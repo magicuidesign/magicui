@@ -106,3 +106,15 @@ it("declares everything that each item imports", () => {
     .filter(({ missing }) => missing.length > 0)
   assert.deepEqual(undeclared, [])
 })
+
+it("publishes each item's npm dependencies for shadcn add", () => {
+  for (const item of installable) {
+    const file = path.join(registryDir, "../public/r", `${item.name}.json`)
+    const published = JSON.parse(readFileSync(file, "utf8"))
+    assert.deepEqual(
+      new Set(published.dependencies),
+      new Set(item.dependencies),
+      item.name
+    )
+  }
+})
