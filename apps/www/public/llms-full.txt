@@ -4657,7 +4657,7 @@ Registry: https://magicui.design/r/border-beam-layout-picker.json
 "use client"
 
 import { useId, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { BorderBeam } from "@/components/ui/border-beam"
@@ -4681,6 +4681,7 @@ export default function BorderBeamLayoutPicker() {
   const group = useId()
   // Each change gets a new lap number, so a quick second change fades the old beam.
   const [{ selected, lap }, setSelection] = useState({ selected: 0, lap: 0 })
+  const reduceMotion = useReducedMotion()
 
   return (
     <fieldset className="w-full max-w-md min-w-0">
@@ -4689,12 +4690,12 @@ export default function BorderBeamLayoutPicker() {
         {layouts.map((layout, position) => (
           <label
             key={layout.name}
-            className="group bg-background hover:bg-muted/50 has-focus-visible:outline-ring cursor-pointer rounded-xl border p-2 shadow-sm transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 sm:p-3"
+            className="group bg-background hover:bg-muted/50 has-focus-visible:outline-ring cursor-pointer rounded-xl border p-2 shadow-sm transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 motion-reduce:transition-none sm:p-3"
           >
             <span
               aria-hidden="true"
               className={cn(
-                "text-foreground/15 pointer-events-none grid aspect-3/2 gap-1 transition-[color,scale] duration-300 ease-out *:rounded-xs *:bg-current group-active:scale-97 group-has-checked:text-violet-500/50 motion-reduce:scale-100 sm:gap-1.5 sm:*:rounded-sm",
+                "text-foreground/15 pointer-events-none grid aspect-3/2 gap-1 transition-[color,scale] duration-300 ease-out *:rounded-xs *:bg-current group-has-checked:text-violet-500/50 motion-safe:group-active:scale-97 motion-reduce:transition-none sm:gap-1.5 sm:*:rounded-sm",
                 layout.preview
               )}
             >
@@ -4715,7 +4716,7 @@ export default function BorderBeamLayoutPicker() {
                 onChange={() =>
                   setSelection({ selected: position, lap: lap + 1 })
                 }
-                className="border-muted-foreground/70 grid size-3.5 cursor-pointer appearance-none place-content-center rounded-full border transition-colors duration-300 before:size-1.5 before:scale-50 before:rounded-full before:bg-white before:opacity-0 before:transition-[opacity,scale] before:duration-300 checked:border-violet-600 checked:bg-violet-600 checked:before:scale-100 checked:before:opacity-100 focus-visible:outline-none motion-reduce:before:transition-none sm:size-4 forced-colors:appearance-auto"
+                className="border-muted-foreground/70 grid size-3.5 cursor-pointer appearance-none place-content-center rounded-full border transition-colors duration-300 before:size-1.5 before:scale-50 before:rounded-full before:bg-white before:opacity-0 before:transition-[opacity,scale] before:duration-300 checked:border-violet-600 checked:bg-violet-600 checked:before:scale-100 checked:before:opacity-100 focus-visible:outline-none motion-reduce:transition-none motion-reduce:before:transition-none sm:size-4 forced-colors:appearance-auto"
               />
             </span>
           </label>
@@ -4730,7 +4731,7 @@ export default function BorderBeamLayoutPicker() {
           }}
         >
           <AnimatePresence>
-            {lap > 0 && (
+            {lap > 0 && !reduceMotion && (
               <motion.span
                 key={lap}
                 className="absolute -inset-px rounded-[inherit]"

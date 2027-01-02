@@ -25,4 +25,12 @@ test("the layout picker hydrates and accepts arrow keys with reduced motion", as
       })
       .toBeLessThan(1)
   }
+
+  // Reduced motion: the beam does not run, and a pressed card does not shrink.
+  await expect(frame.locator("*")).toHaveCount(0)
+  const list = page.locator("label", { hasText: "List" })
+  await list.hover()
+  await page.mouse.down()
+  await expect(list.locator("span").first()).toHaveCSS("scale", "none")
+  await page.mouse.up()
 })
