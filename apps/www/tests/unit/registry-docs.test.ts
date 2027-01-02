@@ -6,6 +6,7 @@ import { isDeepStrictEqual } from "node:util"
 import componentIndex from "@/public/component-index.json" with { type: "json" }
 import props from "@/public/component-props.json" with { type: "json" }
 import config from "@/public/mcp.json" with { type: "json" }
+import { formatRegistryFile } from "@/scripts/format-registry-file"
 import { remark } from "remark"
 
 import { docsConfig } from "@/config/docs"
@@ -113,6 +114,26 @@ it("parses each source file in llms-full.txt as a Markdown code block", () => {
     assert.equal(block.lang, path.extname(files[i][1]).slice(1))
     assert.ok(block.value.trim(), files[i][1])
   }
+})
+
+it("keeps Markdown fences in source comments inside the file's code block", () => {
+  const source = [
+    "/*",
+    "````tsx",
+    "<Example />",
+    "````",
+    "   ``````",
+    "*/",
+    "export const value = 1",
+  ].join("\n")
+  const markdown = formatRegistryFile("example.tsx", source)
+  const blocks = remark()
+    .parse(markdown)
+    .children.filter((node) => node.type === "code")
+  assert.deepEqual(
+    blocks.map((block) => block.value),
+    [source]
+  )
 })
 
 it("keeps the MCP client configuration separate from tool requests", () => {
