@@ -72,10 +72,11 @@ const useMorphingText = (texts: string[]) => {
   }, [])
 
   useEffect(() => {
-    const text = text1Ref.current
-    if (!text) return
+    const first = text1Ref.current
+    const second = text2Ref.current
+    if (!first || !second) return
 
-    let inView = false
+    const visibleLayers = new Set<Element>()
     let animationFrameId: number | null = null
     let lastTime: number
 
@@ -97,7 +98,7 @@ const useMorphingText = (texts: string[]) => {
     }
 
     const syncAnimation = () => {
-      if (inView && !document.hidden) {
+      if (visibleLayers.size > 0 && !document.hidden) {
         if (animationFrameId !== null) return
         lastTime = performance.now()
         animationFrameId = requestAnimationFrame(animate)
@@ -109,10 +110,14 @@ const useMorphingText = (texts: string[]) => {
 
     update(0)
     const observer = new IntersectionObserver((entries) => {
-      inView = entries.at(-1)?.isIntersecting ?? false
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visibleLayers.add(target)
+        else visibleLayers.delete(target)
+      }
       syncAnimation()
     })
-    observer.observe(text)
+    observer.observe(first)
+    observer.observe(second)
     document.addEventListener("visibilitychange", syncAnimation)
 
     return () => {

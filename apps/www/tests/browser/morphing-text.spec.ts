@@ -32,6 +32,27 @@ test("morphing text advances independently of the system clock", async ({
   await expect(first).toHaveText("Morphing", { timeout: 30_000 })
 })
 
+test("morphing text advances while only the wrapped line is visible", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 600 })
+  await openPreview(page, "morphing-text-demo")
+  // Fit "Hello" on one line and wrap "Morphing" onto a second line.
+  await page.addStyleTag({
+    content: `[data-preview-stage] div:has(> span) {
+      position: fixed;
+      top: -44px;
+      font: 40px/1 monospace;
+      width: 6ch;
+      overflow-wrap: anywhere;
+    }`,
+  })
+  const layers = page.locator("[data-preview-stage] span")
+  await expect(layers.first()).not.toBeInViewport()
+  await expect(layers.last()).toBeInViewport()
+  await expect(layers.first()).toHaveText("Morphing", { timeout: 30_000 })
+})
+
 test("morphing text pauses off screen and resumes in view", async ({
   page,
 }) => {
