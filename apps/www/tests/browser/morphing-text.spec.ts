@@ -1,4 +1,25 @@
+import { fileURLToPath } from "node:url"
+import { build } from "esbuild"
+
 import { expect, openPreview, test } from "./preview"
+
+test("morphing text advances with inline texts when its parent renders every frame", async ({
+  page,
+}) => {
+  const fixture = new URL("./fixtures/morphing-text.tsx", import.meta.url)
+  const { outputFiles } = await build({
+    entryPoints: [fileURLToPath(fixture)],
+    bundle: true,
+    write: false,
+    alias: { process: "next/dist/compiled/process" },
+    define: { "process.env.NODE_ENV": '"production"', __dirname: '"/"' },
+  })
+  await page.addScriptTag({ content: outputFiles[0].text })
+  const first = page.locator("span").first()
+  await expect(first).toHaveText("Hello")
+  await expect(page.locator("output")).not.toHaveText("0")
+  await expect(first).toHaveText("Morphing", { timeout: 30_000 })
+})
 
 test("morphing text advances independently of the system clock", async ({
   page,
